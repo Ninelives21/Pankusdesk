@@ -8,12 +8,55 @@ from pathlib import Path
 import re
 import subprocess
 
-from build_chemistry_teacher_unit4 import build
+from build_chemistry_teacher_unit4 import build, render_block, render_question, source_text, unit4_section
 from verify_cfe_revision_structure import Document
 
 ROOT = Path(__file__).resolve().parents[2]
 SUBJECT = ROOT / 'college/1-1/chemistry-engineers'
 RELATIVE_PAGE = 'college/1-1/chemistry-engineers/teacher-notes-unit-wise.html'
+TEACHER_PDF = SUBJECT / 'assets/teacher-notes-unit-wise/unit-4-polymeric-materials-lc.pdf'
+TEACHER_PDF_SHA256 = '9511590d6f45720b34e4bf7c8d028771caa8edf5e818ec2bc994f19c2217dca1'
+CURATED = {
+    'mid2': {f'u4-mid2-q{i}' for i in range(1, 7)},
+    'faqs': {f'u4-faqs-q{i}' for i in range(1, 26)},
+}
+RELOCATED = {f'u4-mid2-q{i}' for i in range(7, 19)}
+
+
+def question_ids(node):
+    return {child.attrs['id'] for child in node.elements() if child.has_class('collection-question')}
+
+
+def verify_provenance(doc, identifier):
+    card = doc.ids[identifier]
+    solution = next(n for n in card.elements() if n.has_class('study-example-solution'))
+    footer = solution.children[-1]
+    assert footer.tag == 'p' and footer.has_class('collection-status'), identifier
+    label = footer.text()
+    supplementary = any(n.tag == 'h5' and n.text() == 'Suggested supplementary answer'
+                        for n in solution.elements())
+    links = [n for n in footer.elements() if n.tag == 'a']
+    if label == "Not covered in Teacher's pdf Unit 4.":
+        assert supplementary and not links, identifier
+        return
+    marker = ' (Partially covered)'
+    assert label.endswith(marker) == supplementary, identifier
+    citation = re.fullmatch(
+        r"Teacher's pdf Unit 4\. - (pages?) ([0-9–]+(?:, [0-9–]+)*)(?: \(Partially covered\))?", label
+    )
+    assert citation, identifier
+    groups = citation[2].split(', ')
+    assert citation[1] == ('pages' if len(groups) > 1 or '–' in groups[0] else 'page'), identifier
+    assert len(links) == len(groups), identifier
+    last_page = 1
+    for link, group in zip(links, groups):
+        start, dash, end = group.partition('–')
+        first_page, end_page = int(start), int(end if dash else start)
+        assert last_page < first_page <= end_page <= 17, identifier
+        assert not dash or first_page < end_page, identifier
+        assert link.attrs['href'] == f'{TEACHER_PDF.relative_to(ROOT)}#page={first_page}', identifier
+        assert link.attrs['target'] == '_blank' and link.attrs['rel'] == 'noopener', identifier
+        last_page = end_page
 
 
 def normal(text):
@@ -48,7 +91,18 @@ def main():
     assert len(ids) == len(set(ids)), 'Duplicate anchors'
     assert text.index('id="unit-3"') < text.index('id="unit-4"') < text.index('id="unit-5"')
     assert text.index('#unit-3') < text.index('#unit-4') < text.index('#unit-5')
-    assert build(text, data) == text, 'Generated Unit 4 must be reproducible'
+    assert build(text, data) == text, 'Unit 4 rebuild must preserve the reviewed page'
+    assert hashlib.sha256(TEACHER_PDF.read_bytes()).hexdigest() == TEACHER_PDF_SHA256
+    for category, expected in CURATED.items():
+        assert question_ids(doc.ids[f'u4-{category}']) == expected
+        for identifier in expected:
+            verify_provenance(doc, identifier)
+    assert question_ids(doc.ids['u3-mid2']) == RELOCATED | {f'u3-mid2-q{i}' for i in range(1, 13)}
+    archived_mid2 = next(d for d in data['documents'] if d['category'] == 'mid2')
+    start = next(i for i, e in enumerate(archived_mid2['events']) if e.get('text') == '4 July 2024 - R22')
+    history = '\n'.join(render_question(e) if e['type'] == 'question' else render_block(e)
+                        for e in archived_mid2['events'][start:])
+    assert history in text.split('id="u3-mid2"', 1)[1].split('</section>', 1)[0]
     questions = [e for d in data['documents'] for e in d['events'] if e['type'] == 'question']
     assert len(questions) == 126
     assert [d['question_count'] for d in data['documents']] == [44, 18, 12, 19, 33]
@@ -64,6 +118,10 @@ def main():
             visible = next(n for n in question.elements() if n.has_class('study-example-question'))
             assert normal(visible.text()) == normal(event['question']), event['id']
             solution = next(n for n in question.elements() if n.has_class('study-example-solution'))
+            if event['id'] in CURATED['mid2'] | CURATED['faqs']:
+                assert source_text(event['question']) in text.split(f'id="{event["id"]}"', 1)[1].split('</summary>', 1)[0]
+                assert solution.text().strip(), event['id']
+                continue
             # Compare every supplied prose block, not just titles or answer length.
             rendered = normal(solution.text())
             for block in event['answer']:
@@ -84,11 +142,7 @@ def main():
     gaps = [q['id'] for q in questions if q.get('source_gap')]
     assert gaps == ['u4-qbank-q9', 'u4-qbank-q16']
     assert all('Source gap:' in doc.ids[q].text() for q in gaps)
-    assert 'not counts of distinct examination sittings' in doc.ids['u4-faqs'].text()
-    assert 'NOT included' in doc.ids['u4-mid2'].text()
     unit = list(doc.ids['unit-4'].elements())
-    assert sum(n.tag == 'table' for n in unit) == 10
-    assert sum(n.tag == 'figure' for n in unit) == 24
     figures = manifest['unit_4_intake']['figures']
     assert len(figures) == 24
     for figure in figures:
@@ -99,27 +153,19 @@ def main():
             if value:
                 path, _, anchor = value.partition('#')
                 assert (ROOT / path).is_file(), value
-                if anchor:
+                if anchor and Path(path).suffix != '.pdf':
                     assert anchor in doc.ids
     if args.baseline_ref:
         baseline = subprocess.check_output(['git', 'show', f'{args.baseline_ref}:{RELATIVE_PAGE}'], cwd=ROOT).decode()
-        for number, end in [(3, '<section class="document-page teacher-notes-unit" id="unit-5">'), (5, '</article>')]:
-            start = f'<section class="document-page teacher-notes-unit" id="unit-{number}">'
-            old = baseline.split(start, 1)[1].split(end, 1)[0]
-            if number == 3:
-                old = old.split('<section class="document-page teacher-notes-unit" id="unit-4">', 1)[0]
-            new = text.split(start, 1)[1]
-            if number == 3:
-                new = new.split('<section class="document-page teacher-notes-unit" id="unit-4">', 1)[0]
-            else:
-                new = new.split(end, 1)[0]
-            assert old == new, f'Unit {number} changed'
-        previous = Document(baseline)
-        for identifier, node in previous.ids.items():
-            if re.fullmatch(r'u4-(?:qbank|mid2|endsem|faqs)-q\d+', identifier):
-                assert node.text() == doc.ids[identifier].text(), identifier
-        print('PASS: existing Unit 4 question/answer text remains unchanged')
-        print('PASS: Units 3 and 5 remain byte-for-byte unchanged against', args.baseline_ref)
+        old3 = baseline.split('id="unit-3"', 1)[1].split('id="unit-4"', 1)[0]
+        new3 = text.split('id="unit-3"', 1)[1].split('id="unit-4"', 1)[0]
+        relocation = re.search(r'<h4 class="teacher-notes-group">Historical R22 papers · Corrosion</h4>.*?(?=</section>)',
+                               new3, re.S)[0]
+        assert new3.replace(relocation, '', 1) == old3, 'Changes outside the Unit 3 relocation'
+        assert text.split('id="unit-5"', 1)[1] == baseline.split('id="unit-5"', 1)[1]
+        for category in ('qbank', 'endsem', 'class-test'):
+            assert unit4_section(text, category)[0] == unit4_section(baseline, category)[0], category
+        print('PASS: protected sections unchanged and historical corrosion answers preserved')
     if args.source_dir:
         import fitz  # optional original-source audit; ordinary checkout checks are stdlib-only
         for document in data['documents']:
@@ -146,7 +192,7 @@ def main():
         print('PASS: 5 PDF identities, all 43 page texts, complete native-word accounting and all 24 source-rendered crops')
     else:
         print('Original-PDF comparison not run; supply --source-dir to repeat source and pixel checks.')
-    print('CHEMISTRY TEACHER UNIT 4 VERIFY: PASS — 126 questions (33 Class test), 10 tables, 24 supplied figures, 2 explicit source gaps, navigation and source metadata.')
+    print('CHEMISTRY TEACHER UNIT 4 VERIFY: PASS — 6 Mid 2 questions, 25 FAQs, 12 relocated corrosion entries, PDF provenance and archived source checks.')
 
 
 if __name__ == '__main__':

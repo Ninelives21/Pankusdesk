@@ -8,6 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 SUBJECT = ROOT / 'college/1-1/chemistry-engineers'
 PAGE = 'college/1-1/chemistry-engineers/teacher-notes-unit-wise.html'
+EXAM_PREP_MARKER = '<!-- Teacher PDF exam preparation -->'
 LABELS = {'qbank': 'QBank', 'mid2': 'Mid 2', 'endsem': 'End Sem', 'faqs': 'FAQs', 'class-test': 'Class test'}
 
 
@@ -74,8 +75,21 @@ def render(data):
     return navigation, '\n'.join(content) + '\n'
 
 
+def unit4_section(text, category):
+    return re.search(
+        rf'<section class="bank-source-group teacher-note-subsection" id="u4-{category}">.*?</section>',
+        text,
+        re.S,
+    )
+
+
 def build(text, data):
     nav, body = render(data)
+    # Keep the reviewed exam answers while rebuilding the archived collections.
+    for category in ('mid2', 'faqs'):
+        current = unit4_section(text, category)
+        if current and EXAM_PREP_MARKER in current[0]:
+            body = body.replace(unit4_section(body, category)[0], current[0], 1)
     # Remove a previous generated Unit 4 only; preserve Units 3 and 5 byte-for-byte.
     nav4 = f'<details class="source-nav-group" open><summary><a href="{PAGE}#unit-4">'
     nav5 = f'<details class="source-nav-group" open><summary><a href="{PAGE}#unit-5">'
@@ -95,4 +109,4 @@ if __name__ == '__main__':
     data = json.loads((SUBJECT / 'revision/teacher-unit-4.json').read_text())
     page = SUBJECT / 'teacher-notes-unit-wise.html'
     page.write_text(build(page.read_text(), data))
-    print('Built Unit 4 teacher Q&A: 44 QBank, 18 Mid 2, 12 End Sem, 19 FAQ and 33 Class test entries.')
+    print('Built Unit 4 teacher Q&A and preserved reviewed exam preparation where present.')
