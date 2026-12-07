@@ -14,6 +14,7 @@ from verify_cfe_revision_structure import Document
 ROOT = Path(__file__).resolve().parents[2]
 SUBJECT = ROOT / 'college/1-1/chemistry-engineers'
 RELATIVE_PAGE = 'college/1-1/chemistry-engineers/teacher-notes-unit-wise.html'
+NOTES_PAGE = SUBJECT / 'teacher-notes-unit-4.html'
 TEACHER_PDF = SUBJECT / 'assets/teacher-notes-unit-wise/unit-4-polymeric-materials-lc.pdf'
 TEACHER_PDF_SHA256 = '9511590d6f45720b34e4bf7c8d028771caa8edf5e818ec2bc994f19c2217dca1'
 CURATED = {
@@ -28,36 +29,62 @@ def question_ids(node):
     return {child.attrs['id'] for child in node.elements() if child.has_class('collection-question')}
 
 
-def verify_provenance(doc, identifier):
-    card = doc.ids[identifier]
-    solution = next(n for n in card.elements() if n.has_class('study-example-solution'))
-    footer = solution.children[-1]
-    assert footer.tag == 'p' and footer.has_class('collection-status'), identifier
-    label = footer.text()
-    supplementary = any(n.tag == 'h5' and n.text() == 'Suggested supplementary answer'
-                        for n in solution.elements())
-    links = [n for n in footer.elements() if n.tag == 'a']
-    if label == "Not covered in Teacher's pdf Unit 4.":
-        assert supplementary and not links, identifier
-        return
-    marker = ' (Partially covered)'
-    assert label.endswith(marker) == supplementary, identifier
-    citation = re.fullmatch(
-        r"Teacher's pdf Unit 4\. - (pages?) ([0-9–]+(?:, [0-9–]+)*)(?: \(Partially covered\))?", label
-    )
-    assert citation, identifier
-    groups = citation[2].split(', ')
-    assert citation[1] == ('pages' if len(groups) > 1 or '–' in groups[0] else 'page'), identifier
-    assert len(links) == len(groups), identifier
-    last_page = 1
-    for link, group in zip(links, groups):
-        start, dash, end = group.partition('–')
-        first_page, end_page = int(start), int(end if dash else start)
-        assert last_page < first_page <= end_page <= 17, identifier
-        assert not dash or first_page < end_page, identifier
-        assert link.attrs['href'] == f'{TEACHER_PDF.relative_to(ROOT)}#page={first_page}', identifier
-        assert link.attrs['target'] == '_blank' and link.attrs['rel'] == 'noopener', identifier
-        last_page = end_page
+def verify_provenance(doc, notes):
+    unit = doc.ids['unit-4']
+    headings = {}
+    reverse = set()
+    for section in (node for node in notes.nodes if node.has_class('document-page')):
+        for node in section.elements():
+            if node.tag not in ('h2', 'h3'):
+                continue
+            identifier = section.attrs['id'] if node.tag == 'h2' else node.attrs['id']
+            badge = next(n for n in node.elements() if 'data-pdf-page' in n.attrs)
+            headings[identifier] = int(badge.attrs['data-pdf-page'])
+        target = None
+        for node in section.children:
+            if isinstance(node, str):
+                continue
+            if node.tag in ('h2', 'h3'):
+                target = section.attrs['id'] if node.tag == 'h2' else node.attrs['id']
+            if node.has_class('related-questions'):
+                links = [n.attrs['href'] for n in node.elements() if n.tag == 'a']
+                assert links and len(links) == len(set(links)), target
+                for href in links:
+                    path, _, identifier = href.partition('#')
+                    assert path == RELATIVE_PAGE and identifier in doc.ids, href
+                    reverse.add((identifier, target))
+    assert all(2 <= page <= 17 for page in headings.values())
+
+    forward = set()
+    uncovered = set()
+    partial = set()
+    curated = set().union(*CURATED.values())
+    for identifier in question_ids(unit):
+        solution = next(n for n in doc.ids[identifier].elements() if n.has_class('study-example-solution'))
+        footer = solution.children[-1]
+        assert footer.tag == 'p' and 'data-unit-4-notes' in footer.attrs, identifier
+        label = footer.text()
+        links = [n for n in footer.elements() if n.tag == 'a']
+        if label == "Not covered in Teacher's pdf Unit 4.":
+            assert not links, identifier
+            uncovered.add(identifier)
+            continue
+        assert label.startswith('Teacher Notes: ') and links, identifier
+        if label.endswith(' (Partially covered)'):
+            partial.add(identifier)
+        if identifier in curated:
+            supplement = any(n.tag == 'h5' and n.text() == 'Suggested supplementary answer' for n in solution.elements())
+            assert supplement == (identifier in partial), identifier
+        for link in links:
+            path, _, target = link.attrs['href'].partition('#')
+            assert path == str(NOTES_PAGE.relative_to(ROOT)) and target in headings, identifier
+            assert link.text().endswith(f' (p. {headings[target]})'), identifier
+            assert (identifier, target) not in forward, (identifier, target)
+            forward.add((identifier, target))
+    assert uncovered == {f'u4-qbank-q{i}' for i in (1, 5, 7, 9, 12, 13, 16, 30, 31, 33, 35)}
+    assert len(question_ids(unit)) == 120 and len(partial) == 33
+    assert forward == reverse and len(forward) == 266
+    print('PASS: 266 reciprocal heading links across 109 Unit 4 answers; 11 uncovered answers are labelled.')
 
 
 def normal(text):
@@ -96,8 +123,7 @@ def main():
     assert hashlib.sha256(TEACHER_PDF.read_bytes()).hexdigest() == TEACHER_PDF_SHA256
     for category, expected in CURATED.items():
         assert question_ids(doc.ids[f'u4-{category}']) == expected
-        for identifier in expected:
-            verify_provenance(doc, identifier)
+    verify_provenance(doc, Document(NOTES_PAGE.read_text()))
     assert question_ids(doc.ids['u3-mid2']) == RELOCATED | {f'u3-mid2-q{i}' for i in range(1, 13)}
     curated_ids = set().union(*CURATED.values())
     archived_mid2 = next(d for d in data['documents'] if d['category'] == 'mid2')
@@ -134,7 +160,7 @@ def main():
             # Compare every supplied prose block, not just titles or answer length.
             rendered = normal(solution.text())
             for block in event['answer']:
-                if block['type'] == 'paragraph':
+                if block['type'] == 'paragraph' and not block['text'].startswith('Teacher notes · PDF'):
                     assert normal(block['text']) in rendered, (event['id'], block['text'])
                 elif block['type'] == 'table':
                     for cell in block['headers'] + sum(block['rows'], []):
@@ -162,7 +188,7 @@ def main():
             if value:
                 path, _, anchor = value.partition('#')
                 assert (ROOT / path).is_file(), value
-                if anchor and Path(path).suffix != '.pdf':
+                if anchor and path == RELATIVE_PAGE:
                     assert anchor in doc.ids
     if args.baseline_ref:
         baseline = subprocess.check_output(['git', 'show', f'{args.baseline_ref}:{RELATIVE_PAGE}'], cwd=ROOT).decode()

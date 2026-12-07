@@ -8,6 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 SUBJECT = ROOT / 'college/1-1/chemistry-engineers'
 PAGE = 'college/1-1/chemistry-engineers/teacher-notes-unit-wise.html'
+TEACHER_NOTES_FOOTER = r'<p class="collection-status" data-unit-4-notes><small>.*?</small></p>'
 EXAM_PREP_MARKER = '<!-- Teacher PDF exam preparation -->'
 LABELS = {'qbank': 'QBank', 'mid2': 'Mid 2', 'endsem': 'End Sem', 'faqs': 'FAQs', 'class-test': 'Class test'}
 
@@ -37,7 +38,7 @@ def render_block(block):
     raise ValueError(kind)
 
 
-def render_question(question):
+def render_question(question, notes_footer=""):
     answer = []
     # Explicit answer subpart markers receive the existing shared alternating panels.
     open_part = False
@@ -47,17 +48,18 @@ def render_question(question):
                 answer.append('</div>')
             answer.append(f'<div class="teacher-answer-part"><h5>{escape(block["text"])}</h5>')
             open_part = True
-        else:
+        elif not (notes_footer and block['type'] == 'paragraph' and block['text'].startswith('Teacher notes · PDF')):
             answer.append(render_block(block))
     if open_part:
         answer.append('</div>')
     if question.get('source_gap'):
         answer.append(f'<p class="collection-status"><strong>Source gap:</strong> {escape(question["source_gap"])}</p>')
+    answer.append(notes_footer)
     pages = ', '.join(map(str, question['source_pages']))
     return f'''<details class="study-accordion-item study-accordion-item--example collection-question" id="{question['id']}"><summary><span class="study-example-summary-copy"><span class="study-example-title">Supplied PDF · p. {pages}</span><span class="study-example-question"><strong>{source_text(question['question'])}</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary><div class="study-accordion-content study-example-solution">{''.join(answer)}</div></details>'''
 
 
-def render(data):
+def render(data, notes_footers):
     navigation = f'<details class="source-nav-group" open><summary><a href="{PAGE}#unit-4">Unit 4 · Polymeric Materials</a></summary>'
     navigation += ''.join(f'<a class="document-nav-child" href="{PAGE}#u4-{key}">{label}</a>' for key, label in LABELS.items()) + '</details>'
     content = ['<section class="document-page teacher-notes-unit" id="unit-4"><h2>Unit 4 · Polymeric Materials</h2><p>Questions and supplied answers from the Unit 4 study PDFs and supplied class-test compilation. Teacher-note references and corrections remain as supplied; supplementary topics and historical R22 material are identified in context.</p>']
@@ -69,7 +71,8 @@ def render(data):
         if category == 'faqs':
             content.append('<p class="collection-status">The supplied frequencies are approximate topic-mention counts across source entries, not counts of distinct examination sittings.</p>')
         for event in document['events']:
-            content.append(render_question(event) if event['type'] == 'question' else render_block(event))
+            content.append(render_question(event, notes_footers.get(event['id'], ''))
+                           if event['type'] == 'question' else render_block(event))
         content.append('</section>')
     content.append('</section>')
     return navigation, '\n'.join(content) + '\n'
@@ -84,7 +87,16 @@ def unit4_section(text, category):
 
 
 def build(text, data):
-    nav, body = render(data)
+    # Retain reviewed links for generated QBank and Class test cards.
+    notes_footers = {}
+    for category in ('qbank', 'class-test'):
+        current = unit4_section(text, category)
+        if current:
+            for identifier, card in re.findall(r'<details[^>]+id="([^"]+)">(.*?)</details>', current[0], re.S):
+                footer = re.search(TEACHER_NOTES_FOOTER, card)
+                if footer:
+                    notes_footers[identifier] = footer[0]
+    nav, body = render(data, notes_footers)
     # Keep the reviewed exam answers while rebuilding the archived collections.
     for category in ('mid2', 'endsem', 'faqs'):
         current = unit4_section(text, category)
