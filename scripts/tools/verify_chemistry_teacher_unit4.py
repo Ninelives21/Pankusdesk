@@ -102,12 +102,17 @@ def verify_faq_occurrences(doc):
     matches = audit['topic_matches']
     assert len(paper_ids) == 8
     assert set(matches) == question_ids(doc.ids['u4-faqs'])
+    practice = doc.ids['u4-additional-practice'].parent
+    assert question_ids(practice) == {identifier for identifier, ids in matches.items() if not ids}
     for identifier, ids in matches.items():
         assert len(ids) == len(set(ids)), identifier
         count = len({paper_for[id_] for id_ in ids})
         label = next(n for n in doc.ids[identifier].elements() if n.has_class('study-example-title'))
-        assert label.text().endswith(f' · {count} of {len(paper_ids)} papers'), identifier
-    print('PASS: all 25 Unit 4 FAQ frequency labels match the eight supplied papers.')
+        if count:
+            assert label.text().endswith(f' · {count} of {len(paper_ids)} papers'), identifier
+        else:
+            assert label.text() in {'Short practice', 'Long practice'}, identifier
+    print('PASS: Unit 4 FAQ frequencies and additional practice grouping match the eight supplied papers.')
 
 
 def normal(text):
