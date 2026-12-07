@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     event.preventDefault();
     fold.open = true;
     const hash = '#' + unit.id;
-    if (location.hash !== hash) history.pushState(null, '', hash);
+    if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
     scrollToTarget(unit);
    });
    fold.append(summary, ...unit.childNodes);

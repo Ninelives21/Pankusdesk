@@ -150,6 +150,7 @@ def page_checks(browser, origin, width, screenshots):
             open_units = page.locator('.document-unit-fold[open]')
             assert open_units.count() == 1 and page.locator('#unit-3').locator('.document-unit-fold[open]').count() == 1
             page.locator('#unit-4 > .document-unit-fold > summary').click()
+            assert page.url == origin + '/' + path + '#unit-4'
             assert open_units.count() == 1 and page.locator('#unit-4').locator('.document-unit-fold[open]').count() == 1
             page.locator('#u4-class-test-q17 > summary').click()
             assert page.locator('#u4-class-test-q17[open]').count() == 1 and open_units.count() == 1
