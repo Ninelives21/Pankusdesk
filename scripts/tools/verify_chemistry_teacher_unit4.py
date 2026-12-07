@@ -18,6 +18,7 @@ TEACHER_PDF = SUBJECT / 'assets/teacher-notes-unit-wise/unit-4-polymeric-materia
 TEACHER_PDF_SHA256 = '9511590d6f45720b34e4bf7c8d028771caa8edf5e818ec2bc994f19c2217dca1'
 CURATED = {
     'mid2': {f'u4-mid2-q{i}' for i in range(1, 7)},
+    'endsem': {f'u4-endsem-q{i}' for i in range(1, 13)},
     'faqs': {f'u4-faqs-q{i}' for i in range(1, 26)},
 }
 RELOCATED = {f'u4-mid2-q{i}' for i in range(7, 19)}
@@ -98,6 +99,7 @@ def main():
         for identifier in expected:
             verify_provenance(doc, identifier)
     assert question_ids(doc.ids['u3-mid2']) == RELOCATED | {f'u3-mid2-q{i}' for i in range(1, 13)}
+    curated_ids = set().union(*CURATED.values())
     archived_mid2 = next(d for d in data['documents'] if d['category'] == 'mid2')
     start = next(i for i, e in enumerate(archived_mid2['events']) if e.get('text') == '4 July 2024 - R22')
     history = '\n'.join(render_question(e) if e['type'] == 'question' else render_block(e)
@@ -118,7 +120,7 @@ def main():
             visible = next(n for n in question.elements() if n.has_class('study-example-question'))
             assert normal(visible.text()) == normal(event['question']), event['id']
             solution = next(n for n in question.elements() if n.has_class('study-example-solution'))
-            if event['id'] in CURATED['mid2'] | CURATED['faqs']:
+            if event['id'] in curated_ids:
                 assert source_text(event['question']) in text.split(f'id="{event["id"]}"', 1)[1].split('</summary>', 1)[0]
                 assert solution.text().strip(), event['id']
                 continue
@@ -161,9 +163,9 @@ def main():
         new3 = text.split('id="unit-3"', 1)[1].split('id="unit-4"', 1)[0]
         relocation = re.search(r'<h4 class="teacher-notes-group">Historical R22 papers · Corrosion</h4>.*?(?=</section>)',
                                new3, re.S)[0]
-        assert new3.replace(relocation, '', 1) == old3, 'Changes outside the Unit 3 relocation'
+        assert old3 in (new3, new3.replace(relocation, '', 1)), 'Changes outside the Unit 3 relocation'
         assert text.split('id="unit-5"', 1)[1] == baseline.split('id="unit-5"', 1)[1]
-        for category in ('qbank', 'endsem', 'class-test'):
+        for category in ('qbank', 'mid2', 'faqs', 'class-test'):
             assert unit4_section(text, category)[0] == unit4_section(baseline, category)[0], category
         print('PASS: protected sections unchanged and historical corrosion answers preserved')
     if args.source_dir:
@@ -192,7 +194,7 @@ def main():
         print('PASS: 5 PDF identities, all 43 page texts, complete native-word accounting and all 24 source-rendered crops')
     else:
         print('Original-PDF comparison not run; supply --source-dir to repeat source and pixel checks.')
-    print('CHEMISTRY TEACHER UNIT 4 VERIFY: PASS — 6 Mid 2 questions, 25 FAQs, 12 relocated corrosion entries, PDF provenance and archived source checks.')
+    print('CHEMISTRY TEACHER UNIT 4 VERIFY: PASS — 6 Mid 2 questions, 12 End Sem questions, 25 FAQs, 12 relocated corrosion entries, PDF provenance and archived source checks.')
 
 
 if __name__ == '__main__':

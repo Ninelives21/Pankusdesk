@@ -86,7 +86,7 @@ def unit4_section(text, category):
 def build(text, data):
     nav, body = render(data)
     # Keep the reviewed exam answers while rebuilding the archived collections.
-    for category in ('mid2', 'faqs'):
+    for category in ('mid2', 'endsem', 'faqs'):
         current = unit4_section(text, category)
         if current and EXAM_PREP_MARKER in current[0]:
             body = body.replace(unit4_section(body, category)[0], current[0], 1)
