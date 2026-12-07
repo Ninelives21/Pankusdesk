@@ -146,6 +146,13 @@ def page_checks(browser, origin, width, screenshots):
                     return t&&t.getClientRects().length&&t.offsetHeight>0&&!t.closest('[hidden]')?id:'';
                 }).filter(Boolean);return ids[Math.floor(ids.length/2)];
             }''')
+        if name == 'teacher':
+            open_units = page.locator('.document-unit-fold[open]')
+            assert open_units.count() == 1 and page.locator('#unit-3').locator('.document-unit-fold[open]').count() == 1
+            page.locator('#unit-4 > .document-unit-fold > summary').click()
+            assert open_units.count() == 1 and page.locator('#unit-4').locator('.document-unit-fold[open]').count() == 1
+            page.locator('#u4-class-test-q17 > summary').click()
+            assert page.locator('#u4-class-test-q17[open]').count() == 1 and open_units.count() == 1
         before = page.url
         scroll_to(page, target)
         wait_active(page, target)
@@ -224,10 +231,22 @@ def prefix_check(browser):
     context.route('https://ninelives21.github.io/**', local)
     page = context.new_page()
     path = 'college/1-1/chemistry-engineers/teacher-notes-unit-wise.html'
-    page.goto('https://ninelives21.github.io/Pankusdesk/' + path, wait_until='networkidle')
-    page.wait_for_function('Boolean(window.PankuSectionNav)')
+    page.goto('https://ninelives21.github.io/Pankusdesk/' + path + '#u4-class-test-q17', wait_until='networkidle')
+    page.wait_for_function('Boolean(window.PankuSectionNav) && document.querySelector("[data-document-ready]")')
+    assert page.locator('#unit-4 > .document-unit-fold[open]').count() == 1
+    assert page.locator('.document-unit-fold[open]').count() == 1
+    assert page.locator('#u4-class-test-q17 > summary').is_visible()
     scroll_to(page, 'u4-class-test')
     wait_active(page, 'u4-class-test')
+    page.locator('.document-contents > summary').click()
+    page.locator('.document-contents a[href$="#unit-5"]').click()
+    page.wait_for_url('**#unit-5')
+    assert page.locator('#unit-5 > .document-unit-fold[open]').count() == 1
+    assert page.locator('.document-unit-fold[open]').count() == 1
+    page.go_back()
+    page.wait_for_url('**#u4-class-test-q17')
+    page.wait_for_selector('#unit-4 > .document-unit-fold[open]', state='attached')
+    assert page.locator('.document-unit-fold[open]').count() == 1
     assert page.locator('base').get_attribute('href') == '/Pankusdesk/'
     print('PASS: GitHub Pages /Pankusdesk/ bootstrap and same-document matching', flush=True)
     pyq_path = 'college/1-1/basic-electrical-engineering/pyqs.html'
