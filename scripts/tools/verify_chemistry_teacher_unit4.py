@@ -87,6 +87,34 @@ def verify_provenance(doc, notes):
     print('PASS: 266 reciprocal heading links across 109 Unit 4 answers; 11 uncovered answers are labelled.')
 
 
+def verify_faq_occurrences(doc):
+    revision = SUBJECT / 'revision'
+    audit = json.loads((revision / 'teacher-unit-4-faq-occurrences.json').read_text())
+    paper_ids = set()
+    paper_for = {}
+    for name in audit['paper_sources']:
+        data = json.loads((revision / name).read_text())
+        for paper in data['papers']:
+            paper_ids.add(paper['id'])
+            for question in paper['part_a'] + paper['part_b']:
+                for item in [question, *question.get('parts', [])]:
+                    paper_for[item['id']] = paper['id']
+    matches = audit['topic_matches']
+    assert len(paper_ids) == 8
+    assert set(matches) == question_ids(doc.ids['u4-faqs'])
+    practice = doc.ids['u4-additional-practice'].parent
+    assert question_ids(practice) == {identifier for identifier, ids in matches.items() if not ids}
+    for identifier, ids in matches.items():
+        assert len(ids) == len(set(ids)), identifier
+        count = len({paper_for[id_] for id_ in ids})
+        label = next(n for n in doc.ids[identifier].elements() if n.has_class('study-example-title'))
+        if count:
+            assert label.text().endswith(f' · {count} of {len(paper_ids)} papers'), identifier
+        else:
+            assert label.text() in {'Short practice', 'Long practice'}, identifier
+    print('PASS: Unit 4 FAQ frequencies and additional practice grouping match the eight supplied papers.')
+
+
 def normal(text):
     return re.sub(r'\s+', ' ', text).strip()
 
@@ -124,6 +152,7 @@ def main():
     for category, expected in CURATED.items():
         assert question_ids(doc.ids[f'u4-{category}']) == expected
     verify_provenance(doc, Document(NOTES_PAGE.read_text()))
+    verify_faq_occurrences(doc)
     assert question_ids(doc.ids['u3-mid2']) == RELOCATED | {f'u3-mid2-q{i}' for i in range(1, 13)}
     curated_ids = set().union(*CURATED.values())
     archived_mid2 = next(d for d in data['documents'] if d['category'] == 'mid2')
