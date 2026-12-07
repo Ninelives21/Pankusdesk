@@ -104,7 +104,14 @@ def main():
     start = next(i for i, e in enumerate(archived_mid2['events']) if e.get('text') == '4 July 2024 - R22')
     history = '\n'.join(render_question(e) if e['type'] == 'question' else render_block(e)
                         for e in archived_mid2['events'][start:])
-    assert history in text.split('id="u3-mid2"', 1)[1].split('</section>', 1)[0]
+    unit3_mid2 = text.split('id="u3-mid2"', 1)[1].split('</section>', 1)[0]
+    # Unit 3 adds provenance labels around these preserved historical answers.
+    unit3_mid2 = unit3_mid2.replace(
+        '<h5 class="teacher-notes-group">Suggested supplementary answer</h5>', ''
+    ).replace(
+        '<p class="collection-status"><small>Not covered in Teacher\'s pdf Unit 3.</small></p>', ''
+    )
+    assert history in unit3_mid2
     questions = [e for d in data['documents'] for e in d['events'] if e['type'] == 'question']
     assert len(questions) == 126
     assert [d['question_count'] for d in data['documents']] == [44, 18, 12, 19, 33]
