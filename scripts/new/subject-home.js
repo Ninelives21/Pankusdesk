@@ -62,7 +62,10 @@ document.addEventListener('DOMContentLoaded', async () => {
    notes.push({title:'Textbook Notes',label:'Textbook reference',description:'Existing textbook-led pages, organised by unit. Publication states are shown as recorded; draft and scaffold pages are still in progress.',links:`<ul class="subject-resource-links" id="subject-unit-grid">${subject.units.filter(unit => !extra.textbookNoteUnits || extra.textbookNoteUnits.includes(unit.number)).map(unit => `<li><a href="${esc(new URL(`unit-${unit.number}.html`,root))}">Unit ${unit.number} · ${esc(unit.title)}</a> <small>${esc(unit.publicationStatus)}</small></li>`).join('')}</ul>`});
    }
   }
-  for (const [key,resources] of [['questions',questions],['notes',notes]]) {
+  const visibleQuestions = extra.visibleQuestionIds
+   ? questions.filter(resource => extra.visibleQuestionIds.includes(resource.id))
+   : questions;
+  for (const [key,resources] of [['questions',visibleQuestions],['notes',notes]]) {
    page.querySelector(`[data-${key}]`).innerHTML = resources.length ? resources.map(resource => card(resource,root)).join('') : `<p class="subject-empty">No ${key} have been added for this subject yet.</p>`;
   }
   page.dataset.homeReady = 'true';

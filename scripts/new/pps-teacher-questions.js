@@ -1,8 +1,7 @@
 (async function () {
     'use strict';
 
-    const page = document.querySelector('[data-pps-unit]');
-    const unit = Number(page.dataset.ppsUnit);
+    const page = document.querySelector('.pps-teacher-questions');
     const subjectPath = 'college/1-1/programming-problem-solving';
     const sections = [
         ['qbank', 'QBank', 'QBank'],
@@ -61,19 +60,19 @@
         return { details, content };
     }
 
-    function questionList(section) {
-        return document.querySelector(`#${section} [data-question-list]`);
-    }
-
-    function renderExam(section, label, records) {
-        const list = questionList(section);
+    function renderExam(list, label, records) {
         if (!records.length) {
             list.replaceChildren(node('p', 'collection-status', `No ${label} questions in the imported batch for this unit.`));
             return;
         }
 
         const items = document.createDocumentFragment();
+        let previousPart;
         for (const record of records) {
+            if (record.part && record.part !== previousPart) {
+                items.append(node('h4', 'teacher-notes-group', `Part ${record.part}`));
+            }
+            previousPart = record.part;
             const { details, content } = accordion(record.id, record, occurrenceLabel(record));
             if (record.cross_reference?.length) {
                 content.append(node('p', 'collection-status',
@@ -84,9 +83,8 @@
         list.replaceChildren(items);
     }
 
-    function renderFaqs(groups, byId) {
+    function renderFaqs(list, unit, groups, byId) {
         const notice = node('p', 'collection-status', 'Provisional coverage from the papers in the question database.');
-        const list = questionList('faqs');
         list.replaceChildren(notice);
         for (const group of groups) {
             const occurrences = group.question_ids.map(id => byId.get(id));
@@ -122,11 +120,15 @@
     try {
         const [records, groups] = await Promise.all([readData('questions'), readData('faqs')]);
         const byId = new Map(records.map(record => [record.id, record]));
-        const unitRecords = records.filter(record => record.r25_unit === unit);
-        for (const [section, exam, label] of sections) {
-            renderExam(section, label, unitRecords.filter(record => record.exam === exam));
+        for (const unitSection of page.querySelectorAll('[data-pps-unit]')) {
+            const unit = Number(unitSection.dataset.ppsUnit);
+            const unitRecords = records.filter(record => record.r25_unit === unit);
+            for (const [section, exam, label] of sections) {
+                const list = unitSection.querySelector(`#u${unit}-${section} [data-question-list]`);
+                renderExam(list, label, unitRecords.filter(record => record.exam === exam));
+            }
+            renderFaqs(unitSection.querySelector(`#u${unit}-faqs [data-question-list]`), unit, groups, byId);
         }
-        renderFaqs(groups, byId);
         const initialTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (initialTarget?.matches('.collection-question')) initialTarget.scrollIntoView({ block: 'start' });
     } catch (error) {
