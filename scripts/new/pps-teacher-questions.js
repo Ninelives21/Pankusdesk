@@ -1,0 +1,140 @@
+(async function () {
+    'use strict';
+
+    const page = document.querySelector('.pps-teacher-questions');
+    const subjectPath = 'college/1-1/programming-problem-solving';
+    const sections = [
+        ['qbank', 'QBank', 'QBank'],
+        ['mid1', 'Mid1', 'Mid 1'],
+        ['mid2', 'Mid2', 'Mid 2'],
+        ['endsem', 'EndSem', 'End Sem'],
+    ];
+
+    function node(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+    }
+
+    function questionText(text) {
+        const wrapper = node('span', 'study-example-question');
+        const parts = text.split(/^```[^\n]*\n([\s\S]*?)\n^```[ \t]*(?=\n|$)/gm);
+        for (const [index, part] of parts.entries()) {
+            if (index % 2) {
+                wrapper.append(node('code', 'question-code', part));
+            } else if (part.trim()) {
+                wrapper.append(node('span', 'question-prose', part.trim()));
+            }
+        }
+        return wrapper;
+    }
+
+    function occurrenceLabel(record) {
+        const parts = [record.part && `Part ${record.part}`, `Q${record.question}`];
+        if (record.marks != null) parts.push(`${record.marks} ${record.marks === 1 ? 'mark' : 'marks'}`);
+        return parts.filter(Boolean).join(' · ');
+    }
+
+    function sourceLabel(record) {
+        return [
+            record.exam_date,
+            record.scheme,
+            record.page == null ? record.source : `${record.source} · p. ${record.page}`,
+        ].filter(Boolean).join(' · ');
+    }
+
+    function accordion(id, record, title) {
+        const details = node('details', 'study-accordion-item study-accordion-item--example collection-question');
+        details.id = id;
+        const summary = node('summary');
+        const copy = node('span', 'study-example-summary-copy');
+        copy.append(node('span', 'study-example-title', title), questionText(record.question_text),
+            node('small', 'question-source', sourceLabel(record)));
+        const toggle = node('span', 'study-accordion-toggle', '+');
+        toggle.setAttribute('aria-hidden', 'true');
+        summary.append(copy, toggle);
+        const content = node('div', 'study-accordion-content study-example-solution');
+        content.append(node('p', 'collection-status', 'Answer pending.'));
+        details.append(summary, content);
+        return { details, content };
+    }
+
+    function renderExam(list, label, records) {
+        if (!records.length) {
+            list.replaceChildren(node('p', 'collection-status', `No ${label} questions in the imported batch for this unit.`));
+            return;
+        }
+
+        const items = document.createDocumentFragment();
+        let previousPart;
+        for (const record of records) {
+            if (record.part && record.part !== previousPart) {
+                items.append(node('h4', 'teacher-notes-group', `Part ${record.part}`));
+            }
+            previousPart = record.part;
+            const { details, content } = accordion(record.id, record, occurrenceLabel(record));
+            if (record.cross_reference?.length) {
+                content.append(node('p', 'collection-status',
+                    `R25 cross-reference · ${record.cross_reference.map(number => `Unit ${number}`).join(', ')}`));
+            }
+            items.append(details);
+        }
+        list.replaceChildren(items);
+    }
+
+    function renderFaqs(list, unit, groups, byId) {
+        const notice = node('p', 'collection-status', 'Provisional coverage from the papers in the question database.');
+        list.replaceChildren(notice);
+        for (const group of groups) {
+            const occurrences = group.question_ids.map(id => byId.get(id));
+            if (!occurrences.length || occurrences.some(record => record?.r25_unit !== unit)) continue;
+            const paperCount = new Set(occurrences.map(record => record.source)).size;
+            if (paperCount < 2) continue;
+
+            const { details, content } = accordion(`faq-${group.id}`, occurrences[0],
+                `${paperCount} source papers · ${occurrenceLabel(occurrences[0])}`);
+            const sources = node('ul');
+            for (const record of occurrences) {
+                const item = node('li');
+                const section = sections.find(([, exam]) => exam === record.exam);
+                const link = node('a', null, `${section[2]} · ${occurrenceLabel(record)} · ${sourceLabel(record)}`);
+                link.href = `${location.pathname}#${encodeURIComponent(record.id)}`;
+                item.append(link);
+                sources.append(item);
+            }
+            content.append(sources);
+            list.append(details);
+        }
+        if (list.childElementCount === 1) {
+            list.append(node('p', 'collection-status', 'No repeated questions verified for this unit in the imported papers.'));
+        }
+    }
+
+    async function readData(file) {
+        const response = await fetch(`${subjectPath}/teacher-questions/${file}.json`);
+        if (!response.ok) throw new Error(`Unable to load ${file} (${response.status})`);
+        return response.json();
+    }
+
+    try {
+        const [records, groups] = await Promise.all([readData('questions'), readData('faqs')]);
+        const byId = new Map(records.map(record => [record.id, record]));
+        for (const unitSection of page.querySelectorAll('[data-pps-unit]')) {
+            const unit = Number(unitSection.dataset.ppsUnit);
+            const unitRecords = records.filter(record => record.r25_unit === unit);
+            for (const [section, exam, label] of sections) {
+                const list = unitSection.querySelector(`#u${unit}-${section} [data-question-list]`);
+                renderExam(list, label, unitRecords.filter(record => record.exam === exam));
+            }
+            renderFaqs(unitSection.querySelector(`#u${unit}-faqs [data-question-list]`), unit, groups, byId);
+        }
+        const initialTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (initialTarget?.matches('.collection-question')) initialTarget.scrollIntoView({ block: 'start' });
+    } catch (error) {
+        console.error(error);
+        for (const list of page.querySelectorAll('[data-question-list]')) {
+            list.replaceChildren(node('p', 'collection-status', 'The question database could not be loaded. Reload the page to try again.'));
+        }
+    }
+})();
