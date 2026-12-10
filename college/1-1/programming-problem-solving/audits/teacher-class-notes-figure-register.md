@@ -62,3 +62,18 @@ Programmatic PNG redraws, source compared; independent NRS review pending.
 - pps-u4-p093-f01: Employee structure memory sketch: e3 at 100, e2 at 200, e1 at 300. Programmatic PNG redraw, independent visual check pending.
 - pps-u4-p093-f02: Linked list e1 → e2 → e3; last link marked X. Programmatic PNG redraw, independent visual check pending.
 - pps-u4-p094-f01: Linked-list sketch using addresses 100, 200 and 300; distinct from page 93. Programmatic PNG redraw, independent visual check pending.
+
+## PDF pages 096–105
+
+- p102: prg2.c → prg2.obj → prg2.exe, NRS-style programmatic PNG; independent style review pending. p100 comparison reproduced as HTML table, not a raster image.
+
+## PDF pages 106–115
+
+- pps-u5-p108-f01: File containing the character a; raster redraw, independent NRS review pending.
+- pps-u5-p109-f01: Example file contents; raster redraw, independent NRS review pending.
+- pps-u5-p115-f01: File example indicating 6th position; raster redraw, independent NRS review pending.
+
+## PDF pages 116–125
+
+- Page 121: Files f1 and f2; f1 contains Hello everyone. PNG redraw; visual semantics compared to original; independent style review pending.
+- Page 125: Both #ifndef (if not defined) and #ifdef (if defined) should end by #endif. PNG redraw; visual semantics compared to original; independent style review pending.
