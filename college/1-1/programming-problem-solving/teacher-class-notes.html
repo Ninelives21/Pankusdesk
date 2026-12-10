@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<base href="/" id="site-base"/>
+<script>const siteBase=document.getElementById('site-base'); if(location.protocol==='file:') siteBase.href=new URL('../../../',location.href).href; else if(location.hostname.endsWith('github.io')) siteBase.href='/Pankusdesk/';</script>
+<title>Teacher Class Notes · PPS · Panku’s Desk</title>
+<link href="styles/new/variables.css" rel="stylesheet"/>
+<link href="styles/new/base.css" rel="stylesheet"/>
+<link href="styles/new/layout.css" rel="stylesheet"/>
+<link href="styles/new/navbar.css" rel="stylesheet"/>
+<link href="styles/new/components.css" rel="stylesheet"/>
+<link href="styles/new/study-ui.css" rel="stylesheet"/>
+<link href="styles/new/pages/institutional-documents.css" rel="stylesheet"/>
+<link href="styles/new/pages/notes-collections.css" rel="stylesheet"/>
+<link href="styles/new/pages/source-notes.css" rel="stylesheet"/>
+<link href="styles/new/pages/teacher-notes-unit-wise.css" rel="stylesheet"/>
+<link href="styles/new/pages/exam-prep.css" rel="stylesheet"/>
+<script defer="" src="scripts/new/navbar.js"></script>
+<script defer="" src="scripts/new/study-ui.js"></script>
+<script defer="" src="scripts/new/institutional-documents.js"></script>
+<style>
+    /* Minimal pilot-specific adaptations; shared Pankusdesk CSS remains unchanged. */
+    .teacher-notes-collection .source-page { padding: 1rem 0 1.35rem; border-top: 1px solid var(--line); }
+    .teacher-notes-collection .source-page:first-of-type { border-top: 0; }
+    .teacher-notes-collection .source-page > h3.teacher-notes-group { font-size: .95rem; color: var(--muted); border-bottom: 0; margin: .35rem 0 .2rem; }
+    .teacher-notes-collection .source-page > .document-source:first-of-type { margin-top: .2rem; }
+    .teacher-notes-collection .source-page h4 { color: var(--primary); font-size: 1.12rem; line-height: 1.5; margin: 1.4rem 0 .65rem; }
+    .teacher-notes-collection .source-page h5 { color: var(--text-strong); font-size: 1rem; margin: 1rem 0 .5rem; }
+    .teacher-notes-collection .teacher-notes-figure { margin: 1.3rem auto; }
+    .teacher-notes-collection .teacher-notes-figure img { max-height: 480px; height: auto; width: auto; max-width: 100%; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; }
+    .teacher-notes-collection .teacher-notes-figure a { display: block; }
+    .teacher-notes-collection .teacher-notes-figure figcaption { margin-top: .5rem; }
+    .source-page :target { scroll-margin-top: 105px; }
+    .teacher-notes-collection .document-source a { color: var(--primary); }
+    .teacher-notes-collection .document-contents nav { scrollbar-gutter: stable; }
+    @media print { .teacher-notes-collection .source-page { break-before: page; } .teacher-notes-collection .source-page:first-of-type { break-before: auto; } .teacher-notes-collection .exam-content pre { background: white; color: black; border: 1px solid #bfc5cb; white-space: pre-wrap; } .teacher-notes-collection figure { break-inside: avoid; } }
+
+    .teacher-notes-collection .document-contents nav a[aria-current="location"] {
+      background: #eaf2fa; color: #153d62; box-shadow: inset 3px 0 #245884;
+      font-weight: 700; border-radius: 5px;
+    }
+    .teacher-notes-collection .document-contents nav summary:has(a[aria-current="location"]),
+    .teacher-notes-collection .document-contents nav summary[data-active-page] {
+      background: #d9e9f8; color: #153d62;
+    }
+    .document-current-page { display: block; font-size: .8rem; font-weight: 600; margin: .3rem 0 0 1rem; }
+
+  </style>
+</head>
+<body>
+<div id="navbar-new"></div>
+<main class="page-shell institutional-document notes-collection teacher-notes-collection" id="document-top">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a data-site-link="" href="index.html">Panku’s Desk</a> › <a data-site-link="" href="college/1-1/programming-problem-solving/index.html#notes">PPS Notes</a> › Teacher Class Notes</nav>
+<header>
+<div class="eyebrow">Semester 1.1 · R25 · PPS</div>
+<h1>Teacher Class Notes</h1>
+<p class="document-source">Source: <code>PPS-total notes.pdf</code> · Physical PDF pages 1–35 of 125 · Partial transcription.</p>
+<p class="source-notes-editorial">Faithful teacher-note transcription. Original code, terminology and examples are retained; technical review is separate. Partial coverage: pages 1–35, not a corrected exam-answer set.</p>
+</header>
+<div class="document-layout">
+<aside aria-label="Notes navigation" class="document-sidebar">
+<a class="document-back-top" href="college/1-1/programming-problem-solving/teacher-class-notes.html#document-top">↑ Back to top</a>
+<details class="document-contents" open="">
+<summary>Contents</summary><nav aria-label="Notes contents" data-section-nav="off">
+<details class="source-nav-group" open=""><summary><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#unit-1">Unit 1 · Introduction to Programming</a></summary><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#language-and-package">Language and package</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#hardware-software-firmware">Hardware, software and firmware</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#computer-fundamentals">What is a computer</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#software-definition">Definition of software</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#software-types">Types of software: mainly two</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#operating-system">What is definition of operating system</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#dos-commands">Examples of DOS commands</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#dos-practical-task">Task</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#c-language-applications">Applications of C</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pseudocode-and-algorithm">Pseudocode and algorithm</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#history-of-languages">History of languages</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#advantages-of-c">Advantages of 'C' language</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#characteristics-of-c">Characteristics of 'C' language</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#structure-of-c-program">Structure of 'C' programming</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#addition-program">C program to do addition of two numbers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#input-output-functions">I/p and O/p functions</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#runtime-addition-program">Addition at run time</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#circumference-program">Circumference of circle</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#c-tokens">Tokens in C</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#operators">Operators</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#increment-decrement-operators">Increment/decrement operators</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#assignment-operators">Assignment operators</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#bitwise-operators">Bitwise operators</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#conditional-operator">Conditional operator (? :)</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#greatest-two-conditional-program">Greatest of two — conditional</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#odd-even-conditional-program">Odd/even — conditional</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#greatest-three-conditional-program">Greatest of three — conditional</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#sizeof-operator">sizeof operator</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#comma-operator">Comma</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#operator-precedence">Priority order of operators</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#datatype-classification">Datatypes</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#datatype-qualifiers">Qualifiers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#ascii">ASCII</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#integer-datatype-ranges">Ranges of datatypes</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#sign-bit">Sign bit</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#relational-operators-program">Relational operators program</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#floating-point-datatypes">Floating-point datatypes</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#decision-making-statements">Decision Making Statements</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#simple-if">Simple if</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#if-else">If else</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#else-if-ladder">Else-if ladder</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#student-grade-program">Student grade program</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#greatest-three-else-if-program">Greatest of three — else-if</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#nested-if-else">Nested if else</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#greatest-three-nested-if-program">Greatest of three — nested if</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#switch-case">Switch case</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#menu-driven-calculator">Menu-driven calculator</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#goto-statement">3. Goto statement</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#goto-repetitive-program">Goto as repetitive statement</a></details>
+<details class="source-nav-group" open=""><summary><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#unit-2">Unit 2 · Loops, Arrays and Strings</a></summary><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#loops">Repetitive statements or loops</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#while-loop">1. While loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#even-numbers-while-program">First 10 even numbers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#while-loop-flowchart">Flowchart of while loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#do-while-loop">2. Do-while</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#odd-numbers-do-while-program">First 10 odd numbers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#do-while-flowchart">Flowchart of do-while loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#for-loop">3. For loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#for-loop-flowchart">Flowchart of for loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#multiplication-table-program">Multiplication table</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#sum-even-numbers-program">Sum of even numbers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#factorial-program">Factorial program</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#reverse-number-program">Reverse number</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#perfect-number-program">Perfect number</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fibonacci-program">Fibonacci series</a></details><details class="source-nav-group"><summary>Original PDF pages</summary><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-1">PDF p. 1</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-2">PDF p. 2</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-3">PDF p. 3</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-4">PDF p. 4</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-5">PDF p. 5</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-6">PDF p. 6</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-7">PDF p. 7</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-8">PDF p. 8</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-9">PDF p. 9</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-10">PDF p. 10</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-11">PDF p. 11</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-12">PDF p. 12</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-13">PDF p. 13</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-14">PDF p. 14</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-15">PDF p. 15</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-16">PDF p. 16</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-17">PDF p. 17</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-18">PDF p. 18</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-19">PDF p. 19</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-20">PDF p. 20</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-21">PDF p. 21</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-22">PDF p. 22</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-23">PDF p. 23</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-24">PDF p. 24</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-25">PDF p. 25</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-26">PDF p. 26</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-27">PDF p. 27</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-28">PDF p. 28</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-29">PDF p. 29</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-30">PDF p. 30</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-31">PDF p. 31</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-32">PDF p. 32</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-33">PDF p. 33</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-34">PDF p. 34</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-35">PDF p. 35</a></details>
+</nav>
+</details>
+</aside>
+<article class="document-body">
+<section class="document-page teacher-notes-unit" id="unit-1"><h2>Unit 1 · Introduction to Programming</h2><section aria-labelledby="pdf-page-heading-1" class="teacher-note-subsection source-page" data-source-page="1" id="pdf-page-1"><h3 class="teacher-notes-group" id="pdf-page-heading-1">PDF page 1</h3><p class="document-source">Teacher’s PDF · Page 1</p><p>29/08/2025</p>
+<h4 id="language-and-package">Difference b/w language and package</h4>
+<p><strong>Language:</strong> A set of rules &amp; symbols used to communicate with a computer to perform tasks.</p>
+<p>Ex: Python, Java, C++, HTML</p>
+<p><strong>Package:</strong> A collection of related code, fn's, software components bundled together.</p>
+<p>Ex: NumPy, Pandas, Requests</p>
+<h4 id="hardware-software-firmware">Difference b/w hardware, software &amp; firmware</h4>
+<p><strong>Hardware:</strong> It refers to physical components of a device like CPU, monitor.</p>
+<p>Ex: CPU, RAM, harddrive, keyboards, monitors</p>
+<p><strong>Software:</strong> It is set of instructions that tell hardware what to do.</p>
+<p>Ex: Operating system (Windows or macOS), web browsers</p>
+<p><strong>Firmware:</strong> Software that is semi-permanently stored in hardware. It is software for hardware.</p>
+<p>Ex: Basic Input/output system (BIOS) or Extensible Firmware Interface (EFI)</p>
+<h4 id="computer-fundamentals">What is a computer</h4>
+<p>It is an electronic device that takes in information (data), processes it according to stored instructions (software), stores it, &amp; provides results (output).</p>
+<p><strong>Basic components of a computer:</strong></p>
+<p>Motherboard, CPU, RAM (random access memory), storage drive (HDD/SDD), input/output devices like → keyboard, mouse, microphone, monitor, speakers, printer, power supply unit (PSU), graphics processing unit (GPU).</p>
+</section><section aria-labelledby="pdf-page-heading-2" class="teacher-note-subsection source-page" data-source-page="2" id="pdf-page-2"><h3 class="teacher-notes-group" id="pdf-page-heading-2">PDF page 2</h3><p class="document-source">Teacher’s PDF · Page 2</p><h4 id="software-definition">Definition of software</h4>
+<p>It is a set of instructions, programs and data that tells a computer or electronic device how to perform specific tasks &amp; fn's.</p>
+<p>Ex: OS, device drivers, firmware</p>
+<h4 id="software-types">Types of software: mainly two</h4>
+<ul>
+<li>Application software — Ex: productivity tools like Microsoft Word, Google Docs; internet like Google Chrome &amp; Mozilla Firefox etc.</li>
+<li>Programming software — Ex: compilers, linkers, integrated development environments (IDEs).</li>
+<li>System software — Ex: OS, device drivers, firmware.</li>
+<li>Utility software — Ex: antivirus software.</li>
+</ul>
+<h4 id="operating-system">What is definition of operating system</h4>
+<p>It is essential software that manages a computer's hardware &amp; software resources, acting as a bridge b/w user and device's components.</p>
+<p>Ex: Microsoft, Windows, Apple macOS, Linux, Google Anroid [as written], DOS (disk OS)</p>
+<h4 id="dos-commands">Examples of DOS commands</h4>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Command</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CD</td>
+<td>changes current directory</td>
+</tr>
+<tr>
+<td>MD (or) MKDIR</td>
+<td>creates a new directory</td>
+</tr>
+<tr>
+<td>COPY</td>
+<td>copies one or more files from one location to another</td>
+</tr>
+<tr>
+<td>DEL</td>
+<td>deletes one or more files</td>
+</tr>
+<tr>
+<td>REN</td>
+<td>renames a file or directory</td>
+</tr>
+<tr>
+<td>TYPE</td>
+<td>displays the content of a text file</td>
+</tr>
+<tr>
+<td>RD (or) RMDIR</td>
+<td>removes an empty directory</td>
+</tr>
+<tr>
+<td>DIR</td>
+<td>displays a list of files &amp; subdirectories in a directory</td>
+</tr>
+<tr>
+<td>DELTREE</td>
+<td>deletes an entire directory inc all its subdirectories &amp; files</td>
+</tr>
+</tbody>
+</table></div>
+</section><section aria-labelledby="pdf-page-heading-3" class="teacher-note-subsection source-page" data-source-page="3" id="pdf-page-3"><h3 class="teacher-notes-group" id="pdf-page-heading-3">PDF page 3</h3><p class="document-source">Teacher’s PDF · Page 3</p><p>On opening command prompt in start → then MKDIR &amp; gave the name and to check if directory is created we used DIR → then used CD then we got a path i.e.</p>
+<pre><code class="language-text">C:\Users\A0070132\RESHMI&gt;
+</code></pre>
+<p>Then by following this path I have opened this directory named reshmi.</p>
+<h4 id="dos-practical-task">Task</h4>
+<ol>
+<li><p>Create a directory by name ppslab in D drive.</p>
+<p>[Side annotation: or type <code>cd..</code> &amp; <code>D:</code>]</p>
+<p>To create in D drive type <code>D:</code> &amp; enter it then prompt will change to <code>D:\&gt;</code>.</p>
+</li>
+<li><p>Creating a file in the created folder (i.e. ppslab directory).</p>
+<p>To create a file we are using COPY CON after opening required directory using CD directory name.</p>
+<p>In <code>COPY CON (file name)</code> &amp; enter.</p>
+<p>[Three horizontal lines with an arrow:] this info is written in the file.</p>
+<p>To come out of the file we use Ctrl + Z.</p>
+</li>
+</ol>
+<ul>
+<li><p>To open the content of a file in a folder we use <code>type</code> space <code>(filename)</code>.</p>
+</li>
+<li><p>To <del>open</del> merge two file we use:</p>
+<pre><code class="language-text">copy file1 + file2 (new file name)
+</code></pre>
+</li>
+<li><p>If we write <code>copy file1 + file2</code> then the data is merged into file1 by default.</p>
+</li>
+<li><p>To delete a file we use the word <code>del (file name)</code>.</p>
+</li>
+<li><p>To rename a file we use <code>ren (old file name) (new file name)</code>.</p>
+</li>
+<li><p>Whereas 'rd' deletes the directory &amp; all its subdirectories (files).</p>
+</li>
+</ul>
+<p>[Transcriber: handwritten insertions “the content of a” and “copy” are incorporated above. The last statement is preserved as written, not corrected.]</p>
+</section><section aria-labelledby="pdf-page-heading-4" class="teacher-note-subsection source-page" data-source-page="4" id="pdf-page-4"><h3 class="teacher-notes-group" id="pdf-page-heading-4">PDF page 4</h3><p class="document-source">Teacher’s PDF · Page 4</p><p>[Continuation of DOS commands from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-3">page 3</a>.]</p>
+<p>To copy one file to another we need to use:</p>
+<pre><code class="language-text">copy "file1" "file2"
+</code></pre>
+<p><code>cd..</code> to come back from a directory.</p>
+<p><strong>Practical exercise — DOS file operations:</strong></p>
+<ul>
+<li>folder</li>
+<li>file1</li>
+<li>copy file1 into file2</li>
+<li>file3</li>
+<li>merge or combine file2 &amp; file3</li>
+</ul>
+<p>2/09/2025</p>
+<h4 id="c-language-applications">Programming for problem solving (PPS)</h4>
+<p>We use 'C' language in:</p>
+<ul>
+<li>satellite</li>
+<li>gaming</li>
+<li>embedded system</li>
+<li>UNIX O.S</li>
+<li>driver programes</li>
+<li>chip designing</li>
+<li>low level contact</li>
+</ul>
+<h4 id="pseudocode-and-algorithm">To add the given numbers → algorithm is</h4>
+<ol>
+<li>Taking 2 i/p numbers</li>
+<li>Adding 2 i/p numbers</li>
+<li>Displaying o/p of addition</li>
+</ol>
+<figure class="study-figure teacher-notes-figure" data-source-page="4" id="figure-p004-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p004-f01.png" rel="noopener" target="_blank"><img alt="Three steps grouped with a brace labelled Pseudo code." decoding="async" height="190" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p004-f01.png" width="760"/></a><figcaption>Pseudocode grouping · Teacher’s PDF, p. 4</figcaption></figure>
+<p><strong>Pseudo code</strong> — systematic step-by-step presentation in a simple language to provide the solution to a given problem.</p>
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li>Read 2 i/p numbers as a, b</li>
+<li>c = a + b</li>
+<li>Display c as o/p</li>
+</ol>
+<p>Algorithm is a step-by-step procedure to provide a solution to any problem in a more systematic approach by using calculations and</p>
+<p>[Sentence continues on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-5">PDF page 5</a>.]</p>
+</section><section aria-labelledby="pdf-page-heading-5" class="teacher-note-subsection source-page" data-source-page="5" id="pdf-page-5"><h3 class="teacher-notes-group" id="pdf-page-heading-5">PDF page 5</h3><p class="document-source">Teacher’s PDF · Page 5</p><p>[Continuation from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-4">page 4</a>:] conditions wherever required.</p>
+<h4 id="history-of-languages">History of languages</h4>
+<ol>
+<li><p>Machine language (0's &amp; 1's) — 1950's</p>
+</li>
+<li><p>Assembly language — 1950's to 1960's</p>
+</li>
+<li><p>High level language → 1966 → BCPL (basic combined programming language)</p>
+<ul>
+<li>by Martin Richards</li>
+<li>it can be used by compiler</li>
+</ul>
+<p>Compiler — which converts higher level language to lower level language.</p>
+<p>In BCPL we do not have fixed data types.</p>
+</li>
+<li><p>B language — by Ken Thomson in 1969</p>
+<ul>
+<li>it is in UNIX basic level programming</li>
+<li>drawback is no datatypes &amp; no structures</li>
+</ul>
+</li>
+<li><p>C language — by Dennis Ritchie in 1972 in Bell lab's</p>
+<ul>
+<li>in 1973 total UNIX operating system is written in 'C'.</li>
+</ul>
+</li>
+</ol>
+<h4 id="advantages-of-c">Advantages of 'C' language</h4>
+<ol>
+<li>structured language</li>
+<li>data types</li>
+<li>has control statements</li>
+<li>pointers &amp; addresses</li>
+</ol>
+<p>[Side annotation: basic i/p function is <code>scanf</code>; basic o/p function is <code>printf</code>.]</p>
+<p>3/09/2025</p>
+<h4 id="characteristics-of-c">Characteristics of 'C' language</h4>
+<ul>
+<li>structured</li>
+<li>procedural oriented, function oriented</li>
+<li>top down approach</li>
+</ul>
+<h4 id="structure-of-c-program">Structure of 'C' programming</h4>
+<ol>
+<li>Documentation section</li>
+<li>Link section / pre-processor directives</li>
+<li>Global declaration section</li>
+</ol>
+<p>[Right-margin annotation: In documentation section we use 1) single line comments (<code>//</code>), 2) multi line comments (<code>/* ... */</code>).]</p>
+<p>[List continues on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-6">PDF page 6</a>.]</p>
+</section><section aria-labelledby="pdf-page-heading-6" class="teacher-note-subsection source-page" data-source-page="6" id="pdf-page-6"><h3 class="teacher-notes-group" id="pdf-page-heading-6">PDF page 6</h3><p class="document-source">Teacher’s PDF · Page 6</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-5">page 5</a> — Structure of C programming.</p>
+<ol start="4">
+<li>Main function — local declarations, statements.</li>
+<li>Subprogram section.</li>
+</ol>
+<p><strong>Variable:</strong> It is a container to store the values.</p>
+<p><strong>Datatype:</strong> It informs what type of data &amp; how much memory a variable will take.</p>
+<h4 id="addition-program">C program to do addition of two numbers</h4>
+<div class="exam-content"><pre><code class="language-c">// Sum of two numbers
+#include &lt;stdio.h&gt;
+
+void main()
+{
+    int a = 2, b = 3, c;
+    c = a + b;
+    printf("the sum is %d", c);
+}</code></pre></div>
+<p>O/p: <code>the sum is 5</code></p>
+<p>Margin notes: 8 bits = 1 byte. Format specifier for integer is <code>%d</code>.</p>
+<p>4/09/2025</p>
+<h4 id="input-output-functions">I/p and O/p functions</h4>
+<p><strong>printf — O/p function</strong></p>
+<div class="exam-content"><pre><code class="language-c">printf("control string");
+printf("control string", variable);</code></pre></div>
+<p>Control string — format specifier.</p>
+<p><strong>scanf — I/p function:</strong> To read values to variables at run time.</p>
+<div class="exam-content"><pre><code class="language-c">scanf("control string (only format specifier)", &amp;variables);</code></pre></div>
+<p>IDE: Integrated Development Environment. For C language, it is Turbo C++, CodeBlocks, etc.</p>
+</section><section aria-labelledby="pdf-page-heading-7" class="teacher-note-subsection source-page" data-source-page="7" id="pdf-page-7"><h3 class="teacher-notes-group" id="pdf-page-heading-7">PDF page 7</h3><p class="document-source">Teacher’s PDF · Page 7</p><h4 id="runtime-addition-program">Q. C program to do addition of two numbers where the input is taken at run time.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void main()
+{
+    int a, b, c;
+    printf("Enter a and b values");
+    scanf("%d%d", &amp;a, &amp;b);
+    c = a + b;
+    printf("\nThe sum is %d", c);
+    getch;
+}</code></pre></div>
+<p>Margin note: To avoid the output of previous run, then we use <code>clrscr()</code>.</p>
+<h4 id="circumference-program">Q. Write a C program to find the circumference of a circle.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#define PI 3.14
+void main()
+{
+    {
+        int r;
+        float cir;
+        clrscr();
+        printf("\n Enter the radius of circle");
+        scanf("%d", r);
+        cir = 2 * PI * r;
+        printf("\n The circumference of circle is %f", cir);
+        getch();
+    }</code></pre></div>
+<p>Margin note: For float after decimal → 6; for double after decimal → 14.</p>
+<p>09/09/2025</p>
+<p>In C language, the characters that are used such as:</p>
+<ol>
+<li>Characters (a–z &amp; A–Z)</li>
+<li>Digits (0–9)</li>
+<li>Special symbols (*, &amp;, # ...)</li>
+<li>Blank spaces (horizontal space, vertical space)</li>
+</ol>
+<p>In C language, token is the smallest individual unit which are of the following: (continued <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-8">page 8</a>).</p>
+</section><section aria-labelledby="pdf-page-heading-8" class="teacher-note-subsection source-page" data-source-page="8" id="pdf-page-8"><h3 class="teacher-notes-group" id="pdf-page-heading-8">PDF page 8</h3><p class="document-source">Teacher’s PDF · Page 8</p><h4 id="c-tokens">Tokens in C</h4>
+<ol>
+<li>Keywords (<code>int</code>, <code>char</code>, <code>float</code>, <code>if</code>, <code>if else</code>, <code>for</code>)</li>
+<li>Identifiers (used to give names to variables, function names, array names)</li>
+<li>Strings (collection of characters)</li>
+<li>Operators</li>
+<li>Constants</li>
+</ol>
+<p>Rules for naming variables:</p>
+<ul>
+<li>The name of the variable, i.e. function, array, should start with a character.</li>
+<li>A variable should not have any space b/w words, but we can use underscore.</li>
+<li>The variable name should not contain any special characters like (<code>a&amp;</code>, <code>a*</code>).</li>
+<li>The size of variable name should be maximum 31 characters.</li>
+</ul>
+<h4 id="operators">Operators</h4>
+<ol>
+<li>Arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>)</li>
+<li>Relational operators (<code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code>)</li>
+<li>Logical operators</li>
+<li>Bitwise operator</li>
+<li>Increment/decrement operators</li>
+<li>Conditional operator</li>
+<li>Comma operator</li>
+<li>Assignment operator</li>
+</ol>
+<p>The output of relational operators will be true or false. True = 1; False = 0.</p>
+<p>The logical operators in C language are logical AND (<code>&amp;&amp;</code>), logical OR (<code>||</code>) and logical NOT (<code>!</code>).</p>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">A</th>
+<th scope="col">B</th>
+<th scope="col">AND</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">A</th>
+<th scope="col">B</th>
+<th scope="col">OR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Expression</th>
+<th scope="col">NOT output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repeated OR row retained from prior transcription; see technical review.</p>
+</section><section aria-labelledby="pdf-page-heading-9" class="teacher-note-subsection source-page" data-source-page="9" id="pdf-page-9"><h3 class="teacher-notes-group" id="pdf-page-heading-9">PDF page 9</h3><p class="document-source">Teacher’s PDF · Page 9</p><p>Duplicate photograph of the notebook page appearing on PDF page 10. Page 10 is more closely cropped and clearer. Refer to <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-10">PDF page 10</a>. The transcription is not repeated.</p>
+</section><section aria-labelledby="pdf-page-heading-10" class="teacher-note-subsection source-page" data-source-page="10" id="pdf-page-10"><h3 class="teacher-notes-group" id="pdf-page-heading-10">PDF page 10</h3><p class="document-source">Teacher’s PDF · Page 10</p><p>In C language, any other number except 0 is treated as true (+ve and −ve).
+Example: <code>a &gt; b &amp;&amp; 24</code> → 1 &amp;&amp; 1 → 1.</p>
+<p>10/09/2025</p>
+<h4 id="increment-decrement-operators">Increment/decrement operators</h4>
+<p>Comes under unary operator. They are of two types:</p>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Increment</th>
+<th scope="col">Decrement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-increment (<code>++a</code>)</td>
+<td>Pre-decrement (<code>--a</code>)</td>
+</tr>
+<tr>
+<td>Post-increment (<code>a++</code>)</td>
+<td>Post-decrement (<code>a--</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example 1:</p>
+<div class="exam-content"><pre><code class="language-c">int a = 3, b = 2, c;
+c = a++ + --b + a-- + ++a;</code></pre></div>
+<p>Handwritten calculation: <code>c = 3 + 1 + 4 + 4 = 12</code>.</p>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Variable</th>
+<th scope="col">Initial</th>
+<th scope="col">Intermediate</th>
+<th scope="col">Intermediate</th>
+<th scope="col">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>a</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>In pre → First increment/decrement, then take the value.</p>
+<p>In post → First take the value and then do increment/decrement.</p>
+<p>Example 2: Given <code>a = 3, b = 2</code>.</p>
+<pre><code>y = ++a * b = 8
+x = a++ * b = 6
+</code></pre>
+<p>Example 3:</p>
+<pre><code>t = ++a + b + a++
+  = 4 + 2 + 4 = 10
+</code></pre>
+<figure class="study-figure teacher-notes-figure" data-source-page="10" id="figure-p010-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p010-f01.png" rel="noopener" target="_blank"><img alt="b remains 2; a changes from 4 to 5." decoding="async" height="190" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p010-f01.png" width="620"/></a><figcaption>Increment memory illustration · Teacher’s PDF, p. 10</figcaption></figure>
+<p>Margin note: If <code>a++</code> or <code>++a</code> are used singly then both values are same, but if both are used in any of the expression then values get changed.</p>
+<p>Example 4:</p>
+<div class="exam-content"><pre><code class="language-c">int a = 3, b = 4, c = 1, d = 5, e;
+e = a++ + --a + b++ + c-- + ++a + ++d + --b;</code></pre></div>
+<p>Handwritten result: <code>e = 25</code>. Overwritten intermediate numerals in original; see source image. Technical review: unsequenced modifications; results not guaranteed.</p>
+</section><section aria-labelledby="pdf-page-heading-11" class="teacher-note-subsection source-page" data-source-page="11" id="pdf-page-11"><h3 class="teacher-notes-group" id="pdf-page-heading-11">PDF page 11</h3><p class="document-source">Teacher’s PDF · Page 11</p><h4 id="assignment-operators">Assignment operators</h4>
+<p>Types of assignment operators in C language are <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>.
+These are called shorthand assignment operators — used when we do operation on the same variable.</p>
+<div class="exam-content"><pre><code class="language-c">a = a + 3;
+a += 3;
+a *= 100;
+a /= 20;
+a -= 15;</code></pre></div>
+<h4 id="bitwise-operators">Bitwise operators</h4>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Operator</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Right shift bitwise operator</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>Left shift bitwise operator</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>Bitwise AND operator</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>Bitwise OR operator</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Bitwise NOT operator (or) complement operator</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Bitwise exclusive OR operator</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="study-figure teacher-notes-figure" data-source-page="11" id="figure-p011-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p011-f01.png" rel="noopener" target="_blank"><img alt="0010 shifted right by two bits to 0000." decoding="async" height="240" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p011-f01.png" width="640"/></a><figcaption>Right shift · Teacher’s PDF, p. 11</figcaption></figure>
+<p>Given a = 2, b = 3:</p>
+<pre><code>a       0010
+b       0011
+a &amp; b   0010
+a | b   0011
+</code></pre>
+<figure class="study-figure teacher-notes-figure" data-source-page="11" id="figure-p011-02"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p011-f02.png" rel="noopener" target="_blank"><img alt="a=0010; b=0011; AND=0010; OR=0011." decoding="async" height="310" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p011-f02.png" width="720"/></a><figcaption>Bitwise AND and OR · Teacher’s PDF, p. 11</figcaption></figure><p>Now a &amp; b, O/p = 2.</p>
+<p>Margin notes: Logical AND checks only expressions, whereas bitwise AND is operating on bits. The operator which is used on single operand is called unary, &amp; on two operands is called binary operator.</p>
+<p>11/09/2025</p>
+<div class="exam-content"><pre><code class="language-c">int b = 3, a = 2;</code></pre></div>
+<pre><code>a       0010
+b       0011
+        ----
+a ^ b   0001
+</code></pre>
+<p>1 is displayed. Opposite → 1; Same → 0.</p>
+<p>Bitwise complement:</p>
+<pre><code>~a = 1101 = 13
+~b = 1100 = 12
+</code></pre>
+<p>Four-bit representation retained; clarification in technical review log.</p>
+</section><section aria-labelledby="pdf-page-heading-12" class="teacher-note-subsection source-page" data-source-page="12" id="pdf-page-12"><h3 class="teacher-notes-group" id="pdf-page-heading-12">PDF page 12</h3><p class="document-source">Teacher’s PDF · Page 12</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-11">page 11</a>.</p>
+<pre><code> a = 0010
+~a = 1101
+</code></pre>
+<p>Decimal value: 13 = 1 × 2³ + 1 × 2² + 0 × 2¹ + 1 × 2⁰.</p>
+<p>Right shift formula: b / 2ⁿ, where n is number of bits shifted and b is number in decimal system.
+For <code>b &gt;&gt; 2</code>: b = 0011 → b = 0 after shift, i.e. 3/4 ≈ 0.</p>
+<p>Left shift formula: b × 2ⁿ, where n is number of bits shifted.</p>
+<figure class="study-figure teacher-notes-figure" data-source-page="12" id="figure-p012-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p012-f01.png" rel="noopener" target="_blank"><img alt="0011 shifted left by two bits to 1100 (12)." decoding="async" height="220" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p012-f01.png" width="620"/></a><figcaption>Left shift · Teacher’s PDF, p. 12</figcaption></figure>
+<h4 id="conditional-operator">Conditional operator (<code>? :</code>)</h4>
+<p>Annotation: IMP 2M.</p>
+<ul>
+<li>Also known as ternary operator.</li>
+<li>It acts as an easy decision-making statement.
+Question mark and colon are used as conditional operator.</li>
+</ul>
+<div class="exam-content"><pre><code class="language-c">condition ? expression1 : expression2</code></pre></div>
+<p>If condition is satisfied, then expression 1 is executed, or if the condition is not satisfied, then expression 2 is executed.</p>
+<div class="exam-content"><pre><code class="language-c">a = 2, b = 3, c;
+c = a &gt; b ? a : b;</code></pre></div>
+<p>Q1. Write a C program to find greatest among two given numbers using conditional operator.</p>
+<p>Q2. Write a C program to display a number if it is an even number, i.e. to find whether the given number is odd/even using conditional operator.</p>
+<p>Answers continued <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-13">page 13</a>.</p>
+</section><section aria-labelledby="pdf-page-heading-13" class="teacher-note-subsection source-page" data-source-page="13" id="pdf-page-13"><h3 class="teacher-notes-group" id="pdf-page-heading-13">PDF page 13</h3><p class="document-source">Teacher’s PDF · Page 13</p><h4 id="greatest-two-conditional-program">Answer 1 — Greatest among two numbers using conditional operator</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a = 3, b = 4;
+    clrscr();
+    a &gt; b ? printf("a is greatest") : printf("b is greatest");
+    getch();
+}</code></pre></div>
+<h4 id="odd-even-conditional-program">Answer 2 — Odd or even number using conditional operator</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int n;
+    clrscr();
+    printf("\n Enter number n");
+    scanf("%d", &amp;n);
+    ((n % 2) == 0) ? printf("\n %d is even number", n)
+                   : printf("%d is odd no", n);
+    getch();
+}</code></pre></div>
+<p>We can even write nested conditional operators.</p>
+<p>Pencil annotation:</p>
+<pre><code>1 &lt;= n &gt;= 100
+n &gt;= 1 &amp;&amp; n &lt;= 100
+</code></pre>
+<h4 id="greatest-three-conditional-program">Q. Write a C program to find greatest among three numbers using conditional operator.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a = 1, b = 2, c = 3, d;
+    clrscr();</code></pre></div>
+<p>Continued <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-14">page 14</a>.</p>
+</section><section aria-labelledby="pdf-page-heading-14" class="teacher-note-subsection source-page" data-source-page="14" id="pdf-page-14"><h3 class="teacher-notes-group" id="pdf-page-heading-14">PDF page 14</h3><p class="document-source">Teacher’s PDF · Page 14</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-13">page 13</a>.</p>
+<div class="exam-content"><pre><code class="language-c">d = (a &gt; b &amp;&amp; a &gt; c) ? a : ((b &gt; a &amp;&amp; b &gt; c) ? b : c);</code></pre></div>
+<p>OR</p>
+<div class="exam-content"><pre><code class="language-c">d = a &gt; b ? ((a &gt; c) ? a : c) : ((b &gt; c) ? b : c);</code></pre></div>
+<div class="exam-content"><pre><code class="language-c">    printf("the greatest number is %d", d);
+    getch();
+}</code></pre></div>
+<p>Handwritten printf insertion placed before getch().</p>
+<h4 id="sizeof-operator">sizeof operator</h4>
+<p>It is used to give the size of the datatype, i.e. how much memory each datatype occupies.</p>
+<p>Q. Write a C program to give details of datatype sizes.</p>
+<p>12/09/2025</p>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a;
+    float f;
+    char ch;
+    clrscr();
+    printf("\n The size of int datatype is %d bytes", sizeof(int));
+    printf("\n The size of char datatype is %d bytes", sizeof(ch));
+    printf("\n The size of float datatype is %d bytes", sizeof(f));
+    getch();
+}</code></pre></div>
+<p>Margin note: We should use clrscr(); after the declaration of variables.</p>
+<h4 id="comma-operator">Comma</h4>
+<p>Comma — indicates a pause.</p>
+<div class="exam-content"><pre><code class="language-c">int a = 4;
+printf("\n The a value is %d", &amp;a);</code></pre></div>
+<p>It prints address of a.</p>
+<ul>
+<li><code>%u</code> is used to print the address of variable.</li>
+<li><code>%u</code> → unsigned int, i.e. +ve values.</li>
+<li>As address can't be negative value, it is always +ve.</li>
+</ul>
+<p>Assignment operator association is from right to left, and remaining operators association is from left to right.</p>
+</section><section aria-labelledby="pdf-page-heading-15" class="teacher-note-subsection source-page" data-source-page="15" id="pdf-page-15"><h3 class="teacher-notes-group" id="pdf-page-heading-15">PDF page 15</h3><p class="document-source">Teacher’s PDF · Page 15</p><h4 id="operator-precedence">Priority order of operators</h4>
+<ol>
+<li>Brackets <code>[ ]</code>, <code>( )</code></li>
+<li>Unary operators <code>-</code>, <code>+</code>, <code>++</code>, <code>--</code>, <code>sizeof</code></li>
+<li>Bitwise shift operators <code>&lt;&lt;</code>, <code>&gt;&gt;</code></li>
+<li>Arithmetic operators</li>
+<li>Relational operators</li>
+<li>Bitwise operators</li>
+<li>Logical operators</li>
+<li>Conditional operators</li>
+<li>Assignment operators</li>
+<li>Comma operator</li>
+</ol>
+<p>Note for unary operators: Here <code>-</code>, <code>+</code> are used as <code>+3</code>, <code>-5</code>, <code>-8</code>.</p>
+<h4 id="datatype-classification">Datatypes</h4>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Primary</th>
+<th scope="col">Derived</th>
+<th scope="col">User-defined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>arrays</td>
+<td>typedef</td>
+</tr>
+<tr>
+<td>float</td>
+<td>strings</td>
+<td>enum</td>
+</tr>
+<tr>
+<td>char</td>
+<td>structures</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>| void | unions | |
+| | pointers | |</p>
+<figure class="study-figure teacher-notes-figure" data-source-page="15" id="figure-p015-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p015-f01.png" rel="noopener" target="_blank"><img alt="Three categories, with structures circled and arrow pointing towards user-defined category." decoding="async" height="350" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p015-f01.png" width="800"/></a><figcaption>Classification of datatypes · Teacher’s PDF, p. 15</figcaption></figure>
+<h4 id="datatype-qualifiers">Qualifiers</h4>
+<p>There are two types of qualifiers.</p>
+<ol>
+<li>Sign qualifier: unsigned int, signed int, unsigned char, signed char. It cannot be written for float.</li>
+<li>Size qualifier: To increase/decrease size of memory. Not used for characters. short int, long int.</li>
+</ol>
+<p>Examples: unsigned short int, unsigned long int, signed short int, signed long int.</p>
+<p>ASCII annotation: A = 65; a = 99 (as transcribed; technical review).</p>
+</section><section aria-labelledby="pdf-page-heading-16" class="teacher-note-subsection source-page" data-source-page="16" id="pdf-page-16"><h3 class="teacher-notes-group" id="pdf-page-heading-16">PDF page 16</h3><p class="document-source">Teacher’s PDF · Page 16</p><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-15">Continued from PDF page 15</a> — Datatypes and qualifiers.</em></p><h4 id="ascii">ASCII</h4><p>American standard code for — ASCII.</p><h4 id="integer-datatype-ranges">Ranges of datatypes</h4><div class="document-table source-table-scroll"><table><thead><tr><th scope="col">Datatype</th><th scope="col">Size</th><th scope="col">Range</th></tr></thead><tbody><tr><td><code>int</code> or <code>signed int</code></td><td>2 bytes (16 bits)</td><td>−2<sup>15</sup> to 2<sup>15</sup> − 1</td></tr><tr><td><code>unsigned int</code></td><td>2 bytes (16 bits)</td><td>0 to 2<sup>16</sup> − 1</td></tr><tr><td><code>short int</code> or <code>signed short int</code></td><td>1 byte (8 bits)</td><td>−2<sup>7</sup> to 2<sup>7</sup> − 1</td></tr><tr><td><code>unsigned short int</code></td><td>1 byte (8 bits)</td><td>0 to 2<sup>8</sup> − 1</td></tr><tr><td><code>long int</code> or <code>signed long int</code></td><td>4 bytes (32 bits)</td><td>−2<sup>31</sup> to 2<sup>31</sup> − 1</td></tr><tr><td><code>unsigned long int</code></td><td>4 bytes (32 bits)</td><td>0 to 2<sup>32</sup> − 1</td></tr><tr><td><code>char</code></td><td>1 byte (8 bits)</td><td>−2<sup>7</sup> to 2<sup>7</sup> − 1</td></tr><tr><td><code>unsigned char</code></td><td>1 byte (8 bits)</td><td>0 to 2<sup>8</sup> − 1</td></tr></tbody></table></div><h4 id="sign-bit">Sign bit</h4><p>0 indicates +ve.<br/>1 indicates −ve numbers.</p><p>For +3, −3, binary number is <code>0011</code>.</p><figure class="study-figure teacher-notes-figure" data-source-page="16" id="figure-p016-01"><a aria-label="Open full-size Sign-bit illustration" href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p016-f01.png" rel="noopener" target="_blank"><img alt="Two separate rows. Top row sign-bit box 0 and 15-bit box with a left-facing arrow from +3; bottom row sign-bit box 1 and 15-bit box with a left-facing arrow from −3." decoding="async" height="284" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p016-f01.png" width="740"/></a><figcaption>Sign-bit illustration · Teacher’s PDF, p. 16</figcaption></figure><p>Out of 16 bits, in int, one bit is used for sign, but in unsigned int, all 16 bits are used to store values.</p><h4 id="relational-operators-program">Q. Write a C program explaining relational operators (or) to illustrate.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a, b;
+    clrscr();
+
+    printf("Enter values of a and b : ");
+    scanf("%d%d", &amp;a, &amp;b);
+
+    printf("The greatest relational operator is %d \n", a &gt; b);
+    printf("The least relational operator is %d \n", a &lt; b);
+    printf("The greater than or equal opp is %d \n", a &gt;= b);
+    printf("The lesser than or equal opp is %d \n", a &lt;= b);
+    printf("The equal to opp is %d", a == b);
+    printf("The not equal to opp is %d", a != b);
+
+    getch();
+}</code></pre></div></section><section aria-labelledby="pdf-page-heading-17" class="teacher-note-subsection source-page" data-source-page="17" id="pdf-page-17"><h3 class="teacher-notes-group" id="pdf-page-heading-17">PDF page 17</h3><p class="document-source">Teacher’s PDF · Page 17</p><p><strong>16/09/2025 — Remember</strong></p><h4 id="floating-point-datatypes">Floating-point datatypes</h4><div class="document-table source-table-scroll"><table><thead><tr><th scope="col">Datatype</th><th scope="col">Size</th><th scope="col">Range / precision</th></tr></thead><tbody><tr><td><code>float</code></td><td>4 bytes</td><td>3.4E<sup>−38</sup> to 3.4E<sup>38</sup> (after decimal — 6 bits precision)</td></tr><tr><td><code>double</code></td><td>8 bytes</td><td>1.7E<sup>−308</sup> to 1.7E<sup>308</sup> (decimal — 14 bits precision)</td></tr><tr><td><code>long double</code></td><td>80 bits</td><td></td></tr></tbody></table></div><p><strong>Margin note:</strong> 4.5 × 10<sup>2</sup> = 4.5E2. Double is used in satellite calculations.</p><h4 id="decision-making-statements">Decision Making Statements</h4><p>These statements are used for checking the condition and based on the condition a specific path is chosen.</p><p>The decision-making statements are:</p><ol><li>If statement<ul><li>Simple if</li><li>If else</li><li>Else if ladder</li><li>Nested if else</li></ul></li><li>Switch case</li><li>Goto statement</li></ol><h4 id="if-statements">1. If statements</h4><h5 id="simple-if">a. Simple if</h5><p>It is a one-way decision-making statement.</p><p><strong>Syntax:</strong></p><div class="exam-content"><pre><code class="language-c">if (expression)
+{
+    if block statements;
+}</code></pre></div><figure class="study-figure teacher-notes-figure" data-source-page="17" id="figure-p017-01"><a aria-label="Open full-size Flowchart — Simple if" href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p017-f01.png" rel="noopener" target="_blank"><img alt="Condition diamond. True goes down to if block stat; false branches right, then down and left to the circular join below the block. The join leads down to Stop." decoding="async" height="540" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p017-f01.png" width="590"/></a><figcaption>Flowchart — Simple if · Teacher’s PDF, p. 17</figcaption></figure></section><section aria-labelledby="pdf-page-heading-18" class="teacher-note-subsection source-page" data-source-page="18" id="pdf-page-18"><h3 class="teacher-notes-group" id="pdf-page-heading-18">PDF page 18</h3><p class="document-source">Teacher’s PDF · Page 18</p><h4 id="simple-if-even-program">Q. C program to find whether the given number is even.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int n;
+    clrscr();
+    printf("Enter the number");
+    scanf("%d", &amp;n);
+
+    if (n % 2 == 0)
+    {
+        printf("The given number %d is even", n);
+    }
+
+    getch();
+}</code></pre></div><h4 id="if-else">b. If else</h4><p>It is a two-way decision-making statement where if the condition satisfies, if block statements will be executed, otherwise else block statements will be executed.</p><p><strong>Syntax:</strong></p><div class="exam-content"><pre><code class="language-c">if (expression)
+{
+    if block stat;
+}
+else
+{
+    else block stat;
+}</code></pre></div><figure class="study-figure teacher-notes-figure" data-source-page="18" id="figure-p018-01"><a aria-label="Open full-size Flowchart — If else" href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p018-f01.png" rel="noopener" target="_blank"><img alt="True branch goes down to if block statement; false branch goes right then down to else block statement; both join in one circle and lead to Stop." decoding="async" height="580" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p018-f01.png" width="700"/></a><figcaption>Flowchart — If else · Teacher’s PDF, p. 18</figcaption></figure><h4 id="if-else-even-odd-program">Q. Write a C program illustrating the if else to check whether the given number is even or odd.</h4><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-19">Continued on PDF page 19</a> — Answer.</em></p></section><section aria-labelledby="pdf-page-heading-19" class="teacher-note-subsection source-page" data-source-page="19" id="pdf-page-19"><h3 class="teacher-notes-group" id="pdf-page-heading-19">PDF page 19</h3><p class="document-source">Teacher’s PDF · Page 19</p><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-18">Continued from PDF page 18</a> — C program to check whether the given number is even or odd using if else.</em></p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int n;
+    clrscr();
+    printf("\n Enter the number");
+    scanf("%d", &amp;n);
+
+    if (n % 2 == 0)
+    {
+        printf("\nThe number %d is even");
+    }
+    else
+    {
+        printf("\nThe %d number is odd", n);
+    }
+
+    getch();
+}</code></pre></div><h4 id="else-if-ladder">c. Else if ladder</h4><p>It is a multi-way decision-making statement where based upon the decision different parts are executed.</p><p><strong>Syntax:</strong></p><div class="exam-content"><pre><code class="language-c">if (condition)
+{
+    if block stat;
+}
+else if (condition)
+{
+    else if stat;
+}
+else if (condition)
+{
+    else if stat;
+}
+else
+{
+    else stat;
+}</code></pre></div><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-20">Continued on PDF page 20</a> — Flowchart.</em></p></section><section aria-labelledby="pdf-page-heading-20" class="teacher-note-subsection source-page" data-source-page="20" id="pdf-page-20"><h3 class="teacher-notes-group" id="pdf-page-heading-20">PDF page 20</h3><p class="document-source">Teacher’s PDF · Page 20</p><h4 id="else-if-ladder-flowchart">Flowchart — Else if ladder</h4><figure class="study-figure teacher-notes-figure" data-source-page="20" id="figure-p020-01"><a aria-label="Open full-size Flowchart — Else if ladder" href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p020-f01.png" rel="noopener" target="_blank"><img alt="Three successive condition diamonds. Each true path goes down to its own block; each false path branches right to the next condition, or through a dotted continuation to the else block. All four blocks join at a common circle and lead to Stop." decoding="async" height="860" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p020-f01.png" width="980"/></a><figcaption>Flowchart — Else if ladder · Teacher’s PDF, p. 20</figcaption></figure><h4 id="student-grade-program">Q. Write a C program to find the grade of a student — average of 3 subjects.</h4><div class="document-table source-table-scroll"><table><thead><tr><th scope="col">Condition</th><th scope="col">Grade</th></tr></thead><tbody><tr><td>Student average marks &gt; 75</td><td>Distinction</td></tr><tr><td>avg &gt; 60 &amp; avg ≤ 75</td><td>1st class</td></tr><tr><td>avg &gt; 40 &amp; avg ≤ 60</td><td>Pass</td></tr><tr><td>Else</td><td>Fail</td></tr></tbody></table></div><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    float m1, m2, m3, avg;
+    clrscr();
+
+    printf("Enter three subject marks");
+    scanf("%f%f%f", &amp;m1, &amp;m2, &amp;m3);</code></pre></div><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-21">Continued on PDF page 21</a> — Program.</em></p></section><section aria-labelledby="pdf-page-heading-21" class="teacher-note-subsection source-page" data-source-page="21" id="pdf-page-21"><h3 class="teacher-notes-group" id="pdf-page-heading-21">PDF page 21</h3><p class="document-source">Teacher’s PDF · Page 21</p><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-20">Continued from PDF page 20</a> — Program to find the grade of a student.</em></p><div class="exam-content"><pre><code class="language-c">    avg = (m1 + m2 + m3) / 3;
+
+    if (avg &gt; 75)
+    {
+        printf(" Distinction");
+    }
+    else if (avg &gt; 60 &amp;&amp; avg &lt;= 75)
+    {
+        printf(" Student got 1st class");
+    }
+    else if (avg &gt; 40 &amp;&amp; avg &lt;= 60)
+    {
+        printf("\n Student is passed");
+    }
+    else
+    {
+        printf("\n Student is failed");
+    }
+
+    getch();
+}</code></pre></div><p><strong>17/09/2025</strong></p><h4 id="greatest-three-else-if-program">Q. Write a C program to find greatest among three numbers using else-if ladder.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a, b, c;
+    clrscr();
+
+    printf("Enter the value of a,b,c");
+    scanf("%d%d%d", &amp;a, &amp;b, &amp;c);</code></pre></div><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-22">Continued on PDF page 22</a> — Program.</em></p></section><section aria-labelledby="pdf-page-heading-22" class="teacher-note-subsection source-page" data-source-page="22" id="pdf-page-22"><h3 class="teacher-notes-group" id="pdf-page-heading-22">PDF page 22</h3><p class="document-source">Teacher’s PDF · Page 22</p><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-21">Continued from PDF page 21</a> — Greatest among three numbers using else-if ladder.</em></p><div class="exam-content"><pre><code class="language-c">    if (a &gt; b &amp;&amp; a &gt; c)
+    {
+        printf("a is greatest");
+    }
+    else if (b &gt; a &amp;&amp; b &gt; c)
+    {
+        printf("b is greatest");
+    }
+    else
+    {
+        printf("c is greatest");
+    }
+
+    getch();
+}</code></pre></div><h4 id="nested-if-else">d. Nested if else ladder</h4><p>It is a multiway decision-making statement where the conditions are nested as required.</p><p><strong>Syntax:</strong></p><div class="exam-content"><pre><code class="language-c">if (condition)
+{
+    if (condition)
+    {
+        ____;
+    }
+    else
+    {
+        ____;
+    }
+}
+else
+{
+    if (condition)
+    {
+        ____;
+    }
+    else
+    {
+        ____;
+    }
+}</code></pre></div></section><section aria-labelledby="pdf-page-heading-23" class="teacher-note-subsection source-page" data-source-page="23" id="pdf-page-23"><h3 class="teacher-notes-group" id="pdf-page-heading-23">PDF page 23</h3><p class="document-source">Teacher’s PDF · Page 23</p><h4 id="greatest-three-nested-if-program">Q. Write a C program to find greatest among 3 numbers using nested if else ladder.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a, b, c;
+    clrscr();
+
+    printf("Enter a,b,c");
+    scanf("%d%d%d", &amp;a, &amp;b, &amp;c);
+
+    if (a &gt; b)
+    {
+        if (a &gt; c)
+        {
+            printf("a is greatest");
+        }
+        else
+        {
+            printf("c is greatest");
+        }
+    }
+    else
+    {
+        if (b &gt; c)
+        {
+            printf("b is greatest");
+        }
+        else
+        {
+            printf("c is greatest");
+        }
+    }
+
+    getch();
+}</code></pre></div><p class="document-source"><em>The handwritten corrections to the second half of the program have been incorporated. Crossed-out statements have been omitted.</em></p><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-24">Continued on PDF page 24</a> — Flowchart.</em></p></section><section aria-labelledby="pdf-page-heading-24" class="teacher-note-subsection source-page" data-source-page="24" id="pdf-page-24"><h3 class="teacher-notes-group" id="pdf-page-heading-24">PDF page 24</h3><p class="document-source">Teacher’s PDF · Page 24</p><h4 id="nested-if-else-flowchart">Flowchart — Greatest among three numbers using nested if else</h4><figure class="study-figure teacher-notes-figure" data-source-page="24" id="figure-p024-01"><a aria-label="Open full-size Flowchart — Greatest among three numbers" href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p024-f01.png" rel="noopener" target="_blank"><img alt="Start then Read a,b,c. If a &gt; b, test a &gt; c: true prints a is greater, false c is greater. Otherwise test b &gt; c: true prints b is greater, false c is greater. Four output parallelograms converge at a circle then Stop." decoding="async" height="778" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p024-f01.png" width="1080"/></a><figcaption>Flowchart — Greatest among three numbers · Teacher’s PDF, p. 24</figcaption></figure><h4 id="switch-case">2. Switch case</h4><p>It is a multiway decision-making statement in a simplified version. Also called as <strong>menu-driven program</strong>.</p><p><strong>Syntax:</strong></p><div class="exam-content"><pre><code class="language-c">switch (expression)
+{
+    case value1:
+        statements;
+        break;
+
+    case value2:
+        statements;
+        break;
+
+    case value3:
+        statements;
+        break;
+
+    ...
+
+    default:
+        statements;
+}</code></pre></div></section><section aria-labelledby="pdf-page-heading-25" class="teacher-note-subsection source-page" data-source-page="25" id="pdf-page-25"><h3 class="teacher-notes-group" id="pdf-page-heading-25">PDF page 25</h3><p class="document-source">Teacher’s PDF · Page 25</p><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-24">Continued from PDF page 24</a> — Switch case.</em></p><p>While using <code>switch</code>, we cannot use decimal values.</p><ul><li>Expression output shouldn't be float.</li><li>It can be char, int.</li></ul><h4 id="switch-case-flowchart">Flowchart — Switch case</h4><figure class="study-figure teacher-notes-figure" data-source-page="25" id="figure-p025-01"><a aria-label="Open full-size Flowchart — Switch case" href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p025-f01.png" rel="noopener" target="_blank"><img alt="Switch expression diamond leads to case value1. A match branches right to value 1 block statements; no match leads down to case value2. A match branches right to value 2 block statements; no match leads down through a dotted continuation to default. Default leads right to default block stat. All three blocks exit to the shared right-hand line and then Stop." decoding="async" height="820" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p025-f01.png" width="800"/></a><figcaption>Flowchart — Switch case · Teacher’s PDF, p. 25</figcaption></figure><h4 id="menu-driven-calculator">Q. Write a menu-driven program to implement a simple calculator where:</h4><div class="document-table source-table-scroll"><table><thead><tr><th scope="col">Choice</th><th scope="col">Operation</th></tr></thead><tbody><tr><td>1</td><td>Do addition of two numbers</td></tr><tr><td>2</td><td>Do subtraction of two numbers</td></tr><tr><td>3</td><td>Do multiplication of two numbers</td></tr><tr><td>4</td><td>Do division of two numbers</td></tr><tr><td>5</td><td>Do modulus of two numbers</td></tr><tr><td>Default</td><td>Enter correct choice</td></tr></tbody></table></div><p><strong>Margin note:</strong> <code>a % b</code> → We cannot use float values while using modulus.</p><p><strong>18/09/2025</strong></p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()</code></pre></div><p class="document-source"><em><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-26">Continued on PDF page 26</a> — Program.</em></p></section>
+<section aria-labelledby="pdf-page-heading-26" class="teacher-note-subsection source-page" data-source-page="26" id="pdf-page-26"><h3 class="teacher-notes-group" id="pdf-page-heading-26">PDF page 26</h3><p class="document-source">Teacher’s PDF · Page 26</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-25">page 25</a> — Menu-driven program to implement a simple calculator.</p>
+<div class="exam-content"><pre><code class="language-c">{
+    int a, b, ch, c;
+    clrscr();
+    printf("\n Enter a and b");
+    scanf("%d%d", &amp;a, &amp;b);
+    printf("\n The menu is");
+    printf("\n 1. Addition \n 2. Subtraction \n 3. Multiplication \n 4. Division\n 5. Remainder");
+    printf("Enter choice");
+    scanf("%d", &amp;ch);
+    switch (ch)
+    {
+        case 1:
+            c = a + b;
+            printf("\n Addition of %d &amp; %d is %d", a, b, c);
+            break;
+        case 2:
+            c = a - b;
+            printf("\n Subtraction of %d &amp; %d is %d", a, b, c);
+            break;
+        case 3:
+            c = a * b;
+            printf("\n Multiplication of %d &amp; %d is %d", a, b, c);
+            break;
+        case 5:
+            c = a % b;
+            printf("\n Remainder of %d &amp; %d is %d", a, b, c);
+            break;
+        case 4:
+            c = a / b;
+            printf("\n Division of %d &amp; %d is %d", a, b, c);
+            break;
+        default:
+            printf("\n Enter correct choice");
+    }
+    getch();
+}</code></pre></div>
+<p>Original sequence of case 5 before case 4 retained.</p>
+</section><section aria-labelledby="pdf-page-heading-27" class="teacher-note-subsection source-page" data-source-page="27" id="pdf-page-27"><h3 class="teacher-notes-group" id="pdf-page-heading-27">PDF page 27</h3><p class="document-source">Teacher’s PDF · Page 27</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-26">page 26</a> — Switch case.</p>
+<div class="document-table source-table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Example</th>
+<th scope="col">Teacher's annotation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>case 1+2:</code></td>
+<td>It is wrong as case cannot be an expression.</td>
+</tr>
+<tr>
+<td><code>case 3:</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>case '+':</code></td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div>
+<p>Margin example:</p>
+<div class="exam-content"><pre><code class="language-c">char ch = 'a';
+printf("%c", ch); // → a
+printf("%d", ch); // → ASCII no</code></pre></div>
+<h4 id="goto-statement">3. Goto statement</h4>
+<p>It is an unconditional jump in the program where it jumps in the program without any criteria satisfying.
+Syntax: <code>goto label;</code></p>
+<div class="exam-content"><pre><code class="language-c">void main()
+{
+    clrscr();
+    printf("Hello");
+    goto S1;
+    printf("\n Welcome");
+    S1:
+        printf("\n Good morning");
+    getch();
+}</code></pre></div>
+<p>Margin notes: Label name can be given same as variable name. A variable name cannot exceed more than 31 characters.</p>
+<p>Goto statement can be used as repetitive statement if the label is on the top and goto is at the bottom.</p>
+<h4 id="goto-repetitive-program">Q. Write a C program illustrating goto acting as a repetitive statement.</h4>
+<div class="exam-content"><pre><code class="language-c">void main()
+{
+    int age;
+    clrscr();
+    eligible:</code></pre></div>
+<p>Continued <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-28">page 28</a>.</p>
+</section></section><section class="document-page teacher-notes-unit" id="unit-2"><h2>Unit 2 · Loops, Arrays and Strings</h2><section aria-labelledby="pdf-page-heading-28" class="teacher-note-subsection source-page" data-source-page="28" data-source-units="1,2" id="pdf-page-28"><h3 class="teacher-notes-group" id="pdf-page-heading-28">PDF page 28</h3><p class="document-source">Teacher’s PDF · Page 28</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-27">page 27</a>.</p>
+<div class="exam-content"><pre><code class="language-c">    printf("\n Enter age");
+    scanf("%d", &amp;age);
+    if (age &lt; 18)
+    {
+        goto eligible;
+    }
+    else
+    {
+        printf("\n person is eligible to vote");
+    }
+    getch();
+}</code></pre></div>
+<h4 id="loops">Repetitive statements or loops</h4>
+<p>They are used to repeat any task so many times until the condition is false.</p>
+<ol>
+<li>While loop</li>
+<li>Do-while loop</li>
+<li>For loop</li>
+</ol>
+<p>For loop &amp; while loop are entry-controlled loops, whereas do-while is an exit-controlled loop.</p>
+<p>19/09/2025</p>
+<h4 id="while-loop">1. While loop</h4>
+<p>It is an entry-controlled loop where the condition is checked at the starting and instructions inside the while loop will be executed until the condition becomes false.</p>
+<div class="exam-content"><pre><code class="language-c">initialization of control variable
+while (condition)
+{
+    while block statement;
+    updation of control variable;
+}</code></pre></div>
+</section><section aria-labelledby="pdf-page-heading-29" class="teacher-note-subsection source-page" data-source-page="29" id="pdf-page-29"><h3 class="teacher-notes-group" id="pdf-page-heading-29">PDF page 29</h3><p class="document-source">Teacher’s PDF · Page 29</p><p>Control variable: The variable which is controlling the loop, i.e. how many times the loop has to run.</p>
+<div class="exam-content"><pre><code class="language-c">int i = 1;
+while (i &lt;= 5)
+{
+    printf("\n i value is %d", i);
+    i++;
+}</code></pre></div>
+<p>O/p:</p>
+<pre><code>i value is 1
+i value is 2
+i value is 3
+i value is 4
+i value is 5
+</code></pre>
+<p>If we miss i++; in the above program, it becomes an infinite loop.</p>
+<h4 id="even-numbers-while-program">Q. Write a C program to print first 10 even natural numbers.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int i = 2;
+    clrscr();
+    while (i &lt;= 20)
+    {
+        printf("\n even number is %d", i);
+        i += 2;
+    }
+    getch();
+}</code></pre></div>
+<p>Flowchart continued <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-30">page 30</a>.</p>
+</section><section aria-labelledby="pdf-page-heading-30" class="teacher-note-subsection source-page" data-source-page="30" id="pdf-page-30"><h3 class="teacher-notes-group" id="pdf-page-heading-30">PDF page 30</h3><p class="document-source">Teacher’s PDF · Page 30</p><h4 id="while-loop-flowchart">Flowchart of while loop</h4>
+<figure class="study-figure teacher-notes-figure" data-source-page="30" id="figure-p030-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p030-f01.png" rel="noopener" target="_blank"><img alt="Initialization → condition; true → body → update → condition; false → other statements." decoding="async" height="590" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p030-f01.png" width="800"/></a><figcaption>Flowchart of while loop · Teacher’s PDF, p. 30</figcaption></figure>
+<h4 id="do-while-loop">2. Do-while</h4>
+<p>It is an exit-controlled loop where the condition is checked at the last and the statements inside the do-while loop will be repeated until the condition becomes false.</p>
+<div class="exam-content"><pre><code class="language-c">initialization of control variable
+do
+{
+    do block statement;
+    upgradation of control variable;
+} while (condition);</code></pre></div>
+<h4 id="odd-numbers-do-while-program">Q. C program to print first 10 odd natural numbers using do-while.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int i = 1;
+    clrscr();
+    do
+    {
+        printf("\n %d", i);
+        i = i + 2;
+    } while (i &lt;= 20);
+    getch();
+}</code></pre></div>
+</section><section aria-labelledby="pdf-page-heading-31" class="teacher-note-subsection source-page" data-source-page="31" id="pdf-page-31"><h3 class="teacher-notes-group" id="pdf-page-heading-31">PDF page 31</h3><p class="document-source">Teacher’s PDF · Page 31</p><h4 id="do-while-flowchart">Flowchart of do-while loop</h4>
+<figure class="study-figure teacher-notes-figure" data-source-page="31" id="figure-p031-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p031-f01.png" rel="noopener" target="_blank"><img alt="Initialization → body → update → condition; true returns to body; false exits." decoding="async" height="590" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p031-f01.png" width="800"/></a><figcaption>Flowchart of do-while loop · Teacher’s PDF, p. 31</figcaption></figure>
+<h4 id="for-loop">3. For loop</h4>
+<p>It is also an entry-controlled loop where the condition is checked at the starting and the statements of for loop is repeated until the condition becomes false.</p>
+<h4 id="for-loop-flowchart">Flowchart of for loop</h4>
+<figure class="study-figure teacher-notes-figure" data-source-page="31" id="figure-p031-02"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p031-f02.png" rel="noopener" target="_blank"><img alt="Initialization → condition; true → body → update → condition; false exits." decoding="async" height="590" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p031-f02.png" width="800"/></a><figcaption>Flowchart of for loop · Teacher’s PDF, p. 31</figcaption></figure>
+</section><section aria-labelledby="pdf-page-heading-32" class="teacher-note-subsection source-page" data-source-page="32" id="pdf-page-32"><h3 class="teacher-notes-group" id="pdf-page-heading-32">PDF page 32</h3><p class="document-source">Teacher’s PDF · Page 32</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-31">page 31</a>.</p>
+<div class="exam-content"><pre><code class="language-c">for (initialization of control variable;
+     condition;
+     upgradation of control variable)
+{
+    for block statements;
+}</code></pre></div>
+<h4 id="multiplication-table-program">Q. Write a C program to display multiplication table of 5 using for loop.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int i;
+    clrscr();
+    for (i = 1; i &lt;= 10; i++)
+    {
+        printf("\n 5 * %d = %d", i, 5 * i);
+    }
+    getch();
+}</code></pre></div>
+<figure class="study-figure teacher-notes-figure" data-source-page="32" id="figure-p032-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p032-f01.png" rel="noopener" target="_blank"><img alt="Sequence copied from transcription; technical review needed for initial condition check." decoding="async" height="200" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p032-f01.png" width="700"/></a><figcaption>For-loop margin illustration · Teacher’s PDF, p. 32</figcaption></figure>
+<p>23/09/2025</p>
+<h4 id="sum-even-numbers-program">Q. C program to find the sum of first 10 even natural numbers using while.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int i = 2, sum = 0;
+    clrscr();
+    while (i &lt;= 20)
+    {
+        sum = sum + i;
+        i += 2;
+    }
+    printf("\n The total sum is %d", sum);
+    getch();
+}</code></pre></div>
+<figure class="study-figure teacher-notes-figure" data-source-page="32" id="figure-p032-02"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p032-f02.png" rel="noopener" target="_blank"><img alt="Start, initialize i and sum; test i≤20; true adds i and increments by 2; false displays sum and stops." decoding="async" height="640" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p032-f02.png" width="780"/></a><figcaption>Sum of first ten even numbers · Teacher’s PDF, p. 32</figcaption></figure>
+</section><section aria-labelledby="pdf-page-heading-33" class="teacher-note-subsection source-page" data-source-page="33" id="pdf-page-33"><h3 class="teacher-notes-group" id="pdf-page-heading-33">PDF page 33</h3><p class="document-source">Teacher’s PDF · Page 33</p><h4 id="factorial-program">Q. Write a C program to find the factorial of the given number.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int n, i = 1, fact = 1;
+    clrscr();
+    printf("Enter the number");
+    scanf("%d", &amp;n);
+    while (i &lt;= n)
+    {
+        fact = fact * i;
+        i++;
+    }
+    printf("\n The factorial of %d is %d", n, fact);
+    getch();
+}</code></pre></div>
+<figure class="study-figure teacher-notes-figure" data-source-page="33" id="figure-p033-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p033-f01.png" rel="noopener" target="_blank"><img alt="Start, initialize i and fact and read n; true multiplies and increments; false displays fact and stops." decoding="async" height="640" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p033-f01.png" width="780"/></a><figcaption>Factorial flowchart · Teacher’s PDF, p. 33</figcaption></figure>
+<p>Handwritten insertion “factorial of” incorporated.</p>
+</section><section aria-labelledby="pdf-page-heading-34" class="teacher-note-subsection source-page" data-source-page="34" id="pdf-page-34"><h3 class="teacher-notes-group" id="pdf-page-heading-34">PDF page 34</h3><p class="document-source">Teacher’s PDF · Page 34</p><h4 id="reverse-number-program">Q. C program to find the reverse of a given number.</h4>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int n, rev = 0, rem;
+    clrscr();
+    printf("Enter the number");
+    scanf("%d", &amp;n);
+    while (n &gt; 0)
+    {
+        rem = n % 10;
+        rev = rev * 10 + rem;
+        n = n / 10;
+    }
+    printf("\n The reverse of given number is %d", rev);
+    getch();
+}</code></pre></div>
+<p>Pencil correction “given number” incorporated. Three statements highlighted together: rem=n%10; rev=rev*10+rem; n=n/10.</p>
+<p>24/09/2025</p>
+<h4 id="perfect-number-program">Q. Write a C program to find whether the given number is perfect number or not.</h4>
+<figure class="study-figure teacher-notes-figure" data-source-page="34" id="figure-p034-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p034-f01.png" rel="noopener" target="_blank"><img alt="Factors 1, 2 and 3 of 6 add to 6." decoding="async" height="220" loading="lazy" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u2-p034-f01.png" width="660"/></a><figcaption>Perfect number illustration · Teacher’s PDF, p. 34</figcaption></figure>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int sum = 0, n, i;
+    clrscr();
+    printf("Enter n value");
+    scanf("%d", &amp;n);
+    for (i = 1; i &lt; n; i++)
+    {
+        if (n % i == 0)
+        {
+            sum = sum + i;
+        }
+    }</code></pre></div>
+<p>Handwritten insertion of clrscr(), printf(), scanf() placed before for loop. Continued <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-35">page 35</a>.</p>
+</section><section aria-labelledby="pdf-page-heading-35" class="teacher-note-subsection source-page" data-source-page="35" id="pdf-page-35"><h3 class="teacher-notes-group" id="pdf-page-heading-35">PDF page 35</h3><p class="document-source">Teacher’s PDF · Page 35</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-34">page 34</a> — Perfect number.</p>
+<div class="exam-content"><pre><code class="language-c">    if (sum == n)
+    {
+        printf("The given number is a perfect number");
+    }
+    else
+    {
+        printf("The number is not perfect number");
+    }
+    getch();
+}</code></pre></div>
+<h4 id="fibonacci-program">Q. Write a C program to print the Fibonacci series up to a given number.</h4>
+<p>Example: 0 1 1 2 3 5 8 13 21 34.</p>
+<div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void main()
+{
+    int a = 0, b = 1, c, i, n;
+    clrscr();
+    printf("\n Enter the number");
+    scanf("%d", &amp;n);
+    printf("\n The fibonacci series is :");
+    printf("%d%d", a, b);
+    for (i = 1; i &lt; n - 1; i++);
+    {
+        c = a + b;
+        printf(" %d", c);
+        a = b;
+        b = c;
+    }
+    getch();
+}</code></pre></div>
+<p>Two handwritten printf insertions placed before the for loop. Semicolon after for retained for technical review.</p>
+</section></section>
+</article>
+</div>
+</main>
+<script>if(location.protocol==='file:'){document.querySelectorAll('[data-site-link]').forEach(a=>{a.href='https://ninelives21.github.io/Pankusdesk/'+a.getAttribute('href');});}</script>
+<script>
+(() => {
+  const nav = document.querySelector('.document-contents nav');
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a[href*="#"]')].map(link => ({link, target: document.getElementById(decodeURIComponent(new URL(link.href).hash.slice(1)))})).filter(x => x.target);
+  const pages = links.filter(x => x.target.matches('.source-page'));
+  const topics = links.filter(x => !x.target.matches('.source-page')).sort((a,b) => a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  const pageGroup = pages[0]?.link.closest('details');
+  const summary = pageGroup?.querySelector('summary');
+  const indicator = document.createElement('span');
+  indicator.className = 'document-current-page';
+  if(summary) summary.append(indicator);
+  let scheduled = false, lastTopic = null, lastPage = null;
+  function current(items, line) {
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 3) return items.at(-1);
+    return items.filter(x => x.target.getBoundingClientRect().top <= line).at(-1) || items[0];
+  }
+  function mark(items, active) {
+    for(const x of items) {
+      if(x === active) x.link.setAttribute('aria-current','location');
+      else x.link.removeAttribute('aria-current');
+    }
+  }
+  function update() {
+    scheduled = false;
+    const line = Math.min(135, innerHeight * .3);
+    const page = current(pages,line), topic = current(topics,line);
+    if(page !== lastPage) {
+      mark(pages,page);
+      if(summary && page) { summary.dataset.activePage = page.target.dataset.sourcePage; indicator.textContent = 'Currently viewing: PDF p. ' + page.target.dataset.sourcePage; }
+      lastPage = page;
+    }
+    if(topic !== lastTopic) { mark(topics,topic); lastTopic = topic; }
+    const active = pageGroup?.open ? page?.link : topic?.link;
+    if(active && active.getClientRects().length && nav.getBoundingClientRect().height) {
+      const r=active.getBoundingClientRect(), n=nav.getBoundingClientRect();
+      if(r.top < n.top) nav.scrollTop += r.top - n.top - 8;
+      else if(r.bottom > n.bottom) nav.scrollTop += r.bottom - n.bottom + 8;
+    }
+  }
+  function schedule() { if(!scheduled) { scheduled=true; requestAnimationFrame(update); } }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('hashchange',schedule);
+  addEventListener('popstate',schedule);
+  addEventListener('load',schedule);
+  nav.addEventListener('toggle',schedule,true);
+  if('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.querySelector('.document-body'));
+  schedule();
+})();
+</script>
+</body>
+</html>
