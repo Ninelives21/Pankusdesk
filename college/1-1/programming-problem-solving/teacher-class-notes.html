@@ -57,8 +57,8 @@
 <header>
 <div class="eyebrow">Semester 1.1 · R25 · PPS</div>
 <h1>Teacher Class Notes</h1>
-<p class="document-source">Source: <code>PPS-total notes.pdf</code> · Physical PDF pages 1–95 of 125 · Partial transcription.</p>
-<p class="source-notes-editorial">Faithful teacher-note transcription. Original code, terminology and examples are retained; technical review is separate. Partial coverage: pages 1–95, not a corrected exam-answer set.</p>
+<p class="document-source">Source: <code>PPS-total notes.pdf</code> · Physical PDF pages 1–125 of 125.</p>
+<p class="source-notes-editorial">Teacher-note transcription with the original code, terminology and examples. The technical review is maintained separately.</p>
 </header>
 <div class="document-layout">
 <aside aria-label="Notes navigation" class="document-sidebar">
@@ -71,6 +71,12 @@
 
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#explicit-type-casting">2. Explicit type casting</a>
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#execution-steps-c-program">Execution steps of C program (or) Compiling</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#storage-classes-teacher">Storage classes</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#storage-classes-comparison-table">Storage classes — comparison table</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#auto-storage-class-program">1. auto — C program</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#register-storage-class-program">2. register</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#static-storage-class-program">3. static</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#extern-storage-class-example">4. extern</a>
 </details>
 <details class="source-nav-group" open=""><summary><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#unit-2">Unit 2 · Loops, Arrays and Strings</a></summary><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#loops">Repetitive statements or loops</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#while-loop">1. While loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#even-numbers-while-program">First 10 even numbers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#while-loop-flowchart">Flowchart of while loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#do-while-loop">2. Do-while</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#odd-numbers-do-while-program">First 10 odd numbers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#do-while-flowchart">Flowchart of do-while loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#for-loop">3. For loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#for-loop-flowchart">Flowchart of for loop</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#multiplication-table-program">Multiplication table</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#sum-even-numbers-program">Sum of even numbers</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#factorial-program">Factorial program</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#reverse-number-program">Reverse number</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#perfect-number-program">Perfect number</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fibonacci-program">Fibonacci series</a>
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#palindrome-number-program">Q. Write a C program to find whether the given number is palindrome or not.</a>
@@ -176,6 +182,64 @@
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#self-referential-structure-program">Q. Write a C program to illustrate self referential structure</a>
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#array-separate-pointer-variable">Pointers to arrays with separate pointer variable</a>
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#array-pointer-offset-alternative">OR — alternative using pointer offsets</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#dynamic-memory-allocation">Dynamic memory allocation (DMA)</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#malloc-function">1. malloc()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#calloc-function">2. calloc()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#realloc-function">3. realloc()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#free-function">4. free()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#dma-sum-program">Write a C program to find out the sum of n values where that n number of values is created at runtime.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#realloc-sum-program">Write a C program to illustrate realloc function.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#bit-fields-class-notes">Bit fields</a>
+</details>
+<details class="source-nav-group" open=""><summary><a href="college/1-1/programming-problem-solving/teacher-class-notes.html#unit-5">Unit 5 · Preprocessor Directives and File Handling</a></summary>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#files-introduction">Files</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#file-advantages">The advantages of file</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#text-and-binary-files">Types of files</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#file-pointer-declaration">File pointer</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#file-functions-list">The different file functions in C language are:</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#file-opening-modes">The file can be opened in different mode. They are:</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fopen-file-function">1. fopen()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fprintf-file-function">2. fprintf()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fscanf-file-function">3. fscanf()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fclose-file-function">4. fclose()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fprintf-fscanf-program">Q. Write a C program to illustrate fprintf and fscanf functions</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#copy-file-formatted-program">Q. Write a C program to copy the contents of one file into another file.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fputc-file-function">5. fputc()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fgetc-file-function">6. fgetc()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#file-character-word-sentence-count">Q. Write a C program to find number of characters, words and no. of sentences in a file.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fputs-file-function">7. fputs()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fgets-file-function">8. fgets()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fputs-fgets-program">Q. Write a C program to illustrate fputs() &amp; fgets()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#typedef-class-notes">typedef (type definition)</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#binary-file-operations">Binary files</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fwrite-file-function">1. fwrite()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fread-file-function">2. fread()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fread-fwrite-structure-program">Q. Write a C program to illustrate fread and fwrite functions.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#random-access-files">Random access of files</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#fseek-file-function">1. fseek()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#ftell-file-function">2. ftell()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#rewind-file-function">3. rewind()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#random-access-functions-program">C program to illustrate random access functions.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#command-line-arguments-class-notes">Command line arguments</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#command-line-sum-program">Q. WACP to illustrate command line arguments</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#print-command-line-arguments-program">Q. Write a C program to print the arguments given at the command prompt.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#enumerations-class-notes">Enumerations</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#enum-weekday-program">Q. Write a C program to illustrate enum.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#error-handling-functions-class-notes">Error handling functions</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#errno-class-notes">1. errno</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#perror-class-notes">2. perror()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#strerror-class-notes">3. strerror()</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#exit-status-class-notes">4. EXIT_FAILURE and EXIT_SUCCESS</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#error-handling-program">Q. Write a C program illustrating error handling functions.</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#copy-file-shortcut-program">Q. Write a C program to copy one file content into another file (shortcut).</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#merge-two-files-program">Q. Write a C program to merge the contents of two files [heading partly clipped].</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#preprocessor-directives-class-notes">Preprocessor directives in C program</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#macro-expansion-class-notes">1. Macro expansion</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#object-like-macro-class-notes">1. Object like macro</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#function-like-macro-class-notes">2. Function-like macro</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#file-inclusion-class-notes">2. File inclusion</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#undef-directive-class-notes">4. Miscellaneous</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#conditional-compilation-class-notes">Conditional compilation — #ifndef and #ifdef</a>
 </details>
 <details class="source-nav-group"><summary>Original PDF pages</summary><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-1">PDF p. 1</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-2">PDF p. 2</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-3">PDF p. 3</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-4">PDF p. 4</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-5">PDF p. 5</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-6">PDF p. 6</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-7">PDF p. 7</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-8">PDF p. 8</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-9">PDF p. 9</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-10">PDF p. 10</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-11">PDF p. 11</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-12">PDF p. 12</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-13">PDF p. 13</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-14">PDF p. 14</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-15">PDF p. 15</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-16">PDF p. 16</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-17">PDF p. 17</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-18">PDF p. 18</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-19">PDF p. 19</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-20">PDF p. 20</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-21">PDF p. 21</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-22">PDF p. 22</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-23">PDF p. 23</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-24">PDF p. 24</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-25">PDF p. 25</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-26">PDF p. 26</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-27">PDF p. 27</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-28">PDF p. 28</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-29">PDF p. 29</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-30">PDF p. 30</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-31">PDF p. 31</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-32">PDF p. 32</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-33">PDF p. 33</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-34">PDF p. 34</a><a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-35">PDF p. 35</a>
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-36">PDF page 36</a>
@@ -239,6 +303,36 @@
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-94">PDF page 94</a>
 <a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-95">PDF page 95</a>
 
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-96">PDF page 96</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-97">PDF page 97</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-98">PDF page 98</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-99">PDF page 99</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-100">PDF page 100</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-101">PDF page 101</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-102">PDF page 102</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-103">PDF page 103</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-104">PDF page 104</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-105">PDF page 105</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-106">PDF page 106</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-107">PDF page 107</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-108">PDF page 108</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-109">PDF page 109</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-110">PDF page 110</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-111">PDF page 111</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-112">PDF page 112</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-113">PDF page 113</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-114">PDF page 114</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-115">PDF page 115</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-116">PDF page 116</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-117">PDF page 117</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-118">PDF page 118</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-119">PDF page 119</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-120">PDF page 120</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-121">PDF page 121</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-122">PDF page 122</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-123">PDF page 123</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-124">PDF page 124</a>
+<a class="document-nav-child" href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-125">PDF page 125</a>
 </details>
 </nav>
 </details>
@@ -1225,6 +1319,65 @@ int a = 3;
 b = (float)a;
 printf(&quot;%f&quot;, b);</code></pre></div><p>Pencil annotation: converts only for this line. O/p → 3.000000</p><div class="exam-content"><pre><code class="language-c">variable = (datatype)variable;</code></pre></div><h4 id="execution-steps-c-program">Execution steps of C program (or) Compiling</h4><p>Linker — combine the program object file with the predefined header file.</p><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-67">PDF page 67</a>.</p></section>
 <section class="teacher-note-subsection source-page" data-source-page="67" id="pdf-page-67"><h3 class="teacher-notes-group">PDF page 67</h3><p class="document-source">Teacher’s PDF · Page 67</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-66">PDF page 66</a>.</p><figure class="teacher-notes-figure" id="figure-p067-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p067-f01.png"><img loading="lazy" decoding="async" width="1010" height="390" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p067-f01.png" alt="Execution steps: source file, compiler, object file, linker, executable, loader, CPU and output; error feedback and header-file input."></a><figcaption>Execution steps: source file, compiler, object file, linker, executable, loader, CPU and output; error feedback and header-file input. · Teacher’s PDF page 67</figcaption></figure><p>Loader — it brings executable file to main memory.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="100" id="pdf-page-100-unit-1"><h3 class="teacher-notes-group">PDF page 100 (continued)</h3><p class="document-source">Teacher’s PDF · Page 100</p><h4 id="storage-classes-teacher">Storage classes</h4><p>They are used to define:</p><ol><li>Scope</li><li>Lifetime</li><li>Memory storage</li><li>Default values of a variable</li></ol><p>The different storage classes are:</p><ol><li>auto — automatic</li><li>register — Register</li><li>static (marked with a star)</li><li>extern</li></ol><p>02/12/25</p><h4 id="storage-classes-comparison-table">Storage classes — comparison table</h4><div class="exam-content"><table><thead><tr><th></th><th>Memory</th><th>Default</th><th>Scope (visible)</th><th>Lifetime</th></tr></thead><tbody><tr><td>auto</td><td>RAM</td><td>Garbage value</td><td>Within function block</td><td>Within function block</td></tr><tr><td>register</td><td>Register</td><td>Garbage value</td><td>Within the function block</td><td>Within the function block</td></tr><tr><td>static</td><td>RAM</td><td>0</td><td>Within the function block</td><td>Total program</td></tr><tr><td>extern</td><td>RAM</td><td>0</td><td>Total program</td><td>Total program</td></tr></tbody></table></div></section>
+<section class="teacher-note-subsection source-page" data-source-page="101" id="pdf-page-101"><h3 class="teacher-notes-group">PDF page 101</h3><p class="document-source">Teacher’s PDF · Page 101</p><h4 id="auto-storage-class-program">1. auto — C program</h4><div class="exam-content"><pre><code class="language-c">void main()
+{
+    void display();
+    auto int a;
+    clrscr();
+    printf(&quot;%d&quot;, a);
+    display();
+}
+void display()
+{
+    int a=5;
+    printf(&quot;%d&quot;, a);
+}</code></pre></div><p>Pencil annotation: here by default it is considered as auto.</p><h4 id="register-storage-class-program">2. register</h4><p>Used for control variables. Pencil annotations: There will be maximum of 100 registers in a CPU. If no space in register, value is stored in RAM and it will then act as auto.</p><div class="exam-content"><pre><code class="language-c">void main()
+{
+    void display();
+    register int a;
+    clrscr();
+    printf(&quot;%d&quot;, a);
+    display();
+}
+void display()
+{
+    int a=5;
+    print(&quot;%d&quot;, a);
+}</code></pre></div><h4 id="static-storage-class-program">3. static</h4><p>Pencil annotations: Function declaration is not required when the body of function is above the main. The variable has life but it cannot be used in another function as it is not visible.</p><p>The static variable will retain its previous values b/w the function calls.</p><p>Here variable d acts as global static variable &amp; its default value is &#x27;0&#x27; for d.</p><div class="exam-content"><pre><code class="language-c">static int d;
+void main()
+{
+    void display();
+    static int b=5;
+    clrscr();
+    printf(&quot;%d&quot;, b);
+    display();
+    display();
+    display();
+}
+void display()
+{
+    static int c;
+    c++;
+    printf(&quot;%d&quot;, c);
+}</code></pre></div><p>O/p (as written):</p><div class="exam-content"><pre><code class="language-c">0  → b
+1  → c++
+2  → c++
+3  → c++</code></pre></div></section>
+<section class="teacher-note-subsection source-page" data-source-page="102" id="pdf-page-102"><h3 class="teacher-notes-group">PDF page 102</h3><p class="document-source">Teacher’s PDF · Page 102</p><h4 id="extern-storage-class-example">4. extern</h4><p>Any variable declared as extern should be globally declared.</p><p>Ex: prg1.c</p><div class="exam-content"><pre><code class="language-c">#include &quot;prg2.c&quot;
+extern int d;
+void main()
+{
+    printf(&quot;%d&quot;, d);
+    getch();
+}</code></pre></div><p>Pencil insertions: extern void display(); beside extern int d; and display(); beside the printf line.</p><p>prg2.c</p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+int d=10;</code></pre></div><p>This program should be executed.</p><figure class="teacher-notes-figure" id="figure-p102-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p102-f01.png"><img decoding="async" width="460" height="290" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u1-p102-f01.png" alt="Margin compilation sequence: prg2.c → prg2.obj → prg2.exe"></a><figcaption>Margin compilation sequence: prg2.c → prg2.obj → prg2.exe · Teacher’s PDF page 102</figcaption></figure><p>Content of program 2 can be used in program 1 by changing prg2.c as:</p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+int d=10;
+void display()
+{
+    d++;
+    printf(&quot;%d&quot;, d);
+}</code></pre></div></section>
 </section><section class="document-page teacher-notes-unit" id="unit-2"><h2>Unit 2 · Loops, Arrays and Strings</h2><section aria-labelledby="pdf-page-heading-28" class="teacher-note-subsection source-page" data-source-page="28" data-source-units="1,2" id="pdf-page-28"><h3 class="teacher-notes-group" id="pdf-page-heading-28">PDF page 28</h3><p class="document-source">Teacher’s PDF · Page 28</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-27">page 27</a>.</p>
 <div class="exam-content"><pre><code class="language-c">    printf("\n Enter age");
     scanf("%d", &amp;age);
@@ -2681,7 +2834,437 @@ void main()
         printf(&quot;%d &quot;, *(ptr+i));
     }
     getch();
+}</code></pre></div><p class="document-source">Next PDF page · <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-96">PDF page 96</a></p></section>
+<section class="teacher-note-subsection source-page" data-source-page="96" id="pdf-page-96"><h3 class="teacher-notes-group">PDF page 96</h3><p class="document-source">Teacher’s PDF · Page 96</p><p>27/11/25</p><h4 id="dynamic-memory-allocation">Dynamic memory allocation (DMA)</h4><p>Dynamic memory allocation functions are used to create memory at the runtime. The different dynamic memory allocation functions are:</p><ol><li>malloc() — memory allocation</li><li>calloc() — contiguous allocation</li><li>realloc() — reallocation</li><li>free() — it free the allocated memory</li></ol><h4 id="malloc-function">1. malloc()</h4><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">ptrvariable = (cast-type *) malloc(size in bytes);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">int *ptr;
+ptr = (int *) malloc(5 * sizeof(int));</code></pre></div><p>Create memory for student structure of 5 student variables using malloc.</p><div class="exam-content"><pre><code class="language-c">struct student
+{
+    int rollno;
+    char name[20];
+    float marks;
+};
+struct student *s;
+s = (struct student *) malloc(5 * sizeof(struct student));</code></pre></div></section>
+<section class="teacher-note-subsection source-page" data-source-page="97" id="pdf-page-97"><h3 class="teacher-notes-group">PDF page 97</h3><p class="document-source">Teacher’s PDF · Page 97</p><h4 id="calloc-function">2. calloc()</h4><p>It is contiguous memory allocation at the runtime.</p><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">ptrvariable = (cast type *) calloc(size, size in bytes);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">int *ptr;
+ptr = (int *) calloc(5, sizeof(int));</code></pre></div><p>Pencil annotation: Until we give the values in malloc the garbage values are stored, whereas in calloc if the values are not given then 0 is taken as default.</p><p>malloc — 1 input; calloc — 2 inputs.</p><p>Create memory for student structure of 5 student variables using calloc.</p><div class="exam-content"><pre><code class="language-c">struct student
+{
+    int rollno;
+    char name[10];
+    float marks;
+};
+struct student *s;
+s = (struct student *) calloc(5, sizeof(struct student));</code></pre></div><h4 id="realloc-function">3. realloc()</h4><p>It is used to increase or decrease the memory which is created by malloc or calloc functions.</p><p>Syntax (original pointer variable):</p><div class="exam-content"><pre><code class="language-c">ptrvariable = realloc(ptrvariable, newsize);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">int *ptr;
+ptr = (int *) malloc(10 * sizeof(int));
+ptr = realloc(ptr, 15 * sizeof(int));</code></pre></div></section>
+<section class="teacher-note-subsection source-page" data-source-page="98" id="pdf-page-98"><h3 class="teacher-notes-group">PDF page 98</h3><p class="document-source">Teacher’s PDF · Page 98</p><h4 id="free-function">4. free()</h4><p>It is a predefined function to remove the memory block created by malloc and calloc.</p><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">free(pointer variable);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">int *ptr;
+ptr = (int *) malloc(10 * sizeof(int));
+free(ptr);</code></pre></div><p>28/11/25</p><h4 id="dma-sum-program">Write a C program to find out the sum of n values where that n number of values is created at runtime.</h4><p>Pencil annotation: &lt;stdlib.h&gt; for dynamic memory allocation functions.</p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main()
+{
+    int n,i,sum=0,*ptr;
+    clrscr();
+    printf(&quot;\n Enter n values&quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    ptr = (int *) malloc(n * sizeof(int));
+    for (i=0; i&lt;n; i++)
+    {
+        scanf(&quot;%d&quot;, (ptr+i));
+        sum = sum + *(ptr+i);
+    }
+    printf(&quot;The sum of %d values is %d&quot;, n, sum);
+    printf(&quot;\n The group of values are&quot;);</code></pre></div><p>Pencil annotation beside scanf: Enter values of n.</p><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-99">PDF page 99</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="99" id="pdf-page-99"><h3 class="teacher-notes-group">PDF page 99</h3><p class="document-source">Teacher’s PDF · Page 99</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-98">PDF page 98</a>.</p><div class="exam-content"><pre><code class="language-c">    for (i=0; i&lt;n; i++)
+    {
+        printf(&quot;%d    &quot;, *(ptr+i));
+    }
+    free(ptr);
+    getch();
+}</code></pre></div><p>The handwritten insertion free(ptr) is placed before getch().</p><p>calloc() &amp; malloc() are in the &#x27;stdlib.h&#x27; header file.</p><h4 id="realloc-sum-program">Write a C program to illustrate realloc function.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main()
+{
+    int i,sum=0,*ptr;
+    clrscr();
+    ptr = (int *) malloc(5 * sizeof(int));
+    for (i=0; i&lt;5; i++)
+    {
+        scanf(&quot;%d&quot;, (ptr+i));
+        sum = sum + *(ptr+i);
+    }
+    ptr = realloc(ptr, 10 * sizeof(int));
+    printf(&quot;\n Enter values for next 5 values&quot;);
+    for (i=5; i&lt;10; i++)
+    {
+        scanf(&quot;%d&quot;, (ptr+i));
+        sum = sum + *(ptr+i);
+    }
+    printf(&quot;\n sum of 10 integers is %d&quot;, sum);</code></pre></div><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-100">PDF page 100</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="100" id="pdf-page-100"><h3 class="teacher-notes-group">PDF page 100</h3><p class="document-source">Teacher’s PDF · Page 100</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-99">PDF page 99</a>.</p><div class="exam-content"><pre><code class="language-c">    free(ptr);
+    getch();
 }</code></pre></div></section>
+<section class="teacher-note-subsection source-page" data-source-page="125" id="pdf-page-125"><h3 class="teacher-notes-group">PDF page 125</h3><p class="document-source">Teacher’s PDF · Page 125</p><p>17/12/25</p><h4 id="bit-fields-class-notes">Bit fields</h4><p>It is the feature which enables to give memory in bits to the variables in a structure. For the variable which is declared by bits cannot be used in scanf with &amp; ampersand.</p><p>Annotation near scanf: refers to 1 byte. Bits → for less than 8 bits is used; directly using = the values are given.</p><div class="exam-content"><pre><code class="language-c">struct student
+{
+    int m:4;
+    int d:5;
+}s1;
+void main()
+{
+    s1.m=10;
+    s1.d=29;
+    printf(&quot;\n the month value is %d and date value is %d&quot;,s1.m,s1.d);
+    getch();
+}</code></pre></div><p>Margin note: used as memory is saved.</p></section>
+</section>
+<section class="document-page teacher-notes-unit" id="unit-5"><h2>Unit 5 · Preprocessor Directives and File Handling</h2>
+<section class="teacher-note-subsection source-page" data-source-page="103" id="pdf-page-103"><h3 class="teacher-notes-group">PDF page 103</h3><p class="document-source">Teacher’s PDF · Page 103</p><p>03/12/25</p><h4 id="files-introduction">Files</h4><p>Files is a data, stored in the secondary storage.</p><p>Pencil annotation: file transfer protocol — FTP; no internet required, but LAN is required.</p><h4 id="file-advantages">The advantages of file</h4><ol><li>The data of the files are stored permanently in the secondary storage.</li><li>Very large amounts of data can be stored in files.</li><li>We can easily transfer the files from one system to another.</li></ol><h4 id="text-and-binary-files">Types of files</h4><p>There are two types of files:</p><ol><li>Text files</li><li>Binary file</li></ol><p>Text file — It consists of content which is of readable form such as ASCII characters. For the text file extension is &#x27;.txt&#x27;.</p><p>Binary file — It have the content in the form of binary digits 0, 1 &amp; numerical values. The extension for binary file is &#x27;.bin&#x27;.</p><h4 id="file-pointer-declaration">File pointer</h4><p>To access the files from the C language we use a file pointer declared such as:</p><div class="exam-content"><pre><code class="language-c">FILE *filepointervariable;</code></pre></div><p>Pencil annotation: file address is called as handle of file.</p><h4 id="file-functions-list">The different file functions in C language are:</h4><ol><li>fopen()</li><li>fprintf()</li><li>fscanf()</li><li>fputc()</li><li>fgetc()</li><li>fgets()</li><li>fputs()</li><li>fread()</li><li>fwrite()</li></ol><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-104">PDF page 104</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="104" id="pdf-page-104"><h3 class="teacher-notes-group">PDF page 104</h3><p class="document-source">Teacher’s PDF · Page 104</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-103">PDF page 103</a>.</p><ol start="10"><li>fseek()</li><li>ftell()</li><li>rewind()</li><li>fclose()</li></ol><h4 id="file-opening-modes">The file can be opened in different mode. They are:</h4><p>1. Write mode (w) — If file is there it will open &amp; allow to write. If file is not there the file will be created &amp; opened. Starting address of the file is given &amp; previous content will be erased &amp; overwritten.</p><div class="exam-content"><pre><code class="language-c">FILE *fptr;
+fptr = fopen(&quot;p2.txt&quot;, &quot;w&quot;);</code></pre></div><p>2. Read mode (r) — If file is not there, it will give an error. If file is there then the file will be opened for reading.</p><p>3. Append mode (a) — In append mode if file is not there it will be created, after opening the content is written at the last &amp; existing content will not be erased.</p><p>4. r+ — If file is not there file is not created &amp; gives an error; file is opened for reading &amp; writing.</p><p>5. w+ — If file is not there file is created &amp; file is opened for reading &amp; writing.</p><p>6. a+ — If file is not there file is created &amp; file is opened for append &amp; read.</p><p>7. wb — Writing in binary file. If file is not there, file is created &amp; opened for writing. The file should be binary file.</p><p>8. rb — Reading in binary file. If binary file is not there, file is not created (shows error) &amp; opened for reading.</p><p>9. ab — Append in binary file. If binary file is not there, the file is created &amp; opened to append.</p><p>10. wb+ — If binary file is not there, file is created &amp; opened to read &amp; write.</p><p>11. rb+ — If binary file is not there, file is not created (error) i.e. it will give us NULL &amp; opened to read &amp; write.</p><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-105">PDF page 105</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="105" id="pdf-page-105"><h3 class="teacher-notes-group">PDF page 105</h3><p class="document-source">Teacher’s PDF · Page 105</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-104">PDF page 104</a>.</p><p>12. ab+ — If binary file is not there, file is created &amp; opened to append &amp; read.</p><p>04/12/25</p><h4 id="fopen-file-function">1. fopen()</h4><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">FILE *filepointervariable;
+filepointervariable = fopen(&quot;file name&quot;, &quot;mode&quot;);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">FILE *fptr;
+fptr = fopen(&quot;p1.txt&quot;, &quot;w&quot;);</code></pre></div><h4 id="fprintf-file-function">2. fprintf()</h4><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">fprintf(filepointervariable, &quot;controlstring&quot;, var1, var2 ...);</code></pre></div><p>Control string (or) format specifier — same as printf.</p><p>Ex:</p><div class="exam-content"><pre><code class="language-c">int a=9;
+char s1[20];
+gets(s1);
+fprintf(fptr, &quot;%d %s&quot;, a, s1);</code></pre></div><h4 id="fscanf-file-function">3. fscanf()</h4><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">fscanf(filepointervariable, &quot;controlstring&quot;, &amp;var1, &amp;var2 ...);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">int b;
+char s2[20];
+fscanf(fptr, &quot;%d %s&quot;, &amp;b, s2);</code></pre></div><p>Pencil annotation: whenever we close the file, the file pointer will go to starting position.</p><h4 id="fclose-file-function">4. fclose()</h4><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">fclose(fptr);</code></pre></div><p class="document-source">Worked example · <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-106">PDF page 106</a></p></section>
+<section class="teacher-note-subsection source-page" data-source-page="106" id="pdf-page-106"><h3 class="teacher-notes-group">PDF page 106</h3><p class="document-source">Teacher’s PDF · Page 106</p><h4 id="fprintf-fscanf-program">Q. Write a C program to illustrate fprintf and fscanf functions</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main()
+{
+    int a,b;
+    char s1[20],s2[20];
+    FILE *fptr;
+    fptr = fopen(&quot;p1.txt&quot;,&quot;w&quot;);
+    printf(&quot;\n Enter values to write into file&quot;);
+    printf(&quot;\n Enter a,s1&quot;);
+    scanf(&quot;%d%s&quot;,&amp;a,s1);
+    fprintf(fptr,&quot;%d %s&quot;,a,s1);
+    fclose(fptr);
+    fptr = fopen(&quot;p1.txt&quot;,&quot;r&quot;);
+    if(fptr == NULL)
+    {
+        printf(&quot;\n file is not opened correctly&quot;);
+    }
+    else
+    {
+        fscanf(fptr,&quot;%d%s&quot;,&amp;b,s2);
+        printf(&quot;\n The file content is b=%d &amp; s2=%s&quot;,b,s2);
+    }
+    fclose(fptr);
+    getch();
+}</code></pre></div><p>Pencil annotations: While opening the file, if there is a problem, it will give NULL [last word unclear]. Else, it will get starting address of the file. fscanf reads so many values at a time rather than fputs &amp; fgetc.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="107" id="pdf-page-107"><h3 class="teacher-notes-group">PDF page 107</h3><p class="document-source">Teacher’s PDF · Page 107</p><h4 id="copy-file-formatted-program">Q. Write a C program to copy the contents of one file into another file.</h4><p>Presteps: f1.txt w mode; fclose. 1) f1.txt read mode. 2) f2.txt w mode. 3) f2.txt read mode.</p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main()
+{
+    int a,b,c;
+    char s1[20],s2[20],s3[20];
+    FILE *fptr1,*fptr2;
+    fptr1 = fopen(&quot;p1.txt&quot;,&quot;w&quot;);
+    printf(&quot;\n Enter values to write into file&quot;);
+    printf(&quot;\n Enter a,s1&quot;);
+    scanf(&quot;%d%s&quot;,&amp;a,s1);
+    fprintf(fptr1,&quot;%d %s&quot;,a,s1);
+    fclose(fptr1);
+    fptr1 = fopen(&quot;p1.txt&quot;,&quot;r&quot;);
+    if(fptr1 == NULL)
+    {
+        printf(&quot;\n file is not opened correctly&quot;);
+    }
+    else
+    {
+        fscanf(fptr1,&quot;%d%s&quot;,&amp;b,s2);
+        printf(&quot;\n The file content is b=%d &amp; s=%s&quot;,b,s2);
+    }
+    fptr2 = fopen(&quot;p2.txt&quot;,&quot;w&quot;);
+    fprintf(fptr1,&quot;%d%s&quot;,b,s2);
+    fptr2 = fopen(&quot;p2.txt&quot;,&quot;r&quot;);
+    if(fptr == NULL)
+    {
+        printf(&quot;\n file is not opened correctly&quot;);
+    }</code></pre></div><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-108">PDF page 108</a>. The faint pencil code is retained as read; pointer names in the final statements require review.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="108" id="pdf-page-108"><h3 class="teacher-notes-group">PDF page 108</h3><p class="document-source">Teacher’s PDF · Page 108</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-107">PDF page 107</a>.</p><div class="exam-content"><pre><code class="language-c">    else
+    {
+        fscanf(fptr2,&quot;%d%s&quot;,&amp;b,s3);
+        printf(&quot;\n The file content is b=%d and s2=%s&quot;,c,s3);
+    }
+    fclose(fptr1);
+    fclose(fptr2);
+    getch();
+}</code></pre></div><p>5/12/25</p><h4 id="fputc-file-function">5. fputc()</h4><p>Here read mode cannot be used. It is a file function to print a single character onto the file.</p><div class="exam-content"><pre><code class="language-c">fputc(character variable, file pointer);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">FILE *fptr;
+char ch=&#x27;a&#x27;;
+fptr=fopen(&quot;p1.txt&quot;,&quot;w&quot;);
+fputc(ch,fptr);</code></pre></div><figure class="teacher-notes-figure" id="figure-p108-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p108-f01.png"><img decoding="async" width="650" height="340" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p108-f01.png" alt="File containing the character a" loading="lazy"></a><figcaption>File containing the character a · Teacher’s PDF page 108</figcaption></figure><h4 id="fgetc-file-function">6. fgetc()</h4><p>It is a file function used to read a single character from file.</p><div class="exam-content"><pre><code class="language-c">character variable = fgetc(file pointer variable);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">FILE *fptr;
+char ch=&#x27;a&#x27;,y;
+fptr=fopen(&quot;p1.txt&quot;,&quot;w&quot;);</code></pre></div><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-109">PDF page 109</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="109" id="pdf-page-109"><h3 class="teacher-notes-group">PDF page 109</h3><p class="document-source">Teacher’s PDF · Page 109</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-108">PDF page 108</a>.</p><div class="exam-content"><pre><code class="language-c">fputc(ch,fptr);
+fclose(fptr);
+fptr=fopen(&quot;p1.txt&quot;,&quot;r&quot;);
+y=fgetc(fptr);</code></pre></div><h4 id="file-character-word-sentence-count">Q. Write a C program to find number of characters, words and no. of sentences in a file.</h4><figure class="teacher-notes-figure" id="figure-p109-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p109-f01.png"><img decoding="async" width="650" height="340" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p109-f01.png" alt="Example file contents" loading="lazy"></a><figcaption>Example file contents · Teacher’s PDF page 109</figcaption></figure><p>Pencil annotation: while printing or reading the file character, moves automatically to the next position.</p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main()
+{
+    FILE *fptr;
+    int nc=0,nw=0,ns=0,i;
+    char ch,s1[50];
+    clrscr();
+    printf(&quot;\n Enter string s1 to be printed in file&quot;);
+    gets(s1);
+    fptr=fopen(&quot;p3.txt&quot;,&quot;w&quot;);
+    for(i=0;s1[i]!=&#x27;\0&#x27;;i++)
+    {
+        fputc(s1[i],fptr);
+    }
+    fclose(fptr);
+    fptr=fopen(&quot;p3.txt&quot;,&quot;r&quot;);
+    for(i=0;(ch=fgetc(fptr))!=EOF;i++)
+    {
+        nc++;
+        if(ch==&#x27; &#x27;)
+        {
+            nw++;
+        }</code></pre></div><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-110">PDF page 110</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="110" id="pdf-page-110"><h3 class="teacher-notes-group">PDF page 110</h3><p class="document-source">Teacher’s PDF · Page 110</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-109">PDF page 109</a>.</p><div class="exam-content"><pre><code class="language-c">        if(ch==&#x27;\n&#x27;)
+        {
+            ns++;
+        }
+    }
+    printf(&quot;\n No. of characters in file is %d&quot;,nc);
+    printf(&quot;\n No. of words in file is %d&quot;,nw);
+    printf(&quot;\n No. of sentences in file is %d&quot;,ns);
+    fclose(fptr);
+    getch();
+}</code></pre></div><p>Pencil annotation: need to check this one.</p><h4 id="fputs-file-function">7. fputs()</h4><p>To print a string into the file.</p><div class="exam-content"><pre><code class="language-c">fputs(string variable, file pointer variable);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">FILE *fptr;
+char s1[20]=&quot;Hello everyone&quot;;
+fptr=fopen(&quot;p.txt&quot;,&quot;w&quot;);
+fputs(s1,fptr);</code></pre></div><h4 id="fgets-file-function">8. fgets()</h4><p>To read string from the file.</p><div class="exam-content"><pre><code class="language-c">fgets(string variable, size, file pointer variable);</code></pre></div><p>Ex:</p><div class="exam-content"><pre><code class="language-c">FILE *fptr;
+char s1[20]=&quot;Hello Everyone&quot;,s2[20];
+fptr=fopen(&quot;filename&quot;,&quot;w&quot;);
+fputs(s1,fptr);
+fclose(fptr);</code></pre></div><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-111">PDF page 111</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="111" id="pdf-page-111"><h3 class="teacher-notes-group">PDF page 111</h3><p class="document-source">Teacher’s PDF · Page 111</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-110">PDF page 110</a>.</p><div class="exam-content"><pre><code class="language-c">fptr=fopen(&quot;filename&quot;,&quot;r&quot;);
+fgets(s2,20,fptr);
+printf(&quot;%s&quot;,s2);</code></pre></div><h4 id="fputs-fgets-program">Q. Write a C program to illustrate fputs() &amp; fgets()</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+void main()
+{
+    FILE *fptr;
+    char s1[20],s2[20];
+    printf(&quot;Enter string s1&quot;);
+    gets(s1);
+    fptr=fopen(&quot;filename&quot;,&quot;w&quot;);
+    fputs(s1,fptr);
+    fclose(fptr);
+    fptr=fopen(&quot;filename&quot;,&quot;r&quot;);
+    fgets(s2,20,fptr);
+    printf(&quot;%s&quot;,s2);
+    fclose(fptr);
+    getch();
+}</code></pre></div><p>Pencil annotation near file pointer: int fpt [meaning uncertain].</p><p>09/12/25</p><h4 id="typedef-class-notes">typedef (type definition)</h4><p>It is used to create a new name to existing datatypes. Examples: continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-112">PDF page 112</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="112" id="pdf-page-112"><h3 class="teacher-notes-group">PDF page 112</h3><p class="document-source">Teacher’s PDF · Page 112</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-111">PDF page 111</a>.</p><p>Ex 1:</p><div class="exam-content"><pre><code class="language-c">unsigned int a,b;
+typedef unsigned int UI;
+UI a,b;</code></pre></div><p>Ex 2:</p><div class="exam-content"><pre><code class="language-c">struct student
+{
+    int rollno;
+    char name[20];
+};
+struct student s1,s2;
+typedef struct student
+{
+    int rollno;
+    char name[20];
+} newname;
+newname s1,s2,*s3;</code></pre></div><p>Pencil annotations: node can be used instead of newname. Memory to struct in malloc:</p><div class="exam-content"><pre><code class="language-c">s3=(struct student *)malloc(3*sizeof(struct student));
+s3=(node *)malloc(3*sizeof(node));</code></pre></div><h4 id="binary-file-operations">Binary files</h4><h4 id="fwrite-file-function">1. fwrite()</h4><p>It is a function used to write binary data or units of data into a binary file.</p><p>Margin note: in a structure each structure variable is considered as a unit.</p><p>Pencil annotation: advantage of binary file — it is secured as the data is converted into encrypted form (0 &amp; 1). So bin are more secured than txt file.</p><p>fwrite is a function which will take four arguments that is: continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-113">PDF page 113</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="113" id="pdf-page-113"><h3 class="teacher-notes-group">PDF page 113</h3><p class="document-source">Teacher’s PDF · Page 113</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-112">PDF page 112</a>.</p><ol><li>address of data</li><li>size of data</li><li>count of data</li><li>file pointer</li></ol><div class="exam-content"><pre><code class="language-c">fwrite(1,2,3,4);</code></pre></div><p>Pencil annotation: use clrscr() after all variables are written.</p><h4 id="fread-file-function">2. fread()</h4><p>It is a file function used to read binary data or units of data from the binary file. fread also takes four arguments that is:</p><ol><li>address of data</li><li>size of data</li><li>count of data</li><li>file pointer</li></ol><div class="exam-content"><pre><code class="language-c">fread(1,2,3,4);</code></pre></div><h4 id="fread-fwrite-structure-program">Q. Write a C program to illustrate fread and fwrite functions.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+typedef struct student
+{
+    int rollno;
+    char name[20];
+} node;
+void main()
+{
+    node s1,s2;
+    FILE *fptr;
+    clrscr();
+    fptr=fopen(&quot;f1.bin&quot;,&quot;wb&quot;);
+    printf(&quot;\n Enter s1 student values&quot;);
+    scanf(&quot;%d%s&quot;,&amp;s1.rollno,s1.name);</code></pre></div><p>Pencil alternative for array of structures: int i; node s1[3],s2[3]; for(i=0;i&lt;3;i++) { …; scanf arguments &amp;s1[i].rollno, s1[i].name.</p><p>Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-114">PDF page 114</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="114" id="pdf-page-114"><h3 class="teacher-notes-group">PDF page 114</h3><p class="document-source">Teacher’s PDF · Page 114</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-113">PDF page 113</a>.</p><div class="exam-content"><pre><code class="language-c">    fwrite(&amp;s1,sizeof(s1),1,fptr);
+    fclose(fptr);
+    fptr=fopen(&quot;f1.bin&quot;,&quot;rb&quot;);
+    fread(&amp;s2,sizeof(s2),1,fptr);
+    printf(&quot;\n Student data from the file&quot;);
+    printf(&quot;\n Student rollno=%d&quot;,s2.rollno);
+    printf(&quot;\n Student name=%s&quot;,s2.name);
+    fclose(fptr);
+    getch();
+}</code></pre></div><p>Pencil annotations: writing &amp; reading array of structures into the binary file. Use &amp;s1[i], sizeof(s1[i]); for(i=0;i&lt;3;i++) { …; use &amp;s2[i], sizeof(s2[i]); either s1 also can be given; s2[i].rollno and s2[i].name.</p><h4 id="random-access-files">Random access of files</h4><p>It is used to randomly access the files from any position. The functions in the random access files are:</p><ol><li>fseek()</li><li>ftell()</li><li>rewind()</li></ol><h4 id="fseek-file-function">1. fseek()</h4><p>It is a random access function used to seek any position in the file.</p><div class="exam-content"><pre><code class="language-c">fseek(file pointer variable, offset value, whence);</code></pre></div><p>SEEK_SET (or) (0) → beginning; SEEK_CUR (or) (1) → current position; SEEK_END (or) (2) → end position.</p><p>Ex:</p><div class="exam-content"><pre><code class="language-c">fseek(fptr,3*sizeof(char),1);
+fseek(fptr,-2*sizeof(char),2);</code></pre></div><p>2 or SEEK_END.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="115" id="pdf-page-115"><h3 class="teacher-notes-group">PDF page 115</h3><p class="document-source">Teacher’s PDF · Page 115</p><h4 id="ftell-file-function">2. ftell()</h4><p>It is a random access function which informs the current position of file pointer.</p><div class="exam-content"><pre><code class="language-c">printf(&quot;\n The file position is %d&quot;,ftell(fptr));</code></pre></div><p>Syntax:</p><div class="exam-content"><pre><code class="language-c">ftell(file pointer variable);</code></pre></div><h4 id="rewind-file-function">3. rewind()</h4><p>It is a random access function which is used to re-position the file pointer to the starting.</p><div class="exam-content"><pre><code class="language-c">rewind(file pointer variable);</code></pre></div><h4 id="random-access-functions-program">C program to illustrate random access functions.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main()
+{
+    char s1[20],ch;
+    FILE *fptr;
+    fptr=fopen(&quot;p1.txt&quot;,&quot;w+&quot;);
+    printf(&quot;\n Enter s1&quot;);
+    gets(s1);
+    fputs(s1,fptr);
+    rewind(fptr);
+    fseek(fptr,5*sizeof(char),0);
+    printf(&quot;\n file position is %d&quot;,ftell(fptr));
+    while((ch=fgetc(fptr))!=EOF)
+    {
+        printf(&quot;%c&quot;,ch);
+    }
+    rewind(fptr);
+    while((ch=fgetc(fptr))!=&#x27; &#x27;)
+    {
+        printf(&quot;%c&quot;,ch);</code></pre></div><p>Boxed pencil alternative: scanf(&quot;%[^\n]s&quot;,s1); this will consider the gaps b/w words.</p><figure class="teacher-notes-figure" id="figure-p115-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p115-f01.png"><img decoding="async" width="650" height="340" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p115-f01.png" alt="File example indicating 6th position" loading="lazy"></a><figcaption>File example indicating 6th position · Teacher’s PDF page 115</figcaption></figure><p>O/p → everyoneHello. Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-116">PDF page 116</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="116" id="pdf-page-116"><h3 class="teacher-notes-group">PDF page 116</h3><p class="document-source">Teacher’s PDF · Page 116</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-115">PDF page 115</a>.</p><div class="exam-content"><pre><code class="language-c">    }
+    fclose(fptr);
+    getch();
+}</code></pre></div><p>10/12/25</p><h4 id="command-line-arguments-class-notes">Command line arguments</h4><p>In the command line arguments, the arguments are provided to the main function from the command prompt. The main function takes two arguments. They are:</p><p>1. argc (argument count) — int value. 2. argv (argument vector) — character pointer; here collection of strings [edge clipped], pointer to collection of strings (2D).</p><h4 id="command-line-sum-program">Q. WACP to illustrate command line arguments</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main(int argc, char *argv[])
+{
+    int a,b;
+    clrscr();
+    printf(&quot;\n The variables count at command line is %d&quot;,argc);
+    a=atoi(argv[1]);
+    b=atoi(argv[2]);
+    printf(&quot;\n The sum of command line args is %d&quot;,a+b);
+    getch();
+}</code></pre></div><p>Pencil note: In command prompt even if we give numbers, the numbers are considered as strings.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="117" id="pdf-page-117"><h3 class="teacher-notes-group">PDF page 117</h3><p class="document-source">Teacher’s PDF · Page 117</p><p>atoi — It is a predefined function which is converting the argument string at the command prompt to integer.</p><div class="exam-content"><pre><code class="language-c">argv[0] → pg1 ← default program name
+argv[1] → hello
+argv[2] → everyone
+argv[3] → Hi</code></pre></div><p>The output directory &amp; the path should be same.</p><p>Steps → save → compile → run; after running the program go to DOS shell.</p><div class="exam-content"><pre><code class="language-c">C:\TURBOC3\BIN&gt;cmd 4 5
+O/p → The variables count at command line is 3
+The sum of command line args is 9</code></pre></div><h4 id="print-command-line-arguments-program">Q. Write a C program to print the arguments given at the command prompt.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+void main(int argc,char *argv[])
+{
+    int i;
+    clrscr();
+    printf(&quot;\n The count of arguments is %d&quot;,argc);
+    for(i=0;i&lt;argc;i++)
+    {
+        printf(&quot;\n argv[%d]=%s&quot;,i,argv[i]);
+    }
+    getch();
+}</code></pre></div><p>Alt+O → check the output directories.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="118" id="pdf-page-118"><h3 class="teacher-notes-group">PDF page 118</h3><p class="document-source">Teacher’s PDF · Page 118</p><p>Output — continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-117">page 117</a>.</p><div class="exam-content"><pre><code class="language-c">The count of arguments is 4
+argv[0] = C:\TURBOC3\SOURCE\CMD.EXE
+argv[1] = hello
+argv[2] = everyone
+argv[3] = good afternoon</code></pre></div><p>11/12/25</p><h4 id="enumerations-class-notes">Enumerations</h4><p>User defined datatype; keyword — enum. It is a user defined datatype to create names to integer constant.</p><div class="exam-content"><pre><code class="language-c">enum datatypename {names to integer constants ....};
+enum datatypename enumvariable;</code></pre></div><p>Annotations: first line — template; enumvariable — variable.</p><h4 id="enum-weekday-program">Q. Write a C program to illustrate enum.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+void main()
+{
+    enum weekday {mon=1,tue,wed=6,thur,fri,sat,sun};
+    enum weekday w1,w2,w3;
+    w1=tue;
+    w2=thur;
+    w3=sat;
+    printf(&quot;w1=%d, w2=%d, w3=%d&quot;,w1,w2,w3);
+    getch();
+}</code></pre></div><p>Generally numbering starts from 0. O/p → w1=2, w2=7, w3=9.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="119" id="pdf-page-119"><h3 class="teacher-notes-group">PDF page 119</h3><p class="document-source">Teacher’s PDF · Page 119</p><p>12/12/25</p><h4 id="error-handling-functions-class-notes">Error handling functions</h4><p>In C programming, error handling is done in following ways:</p><ol><li>errno</li><li>perror()</li><li>strerror()</li><li>EXIT_SUCCESS &amp; EXIT_FAILURE constants</li><li>Divide by zero error (done manually)</li></ol><p>First four grouped as error handling [left margin partly clipped].</p><h4 id="errno-class-notes">1. errno</h4><p>It is global integer variable. It is a predefined numeric constant which gives the error number / integer for the predefined error message list.</p><h4 id="perror-class-notes">2. perror()</h4><p>It is a predefined error function which displays both programmer’s message and the predefined error message. Syntax — it will work similar to printf.</p><div class="exam-content"><pre><code class="language-c">perror(&quot;The error occurred&quot;);</code></pre></div><p>O/p → The error occurred: File or directory not found. Colon is added by the system.</p><div class="exam-content"><pre><code class="language-c">perror(&quot;The programmer&#x27;s message&quot;);</code></pre></div><p>O/p → The programmer’s message: predefined error message (if any error is present).</p><h4 id="strerror-class-notes">3. strerror()</h4><p>It is a predefined error function to display the error message where it takes error number as an argument.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="120" id="pdf-page-120"><h3 class="teacher-notes-group">PDF page 120</h3><p class="document-source">Teacher’s PDF · Page 120</p><p>Syntax (continued):</p><div class="exam-content"><pre><code class="language-c">strerror(errno)</code></pre></div><p>1. Operation not allowed. 2. File not found. 3. Stack overflow.</p><h4 id="exit-status-class-notes">4. EXIT_FAILURE and EXIT_SUCCESS</h4><div class="exam-content"><pre><code class="language-c">exit(1) → EXIT_FAILURE
+exit(0) → EXIT_SUCCESS
+errno → in errno.h
+strerror() → in string.h
+perror() → in stdio.h</code></pre></div><h4 id="error-handling-program">Q. Write a C program illustrating error handling functions.</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;errno.h&gt;
+void main()
+{
+    FILE *fptr;
+    clrscr();
+    fptr=fopen(&quot;abc.txt&quot;,&quot;r&quot;);
+    if(fptr==NULL)
+    {
+        printf(&quot;\n The error number is %d\n&quot;,errno);
+        perror(&quot;The error occurred is &quot;);
+        printf(&quot;\n The error displayed by strerror is %s&quot;,strerror(errno));
+        exit(EXIT_FAILURE);
+    }</code></pre></div><p>Annotation: after this if anything is written it is not executed. Continued on <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-121">page 121</a>.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="121" id="pdf-page-121"><h3 class="teacher-notes-group">PDF page 121</h3><p class="document-source">Teacher’s PDF · Page 121</p><p>Continued from <a href="college/1-1/programming-problem-solving/teacher-class-notes.html#pdf-page-120">page 120</a>.</p><div class="exam-content"><pre><code class="language-c">    else
+    {
+        printf(&quot;\n The file opened correctly&quot;);
+        exit(EXIT_SUCCESS);
+    }
+    getch();
+}</code></pre></div><h4 id="copy-file-shortcut-program">Q. Write a C program to copy one file content into another file (shortcut).</h4><figure class="teacher-notes-figure" id="figure-p121-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p121-f01.png"><img alt="Files f1 and f2; f1 contains Hello everyone" loading="lazy" decoding="async" width="650" height="340" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p121-f01.png"></a><figcaption>Files f1 and f2; f1 contains Hello everyone · Teacher’s PDF page 121</figcaption></figure><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+void main()
+{
+    char s1[20],s2[20],s3[20];
+    FILE *f1,*f2;
+    clrscr();
+    f1=fopen(&quot;p1.txt&quot;,&quot;w+&quot;);
+    f2=fopen(&quot;p2.txt&quot;,&quot;w+&quot;);
+    printf(&quot;\n Enter s1&quot;);
+    gets(s1);
+    fputs(s1,f1);
+    rewind(f1);
+    fscanf(f1,&quot;%s&quot;,s2);
+    fputs(s2,f2);
+    rewind(f2);
+    fscanf(f2,&quot;%s&quot;,s3);
+    printf(&quot;\n The content copied from f1 to f2 files is %s&quot;,s3);
+    fclose(f1);
+    fclose(f2);
+    getch();
+}</code></pre></div></section>
+<section class="teacher-note-subsection source-page" data-source-page="122" id="pdf-page-122"><h3 class="teacher-notes-group">PDF page 122</h3><p class="document-source">Teacher’s PDF · Page 122</p><h4 id="merge-two-files-program">Q. Write a C program to merge the contents of two files [heading partly clipped].</h4><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+void main()
+{
+    FILE *f1,*f2,*f3;
+    char s1[20],s2[20],s3[20],s4[20],s5[20];
+    clrscr();
+    f1=fopen(&quot;p1.txt&quot;,&quot;w+&quot;);
+    f2=fopen(&quot;p2.txt&quot;,&quot;w+&quot;);
+    f3=fopen(&quot;p3.txt&quot;,&quot;a+&quot;);
+    printf(&quot;\n Enter s1&quot;);
+    gets(s1);
+    fputs(s1,f1);
+    rewind(f1);
+    fscanf(f1,&quot;%s&quot;,s2);
+    fputs(s2,f3);
+    printf(&quot;\n Enter s3&quot;);
+    gets(s3);
+    fputs(s3,f2);
+    rewind(f2);
+    fscanf(f2,&quot;%s&quot;,s4);
+    fputs(s4,f3);
+    rewind(f3);
+    fscanf(f2,&quot;%s&quot;,s5);
+    printf(&quot;\n The content merged from f1 and f2 files is %s&quot;,s5);
+    fclose(f1);
+    fclose(f2);
+    fclose(f3);
+    getch();
+}</code></pre></div><p>Pencil program: overwritten pointer names and indices interpreted as shown; final fscanf appears to use f2. Separate marginal fragment: for(i ... m%i==0 &amp;&amp; n%i==0) [incomplete].</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="123" id="pdf-page-123"><h3 class="teacher-notes-group">PDF page 123</h3><p class="document-source">Teacher’s PDF · Page 123</p><h4 id="preprocessor-directives-class-notes">Preprocessor directives in C program</h4><p>The preprocessor directives is a code which has been processed before the actual program. The various preprocessor directives are as follows:</p><ol><li>Macro expansion (#define)</li><li>File inclusion (#include)</li><li>Conditional compilation (#ifdef – #endif)</li><li>Miscellaneous directives (#undef)</li></ol><h4 id="macro-expansion-class-notes">1. Macro expansion</h4><p>There are two kinds of macros which are: 1. Object-like macro resemble data objects. 2. Function-like macro resemble function objects.</p><h4 id="object-like-macro-class-notes">1. Object like macro</h4><div class="exam-content"><pre><code class="language-c">#define x 4
+void main()
+{
+    int a;
+    a=x;
+}</code></pre></div><p>x = identifier; 4 = replacement text. It could be used even to replace a condition:</p><div class="exam-content"><pre><code class="language-c">#define AND &amp;&amp;
+#define ARRANGE (a&gt;25 AND a&lt;50)</code></pre></div><p>It could be even used to replace an entire C statement.</p><div class="exam-content"><pre><code class="language-c">#define FOUND printf(&quot;Hello World&quot;)</code></pre></div></section>
+<section class="teacher-note-subsection source-page" data-source-page="124" id="pdf-page-124"><h3 class="teacher-notes-group">PDF page 124</h3><p class="document-source">Teacher’s PDF · Page 124</p><h4 id="function-like-macro-class-notes">2. Function-like macro</h4><p>It looks like a function call &amp; can be defined with the #define directive but with a pair of braces or parenthesis immediately after macro name.</p><div class="exam-content"><pre><code class="language-c">#define Area(r) 3.14*r*r
+(or)
+#define A(x,y) x*y
+void main()
+{
+    printf(&quot;%d&quot;,A(2,3));
+}</code></pre></div><p>Function-like macros can take arguments just like true functions.</p><h4 id="file-inclusion-class-notes">2. File inclusion</h4><p>Two ways →</p><div class="exam-content"><pre><code class="language-c">#include &quot;file name&quot;
+#include &lt;file header&gt;</code></pre></div><h4 id="undef-directive-class-notes">4. Miscellaneous</h4><div class="exam-content"><pre><code class="language-c">#undef token</code></pre></div><p>#undef preprocessor directive is used to undefine the constant or macro defined by #define.</p><div class="exam-content"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#define PI 3.14
+#undef PI
+void main()
+{
+    printf(&quot;%f&quot;,PI);
+}</code></pre></div><p>O/p → Error.</p></section>
+<section class="teacher-note-subsection source-page" data-source-page="125" id="pdf-page-125-unit5"><h3 class="teacher-notes-group">PDF page 125</h3><p class="document-source">Teacher’s PDF · Page 125</p><h4 id="conditional-compilation-class-notes">Conditional compilation — #ifndef and #ifdef</h4><figure class="teacher-notes-figure" id="figure-p125-01"><a href="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p125-f01.png"><img alt="Both #ifndef (if not defined) and #ifdef (if defined) should end by #endif" loading="lazy" decoding="async" width="650" height="340" src="college/1-1/programming-problem-solving/assets/teacher-class-notes/pps-u5-p125-f01.png"></a><figcaption>Both #ifndef (if not defined) and #ifdef (if defined) should end by #endif · Teacher’s PDF page 125</figcaption></figure></section>
 </section>
 </article>
 </div>

@@ -104,3 +104,44 @@ No technical fixes have been applied to source transcription.
 - 92: self-referential structure has a pointer to its own type, not necessarily itself.
 - 93: char arrays cannot be assigned string literals after declaration; scanf %s arguments should use char pointers, not pointers to entire arrays; no width limits.
 - 94–95: fixed array capacity not validated; input-loop closing brace inferred at boundary; alternative void main lacks parentheses in source. Turbo C conventions throughout retained.
+
+## PDF pages 096–105
+
+- p96: rightmost “runtime” partly obscured by curved edge; context supports reading. `free` crossed-out ending omitted. `calloc` spelling correction retained. Both malloc and calloc allocate contiguous storage.
+- p97: calloc initializes all allocated bytes to zero; malloc leaves contents indeterminate. Direct assignment of realloc result risks leaking original allocation on failure.
+- p98–100: examples omit allocation failure checks and valid size checks; stdlib.h is a pencil annotation, not a full include directive; Turbo C conventions retained. p99 left edge partly obscures opening # and void/main; restored from visible text and program context. Insertion free(ptr) placed before getch; crossed-out scanf restored per pencil correction.
+- p100: storage-class table preserved; register storage is not guaranteed; scope, linkage and lifetime depend on declaration context. Uninitialized automatic objects have indeterminate values.
+- p101: register count claim is not universal. `print` rather than `printf` in register example retained. Static example initializes b=5 but handwritten output lists 0; retain both, correct in exam answer. Pencil function prototypes incorporated before local declarations.
+- p102: including a .c file is not the usual separate-compilation practice; prg2.c without main cannot normally be linked into a standalone executable. Pencil display declaration/call recorded separately rather than treating them as part of original first example.
+- p103: filename extensions are conventions, not requirements; FTP does not require LAN specifically. Date read as 03/12/25.
+- p104–105: light pencil annotations transcribed from visible text; right-edge lines in write mode reconstructed where clear. Mode descriptions conflate failure if missing with successful opening if present; w/w+ truncate existing files, append writes go to end. fopen failure returns NULL. `gets` is unsafe and removed in C11; fscanf %s needs a field width; fclose invalidates the stream, does not reset it.
+- No technical corrections applied to the teacher's underlying code or claims. Wording, punctuation and layout lightly normalized; independent verification pending.
+
+## PDF pages 106–115
+
+- 106: check both fopen calls and do not fclose NULL; bound %s; pencil final word unclear; annotation describes stream as address.
+- 107–108: faint pencil program appears to write to fptr1 instead of fptr2, reopen without close, test undeclared fptr, and read b but print c. Retained apparent source; recheck before deriving answers. File names p1/p2 and punctuation normalized where legible.
+- 109–110: use int for fgetc/EOF, avoid gets; counting spaces is not word counting, newline count is not sentence count. Teacher also wrote “need to check this one.”
+- 110: filename partly overwritten, read as p.txt; 111: pencil “int fpt” unclear.
+- 112: binary is not encryption; structure typedef examples are illustrative alternatives, not one compilable program; roll no normalized to rollno.
+- 113–114: pencil array variant preserved separately rather than merged into scalar program; check return values and portability of binary structure representation. Numeric whence constants not portable; negative offset with unsigned sizeof requires care.
+- 115: ftell returns long; use %ld; gets unsafe; int for EOF; scanset alternative has trailing s as written; offset 5 points to sixth character (space in Hello everyone), illustrated output omits space. Program continues on 116; do not complete from inference. Handwritten ch declaration has overwritten text; read as char s1[20],ch.
+- General: handwritten punctuation, indentation and spacing normalized; no technical corrections applied to teacher content. Independent transcription review pending.
+
+## PDF pages 116–125
+
+- 116–117: atoi requires stdlib.h; validate argc and conversion; example paths and pg1 spelling interpreted. Multiword argument in page 118 requires quoting in common shells.
+- 119–120: errno is not a numeric constant; perror is not printf-style; error numbers/messages vary by implementation; EXIT_FAILURE need not be 1. exit and status macros require stdlib.h, omitted in source. Preserve teacher claims.
+- 121: gets unsafe; fscanf %s copies only one word, not full file; check fopen and buffer lengths. Brace placed before declarations by layout interpretation; crossed-out pointer names resolved.
+- 122: faint pencil writing; heading clipped; overwritten fscanf arguments interpreted from visible strokes, particularly f1/f2 and s4. Final fscanf appears f2 (retained), may intend f3. f3 mode read as a+. Margin loop fragment incomplete. Same unsafe input and token-only copy caveats.
+- 123–124: macro examples need parentheses to avoid precedence bugs; Area parameter read as r (handwritten shape ambiguous); ARRANGE replacement has a separating space; do not silently fix.
+- 125: bit-fields cannot have addresses taken; scanf annotation about byte is misleading. Plain int bit-field signedness implementation-defined; 10 and 29 may not fit signed 4/5-bit fields. Use unsigned in verified answer, not transcription. Storage savings not guaranteed.
+- General: Turbo C conventions retained; punctuation/spacing lightly normalised; no independent second transcription audit.
+
+## Final integration audit
+
+- Verified that all 125 physical PDF pages have one canonical navigation destination. The split sections for pages 100 and 125 share their respective physical page numbers while retaining separate unit anchors.
+- Preserved all existing IDs and page content. Page 95 now links to the new topic on page 96. Page 105 links to the worked example on page 106. The program on page 115 links to its supplied continuation on page 116, with both pages in the topic index provenance.
+- Checked all 234 topic destinations and their source anchors, all internal notes links, and all 45 diagram files against the manifest. Existing page 28 is tagged for both Units 1 and 2 and remains the source destination for the Unit 1 goto continuation.
+- Checked DOM-order page and topic highlighting across all five units at 1440 px and 390 px. The A4 print output includes all 125 source-page headings, with no blank sheets in Chromium.
+- Independent transcription and figure-style reviews remain pending as recorded above.
