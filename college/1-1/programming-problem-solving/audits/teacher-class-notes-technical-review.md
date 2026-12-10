@@ -72,3 +72,35 @@ These are editorial review flags, not changes to the transcription. Validate bef
 - p62–65: unbounded `%s`; concatenation needs sufficient capacity; snippets omit headers as written.
 - p65: distinguish implicit conversion from explicit cast in exam-ready answers. Program continues on page 66.
 No technical fixes have been applied to source transcription.
+
+
+## PDF pages 066–075
+
+- 66–67: linker explanation is simplified; compiler/linker/header roles need clarification. ASCII assumes ASCII-compatible encoding.
+- 67: O(n/2) is O(n); average binary search is O(log n); sorting best cases stated as O(1) are incorrect for the supplied algorithms. Three loops do not automatically imply cubic complexity; best case is not always constant.
+- 68–71: arguments and parameters differ in terminology; void main, clrscr/getch, missing conio.h are original conventions. Factorial overflow and negative input not handled. Page 70 first for header appears to contain comma before i++; retained. Page 71 crossed-out m omitted, printf correction retained; ambiguous closing brace interpreted after return.
+- 72: alternate Fibonacci code is faint; printf argument appears to be first, not declared; verify. Both versions count terms, not a maximum value. First version always prints two initial values.
+- 73–75: C passes arguments by value, including pointer values; reference-like effect via dereferencing. Teacher wording retained. Page 74 closing brace placement interpreted at continuation.
+- 75: recursion does not automatically improve runtime or complexity; base case and progress required. Pencil Ackermann annotation read as such.
+
+
+## PDF pages 076–085
+
+- 76–77: base case only m == 1; zero/negative input and overflow not handled.
+- 78: recursive Fibonacci has repeated computation and potential overflow.
+- 79–81: passing array addresses is still pass by value in C; input sizes unchecked. Page 80 alternate parameter m conflicts with local m; faint overwritten declaration after i omitted. Page 81 inner bound appears m-i-1 (i not declared in sort); verify against source; likely intended j.
+- 83–85: `%d` used to read float marks; should be `%f` in exam-ready code. Integer sum truncates fractional marks. Unbounded string input and array sizes; m=0 division. Page 83 pencil note about variable declarations uncertain.
+- Turbo C conventions retained throughout. No technical corrections applied.
+
+
+## PDF pages 086–095
+
+- 86: long format string reaches edge; closing punctuation inferred. Input string unbounded.
+- 87: union and structure sizes depend on alignment/padding; source illustration assumes 10 and 16 bytes.
+- 88: malformed scanf quotation marks, overwritten float format specifier retained/flagged.
+- 89: overwritten output specifiers interpreted as %f.
+- 90: return &x3 returns address of automatic local object; dereference is undefined behavior. Pencil x2 assignment appears &c3 but program passes &c2. Faint middle addresses in memory sketch uncertain; 150/170 are provisional. Do not silently correct in transcription.
+- 91: pointer arithmetic and subtraction are only defined within appropriate array bounds; array-name equivalence has exceptions. Tiny bottom-right stray annotation appears “e2.emp name;” and is unclear in context.
+- 92: self-referential structure has a pointer to its own type, not necessarily itself.
+- 93: char arrays cannot be assigned string literals after declaration; scanf %s arguments should use char pointers, not pointers to entire arrays; no width limits.
+- 94–95: fixed array capacity not validated; input-loop closing brace inferred at boundary; alternative void main lacks parentheses in source. Turbo C conventions throughout retained.

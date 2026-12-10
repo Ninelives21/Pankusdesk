@@ -41,3 +41,24 @@ Programmatic PNG redraws, source compared; independent NRS review pending.
 
 - pps-u3-p058-f01 — PDF p58: Insertion sort: four rounds, original intermediate array states, circled keys and partition lines. NRS-style raster redraw; independent visual review pending.
 - pps-u2-p059-f01 — PDF p59: Input illustration: scanf stops at the space; gets takes the complete string. NRS-style raster redraw; independent visual review pending.
+
+
+## PDF pages 066–075
+
+- pps-u3-p074-f01: Margin memory illustration: x at address 50 stores 100; a at 100 stores 3; b at 200 stores 5; y at 250 stores 200; temp stores 3. Pointer expressions listed as in source. Programmatic NRS-style PNG; independent style/semantic review pending.
+
+
+## PDF pages 076–085
+
+- pps-u3-p076-f01: Recursive factorial call and return trace for 5; schematic raster redraw, independent visual review pending.
+- pps-u3-p078-f01: Recursive Fibonacci trace for fib(2); schematic raster redraw, independent visual review pending.
+
+
+## PDF pages 086–095
+
+- pps-u4-p087-f01: Union storage (10 bytes) compared with structure storage (2 + 10 + 4 bytes), as illustrated in the notes. Programmatic PNG redraw, independent visual check pending.
+- pps-u4-p090-f01: Structure and pointer memory sketch: addresses 50, 100, 150, 170, 200 and 300; faint middle addresses are uncertain. Programmatic PNG redraw, independent visual check pending.
+- pps-u4-p091-f01: Pointer memory example: a at 50, c at 100, d stores 100 and b stores 50. Programmatic PNG redraw, independent visual check pending.
+- pps-u4-p093-f01: Employee structure memory sketch: e3 at 100, e2 at 200, e1 at 300. Programmatic PNG redraw, independent visual check pending.
+- pps-u4-p093-f02: Linked list e1 → e2 → e3; last link marked X. Programmatic PNG redraw, independent visual check pending.
+- pps-u4-p094-f01: Linked-list sketch using addresses 100, 200 and 300; distinct from page 93. Programmatic PNG redraw, independent visual check pending.
