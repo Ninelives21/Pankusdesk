@@ -36,3 +36,39 @@ These are editorial review flags, not changes to the transcription. Validate bef
 - Page 11: four-bit unsigned complement illustration; actual typical signed int complement of 2/3 is −3/−4.
 - Page 14: comma as separator or operator, not execution pause. Preserve teacher wording.
 - Pages 26–35 were not manually reviewed by user. Preserve as source transcription; verify before generating answers.
+
+
+## PDF pages 036–045
+
+- p36: palindrome program assumes nonnegative integers and can overflow on reversal.
+- pp36–37: Armstrong example checks sum of cubes, suitable for three-digit numbers, not general digit-count definition; 156 is not Armstrong. The source does not assert it is.
+- p37: braces may be omitted for a single controlled statement, not for every block or context.
+- p38: omitted conio.h in source example; for and while flowcharts can be equivalent but continue semantics require care.
+- pp38–39: prime program labels n<=1 prime; correct when preparing answers.
+- p39: pencil factorial series is a separate margin annotation; final ellipsis inferred from visible dots. No relationship to prime test asserted.
+- pp40–42: omitted headers in patterns retained. p41 first printf has no visible trailing space, though drawn output does; preserve both. p42 centered pattern has no program in source.
+- p43: top date clipped. Array byte layout assumes two-byte int. Initialization is not inherently compile-time in every C context. Diagram labels reconstructed as address 100,101,102,104,106,108; unlabeled cells left unlabeled.
+- p44: print example reads uninitialized local array; average program uses fixed 5-element storage and divisor 5.0 despite n input, no bounds check. Source uses an apparent overwritten s in sum; interpreted as s[i] from declaration and context. Linked list claim is contextual, not a universal fix.
+- p45: handwritten sample matrix and later initializer use different values; kept separate. Syntax examples omit semicolon where absent in source. Memory sketch schematic; no extra address labels invented.
+- Throughout: Turbo C conventions preserved; indentation and obvious capitalization/spacing normalized, crossed-out material omitted; no independent second reviewer.
+
+
+## PDF pages 046–055
+
+- 46–47: fixed array dimensions, no bounds checks or zero-subject validation; Turbo C conventions retained.
+- 47–48: diagonal sum variable is declared but not initialized; source retained.
+- 49: pencil alternative `if (a[i] != ele)` needs clarification; may access past array end. Original margin note retained separately.
+- 50–51: binary search requires sorted input; prose says for loop, code uses while. Boxed midpoint has arrow into loop; interpreted as insertion, explicitly noted.
+- 53: arithmetic swap can overflow signed integers.
+- 54–55: selection sort worked example overwritten value interpreted as 5; clipped swap annotation and source comparison bracket retained. Program incomplete until p56.
+- All code remains teacher-source transcription, not corrected exam-ready solutions.
+
+
+## PDF pages 056–065
+
+- p56–57: array bounds and Turbo C conventions; overwritten loop bounds read as `j<n` and `i<n`; pencil alternative retained separately.
+- p59–60: `gets()` formerly in stdio.h, removed in C11; unbounded `%s`, missing EOF/bounds checks; handwritten `s[i]` versus `s1[i]` in terminator annotation retained; getchar result should be int for EOF.
+- p61: `strrev`, `strlwr`, `strupr` are nonstandard; `strlen` returns size_t; concatenation/copy may overflow arrays; mutation inside printf can make displayed strings misleading. Odd wording "of is" preserved.
+- p62–65: unbounded `%s`; concatenation needs sufficient capacity; snippets omit headers as written.
+- p65: distinguish implicit conversion from explicit cast in exam-ready answers. Program continues on page 66.
+No technical fixes have been applied to source transcription.
