@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "answers": {
+    "algorithm-characteristics": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-A-a"
+        }
+      ],
+      "references": [
+        {
+          "topic": "pseudocode-and-algorithm",
+          "pages": [
+            4,
+            5
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An algorithm is a systematic, step-by-step procedure for solving a problem. For example, read two numbers, add them and display their sum."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "An algorithm has specified inputs (if needed) and at least one output. Each step is unambiguous (definiteness) and can be carried out (effectiveness). It terminates after a finite number of steps (finiteness)."
+        }
+      ]
+    },
+    "c-program-structure": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-2a"
+        },
+        {
+          "question_id": "2025-10-31-Mid1-B-1a"
+        },
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-1b",
+          "views": {
+            "end-semester.html": "endsem-2024-1-b"
+          },
+          "variant": "five-mark"
+        }
+      ],
+      "references": [
+        {
+          "topic": "structure-of-c-program",
+          "pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "topic": "addition-program",
+          "pages": [
+            6
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A C program is arranged into sections for documentation, declarations and function definitions. The following order is a common convention."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "label": "Documentation section",
+              "text": "Comments state the purpose of the program. Use // for a single-line comment or /* ... */ for a block comment."
+            },
+            {
+              "label": "Link section / preprocessor directives",
+              "text": "#include brings in header contents, such as the declaration of printf from <stdio.h>."
+            },
+            {
+              "label": "Global declaration section",
+              "text": "File-scope declarations include objects shared by functions and function prototypes."
+            },
+            {
+              "label": "Main function",
+              "text": "Execution of a hosted C program begins at main. Its body contains local declarations and executable statements."
+            },
+            {
+              "label": "Subprogram section",
+              "text": "Definitions of user-defined functions carry out separate tasks."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "// Add two numbers\n#include <stdio.h>\n\nint add(int a, int b);\n\nint main(void)\n{\n    int a = 2, b = 3;\n    printf(\"The sum is %d\\n\", add(a, b));\n    return 0;\n}\n\nint add(int a, int b)\n{\n    return a + b;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Output",
+          "code": "The sum is 5"
+        }
+      ],
+      "clarification": "The teacher’s example uses void main. A portable hosted C program uses an int return type for main. This example introduces a helper to demonstrate the subprogram section.",
+      "variants": {
+        "five-mark": [
+          {
+            "type": "paragraph",
+            "text": "The add prototype lets the compiler check the call before it sees the function definition. Larger programs may define helpers in separate source files and share their declarations through headers."
+          }
+        ]
+      }
+    },
+    "branching-statements": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-2",
+          "views": {
+            "end-semester.html": "endsem-2026-2"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-4",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-4"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "decision-making-statements",
+          "pages": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        {
+          "topic": "switch-case",
+          "pages": [
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "topic": "goto-statement",
+          "pages": [
+            27
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Branching changes the normal sequence of execution. The teacher groups the statements into if statements, switch and goto. In an if condition, zero is false and any nonzero value is true."
+        },
+        {
+          "type": "heading",
+          "text": "1. If statements"
+        },
+        {
+          "type": "paragraph",
+          "text": "Simple if is one-way selection. Its block runs when the condition is true."
+        },
+        {
+          "type": "code",
+          "label": "Simple if",
+          "code": "if (n % 2 == 0) {\n    puts(\"Even\");\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "If–else is two-way selection. Exactly one of the two blocks runs."
+        },
+        {
+          "type": "code",
+          "label": "If–else",
+          "code": "if (n % 2 == 0) {\n    puts(\"Even\");\n} else {\n    puts(\"Odd\");\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "An else-if ladder is multi-way selection. Conditions are tested from top to bottom. The first true condition selects its block, and the final else handles the remaining values."
+        },
+        {
+          "type": "code",
+          "label": "Else-if ladder",
+          "code": "if (mark >= 75) {\n    puts(\"Distinction\");\n} else if (mark >= 40) {\n    puts(\"Pass\");\n} else {\n    puts(\"Fail\");\n}"
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u1-p020-f01.png",
+          "alt": "False branches test the next condition; each true branch executes its block, and all branches join at the end.",
+          "caption": "Else-if ladder · Teacher’s PDF p. 20"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nested if places one if inside another. The inner condition is tested only when execution enters its enclosing block."
+        },
+        {
+          "type": "code",
+          "label": "Nested if",
+          "code": "if (n >= 0) {\n    if (n % 2 == 0) {\n        puts(\"Nonnegative even number\");\n    }\n}"
+        },
+        {
+          "type": "heading",
+          "text": "2. Switch case"
+        },
+        {
+          "type": "paragraph",
+          "text": "A switch compares an integer-type expression with case values (integer constant expressions). A matching label is the entry point. The optional default handles an unmatched value. A break exits the switch; without it, execution continues into the following statements."
+        },
+        {
+          "type": "code",
+          "label": "Switch example",
+          "code": "switch (choice) {\ncase 1:\n    puts(\"Add\");\n    break;\ncase 2:\n    puts(\"Subtract\");\n    break;\ndefault:\n    puts(\"Invalid choice\");\n}"
+        },
+        {
+          "type": "heading",
+          "text": "3. Goto"
+        },
+        {
+          "type": "paragraph",
+          "text": "Goto transfers control unconditionally to a label in the same function. Structured if statements and loops are usually easier to follow."
+        },
+        {
+          "type": "code",
+          "label": "Goto example",
+          "code": "goto done;\nputs(\"Skipped\");\ndone:\n    puts(\"Finished\");"
+        }
+      ],
+      "clarification": "The p. 27 annotation rejects case 1 + 2. C accepts this integer constant expression as case 3, provided no other case in that switch has the same value."
+    },
+    "switch-calculator": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-3a",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-3-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "switch-case",
+          "pages": [
+            24,
+            25
+          ]
+        },
+        {
+          "topic": "menu-driven-calculator",
+          "pages": [
+            25,
+            26
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read two integer operands and a menu choice. The corresponding switch case performs the operation and break ends the case. Enter all three values on one line. Each operand can range from −9999 to 9999."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char line[80], extra;\n    long a, b;\n    int choice;\n\n    puts(\"Enter a, b and choice: 1 +, 2 -, 3 *, 4 /, 5 %\");\n    if (!fgets(line, sizeof line, stdin) ||\n        (!strchr(line, '\\n') && !feof(stdin)) ||\n        sscanf(line, \" %5ld%*[ \\t]%5ld%*[ \\t]%2d %c\",\n               &a, &b, &choice, &extra) != 3 ||\n        a < -9999 || a > 9999 || b < -9999 || b > 9999) {\n        puts(\"Invalid input\");\n        return 1;\n    }\n\n    switch (choice) {\n    case 1: printf(\"%ld\\n\", a + b); break;\n    case 2: printf(\"%ld\\n\", a - b); break;\n    case 3: printf(\"%ld\\n\", a * b); break;\n    case 4:\n        if (b == 0) { puts(\"Division by zero\"); return 1; }\n        printf(\"%ld\\n\", a / b);\n        break;\n    case 5:\n        if (b == 0) { puts(\"Remainder by zero\"); return 1; }\n        printf(\"%ld\\n\", a % b);\n        break;\n    default:\n        puts(\"Invalid choice\");\n        return 1;\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "17 5 4"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Enter a, b and choice: 1 +, 2 -, 3 *, 4 /, 5 %\n3"
+        }
+      ],
+      "clarification": "The p. 26 program divides and takes a remainder without checking the divisor. Both operations require a nonzero divisor. Integer division truncates toward zero. The bounded input fields and operand range keep the arithmetic within the range of long."
+    },
+    "type-conversion": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-1b",
+          "views": {
+            "end-semester.html": "endsem-2026-1-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "type-casting",
+          "pages": [
+            65,
+            66
+          ]
+        },
+        {
+          "topic": "explicit-type-casting",
+          "pages": [
+            66
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Type conversion changes a value from one data type to another. In C, conversion may be implicit or requested explicitly with a cast."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "When it happens",
+            "Example and result"
+          ],
+          "rows": [
+            [
+              "Implicit conversion",
+              "The compiler performs the conversion as required by an assignment or expression.",
+              "float b = 3.14f; int a = b; gives a the value 3."
+            ],
+            [
+              "Explicit conversion (cast)",
+              "The programmer specifies the target type using (type)expression.",
+              "float b = 3.14f; int a = (int)b; gives a the value 3."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A finite floating-point value converted to an integer discards its fractional part toward zero, provided the resulting value fits the target integer type. For example, (int)(-3.14f) gives −3. A cast can also change the arithmetic chosen for an expression. For example, (float)5 / 2 gives 2.5, while 5 / 2 gives 2."
+        }
+      ],
+      "clarification": "The notes call both forms type casting. In standard C terminology, a cast explicitly requests a conversion. The “implicit type casting” example is an implicit conversion. A cast affects the value of an expression; the original object retains its declared type."
+    }
+  }
+}

@@ -199,6 +199,20 @@
                 ? revisionLinks.join('')
                 : `<h3>Past papers</h3>${paperLinks.join('')}<h3>Revision sets</h3>${revisionLinks.join('')}`;
             records.forEach(complete);
+            // Opt-in PPS views keep their existing solutions and show the canonical pilot alongside them.
+            const pilot = await window.PankuPPSAnswers?.load();
+            if (pilot) {
+                const view = location.pathname.split('/').at(-1);
+                for (const question of records) {
+                    const entry = pilot.views.get(`${view}#${question.id}`);
+                    if (!entry) continue;
+                    const solution = document.getElementById(question.id).querySelector('.study-example-solution');
+                    solution.insertAdjacentHTML('afterbegin', `<details class="study-explainer">
+                        <summary>Teacher-led answer</summary>
+                        <div class="study-explainer-content">${window.PankuPPSAnswers.render(entry)}</div>
+                    </details>`);
+                }
+            }
             ui.initAccordions(content);
 
             function reveal() {

@@ -6,7 +6,7 @@ The consolidated page uses `r25_unit` as the primary placement and `exam` to sel
 
 `faqs.json` references occurrences by ID. Each group should have an ID that remains stable, at least two distinct source papers in the same mapped unit, and substantively equivalent prompts. The first ID supplies the display wording. Evidence links show the original variants, marks and metadata in their exam sections. FAQ coverage is provisional and limited to the papers reviewed.
 
-The renderer shows answers as pending. Batch 1 supplies no teacher answer provenance. Keep future answer content and its provenance separate from the source question wording.
+Occurrences outside the teacher-led pilot continue to show “Answer pending.” Batch 1 supplied no teacher answer provenance. The pilot stores answers separately from the original question wording.
 
 
 ## Batch 2 coverage
@@ -20,3 +20,39 @@ All 19 FAQ proposals were reviewed. The 3 existing group IDs and their original 
 R25 placements and secondary unit references reproduce the supplied editorial mappings. The official R25 syllabus lists storage classes in Unit 3, while the packet places its two storage-classes occurrences in Unit 1. GCD is filed with loops in Unit 2. The computer-system prompt is introductory coverage in Unit 1. General C library functions belong to Unit 3, with string-specific functions in Unit 2. The ZIP contains supplied transcriptions and review views. Independent visual comparison requires the source PDFs.
 
 From the repository root, run `python3 scripts/tools/import_pps_pyq_batch2.py /path/to/extracted-batch` to replay the import. The importer checks the source catalog for paper aliases, rejects conflicts and appends only missing occurrences and FAQ evidence.
+
+
+## Teacher-led answer pilot
+
+`answer-pilot.json` is the canonical answer and cross-reference dataset. Each
+answer has a stable key, shared study answer blocks, coverage, correction and
+verification status. Its occurrence bindings reference IDs in `questions.json`.
+An occurrence can select a mark-specific block variant and declare a matching
+legacy page and permanent anchor under `views`. The consolidated FAQ uses the
+answer of its displayed occurrence and keeps the individual paper links.
+
+To add coverage, audit the source text and original PDF pages before editing an
+answer. Add an occurrence for an equivalent prompt to the existing answer's
+bindings. Give a distinct answer its own key and record any mark-specific
+additions under `variants`. Record supplementary blocks and technical
+clarifications separately. Use each topic's permanent index ID and enter the
+exact PDF page numbers for that citation. Set `related: false` on a secondary
+citation when the question already appears under an appropriate nearby topic.
+A suggested answer can use `coverage: "not-covered"` and an empty reference list.
+
+The renderer derives both link directions from these bindings. Existing legacy
+views can opt in by loading `pps-teacher-answers.js` after `study-ui.js` and before
+`exam-prep.js`. Keep the existing question and paper data intact. For an added PYQ
+with no approved answer, only the occurrence and any verified FAQ evidence need
+updating. Answer-data changes render on both notes views without rebuilding
+their HTML. Rebuild when the canonical notes HTML itself changes.
+
+Run these checks from the repository root:
+
+```sh
+python3 scripts/tools/verify_pps_teacher_answers.py
+python3 scripts/tools/build_pps_teacher_notes.py --check
+```
+
+See the [pilot audit](../audits/teacher-answer-pilot.md) for the selection,
+coverage, correction and compilation records.
