@@ -19,3 +19,25 @@
 - Page 32: `assets/teacher-class-notes/pps-u2-p032-f02.png` — Start, initialize i and sum; test i≤20; true adds i and increments by 2; false displays sum and stops. (new redraw; repository integration review pending)
 - Page 33: `assets/teacher-class-notes/pps-u2-p033-f01.png` — Start, initialize i and fact and read n; true multiplies and increments; false displays fact and stops. (new redraw; repository integration review pending)
 - Page 34: `assets/teacher-class-notes/pps-u2-p034-f01.png` — Factors 1, 2 and 3 of 6 add to 6. (new redraw; repository integration review pending)
+
+## PDF pages 036–045
+
+- pps-u2-p038-f01: Start → initialize i=1 → i<=10; false exits; true tests i==5; true breaks and exits, false prints i then increments and returns to loop test. Programmatic NRS-style PNG; compare against original before publication.
+- pps-u2-p040-f01: Start, initialize i=1, test i<=10; false exits; true tests i==5. True continues to i++; false prints i then i++; both return to loop test. Programmatic NRS-style PNG; compare against original before publication.
+- pps-u2-p040-f02: Source alternative begins at i<=10; false goes to Stop; true tests i==5; true continues, false prints; both merge before i++ and return to loop test. Programmatic NRS-style PNG; compare against original before publication.
+- pps-u2-p043-f01: Ten one-byte locations with printed address labels 100, 101, 102, 104, 106, 108; adjacent pairs grouped as s[0] through s[4]. Programmatic NRS-style PNG; compare against original before publication.
+- pps-u2-p045-f01: Sequential 2-D array memory slots, addresses 100 and 102, row-major labels a[0][0] through a[0][3], a[1][0], ellipsis, a[2][0] through a[2][3]. Programmatic NRS-style PNG; compare against original before publication.
+
+
+## PDF pages 046–055
+
+- pps-u3-p052-f01: Source array states in sequence, with adjacent comparison brackets and annotations.
+- pps-u3-p054-f01: Array states and minimum-index annotations, including overwritten 5 in iteration II read as 5 from context.
+- pps-u3-p055-f01: Final three source array rows; bracket under last two cells retained as drawn. Swap annotation clipped at right edge.
+Programmatic PNG redraws, source compared; independent NRS review pending.
+
+
+## PDF pages 056–065
+
+- pps-u3-p058-f01 — PDF p58: Insertion sort: four rounds, original intermediate array states, circled keys and partition lines. NRS-style raster redraw; independent visual review pending.
+- pps-u2-p059-f01 — PDF p59: Input illustration: scanf stops at the space; gets takes the complete string. NRS-style raster redraw; independent visual review pending.
