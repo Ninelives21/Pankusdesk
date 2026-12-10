@@ -19,6 +19,15 @@
         return response.json();
     }
 
+    function faqEvidence(group, byId) {
+        const occurrences = group.question_ids.map(id => byId.get(id));
+        const unit = occurrences[0]?.r25_unit;
+        if (!unit || occurrences.some(record => record?.r25_unit !== unit)) return null;
+        const papers = new Set(occurrences.filter(record => record.exam !== 'QBank')
+            .map(record => record.paper_id || record.source)).size;
+        return papers >= 2 ? { occurrences, unit, papers } : null;
+    }
+
     async function build(recordsRequest) {
         const [{ answers }, { topics }, questions] = await Promise.all([
             read('teacher-questions/answer-pilot.json'),
@@ -46,7 +55,7 @@
                 }
             }
         }
-        return { occurrences, views, related };
+        return { occurrences, views, related, byQuestion };
     }
 
     function load(recordsRequest) {
@@ -103,8 +112,23 @@
     }
 
     async function addRelatedQuestions(notes) {
-        const pilot = await load();
+        const [pilot, faqs] = await Promise.all([
+            load(),
+            read('teacher-questions/faqs.json').catch(error => {
+                console.warn('PPS FAQ backlinks could not be loaded:', error);
+                return [];
+            }),
+        ]);
         if (!pilot) return;
+        const faqsByQuestion = new Map();
+        for (const group of faqs) {
+            const question = faqEvidence(group, pilot.byQuestion)?.occurrences[0];
+            if (!question) continue;
+            const links = faqsByQuestion.get(question.id) || [];
+            const href = `${questionPage}#faq-${encodeURIComponent(group.id)}`;
+            links.push(`<li><a href="${esc(href)}">${esc(question.question_text)}</a></li>`);
+            faqsByQuestion.set(question.id, links);
+        }
         const destination = document.getElementById(location.hash.slice(1));
         const position = destination?.getBoundingClientRect().top;
         for (const [anchor, entries] of pilot.related) {
@@ -117,8 +141,10 @@
             }
             const lists = [...groups].map(([exam, questions]) =>
                 `<p><strong>${esc(examLabels[exam] || exam)}</strong></p><ul>${questions.map(questionLink).join('')}</ul>`);
+            const faqLinks = entries.flatMap(({ question }) => faqsByQuestion.get(question.id) || []);
+            if (faqLinks.length) lists.unshift(`<p><strong>FAQs</strong></p><ul>${faqLinks.join('')}</ul>`);
             topic.insertAdjacentHTML('afterend', `<details class="study-explainer related-questions">
-                <summary>Related questions (${entries.length})</summary>
+                <summary>Related questions (${entries.length + faqLinks.length})</summary>
                 <div class="study-explainer-content">${lists.join('')}</div>
             </details>`);
         }
@@ -130,7 +156,7 @@
         notes.dataset.ppsRelatedReady = 'true';
     }
 
-    window.PankuPPSAnswers = { load, render };
+    window.PankuPPSAnswers = { load, render, faqEvidence };
     const notes = document.querySelector('.teacher-notes-collection .document-body:has(.source-page)');
     if (notes) addRelatedQuestions(notes);
 })();

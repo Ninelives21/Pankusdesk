@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify PPS pilot records and their published question and note targets."""
+"""Verify PPS teacher answer records and their published question and note targets."""
 import json
 from pathlib import Path
 import re
@@ -56,7 +56,7 @@ def main():
             if ref.get("related", True):
                 related_topics.add(anchor)
 
-        for block in answer["blocks"]:
+        for block in answer["blocks"] + answer.get("supplementary", []):
             if block["type"] == "figure":
                 asset = SUBJECT / block["path"]
                 assert asset.is_file() and f'/{block["path"]}"' in master, (answer_id, asset)
@@ -79,6 +79,9 @@ def main():
                 assert " ".join(existing["question"].split()) == " ".join(record["question_text"].split()), (
                     file, anchor, "wording"
                 )
+
+    unit_one = {q["id"] for q in questions.values() if q["r25_unit"] == 1}
+    assert unit_one <= seen_questions, ("Unanswered Unit 1 questions", sorted(unit_one - seen_questions))
 
     print(f'PPS TEACHER ANSWERS: PASS · {len(data["answers"])} answers · {len(seen_questions)} occurrences'
           f' · {len(seen_views)} additional destinations · {len(related_topics)} related topic panels')

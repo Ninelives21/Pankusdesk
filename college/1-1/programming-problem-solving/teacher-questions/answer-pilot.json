@@ -360,6 +360,2060 @@
         }
       ],
       "clarification": "The notes call both forms type casting. In standard C terminology, a cast explicitly requests a conversion. The “implicit type casting” example is an implicit conversion. A cast affects the value of an expression; the original object retains its declared type."
+    },
+    "largest-three-ternary-program": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-A-b"
+        }
+      ],
+      "references": [
+        {
+          "topic": "greatest-three-conditional-program",
+          "pages": [
+            13,
+            14
+          ]
+        },
+        {
+          "topic": "conditional-operator",
+          "pages": [
+            12
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use an outer conditional to choose the larger pair candidate, then compare that candidate with the third number. Enter three whitespace-separated signed integers, each at most seven decimal digits."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long a, b, c;\n    if (scanf(\"%8ld %8ld %8ld\", &a, &b, &c) != 3)\n        return 1;\n    long largest = a > b ? (a > c ? a : c) : (b > c ? b : c);\n    printf(\"%ld\\n\", largest);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "9 9 2"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "9"
+        }
+      ],
+      "clarification": "The first expression on p. 14 uses strict comparisons against both other operands and can select the smaller third operand when a and b tie. The alternative nested expression returns the correct value for ties. The program uses a standard hosted entry point."
+    },
+    "five-operator-categories": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-1a"
+        }
+      ],
+      "references": [
+        {
+          "topic": "operators",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "topic": "assignment-operators",
+          "pages": [
+            11
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An operator acts on one or more operands."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Category",
+            "Purpose",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Arithmetic",
+              "Compute a numerical result",
+              "7 % 3 gives 1"
+            ],
+            [
+              "Relational",
+              "Compare two values",
+              "7 > 3 gives 1"
+            ],
+            [
+              "Logical",
+              "Combine or negate conditions",
+              "(7 > 3) && (3 > 0) gives 1"
+            ],
+            [
+              "Assignment",
+              "Store or update a value",
+              "After x = 3, x += 2 stores 5"
+            ],
+            [
+              "Bitwise",
+              "Operate on individual integer bits",
+              "6u & 3u gives 2"
+            ]
+          ]
+        }
+      ]
+    },
+    "sum-of-digits": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-1b"
+        }
+      ],
+      "references": [
+        {
+          "topic": "reverse-number-program",
+          "pages": [
+            34
+          ]
+        },
+        {
+          "topic": "pseudocode-and-algorithm",
+          "pages": [
+            4,
+            5
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The digit loop extracts the last digit with n % 10 and removes it with n / 10."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Read a positive integer n and set sum = 0."
+            },
+            {
+              "text": "While n > 0, add n % 10 to sum and set n = n / 10 using integer division."
+            },
+            {
+              "text": "Display sum. For example, 305 gives 5 + 0 + 3 = 8."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "label": "Flowchart",
+          "code": "(Start)\n   ↓\n/ Read n /\n   ↓\n[ sum ← 0 ]\n   ↓\n< n > 0? > ─No─→ / Print sum / → (Stop)\n   │ Yes\n   ↓\n[ sum ← sum + n % 10 ]\n[ n ← n / 10 ]\n   └──→ back to the decision"
+        }
+      ]
+    },
+    "switch-syntax": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-2b",
+          "variant": "example"
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-A-b",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "switch-case",
+          "pages": [
+            24,
+            25,
+            27
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Switch selects an entry point by matching an integer-type expression to a case value. The optional default handles unmatched values."
+        },
+        {
+          "type": "code",
+          "label": "Syntax",
+          "code": "switch (expression) {\ncase constant1:\n    statements1;\n    break;\ncase constant2:\n    statements2;\n    break;\ndefault:\n    other_statements;\n}"
+        }
+      ],
+      "clarification": "A case label must be an integer constant expression. For example, case 1 + 2 is valid if the same switch has no other label with value 3.",
+      "variants": {
+        "example": [
+          {
+            "type": "code",
+            "label": "Example",
+            "code": "switch (choice) {\ncase 1: puts(\"Add\"); break;\ncase 2: puts(\"Subtract\"); break;\ndefault: puts(\"Invalid choice\");\n}"
+          },
+          {
+            "type": "paragraph",
+            "text": "For choice = 1 the output is Add. Removing the first break also executes the Subtract statement before the next break. This is fall-through."
+          }
+        ]
+      }
+    },
+    "assignment-in-if": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-A-a"
+        }
+      ],
+      "references": [
+        {
+          "topic": "assignment-operators",
+          "pages": [
+            11
+          ]
+        },
+        {
+          "topic": "simple-if",
+          "pages": [
+            17
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Output: True. The assignment x = 5 stores 5 and the assignment expression has value 5. A nonzero value is true in an if condition, so the first printf runs. A comparison with 5 would use x == 5."
+        }
+      ]
+    },
+    "largest-three-ternary-expression": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-A-b"
+        }
+      ],
+      "references": [
+        {
+          "topic": "greatest-three-conditional-program",
+          "pages": [
+            13,
+            14
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Single-line expression",
+          "code": "a > b ? (a > c ? a : c) : (b > c ? b : c)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The outer comparison narrows the candidates to a or b. The inner comparison finds the larger of that candidate and c. Equal inputs return the correct maximum value."
+        }
+      ],
+      "clarification": "Use the nested alternative on p. 14. The other handwritten alternative can select c when a and b tie above c."
+    },
+    "atm-withdrawal": {
+      "coverage": "not-covered",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-1b"
+        }
+      ],
+      "references": [],
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Read the PIN and stop with “Invalid PIN” if it differs from the stored PIN."
+            },
+            {
+              "text": "Read the amount. Reject it if it is nonpositive or amount % 100 is nonzero."
+            },
+            {
+              "text": "Reject the withdrawal if amount exceeds the balance."
+            },
+            {
+              "text": "Otherwise subtract the amount from the balance, confirm the withdrawal and display the updated balance."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "label": "Flowchart",
+          "code": "(Start) → / Read PIN / → < PIN correct? >\n No → / Invalid PIN / → (Stop)\n Yes ↓\n / Read amount / → < amount > 0 and divisible by 100? >\n No → / Invalid amount / → (Stop)\n Yes ↓\n < amount ≤ balance? >\n No → / Insufficient balance / → (Stop)\n Yes ↓\n [ balance ← balance − amount ]\n   ↓\n / Confirm withdrawal and print balance / → (Stop)"
+        }
+      ]
+    },
+    "c-data-types": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-2a"
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-1a",
+          "variant": "detail",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-1-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "datatype-classification",
+          "pages": [
+            15
+          ]
+        },
+        {
+          "topic": "integer-datatype-ranges",
+          "pages": [
+            16
+          ]
+        },
+        {
+          "topic": "floating-point-datatypes",
+          "pages": [
+            17
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A data type determines the values an object can store and the operations applicable to it. Primary types include integer and floating types. The notes also group arrays and pointers as derived types and describe structures, unions and enumerations as composite or user-defined types."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "Common size (bytes)",
+            "Use"
+          ],
+          "rows": [
+            [
+              "char",
+              "1",
+              "Characters or small integers"
+            ],
+            [
+              "short int",
+              "2",
+              "Small whole numbers"
+            ],
+            [
+              "int",
+              "4",
+              "Whole numbers"
+            ],
+            [
+              "long int",
+              "4 or 8",
+              "Whole numbers with at least the range of int"
+            ],
+            [
+              "long long int",
+              "8",
+              "Whole numbers with at least the range of long"
+            ],
+            [
+              "float",
+              "4",
+              "Single-precision floating-point values"
+            ],
+            [
+              "double",
+              "8",
+              "Double-precision floating-point values"
+            ],
+            [
+              "long double",
+              "Varies",
+              "Floating-point type with at least the precision of double"
+            ],
+            [
+              "void",
+              "No object size",
+              "A function can use void to return no value"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use sizeof(type) to obtain the implementation’s size in C bytes. Signed and unsigned variants of an integer type occupy the same space and have different ranges."
+        }
+      ],
+      "clarification": "The old compiler table on pp. 16–17 is illustrative. C guarantees sizeof(char) == 1; other sizes depend on the implementation, and a C byte can have more than eight bits. Floating precision is commonly expressed in decimal digits. typedef provides an alias for an existing type.",
+      "variants": {
+        "detail": [
+          {
+            "type": "paragraph",
+            "text": "An array stores elements of one type, a pointer holds an address, a structure groups named members, a union shares storage among its members and enum declares named integer constants. Examples: int marks[5], int *p, and enum Day { MON, TUE }."
+          }
+        ]
+      }
+    },
+    "divisible-three-five": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-2b"
+        }
+      ],
+      "references": [
+        {
+          "topic": "operators",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "topic": "else-if-ladder",
+          "pages": [
+            19,
+            20
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use % to test divisibility, and test the combined case first. Enter one signed integer of at most seven decimal digits."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "This program applies the teacher’s remainder and ladder examples to the four cases in the question. Zero is divisible by both numbers since both remainders are zero."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long n;\n    if (scanf(\"%8ld\", &n) != 1)\n        return 1;\n\n    if (n % 3 == 0 && n % 5 == 0)\n        puts(\"Divisible by both 3 and 5\");\n    else if (n % 3 == 0)\n        puts(\"Divisible by 3 alone\");\n    else if (n % 5 == 0)\n        puts(\"Divisible by 5 alone\");\n    else\n        puts(\"Divisible by neither\");\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "15"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Divisible by both 3 and 5"
+        }
+      ]
+    },
+    "goto-in-structured-c": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-3a"
+        }
+      ],
+      "references": [
+        {
+          "topic": "goto-statement",
+          "pages": [
+            27
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "goto is an unconditional jump to a label in the same function. In the teacher’s example it skips the intervening print statement."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Many jumps obscure the normal sequence, make it harder to see which statements execute and complicate testing. Prefer loops and conditionals for regular control flow. A forward goto to one cleanup label can be justified when several error paths must release the same resources. It is a pragmatic option when it makes cleanup clearer."
+        }
+      ]
+    },
+    "nested-if-and-ladder-syntax": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-A-a",
+          "views": {
+            "end-semester.html": "endsem-2026-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "nested-if-else",
+          "pages": [
+            22
+          ]
+        },
+        {
+          "topic": "else-if-ladder",
+          "pages": [
+            19
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Nested if",
+          "code": "if (condition1) {\n    if (condition2) { statement1; }\n    else { statement2; }\n} else { statement3; }"
+        },
+        {
+          "type": "code",
+          "label": "Else-if ladder",
+          "code": "if (condition1) { statement1; }\nelse if (condition2) { statement2; }\nelse { statement3; }"
+        }
+      ]
+    },
+    "prime-algorithm-flowchart": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-1a",
+          "views": {
+            "end-semester.html": "endsem-2026-1-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "prime-number-program",
+          "pages": [
+            38,
+            39
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Read n. If n < 2, report “Not prime” and stop."
+            },
+            {
+              "text": "Try divisors i from 2 through n / 2 using integer division."
+            },
+            {
+              "text": "If n % i is zero, report “Not prime” and stop."
+            },
+            {
+              "text": "If no divisor is found, report “Prime”."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For n = 9, divisor 3 gives remainder zero. For n = 2 the loop makes no tests and the result is prime."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "code",
+          "label": "Flowchart",
+          "code": "(Start) → / Read n / → < n < 2? >\n Yes → / Not prime / → (Stop)\n No ↓\n [ i ← 2 ] → < i ≤ n / 2? >\n No → / Prime / → (Stop)\n Yes ↓\n < n % i = 0? >\n Yes → / Not prime / → (Stop)\n No → [ i ← i + 1 ] → back to i ≤ n / 2"
+        }
+      ],
+      "clarification": "The flag-based program on pp. 38–39 needs an initial check for n < 2. Without it, the empty divisor loop would classify these values as prime."
+    },
+    "compiler-interpreter": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-A-a",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "execution-steps-c-program",
+          "pages": [
+            66,
+            67
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A typical C compiler translates source code into object code, which can then be linked into an executable."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "table",
+          "headers": [
+            "Compiler",
+            "Interpreter"
+          ],
+          "rows": [
+            [
+              "Translates code before the resulting program runs.",
+              "Executes program instructions under a runtime, which may first translate them to an intermediate form."
+            ],
+            [
+              "GCC normally compiles C to object files.",
+              "A typical Python runtime executes Python bytecode."
+            ]
+          ]
+        }
+      ]
+    },
+    "if-else-syntax": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-A-b",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "if-else",
+          "pages": [
+            18
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The first block runs when the condition is nonzero. Otherwise, the else block runs."
+        },
+        {
+          "type": "code",
+          "label": "Syntax",
+          "code": "if (condition) {\n    statements_if_true;\n} else {\n    statements_if_false;\n}"
+        }
+      ]
+    },
+    "computer-system-components": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-1a",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-1-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "computer-fundamentals",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "topic": "hardware-software-firmware",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A computer accepts data, processes it according to stored instructions and gives output. Its hardware includes the CPU, RAM, drives, keyboard and monitor. Software gives the hardware instructions and firmware provides device-level control."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "table",
+          "headers": [
+            "Functional unit",
+            "Role"
+          ],
+          "rows": [
+            [
+              "Input",
+              "Accepts data and instructions, for example from a keyboard."
+            ],
+            [
+              "CPU",
+              "The control unit directs operations; the ALU performs arithmetic and logical operations; registers hold immediate working values."
+            ],
+            [
+              "Primary memory",
+              "RAM holds instructions and data currently in use."
+            ],
+            [
+              "Secondary storage",
+              "An SSD or hard drive retains data without power."
+            ],
+            [
+              "Output",
+              "Presents results, for example on a monitor."
+            ]
+          ]
+        }
+      ]
+    },
+    "flowchart-symbols": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-1b",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-1-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "if-else",
+          "pages": [
+            18
+          ]
+        },
+        {
+          "topic": "else-if-ladder-flowchart",
+          "pages": [
+            20
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A flowchart shows the order of operations and the paths followed after a decision. The teacher’s if–else figure shows how a test branches and rejoins."
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u1-p018-f01.png",
+          "alt": "A decision branches into if and else blocks, which rejoin before Stop.",
+          "caption": "Teacher’s flowchart · PDF p. 18"
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Oval or rounded rectangle",
+              "Start or stop"
+            ],
+            [
+              "Parallelogram",
+              "Read input or display output"
+            ],
+            [
+              "Rectangle",
+              "Process or assignment"
+            ],
+            [
+              "Diamond",
+              "Decision, with labelled outgoing branches"
+            ],
+            [
+              "Arrow",
+              "Direction of control"
+            ],
+            [
+              "Small circle",
+              "Connector within the same page"
+            ]
+          ]
+        }
+      ]
+    },
+    "flowchart-definition": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-A-a",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "if-else",
+          "pages": [
+            18
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A flowchart is a graphical representation of an algorithm, using symbols connected by arrows to show the flow of control."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Two common symbols are the terminal (oval) for Start or Stop and the decision (diamond) for a test with alternative branches."
+        }
+      ]
+    },
+    "what-is-a-compiler": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-A-a",
+          "views": {
+            "end-semester.html": "endsem-2024-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "execution-steps-c-program",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A compiler translates source code into target code. In the C build sequence, a compiler typically creates an object file; a linker combines object files and needed libraries to make the executable."
+        }
+      ]
+    },
+    "sum-and-average-algorithm": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-1a",
+          "views": {
+            "end-semester.html": "endsem-2024-1-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "pseudocode-and-algorithm",
+          "pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "topic": "student-grade-program",
+          "pages": [
+            20,
+            21
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Read three numbers a, b and c."
+            },
+            {
+              "text": "Compute sum = a + b + c."
+            },
+            {
+              "text": "Compute average = sum / 3.0 to preserve any fractional part."
+            },
+            {
+              "text": "Display sum and average, then stop."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For inputs 2, 3 and 5, sum = 10 and the average is about 3.33."
+        }
+      ]
+    },
+    "arithmetic-precedence-order": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-2",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-2"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "operator-precedence",
+          "pages": [
+            15
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An arithmetic expression combines operands with operators such as +, -, *, / and %. The table lists common C operator groups from higher to lower priority."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Priority",
+            "Operators in descending order",
+            "Grouping"
+          ],
+          "rows": [
+            [
+              "Postfix",
+              "Function call (), subscript [], . -> postfix ++ --",
+              "Left to right"
+            ],
+            [
+              "Unary and cast",
+              "Prefix ++ --, unary + -, ! ~, * &, sizeof, cast",
+              "Right to left"
+            ],
+            [
+              "Multiplicative",
+              "* / %",
+              "Left to right"
+            ],
+            [
+              "Additive",
+              "+ -",
+              "Left to right"
+            ],
+            [
+              "Shift",
+              "<< >>",
+              "Left to right"
+            ],
+            [
+              "Relational",
+              "< <= > >=",
+              "Left to right"
+            ],
+            [
+              "Equality",
+              "== !=",
+              "Left to right"
+            ],
+            [
+              "Bitwise",
+              "& then ^ then |",
+              "Left to right"
+            ],
+            [
+              "Logical",
+              "&& then ||",
+              "Left to right"
+            ],
+            [
+              "Conditional",
+              "?:",
+              "Right to left"
+            ],
+            [
+              "Assignment",
+              "= and compound assignments such as +=",
+              "Right to left"
+            ],
+            [
+              "Comma",
+              ",",
+              "Left to right"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In 2 + 3 * 4, the multiplication groups first, giving 14. With (2 + 3) * 4 the result is 20. In 20 / 5 * 2, equal precedence and left associativity give (20 / 5) * 2 = 8. For integer operands 7 / 2 gives 3 and 7 % 2 gives 1."
+        }
+      ],
+      "clarification": "Multiplication, division, remainder, addition and subtraction all bind more tightly than shifts. A parenthesized expression groups its contents explicitly. Associativity specifies grouping among operators of equal precedence."
+    },
+    "arithmetic-expression-properties": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-1b",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-1-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "operator-precedence",
+          "pages": [
+            15
+          ]
+        },
+        {
+          "topic": "operators",
+          "pages": [
+            8
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An arithmetic expression combines constants, variables or subexpressions using arithmetic operators. Its value depends on grouping and operand types."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Parentheses group a subexpression explicitly."
+            },
+            {
+              "text": "Unary + and - bind more tightly than binary arithmetic operators."
+            },
+            {
+              "text": "Multiplication, division and remainder share a priority above addition and subtraction. Binary arithmetic at the same level groups left to right."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Example: 18 / 3 * 2 + 1 groups as ((18 / 3) * 2) + 1 and gives 13. In (2 + 3) * 4, parentheses give 20. With integer division, 5 / 2 gives 2."
+        }
+      ],
+      "clarification": "Multiplication, division, remainder, addition and subtraction all bind more tightly than shifts. A parenthesized expression groups its contents explicitly. Associativity specifies grouping among operators of equal precedence."
+    },
+    "expressions-precedence-associativity": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-2",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-2"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "operator-precedence",
+          "pages": [
+            15
+          ]
+        },
+        {
+          "topic": "operators",
+          "pages": [
+            8
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An expression can produce a value, cause a side effect, or both. Examples include 2 + 3 * 4 (arithmetic), x >= 0 (relational), p && q (logical), and x = 5 (assignment). Precedence determines grouping between operators of different ranks. Associativity resolves grouping at the same rank."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Priority",
+            "Operators in descending order",
+            "Grouping"
+          ],
+          "rows": [
+            [
+              "Postfix",
+              "Function call (), subscript [], . -> postfix ++ --",
+              "Left to right"
+            ],
+            [
+              "Unary and cast",
+              "Prefix ++ --, unary + -, ! ~, * &, sizeof, cast",
+              "Right to left"
+            ],
+            [
+              "Multiplicative",
+              "* / %",
+              "Left to right"
+            ],
+            [
+              "Additive",
+              "+ -",
+              "Left to right"
+            ],
+            [
+              "Shift",
+              "<< >>",
+              "Left to right"
+            ],
+            [
+              "Relational",
+              "< <= > >=",
+              "Left to right"
+            ],
+            [
+              "Equality",
+              "== !=",
+              "Left to right"
+            ],
+            [
+              "Bitwise",
+              "& then ^ then |",
+              "Left to right"
+            ],
+            [
+              "Logical",
+              "&& then ||",
+              "Left to right"
+            ],
+            [
+              "Conditional",
+              "?:",
+              "Right to left"
+            ],
+            [
+              "Assignment",
+              "= and compound assignments such as +=",
+              "Right to left"
+            ],
+            [
+              "Comma",
+              ",",
+              "Left to right"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Expression",
+            "Grouping",
+            "Value or effect"
+          ],
+          "rows": [
+            [
+              "2 + 3 * 4",
+              "2 + (3 * 4)",
+              "14"
+            ],
+            [
+              "20 - 5 - 2",
+              "(20 - 5) - 2",
+              "13"
+            ],
+            [
+              "a = b = 5",
+              "a = (b = 5)",
+              "Both become 5"
+            ],
+            [
+              "(2 + 3) * 4",
+              "(2 + 3) * 4",
+              "20"
+            ],
+            [
+              "1 << 2 + 1",
+              "1 << (2 + 1)",
+              "8"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Grouping and evaluation order are separate. For example, the order of calls in f() + g() is unspecified. Logical && and || evaluate left first and short-circuit when the result is determined."
+        }
+      ],
+      "clarification": "Multiplication, division, remainder, addition and subtraction all bind more tightly than shifts. A parenthesized expression groups its contents explicitly. Associativity specifies grouping among operators of equal precedence."
+    },
+    "digit-in-words": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-2a",
+          "views": {
+            "end-semester.html": "endsem-2024-2-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "switch-case",
+          "pages": [
+            24,
+            25
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A switch uses the input digit as its selector. Accept one digit from 0 to 9."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "This is an application of the teacher’s switch syntax. Each case prints the corresponding word; default rejects other values."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int digit;\n    char extra;\n    char line[32];\n    if (!fgets(line, sizeof line, stdin) ||\n        sscanf(line, \" %2d %c\", &digit, &extra) != 1) {\n        puts(\"Invalid input\");\n        return 1;\n    }\n    switch (digit) {\n    case 0: puts(\"zero\"); break;\n    case 1: puts(\"one\"); break;\n    case 2: puts(\"two\"); break;\n    case 3: puts(\"three\"); break;\n    case 4: puts(\"four\"); break;\n    case 5: puts(\"five\"); break;\n    case 6: puts(\"six\"); break;\n    case 7: puts(\"seven\"); break;\n    case 8: puts(\"eight\"); break;\n    case 9: puts(\"nine\"); break;\n    default: puts(\"Invalid input\"); return 1;\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "4"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "four"
+        }
+      ]
+    },
+    "logical-and-bitwise-operators": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-2b",
+          "views": {
+            "end-semester.html": "endsem-2024-2-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "operators",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "topic": "bitwise-operators",
+          "pages": [
+            11,
+            12
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The notes group C operators into arithmetic, relational, logical, bitwise, increment/decrement, conditional, comma and assignment. Other common operators in the lessons include sizeof."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Logical operator",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "&&",
+              "Both operands true",
+              "(4 > 1) && (2 > 3) gives 0"
+            ],
+            [
+              "||",
+              "At least one operand true",
+              "(4 > 1) || (2 > 3) gives 1"
+            ],
+            [
+              "!",
+              "Invert truth value",
+              "!0 gives 1"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Logical operators interpret zero as false and nonzero as true. The result is 0 or 1. && and || skip evaluation of the second operand when the first determines the result."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Bitwise operator",
+            "Effect",
+            "Unsigned example"
+          ],
+          "rows": [
+            [
+              "&",
+              "Keep set bits common to both",
+              "6u & 3u = 2u"
+            ],
+            [
+              "|",
+              "Keep bits set in either",
+              "6u | 3u = 7u"
+            ],
+            [
+              "^",
+              "Keep bits set in exactly one",
+              "6u ^ 3u = 5u"
+            ],
+            [
+              "~",
+              "Invert every bit",
+              "(~2u) & 15u = 13u"
+            ],
+            [
+              "<<",
+              "Shift left",
+              "3u << 1 = 6u"
+            ],
+            [
+              ">>",
+              "Shift right",
+              "6u >> 1 = 3u"
+            ]
+          ]
+        }
+      ],
+      "clarification": "The notes’ four-bit complement is a masked illustration. C complements the entire promoted operand. Use unsigned operands in these shift examples and a nonnegative shift count smaller than the type width."
+    },
+    "save-build-execute-c": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-A-a",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "execution-steps-c-program",
+          "pages": [
+            66,
+            67
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Write the C source and save it as program.c."
+            },
+            {
+              "text": "Compile the source to object code and link it with any needed objects and libraries. Fix reported errors and rebuild."
+            },
+            {
+              "text": "Run the executable. The loader brings it into memory for execution."
+            }
+          ]
+        }
+      ],
+      "clarification": "Header contents are handled before compilation. The linker resolves references using object files and libraries."
+    },
+    "ternary-operator": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-A-b",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "conditional-operator",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The conditional or ternary operator has three operands: condition ? value_if_true : value_if_false. A nonzero condition selects the second operand; zero selects the third. Only the selected value expression is evaluated."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "max = a > b ? a : b;"
+        }
+      ]
+    },
+    "read-five-c-types": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-1a",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-1-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "input-output-functions",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "runtime-addition-program",
+          "pages": [
+            7
+          ],
+          "related": false
+        },
+        {
+          "topic": "datatype-classification",
+          "pages": [
+            15
+          ],
+          "related": false
+        },
+        {
+          "topic": "floating-point-datatypes",
+          "pages": [
+            17
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read an int, a char, a float, a double and a long. This example expects valid whitespace-separated values: integer inputs of at most four digits plus an optional sign, and short decimal floating inputs without exponents."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "This example extends the input/output method to five types. scanf needs %f for float *, %lf for double * and %ld for long *. printf uses %f for floating values because float is promoted to double when passed to it."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int i;\n    char ch;\n    float f;\n    double d;\n    long l;\n    if (scanf(\"%5d %c %12f %12lf %5ld\", &i, &ch, &f, &d, &l) != 5)\n        return 1;\n    printf(\"%d %c %.2f %.2f %ld\\n\", i, ch, f, d, l);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "12 A 2.5 9.75 1000"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "12 A 2.50 9.75 1000"
+        }
+      ]
+    },
+    "largest-two-flowchart": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-2",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-2"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "if-else",
+          "pages": [
+            18
+          ]
+        },
+        {
+          "topic": "greatest-two-conditional-program",
+          "pages": [
+            13
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the two-way selection pattern. Read a and b, compare them and display the larger value. The equal case can take the “Yes” path because both values are the same."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "table",
+          "headers": [
+            "Symbol",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Oval or rounded rectangle",
+              "Start or stop"
+            ],
+            [
+              "Parallelogram",
+              "Read input or display output"
+            ],
+            [
+              "Rectangle",
+              "Process or assignment"
+            ],
+            [
+              "Diamond",
+              "Decision, with labelled outgoing branches"
+            ],
+            [
+              "Arrow",
+              "Direction of control"
+            ],
+            [
+              "Small circle",
+              "Connector within the same page"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "label": "Flowchart",
+          "code": "(Start)\n   ↓\n/ Read a, b /\n   ↓\n< a ≥ b? >\n Yes → [ largest ← a ] ─┐\n No  → [ largest ← b ] ─┤\n                        ↓\n                / Print largest /\n                        ↓\n                     (Stop)"
+        }
+      ]
+    },
+    "largest-three-conditional-statements": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-3a",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-3-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "greatest-three-nested-if-program",
+          "pages": [
+            23,
+            24
+          ]
+        },
+        {
+          "topic": "nested-if-else-flowchart",
+          "pages": [
+            24
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare a with b first. Compare the greater of those two with c in the inner decision. Enter three whitespace-separated signed integers, each at most seven decimal digits."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long a, b, c;\n    if (scanf(\"%8ld %8ld %8ld\", &a, &b, &c) != 3)\n        return 1;\n    long largest;\n    if (a >= b) {\n        if (a >= c)\n            largest = a;\n        else\n            largest = c;\n    } else {\n        if (b >= c)\n            largest = b;\n        else\n            largest = c;\n    }\n    printf(\"%ld\\n\", largest);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "3 8 5"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "8"
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u1-p024-f01.png",
+          "alt": "Nested decisions compare the three values and select a greatest value.",
+          "caption": "Teacher’s flowchart · PDF p. 24"
+        }
+      ],
+      "clarification": "Report the greatest value. Equal maxima make more than one variable a valid source of the result. The example uses standard C input and output."
+    },
+    "weekday-switch": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-4",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-4"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "switch-case",
+          "pages": [
+            24,
+            25
+          ]
+        },
+        {
+          "topic": "menu-driven-calculator",
+          "pages": [
+            25,
+            26
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a switch with one branch for each menu value and a default for an invalid value."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "The paper gives eight input values for seven weekdays without specifying the mapping. This answer uses 0 = exit and 1 = Monday through 7 = Sunday, consistent with the existing exam-prep example."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int choice;\n    char extra;\n    char line[32];\n    if (!fgets(line, sizeof line, stdin) ||\n        sscanf(line, \" %2d %c\", &choice, &extra) != 1) {\n        puts(\"Invalid input\");\n        return 1;\n    }\n    switch (choice) {\n    case 0: puts(\"Exit\"); break;\n    case 1: puts(\"Monday\"); break;\n    case 2: puts(\"Tuesday\"); break;\n    case 3: puts(\"Wednesday\"); break;\n    case 4: puts(\"Thursday\"); break;\n    case 5: puts(\"Friday\"); break;\n    case 6: puts(\"Saturday\"); break;\n    case 7: puts(\"Sunday\"); break;\n    default: puts(\"Invalid input\"); return 1;\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "7"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Sunday"
+        }
+      ]
+    },
+    "logical-expression-output": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-A-a",
+          "views": {
+            "end-semester.html": "endsem-2025-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "operators",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "topic": "operator-precedence",
+          "pages": [
+            15
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Evaluate the printed = = as == and the printed dash as subtraction. Arithmetic, comparison, ! and && group before || in this expression."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "22 + 3 < 6 is 25 < 6, which is false. The left && short-circuits, so !5 need not run."
+            },
+            {
+              "text": "22 == 7 is false. The right && short-circuits, so 22 - 2 > 4 + 5 need not run."
+            },
+            {
+              "text": "0 || 0 gives 0."
+            }
+          ]
+        }
+      ]
+    },
+    "quadratic-roots-flowchart": {
+      "coverage": "not-covered",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-1a",
+          "views": {
+            "end-semester.html": "endsem-2025-1-a"
+          }
+        }
+      ],
+      "references": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read a, b and c for ax² + bx + c = 0. If a equals zero, report that it is not a quadratic equation. Otherwise calculate D = b² − 4ac."
+        },
+        {
+          "type": "code",
+          "label": "Flowchart",
+          "code": "(Start) → / Read a, b, c / → < a = 0? >\n Yes → / Not quadratic / → (Stop)\n No ↓\n [ D ← b² − 4ac ] → < D > 0? >\n Yes → / Print real roots (−b ± √D)/(2a) / → (Stop)\n No ↓\n < D = 0? >\n Yes → / Print repeated root −b/(2a) / → (Stop)\n No ↓\n [ real ← −b/(2a), imag ← √(−D)/(2|a|) ]\n   ↓\n / Print real + i×imag and real − i×imag / → (Stop)"
+        },
+        {
+          "type": "paragraph",
+          "text": "For a = 1, b = −3, c = 2, D = 1 and the two roots are 2 and 1."
+        }
+      ]
+    },
+    "ladder-versus-switch": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-1b",
+          "views": {
+            "end-semester.html": "endsem-2025-1-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "else-if-ladder",
+          "pages": [
+            19,
+            20
+          ]
+        },
+        {
+          "topic": "switch-case",
+          "pages": [
+            24,
+            25,
+            27
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Aspect",
+            "If–else-if ladder",
+            "Switch"
+          ],
+          "rows": [
+            [
+              "Selection",
+              "Tests conditions in order",
+              "Evaluates one integer-type expression and matches a case value"
+            ],
+            [
+              "Conditions",
+              "Can test ranges and combine comparisons",
+              "Case values are distinct integer constant expressions"
+            ],
+            [
+              "Flow",
+              "Only the first true branch runs",
+              "Control continues into later statements unless a break or other transfer intervenes"
+            ],
+            [
+              "Fallback",
+              "Optional else",
+              "Optional default"
+            ],
+            [
+              "Common use",
+              "Grade boundaries",
+              "Menu choices"
+            ]
+          ]
+        }
+      ],
+      "clarification": "A case label must be an integer constant expression. For example, case 1 + 2 is valid if the same switch has no other label with value 3."
+    },
+    "storage-classes": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-2a",
+          "views": {
+            "end-semester.html": "endsem-2025-2-a"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-8",
+          "variant": "ten-mark",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-8"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "storage-classes-teacher",
+          "pages": [
+            100,
+            101,
+            102
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Storage-class specifiers help describe an object’s storage duration and linkage. Scope determines where a name is visible; lifetime determines how long the object exists."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specifier",
+            "Typical declaration and scope",
+            "Lifetime and initial value"
+          ],
+          "rows": [
+            [
+              "auto",
+              "Block variable, e.g. auto int n = 0",
+              "Automatic duration; indeterminate without initialization"
+            ],
+            [
+              "register",
+              "Block variable, e.g. register int i = 0",
+              "Automatic duration; indeterminate without initialization"
+            ],
+            [
+              "static",
+              "Block variable, e.g. static int count",
+              "Entire program; zero-initialized by default"
+            ],
+            [
+              "extern",
+              "Declaration referring to an externally defined object, e.g. extern int total",
+              "A file-scope object has static storage duration; an uninitialized definition is zero-initialized"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A local static variable keeps its value between calls. A file-scope static variable has internal linkage, making its name private to that source file."
+        }
+      ],
+      "clarification": "A register declaration does not guarantee a CPU register. Never read an uninitialized automatic object. An extern declaration can appear at block scope and need not define storage; compile and link the file defining the object instead of including its .c file.",
+      "variants": {
+        "ten-mark": [
+          {
+            "type": "code",
+            "label": "Example declarations",
+            "code": "/* total.c: definition */\nint total = 10;\n\n/* Another source file: declaration */\nextern int total;\n\nvoid visit(void)\n{\n    auto int step = 1;\n    register int i = 0;\n    static int count;\n    count += step + i;\n    total += count;\n}"
+          },
+          {
+            "type": "paragraph",
+            "text": "With total initially 10, the first two calls raise it to 11 and then 13 because count retains its previous value. step and i are created anew on each call."
+          }
+        ]
+      }
+    },
+    "swap-without-temporary": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-2b",
+          "views": {
+            "end-semester.html": "endsem-2025-2-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "swap-without-temporary-variable",
+          "pages": [
+            53
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Read values into a and b. Ensure a + b is representable in their type."
+            },
+            {
+              "text": "Set a = a + b."
+            },
+            {
+              "text": "Set b = a - b, which recovers the original a."
+            },
+            {
+              "text": "Set a = a - b, which recovers the original b."
+            },
+            {
+              "text": "Display a and b."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For a = 8 and b = 4, the pairs are (12, 4), (12, 8) and (4, 8)."
+        }
+      ],
+      "clarification": "The addition method requires the initial sum to fit the signed type. Signed overflow has undefined behaviour in C."
+    },
+    "vowel-switch": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-3b",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-3-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "switch-case",
+          "pages": [
+            24,
+            25
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read a character and use a switch. Group uppercase and lowercase vowels under the same output."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "This program applies the teacher’s menu branching technique to character constants. Consecutive case labels share one statement block."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    char ch;\n    if (scanf(\" %c\", &ch) != 1)\n        return 1;\n    switch (ch) {\n    case 'a': case 'e': case 'i': case 'o': case 'u':\n    case 'A': case 'E': case 'I': case 'O': case 'U':\n        puts(\"Vowel\");\n        break;\n    default:\n        puts(\"Not a vowel\");\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "E"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Vowel"
+        }
+      ]
     }
   }
 }
