@@ -6,7 +6,7 @@ The consolidated page uses `r25_unit` as the primary placement and `exam` to sel
 
 `faqs.json` references occurrences by ID. Each group should have an ID that remains stable, at least two distinct source papers in the same mapped unit, and substantively equivalent prompts. The first ID supplies the display wording. Evidence links show the original variants, marks and metadata in their exam sections. FAQ coverage is provisional and limited to the papers reviewed.
 
-Occurrences outside the teacher-led pilot continue to show “Answer pending.” Batch 1 supplied no teacher answer provenance. The pilot stores answers separately from the original question wording.
+Unit 1 has complete teacher-led answer coverage. Unmapped occurrences in other units show “Answer pending.” Published answers are stored separately from the original question wording.
 
 
 ## Batch 2 coverage
@@ -56,3 +56,5 @@ python3 scripts/tools/build_pps_teacher_notes.py --check
 
 See the [pilot audit](../audits/teacher-answer-pilot.md) for the selection,
 coverage, correction and compilation records.
+
+See the [Unit 1 completion audit](../audits/unit-1-teacher-answers.md) for the complete coverage inventory, technical clarifications and verification results.
