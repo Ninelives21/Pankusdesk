@@ -36,11 +36,23 @@
         return parts.filter(Boolean).join(' · ');
     }
 
+    function paperIdentity(record) {
+        return record.paper_id || record.source;
+    }
+
     function sourceLabel(record) {
+        // The legacy January 2026 record uses a different filename from the exam-prep catalog.
+        const legacyCommonPaper = record.source === '2026-01_R25_PPS_End_Sem.pdf';
+        const branch = record.branch || (legacyCommonPaper ? 'common' : '');
+        const code = record.subject_code || (legacyCommonPaper ? '25ES1CS101' : '');
+        const pages = record.source_pages ?? (record.page == null ? [] : [record.page]);
+        const citation = pages.length ? `${record.source} · ${pages.length === 1 ? 'p.' : 'pp.'} ${pages.join(', ')}` : record.source;
         return [
             record.exam_date,
             record.scheme,
-            record.page == null ? record.source : `${record.source} · p. ${record.page}`,
+            branch === 'common' ? 'Common branches' : branch,
+            code,
+            citation,
         ].filter(Boolean).join(' · ');
     }
 
@@ -89,7 +101,7 @@
         for (const group of groups) {
             const occurrences = group.question_ids.map(id => byId.get(id));
             if (!occurrences.length || occurrences.some(record => record?.r25_unit !== unit)) continue;
-            const paperCount = new Set(occurrences.map(record => record.source)).size;
+            const paperCount = new Set(occurrences.map(paperIdentity)).size;
             if (paperCount < 2) continue;
 
             const { details, content } = accordion(`faq-${group.id}`, occurrences[0],
@@ -120,6 +132,12 @@
     try {
         const [records, groups] = await Promise.all([readData('questions'), readData('faqs')]);
         const byId = new Map(records.map(record => [record.id, record]));
+        const paperCount = new Set(records.filter(record => record.exam !== 'QBank').map(paperIdentity)).size;
+        const coveredUnits = new Set(records.map(record => record.r25_unit)).size;
+        const coverage = page.querySelector('[data-question-coverage]');
+        if (coverage) {
+            coverage.textContent = `${records.length} question occurrences · ${paperCount} examination papers · ${coveredUnits} R25 units`;
+        }
         for (const unitSection of page.querySelectorAll('[data-pps-unit]')) {
             const unit = Number(unitSection.dataset.ppsUnit);
             const unitRecords = records.filter(record => record.r25_unit === unit);
