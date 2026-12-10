@@ -109,13 +109,12 @@
         const notice = node('p', 'collection-status', 'Frequency counts distinct imported exam papers containing a related question.');
         list.replaceChildren(notice);
         for (const group of groups) {
-            const occurrences = group.question_ids.map(id => byId.get(id));
-            if (!occurrences.length || occurrences.some(record => record?.r25_unit !== unit)) continue;
-            const paperCount = new Set(occurrences.filter(record => record.exam !== 'QBank').map(paperIdentity)).size;
-            if (paperCount < 2) continue;
+            const evidence = window.PankuPPSAnswers.faqEvidence(group, byId);
+            if (evidence?.unit !== unit) continue;
+            const { occurrences, papers } = evidence;
 
             const { details, content } = accordion(`faq-${group.id}`, occurrences[0],
-                pilot?.occurrences.get(occurrences[0].id), `${paperCount} of ${totalPapers} papers`);
+                pilot?.occurrences.get(occurrences[0].id), `${papers} of ${totalPapers} papers`);
             const sources = node('ul');
             for (const record of occurrences) {
                 const item = node('li');
@@ -166,7 +165,7 @@
             try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
             const target = document.getElementById(id);
             if (!target?.matches('.collection-question')) return;
-            if (target.querySelector('[data-pps-answer]')) target.open = true;
+            if (target.closest('[id$="-faqs"]') || target.querySelector('[data-pps-answer]')) target.open = true;
             target.scrollIntoView({ behavior: 'instant', block: 'start' });
         }
         window.addEventListener('hashchange', revealQuestion);
