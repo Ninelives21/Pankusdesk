@@ -40,29 +40,34 @@
         return record.paper_id || record.source;
     }
 
-    function sourceLabel(record) {
-        // The legacy January 2026 record uses a different filename from the exam-prep catalog.
-        const legacyCommonPaper = record.source === '2026-01_R25_PPS_End_Sem.pdf';
-        const branch = record.branch || (legacyCommonPaper ? 'common' : '');
-        const code = record.subject_code || (legacyCommonPaper ? '25ES1CS101' : '');
-        const pages = record.source_pages ?? (record.page == null ? [] : [record.page]);
-        const citation = pages.length ? `${record.source} · ${pages.length === 1 ? 'p.' : 'pp.'} ${pages.join(', ')}` : record.source;
+    function paperMetadata(record) {
+        const commonPaper = record.source === '2026-01_R25_PPS_End_Sem.pdf';
+        const branch = record.branch || (commonPaper ? 'common' : '');
         return [
             record.exam_date,
             record.scheme,
             branch === 'common' ? 'Common branches' : branch,
-            code,
-            citation,
-        ].filter(Boolean).join(' · ');
+        ];
     }
 
-    function accordion(id, record, title, answer) {
+    function sourceLabel(record) {
+        const code = record.subject_code || (record.source === '2026-01_R25_PPS_End_Sem.pdf' ? '25ES1CS101' : '');
+        const pages = record.source_pages ?? (record.page == null ? [] : [record.page]);
+        return [code, record.source, pages.length && `${pages.length === 1 ? 'p.' : 'pp.'} ${pages.join(', ')}`]
+            .filter(Boolean).join(' · ');
+    }
+
+    function accordion(id, record, answer, frequency) {
         const details = node('details', 'study-accordion-item study-accordion-item--example collection-question');
         details.id = id;
         const summary = node('summary');
         const copy = node('span', 'study-example-summary-copy');
-        copy.append(node('span', 'study-example-title', title), questionText(record.question_text),
-            node('small', 'question-source', sourceLabel(record)));
+        if (frequency) copy.append(node('span', 'question-frequency', frequency));
+        copy.append(questionText(record.question_text));
+        if (!frequency) {
+            const metadata = [occurrenceLabel(record), ...paperMetadata(record)].filter(Boolean).join(' · ');
+            copy.append(node('small', 'question-source', metadata));
+        }
         const toggle = node('span', 'study-accordion-toggle', '+');
         toggle.setAttribute('aria-hidden', 'true');
         summary.append(copy, toggle);
@@ -89,8 +94,8 @@
                 items.append(node('h4', 'teacher-notes-group', `Part ${record.part}`));
             }
             previousPart = record.part;
-            const { details, content } = accordion(record.id, record, occurrenceLabel(record),
-                pilot?.occurrences.get(record.id));
+            const { details, content } = accordion(record.id, record, pilot?.occurrences.get(record.id));
+            content.append(node('p', 'question-source', `Source: ${sourceLabel(record)}`));
             if (record.cross_reference?.length) {
                 content.append(node('p', 'collection-status',
                     `R25 cross-reference · ${record.cross_reference.map(number => `Unit ${number}`).join(', ')}`));
@@ -100,27 +105,28 @@
         list.replaceChildren(items);
     }
 
-    function renderFaqs(list, unit, groups, byId, pilot) {
-        const notice = node('p', 'collection-status', 'Provisional coverage from the papers in the question database.');
+    function renderFaqs(list, unit, groups, byId, pilot, totalPapers) {
+        const notice = node('p', 'collection-status', 'Frequency counts distinct imported exam papers containing a related question.');
         list.replaceChildren(notice);
         for (const group of groups) {
             const occurrences = group.question_ids.map(id => byId.get(id));
             if (!occurrences.length || occurrences.some(record => record?.r25_unit !== unit)) continue;
-            const paperCount = new Set(occurrences.map(paperIdentity)).size;
+            const paperCount = new Set(occurrences.filter(record => record.exam !== 'QBank').map(paperIdentity)).size;
             if (paperCount < 2) continue;
 
             const { details, content } = accordion(`faq-${group.id}`, occurrences[0],
-                `${paperCount} source papers · ${occurrenceLabel(occurrences[0])}`, pilot?.occurrences.get(occurrences[0].id));
+                pilot?.occurrences.get(occurrences[0].id), `${paperCount} of ${totalPapers} papers`);
             const sources = node('ul');
             for (const record of occurrences) {
                 const item = node('li');
                 const section = sections.find(([, exam]) => exam === record.exam);
-                const link = node('a', null, `${section[2]} · ${occurrenceLabel(record)} · ${sourceLabel(record)}`);
+                const label = [section?.[2], occurrenceLabel(record), ...paperMetadata(record)].filter(Boolean).join(' · ');
+                const link = node('a', null, label);
                 link.href = `${location.pathname}#${encodeURIComponent(record.id)}`;
-                item.append(link);
+                item.append(link, node('small', 'question-source', sourceLabel(record)));
                 sources.append(item);
             }
-            content.append(sources);
+            content.append(node('h4', null, 'Source occurrences'), sources);
             list.append(details);
         }
         if (list.childElementCount === 1) {
@@ -153,7 +159,7 @@
                 const list = unitSection.querySelector(`#u${unit}-${section} [data-question-list]`);
                 renderExam(list, label, unitRecords.filter(record => record.exam === exam), pilot);
             }
-            renderFaqs(unitSection.querySelector(`#u${unit}-faqs [data-question-list]`), unit, groups, byId, pilot);
+            renderFaqs(unitSection.querySelector(`#u${unit}-faqs [data-question-list]`), unit, groups, byId, pilot, paperCount);
         }
         function revealQuestion() {
             let id;
