@@ -56,7 +56,7 @@
         ].filter(Boolean).join(' · ');
     }
 
-    function accordion(id, record, title) {
+    function accordion(id, record, title, answer) {
         const details = node('details', 'study-accordion-item study-accordion-item--example collection-question');
         details.id = id;
         const summary = node('summary');
@@ -67,12 +67,16 @@
         toggle.setAttribute('aria-hidden', 'true');
         summary.append(copy, toggle);
         const content = node('div', 'study-accordion-content study-example-solution');
-        content.append(node('p', 'collection-status', 'Answer pending.'));
+        if (answer) {
+            content.insertAdjacentHTML('beforeend', window.PankuPPSAnswers.render(answer));
+        } else {
+            content.append(node('p', 'collection-status', 'Answer pending.'));
+        }
         details.append(summary, content);
         return { details, content };
     }
 
-    function renderExam(list, label, records) {
+    function renderExam(list, label, records, pilot) {
         if (!records.length) {
             list.replaceChildren(node('p', 'collection-status', `No ${label} questions in the imported batch for this unit.`));
             return;
@@ -85,7 +89,8 @@
                 items.append(node('h4', 'teacher-notes-group', `Part ${record.part}`));
             }
             previousPart = record.part;
-            const { details, content } = accordion(record.id, record, occurrenceLabel(record));
+            const { details, content } = accordion(record.id, record, occurrenceLabel(record),
+                pilot?.occurrences.get(record.id));
             if (record.cross_reference?.length) {
                 content.append(node('p', 'collection-status',
                     `R25 cross-reference · ${record.cross_reference.map(number => `Unit ${number}`).join(', ')}`));
@@ -95,7 +100,7 @@
         list.replaceChildren(items);
     }
 
-    function renderFaqs(list, unit, groups, byId) {
+    function renderFaqs(list, unit, groups, byId, pilot) {
         const notice = node('p', 'collection-status', 'Provisional coverage from the papers in the question database.');
         list.replaceChildren(notice);
         for (const group of groups) {
@@ -105,7 +110,7 @@
             if (paperCount < 2) continue;
 
             const { details, content } = accordion(`faq-${group.id}`, occurrences[0],
-                `${paperCount} source papers · ${occurrenceLabel(occurrences[0])}`);
+                `${paperCount} source papers · ${occurrenceLabel(occurrences[0])}`, pilot?.occurrences.get(occurrences[0].id));
             const sources = node('ul');
             for (const record of occurrences) {
                 const item = node('li');
@@ -130,7 +135,10 @@
     }
 
     try {
-        const [records, groups] = await Promise.all([readData('questions'), readData('faqs')]);
+        const recordsRequest = readData('questions');
+        const [records, groups, pilot] = await Promise.all([
+            recordsRequest, readData('faqs'), window.PankuPPSAnswers?.load(recordsRequest),
+        ]);
         const byId = new Map(records.map(record => [record.id, record]));
         const paperCount = new Set(records.filter(record => record.exam !== 'QBank').map(paperIdentity)).size;
         const coveredUnits = new Set(records.map(record => record.r25_unit)).size;
@@ -143,12 +151,21 @@
             const unitRecords = records.filter(record => record.r25_unit === unit);
             for (const [section, exam, label] of sections) {
                 const list = unitSection.querySelector(`#u${unit}-${section} [data-question-list]`);
-                renderExam(list, label, unitRecords.filter(record => record.exam === exam));
+                renderExam(list, label, unitRecords.filter(record => record.exam === exam), pilot);
             }
-            renderFaqs(unitSection.querySelector(`#u${unit}-faqs [data-question-list]`), unit, groups, byId);
+            renderFaqs(unitSection.querySelector(`#u${unit}-faqs [data-question-list]`), unit, groups, byId, pilot);
         }
-        const initialTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        if (initialTarget?.matches('.collection-question')) initialTarget.scrollIntoView({ block: 'start' });
+        function revealQuestion() {
+            let id;
+            try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+            const target = document.getElementById(id);
+            if (!target?.matches('.collection-question')) return;
+            if (target.querySelector('[data-pps-answer]')) target.open = true;
+            target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+        window.addEventListener('hashchange', revealQuestion);
+        page.dataset.ppsQuestionsReady = 'true';
+        revealQuestion();
     } catch (error) {
         console.error(error);
         for (const list of page.querySelectorAll('[data-question-list]')) {

@@ -20,10 +20,7 @@ the same diagram URLs and the same fragment IDs. Continuation links stay within
 the unit when the exact target anchor exists there and open the complete notes
 when it belongs to another unit.
 
-For future Related Questions integration, use the stable topic IDs in
-`teacher-class-notes-topic-index.json`. Its unit field identifies each topic’s
-unit view. Store question-to-topic pairs once in a shared mapping, with the
-question collection and stable question ID identifying each question. Both
-directions can be derived from the same pairs, including questions with several
-topics and topics shared by several questions. The existing study CSS can style
-a Related Questions block beside a topic in either view.
+The [teacher-led answer pilot](teacher-questions/README.md#teacher-led-answer-pilot)
+uses the stable topic IDs to render Related Questions in the complete notes and
+unit views. Notes-to-question links and answer provenance are generated from the
+same canonical mappings.
