@@ -36,10 +36,6 @@
         return parts.filter(Boolean).join(' · ');
     }
 
-    function paperIdentity(record) {
-        return record.paper_id || record.source;
-    }
-
     function paperMetadata(record) {
         const commonPaper = record.source === '2026-01_R25_PPS_End_Sem.pdf';
         const branch = record.branch || (commonPaper ? 'common' : '');
@@ -145,7 +141,7 @@
             recordsRequest, readData('faqs'), window.PankuPPSAnswers?.load(recordsRequest),
         ]);
         const byId = new Map(records.map(record => [record.id, record]));
-        const paperCount = new Set(records.filter(record => record.exam !== 'QBank').map(paperIdentity)).size;
+        const paperCount = new Set(records.filter(record => record.exam !== 'QBank').map(window.PankuPPSAnswers.paperIdentity)).size;
         const coveredUnits = new Set(records.map(record => record.r25_unit)).size;
         const coverage = page.querySelector('[data-question-coverage]');
         if (coverage) {
@@ -154,6 +150,12 @@
         for (const unitSection of page.querySelectorAll('[data-pps-unit]')) {
             const unit = Number(unitSection.dataset.ppsUnit);
             const unitRecords = records.filter(record => record.r25_unit === unit);
+            if (pilot && unitRecords.length) {
+                const answered = unitRecords.filter(record => pilot.occurrences.has(record.id)).length;
+                const completion = node('p', 'collection-status', `${answered} of ${unitRecords.length} question occurrences answered`);
+                completion.dataset.unitAnswerCoverage = '';
+                unitSection.querySelector('h2').after(completion);
+            }
             for (const [section, exam, label] of sections) {
                 const list = unitSection.querySelector(`#u${unit}-${section} [data-question-list]`);
                 renderExam(list, label, unitRecords.filter(record => record.exam === exam), pilot);

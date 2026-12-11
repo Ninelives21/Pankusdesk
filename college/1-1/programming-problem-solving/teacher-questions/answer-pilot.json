@@ -5506,6 +5506,1154 @@
           "code": "Anita\nLakshmi Devi\nRavi"
         }
       ]
+    },
+    "array-versus-structure": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-A-b",
+          "views": {
+            "mid-2.html": "mid2-2026-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "structures-introduction",
+          "pages": [
+            82
+          ]
+        },
+        {
+          "topic": "arrays",
+          "pages": [
+            43
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Array",
+            "Structure"
+          ],
+          "rows": [
+            [
+              "Contents",
+              "Elements of the same type",
+              "Named members, possibly of different types"
+            ],
+            [
+              "Access",
+              "Use an index, e.g. a[0]",
+              "Use a member name, e.g. s.rollno"
+            ],
+            [
+              "Example",
+              "int marks[5];",
+              "struct Student { int rollno; float mark; };"
+            ]
+          ]
+        }
+      ]
+    },
+    "self-referential-structure": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-A-c",
+          "views": {
+            "mid-2.html": "mid2-2026-c"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-A-e",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-e"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "self-referential-structure",
+          "pages": [
+            92,
+            93
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A self-referential structure has a pointer member whose pointed-to type is the same structure type. Its data part stores the record and its link can point to another node or be NULL."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "struct employee {\n    int id;\n    struct employee *link;\n};"
+        }
+      ],
+      "clarification": "The link refers to the same type; it need not point to the same object. A node can link to another node of that type."
+    },
+    "dynamic-allocation-functions": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-3a",
+          "views": {
+            "mid-2.html": "mid2-2026-3-a"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-9b",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-9-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "dynamic-memory-allocation",
+          "pages": [
+            96,
+            97,
+            98
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "These functions in <stdlib.h> manage memory at runtime."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Function",
+            "Purpose",
+            "Example expression"
+          ],
+          "rows": [
+            [
+              "malloc",
+              "Allocates an uninitialized contiguous block",
+              "malloc(n * sizeof *p)"
+            ],
+            [
+              "calloc",
+              "Allocates contiguous storage and sets all bytes to zero",
+              "calloc(n, sizeof *p)"
+            ],
+            [
+              "realloc",
+              "Resizes storage, possibly moving it. Preserves bytes up to the smaller of the two sizes.",
+              "realloc(p, m * sizeof *p)"
+            ],
+            [
+              "free",
+              "Releases allocated storage",
+              "free(p)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use a positive count, make sure the byte count fits size_t, and release each owned allocation once. On successful realloc, use only the returned pointer. New bytes added by realloc are uninitialized."
+        }
+      ],
+      "clarification": "malloc and calloc both allocate contiguous storage. Test allocation results before use. For nonzero realloc sizes, failure leaves the old allocation valid, so save the result in a temporary pointer. Avoid reading uninitialized storage or using a pointer after its block is freed."
+    },
+    "list-dynamic-allocation-functions": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-A-e",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-e"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-A-d",
+          "views": {
+            "end-semester.html": "endsem-2025-d"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "dynamic-memory-allocation",
+          "pages": [
+            96,
+            97,
+            98
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The four functions in <stdlib.h> are malloc (allocate bytes), calloc (allocate and zero bytes), realloc (resize an allocation) and free (release it)."
+        }
+      ]
+    },
+    "dynamic-allocation-resize-example": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-7b",
+          "views": {
+            "end-semester.html": "endsem-2024-7-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "dynamic-memory-allocation",
+          "pages": [
+            96,
+            97,
+            98
+          ]
+        },
+        {
+          "topic": "realloc-sum-program",
+          "pages": [
+            99,
+            100
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dynamic allocation gets storage at runtime. This example allocates space for two integers from input, grows to three and prints the sum. Enter three signed decimal integers of at most four digits each."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void)\n{\n    long *p = malloc(2 * sizeof *p);\n    if (p == NULL)\n        return 1;\n    if (scanf(\"%5ld %5ld\", &p[0], &p[1]) != 2) {\n        free(p);\n        return 1;\n    }\n\n    long *grown = realloc(p, 3 * sizeof *p);\n    if (grown == NULL) {\n        free(p);\n        return 1;\n    }\n    p = grown;\n    if (scanf(\"%5ld\", &p[2]) != 1) {\n        free(p);\n        return 1;\n    }\n    printf(\"%ld\\n\", p[0] + p[1] + p[2]);\n    free(p);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "4 6 8"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "18"
+        }
+      ],
+      "clarification": "malloc and calloc both allocate contiguous storage. Test allocation results before use. For nonzero realloc sizes, failure leaves the old allocation valid, so save the result in a temporary pointer. Avoid reading uninitialized storage or using a pointer after its block is freed."
+    },
+    "array-of-structures-demo": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-3b",
+          "views": {
+            "mid-2.html": "mid2-2026-3-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-of-structures",
+          "pages": [
+            84,
+            85
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An array of structures stores multiple records of the same structure type. Access a record’s member with s[i].member, or pass its address and use the arrow operator inside a function."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each record has a roll number (1–9999), a one-word name of up to 19 characters, and a whole-number mark from 0 to 100. Enter the record as roll, name, mark."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct student {\n    int rollno;\n    char name[20];\n    int mark;\n};\n\nstatic int read_student(struct student *s)\n{\n    return scanf(\"%4d %19s %3d\", &s->rollno, s->name, &s->mark) == 3 &&\n           s->rollno > 0 && s->mark >= 0 && s->mark <= 100;\n}\n\nstatic void print_student(const struct student *s)\n{\n    printf(\"%d %s %d\\n\", s->rollno, s->name, s->mark);\n}\n\nint main(void)\n{\n    struct student s[2];\n    for (int i = 0; i < 2; ++i)\n        if (!read_student(&s[i]))\n            return 1;\n    for (int i = 0; i < 2; ++i)\n        print_student(&s[i]);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "1 Asha 88\n2 Ravi 74"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "1 Asha 88\n2 Ravi 74"
+        }
+      ],
+      "clarification": "Bound the record count and the name field, and check each input conversion. This example stores whole-number marks in an int, so %d matches that member. A float member would need %f in scanf."
+    },
+    "read-print-n-students": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-10",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-10"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-of-structures-program",
+          "pages": [
+            84,
+            85
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read the number of students (1–20). Store each record in an array of structures and use a second loop to display the records in input order."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each record has a roll number (1–9999), a one-word name of up to 19 characters, and a whole-number mark from 0 to 100. Enter the record as roll, name, mark."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct student {\n    int rollno;\n    char name[20];\n    int mark;\n};\n\nstatic int read_student(struct student *s)\n{\n    return scanf(\"%4d %19s %3d\", &s->rollno, s->name, &s->mark) == 3 &&\n           s->rollno > 0 && s->mark >= 0 && s->mark <= 100;\n}\n\nstatic void print_student(const struct student *s)\n{\n    printf(\"%d %s %d\\n\", s->rollno, s->name, s->mark);\n}\n\nint main(void)\n{\n    int n;\n    if (scanf(\"%3d\", &n) != 1 || n < 1 || n > 20)\n        return 1;\n    struct student s[20];\n    for (int i = 0; i < n; ++i)\n        if (!read_student(&s[i]))\n            return 1;\n    for (int i = 0; i < n; ++i)\n        print_student(&s[i]);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "2\n11 Meera 90\n12 Raj 81"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "11 Meera 90\n12 Raj 81"
+        }
+      ],
+      "clarification": "Bound the record count and the name field, and check each input conversion. This example stores whole-number marks in an int, so %d matches that member. A float member would need %f in scanf."
+    },
+    "display-five-students": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-10b",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-10-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-of-structures",
+          "pages": [
+            84,
+            85
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Declare an array of exactly five student records. Initialize the records and use a loop to display each one."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct student {\n    int rollno;\n    char name[20];\n    int mark;\n};\n\nint main(void)\n{\n    struct student s[5] = {\n        {1, \"Asha\", 88}, {2, \"Ravi\", 74}, {3, \"Meera\", 90},\n        {4, \"Raj\", 81}, {5, \"Neha\", 79}\n    };\n    for (int i = 0; i < 5; ++i)\n        printf(\"%d %s %d\\n\", s[i].rollno, s[i].name, s[i].mark);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "1 Asha 88\n2 Ravi 74\n3 Meera 90\n4 Raj 81\n5 Neha 79"
+        }
+      ]
+    },
+    "read-display-one-student": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-7a",
+          "views": {
+            "end-semester.html": "endsem-2024-7-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "structure-reading-values",
+          "pages": [
+            83,
+            84
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Declare one student structure, input values into its members and display those same members."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each record has a roll number (1–9999), a one-word name of up to 19 characters, and a whole-number mark from 0 to 100. Enter the record as roll, name, mark."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct student {\n    int rollno;\n    char name[20];\n    int mark;\n};\n\nstatic int read_student(struct student *s)\n{\n    return scanf(\"%4d %19s %3d\", &s->rollno, s->name, &s->mark) == 3 &&\n           s->rollno > 0 && s->mark >= 0 && s->mark <= 100;\n}\n\nstatic void print_student(const struct student *s)\n{\n    printf(\"%d %s %d\\n\", s->rollno, s->name, s->mark);\n}\n\nint main(void)\n{\n    struct student s;\n    if (!read_student(&s))\n        return 1;\n    print_student(&s);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "7 Asha 90"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "7 Asha 90"
+        }
+      ],
+      "clarification": "Bound the record count and the name field, and check each input conversion. This example stores whole-number marks in an int, so %d matches that member. A float member would need %f in scanf."
+    },
+    "structure-union-comparison": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-4a",
+          "views": {
+            "mid-2.html": "mid2-2026-4-a"
+          }
+        },
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-9a",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-9-a"
+          }
+        },
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-8a",
+          "views": {
+            "end-semester.html": "endsem-2024-8-a"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-10a",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-10-a"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-7b",
+          "variant": "example",
+          "views": {
+            "end-semester.html": "endsem-2025-7-b"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-9a",
+          "variant": "example",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-9-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "union-structure-memory",
+          "pages": [
+            87
+          ]
+        },
+        {
+          "topic": "union-definition",
+          "pages": [
+            87
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Structure",
+            "Union"
+          ],
+          "rows": [
+            [
+              "Storage",
+              "Each member has its own storage",
+              "All members start at the same address and overlap"
+            ],
+            [
+              "Values",
+              "All initialized members can hold values simultaneously",
+              "Normally read the member most recently written"
+            ],
+            [
+              "Size",
+              "Enough space for all members and any padding",
+              "Enough space and alignment for every member, with possible padding"
+            ],
+            [
+              "Access",
+              "Use . on an object or -> on a pointer",
+              "Use the same member-access operators"
+            ],
+            [
+              "Typical purpose",
+              "A record with multiple fields",
+              "Alternative representations or mutually exclusive data"
+            ]
+          ]
+        }
+      ],
+      "clarification": "The page 87 sizes illustrate one assumed layout. C implementations choose type sizes, alignment and padding. A union may be larger than its largest member. Writing one member changes the shared storage.",
+      "variants": {
+        "example": [
+          {
+            "type": "code",
+            "label": "Example",
+            "code": "struct Record { int id; float mark; };\nunion Value { int id; float mark; };\n\nstruct Record s = {7, 92.5f};   /* both values are stored */\nunion Value u = {.id = 7};\nu.mark = 92.5f;                 /* mark now occupies the shared storage */"
+          },
+          {
+            "type": "paragraph",
+            "text": "In s, id and mark occupy different locations and both are available. In u, both members begin at offset 0. After the assignment, use u.mark. sizeof reports the actual size for the current implementation."
+          }
+        ]
+      }
+    },
+    "union-storage-representation": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-9b",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-9-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "union-definition",
+          "pages": [
+            87,
+            88
+          ]
+        },
+        {
+          "topic": "union-structure-memory",
+          "pages": [
+            87
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A union defines named alternatives that overlap the same storage. A union object is aligned and sized to hold any one of its members. Use the dot operator to access the current member."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "union student {\n    int rollno;\n    char name[10];\n    float mark;\n};\nunion student u = {.rollno = 12};"
+        },
+        {
+          "type": "paragraph",
+          "text": "rollno, name and mark all begin at offset 0. Storing u.mark later uses the same block as u.rollno. In the teacher’s illustration the 10-character array needs 10 bytes, so the illustrated union block has 10 bytes."
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u4-p087-f01.png",
+          "alt": "The teacher’s diagram shows overlapping union storage and separately laid out structure members.",
+          "caption": "Teacher’s notes · PDF p. 87"
+        }
+      ],
+      "clarification": "The page 87 sizes illustrate one assumed layout. C implementations choose type sizes, alignment and padding. A union may be larger than its largest member. Writing one member changes the shared storage."
+    },
+    "sort-using-array-pointers": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-4b",
+          "views": {
+            "mid-2.html": "mid2-2026-4-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "sort-array-using-function",
+          "pages": [
+            80,
+            81
+          ]
+        },
+        {
+          "topic": "pointer-arithmetic",
+          "pages": [
+            91
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use bubble sort with a pointer to the first array element. For example, *(p + j) refers to element j; swap adjacent values when they are out of order. Enter n (1–20) followed by signed integers of at most seven digits each."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long a[20], *p = a;\n    int n;\n    if (scanf(\"%3d\", &n) != 1 || n < 1 || n > 20)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", p + i) != 1)\n            return 1;\n    for (int pass = 0; pass < n - 1; ++pass) {\n        for (int j = 0; j < n - 1 - pass; ++j) {\n            if (*(p + j) > *(p + j + 1)) {\n                long temp = *(p + j);\n                *(p + j) = *(p + j + 1);\n                *(p + j + 1) = temp;\n            }\n        }\n    }\n    for (int i = 0; i < n; ++i)\n        printf(\"%s%ld\", i ? \" \" : \"\", *(p + i));\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "5\n4 2 9 1 4"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "1 2 4 4 9"
+        }
+      ],
+      "clarification": "The adjacent-pair loop must stop before j + 1 reaches the array length. The shrinking inner bound uses the outer pass counter."
+    },
+    "pointer-array-definition": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-A-d",
+          "views": {
+            "end-semester.html": "endsem-2026-d"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "pointers-to-arrays-array-name",
+          "pages": [
+            91,
+            92
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A pointer array is an array whose elements are pointers. Each item can hold the address of an object of the appropriate type. This differs from a pointer to a whole array."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "code",
+          "label": "Example declarations",
+          "code": "int a[3] = {10, 20, 30};\nint *p[3] = {&a[0], &a[1], &a[2]};  /* array of pointers */\nint (*row)[3] = &a;                /* pointer to an array */\n"
+        },
+        {
+          "type": "paragraph",
+          "text": "*p[1] and (*row)[1] both give 20 in this example."
+        }
+      ]
+    },
+    "pointer-declare-initialize": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-7a",
+          "views": {
+            "end-semester.html": "endsem-2026-7-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "pointers-definition",
+          "pages": [
+            91
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A pointer is an object that stores an address. Declare its pointed-to type before the asterisk. Use & to obtain an object’s address and unary * to access the object through a valid pointer."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "int value = 25;\nint *p = &value;\n*p = 30;   /* value becomes 30 */"
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u4-p091-f01.png",
+          "alt": "The teacher illustrates pointer variables holding the addresses of two integer objects.",
+          "caption": "Teacher’s notes · PDF p. 91"
+        },
+        {
+          "type": "paragraph",
+          "text": "Initialize the pointer before use. NULL is a suitable sentinel when the pointer currently refers to no object. Dereference it only after assigning the address of an object whose lifetime has not ended."
+        }
+      ]
+    },
+    "pointer-indirection-program": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-7b",
+          "views": {
+            "end-semester.html": "endsem-2026-7-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "pointers-definition",
+          "pages": [
+            91
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The indirection operator * applied to a valid pointer names the object it points to. Reading *p reads that object and assigning to *p modifies it."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int value = 25;\n    int *p = &value;\n    printf(\"Pointed value: %d\\n\", *p);\n    *p = 30;\n    printf(\"Updated value: %d\\n\", value);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Pointed value: 25\nUpdated value: 30"
+        }
+      ]
+    },
+    "structure-initialization": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-A-d",
+          "views": {
+            "end-semester.html": "endsem-2024-d"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "structure-variable-declaration",
+          "pages": [
+            82,
+            83
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A structure groups named members, which may have different types. In the declaration, list the initial values in member order inside braces."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "struct student { int rollno; char name[20]; float mark; };\nstruct student s = {7, \"Asha\", 92.5f};"
+        },
+        {
+          "type": "paragraph",
+          "text": "s.rollno is 7. The string literal initializes the character array, including its null terminator."
+        }
+      ]
+    },
+    "nested-structure-syntax": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-9b",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-9-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "nested-structure",
+          "pages": [
+            85,
+            86
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A nested structure has a structure object as a member. Define the inner type first or define it within the outer declaration. Access the inner fields using successive dots, such as s.birth.day."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "struct date { int day, month, year; };\nstruct student {\n    int rollno;\n    char name[20];\n    struct date birth;\n};\nstruct student s = {12, \"Asha\", {29, 10, 2007}};"
+        },
+        {
+          "type": "paragraph",
+          "text": "s.birth.month is 10."
+        }
+      ]
+    },
+    "nested-structure-program": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-8b",
+          "views": {
+            "end-semester.html": "endsem-2025-8-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "nested-structure",
+          "pages": [
+            85,
+            86
+          ]
+        },
+        {
+          "topic": "nested-structure-program",
+          "pages": [
+            86
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A nested structure has a structure object as a member. Define the inner type first or define it within the outer declaration. Access the inner fields using successive dots, such as s.birth.day."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct date { int day, month, year; };\nstruct student {\n    int rollno;\n    char name[20];\n    struct date birth;\n};\n\nint main(void)\n{\n    struct student s = {12, \"Asha\", {29, 10, 2007}};\n    printf(\"%d %s %02d-%02d-%04d\\n\",\n           s.rollno, s.name, s.birth.day, s.birth.month, s.birth.year);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "12 Asha 29-10-2007"
+        }
+      ]
+    },
+    "read-print-array-through-pointer": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-8b",
+          "views": {
+            "end-semester.html": "endsem-2024-8-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-separate-pointer-variable",
+          "pages": [
+            94,
+            95
+          ]
+        },
+        {
+          "topic": "array-pointer-offset-alternative",
+          "pages": [
+            95
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Let p point to the first element. Read each value into p + i and print the value at *(p + i). Enter n (1–20), then n signed decimal integers of up to seven digits each."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    long a[20], *p = a;\n    if (scanf(\"%3d\", &n) != 1 || n < 1 || n > 20)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", p + i) != 1)\n            return 1;\n    for (int i = 0; i < n; ++i)\n        printf(\"%s%ld\", i ? \" \" : \"\", *(p + i));\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "3\n3 -1 7"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "3 -1 7"
+        }
+      ],
+      "clarification": "Keep all dereferenced offsets within the array. A pointer one past the last element may serve as an end marker but cannot be dereferenced."
+    },
+    "unsigned-bit-fields": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-9a",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-9-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "bit-fields-class-notes",
+          "pages": [
+            125
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A bit field declares the bit width of an integer member with a colon. It is useful for small status flags or fields with a limited value range."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct date {\n    unsigned int month : 4;\n    unsigned int day : 5;\n};\n\nint main(void)\n{\n    struct date d = {10, 29};\n    printf(\"%u %u\\n\", (unsigned)d.month, (unsigned)d.day);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "10 29"
+        },
+        {
+          "type": "paragraph",
+          "text": "Four unsigned bits hold 0–15. Five unsigned bits hold 0–31. The field width alone does not validate calendar dates."
+        }
+      ],
+      "clarification": "Use unsigned fields to represent 10 and 29 portably at these widths. C does not guarantee the physical layout or a particular saving in bytes. A bit field has no usable address for scanf; read into a normal variable, validate it, then assign."
+    },
+    "structure-time-total-seconds": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-8",
+          "views": {
+            "end-semester.html": "endsem-2026-8"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "passing-structures-to-functions",
+          "pages": [
+            88,
+            89,
+            90
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Call",
+            "Parameter",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "total(t)",
+              "struct time copied into the parameter",
+              "Changing the copy does not change t"
+            ],
+            [
+              "total_from_address(&t)",
+              "const struct time * points to t",
+              "Read members with ->; const prevents changes through this pointer"
+            ]
+          ]
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "For the required structure with hours, minutes and seconds, compute hours × 3600 + minutes × 60 + seconds. Enter nonnegative hours up to 9999 and minutes and seconds from 0 to 59. The two functions demonstrate both forms."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct time {\n    long hours;\n    int minutes, seconds;\n};\n\nstatic long total(struct time t)\n{\n    return t.hours * 3600 + t.minutes * 60L + t.seconds;\n}\n\nstatic long total_from_address(const struct time *t)\n{\n    return t->hours * 3600 + t->minutes * 60L + t->seconds;\n}\n\nint main(void)\n{\n    struct time t;\n    if (scanf(\"%5ld %3d %3d\", &t.hours, &t.minutes, &t.seconds) != 3 ||\n        t.hours < 0 || t.hours > 9999 || t.minutes < 0 ||\n        t.minutes > 59 || t.seconds < 0 || t.seconds > 59)\n        return 1;\n    printf(\"By value: %ld\\n\", total(t));\n    printf(\"By address: %ld\\n\", total_from_address(&t));\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "1 2 3"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "By value: 3723\nBy address: 3723"
+        }
+      ],
+      "clarification": "C copies the pointer argument even when it is used to access the caller’s object. Return the calculated value directly. Returning the address of an automatic local structure, as in the p. 90 example, leaves a dangling pointer."
+    },
+    "student-exact-members-through-pointer": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-7a",
+          "views": {
+            "end-semester.html": "endsem-2025-7-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "structures-introduction",
+          "pages": [
+            82
+          ],
+          "related": false
+        },
+        {
+          "topic": "structure-pointer-complex-addition",
+          "pages": [
+            90
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Initialize the pointer with the address of the student variable. Write and fetch the requested members through the arrow operator, which is shorthand for (*p).member."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct student {\n    char Stu_Name[20];\n    int Stu_Rno;\n    int M1, M2, M3;\n};\n\nint main(void)\n{\n    struct student s = {.Stu_Name = \"Asha\"};\n    struct student *p = &s;\n    p->Stu_Rno = 7;\n    p->M1 = 80;\n    p->M2 = 85;\n    p->M3 = 90;\n    printf(\"%s %d %d %d %d\\n\",\n           p->Stu_Name, p->Stu_Rno, p->M1, p->M2, p->M3);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Asha 7 80 85 90"
+        }
+      ],
+      "clarification": "Initialize a character-array member in the declaration or copy into its buffer. Direct assignment of a string literal to an existing array is invalid. The pointer in this example stays within the lifetime of s."
+    },
+    "array-member-in-structure": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-8a",
+          "views": {
+            "end-semester.html": "endsem-2025-8-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "structure-reading-values",
+          "pages": [
+            83,
+            84
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One student record can contain an array of marks. In s.marks[i], the dot selects the array member and the subscript selects one subject mark. Enter five whole-number marks from 0 to 100."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstruct student {\n    float marks[5];\n};\n\nint main(void)\n{\n    struct student s;\n    float sum = 0.0f;\n    for (int i = 0; i < 5; ++i) {\n        int mark;\n        if (scanf(\"%3d\", &mark) != 1 || mark < 0 || mark > 100)\n            return 1;\n        s.marks[i] = (float)mark;\n        sum += s.marks[i];\n    }\n    printf(\"Average: %.2f\\n\", sum / 5.0f);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "60 70 80 90 100"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Average: 80.00"
+        }
+      ],
+      "clarification": "The source passes float pointers to scanf with %d. Here each input is read into a matching int temporary and validated before storage as float. For direct float input use %f with a float pointer."
     }
   }
 }
