@@ -85,7 +85,7 @@ def main():
                     file, anchor, "wording"
                 )
 
-    for unit in (1, 2):
+    for unit in (1, 2, 3):
         expected = {q["id"] for q in questions.values() if q["r25_unit"] == unit}
         assert expected <= seen_questions, (f"Unanswered Unit {unit} questions", sorted(expected - seen_questions))
 

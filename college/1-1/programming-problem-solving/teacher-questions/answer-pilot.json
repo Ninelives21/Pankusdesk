@@ -4005,6 +4005,1507 @@
         }
       ],
       "clarification": "The standalone print fragment on p. 46 declares a without initializing it. Initialize or read the matrix before printing its elements."
+    },
+    "bubble-sort-trace-six": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-5"
+        }
+      ],
+      "references": [
+        {
+          "topic": "bubble-sort",
+          "pages": [
+            52,
+            53,
+            54
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare adjacent elements from left to right. Swap when the left element is greater. Each pass moves the largest remaining value to the end of the unsorted portion. Shorten that portion by one on the next pass."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pass",
+            "Array after this step"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "5 1 4 2 8 7"
+            ],
+            [
+              "1",
+              "1 4 2 5 7 8"
+            ],
+            [
+              "2",
+              "1 2 4 5 7 8"
+            ],
+            [
+              "3",
+              "1 2 4 5 7 8"
+            ],
+            [
+              "4",
+              "1 2 4 5 7 8"
+            ],
+            [
+              "5",
+              "1 2 4 5 7 8"
+            ]
+          ]
+        }
+      ]
+    },
+    "bubble-sort-trace-eight": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-5a",
+          "views": {
+            "end-semester.html": "endsem-2024-5-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "bubble-sort",
+          "pages": [
+            52,
+            53,
+            54
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare adjacent elements from left to right. Swap when the left element is greater. Each pass moves the largest remaining value to the end of the unsorted portion. Shorten that portion by one on the next pass."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pass",
+            "Array after this step"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "95 85 45 75 25 35 15 55"
+            ],
+            [
+              "1",
+              "85 45 75 25 35 15 55 95"
+            ],
+            [
+              "2",
+              "45 75 25 35 15 55 85 95"
+            ],
+            [
+              "3",
+              "45 25 35 15 55 75 85 95"
+            ],
+            [
+              "4",
+              "25 35 15 45 55 75 85 95"
+            ],
+            [
+              "5",
+              "25 15 35 45 55 75 85 95"
+            ],
+            [
+              "6",
+              "15 25 35 45 55 75 85 95"
+            ],
+            [
+              "7",
+              "15 25 35 45 55 75 85 95"
+            ]
+          ]
+        }
+      ]
+    },
+    "linear-search-first-index": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-6"
+        },
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-5a",
+          "views": {
+            "end-semester.html": "endsem-2025-5-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "linear-search",
+          "pages": [
+            48,
+            49
+          ]
+        },
+        {
+          "topic": "linear-search-program",
+          "pages": [
+            48,
+            49
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Start at index 0 and compare each element with the key. Stop at the first match or when the index reaches n. The array can be unsorted."
+        },
+        {
+          "type": "paragraph",
+          "text": "Enter n (1–100), the n elements and the key. Each element and key can have up to seven decimal digits and an optional sign."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    long a[100];\n    if (scanf(\"%4d\", &n) != 1 || n < 1 || n > 100)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", &a[i]) != 1)\n            return 1;\n\n    long key;\n    if (scanf(\"%8ld\", &key) != 1)\n        return 1;\n    int i = 0;\n    while (i < n && a[i] != key)\n        ++i;\n    if (i < n)\n        printf(\"%d\\n\", i);\n    else\n        puts(\"Element not found\");\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "5\n8 4 7 7 1\n7"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "2"
+        }
+      ],
+      "clarification": "Check i < n before reading a[i], including on an unsuccessful search. The notes print i + 1 as the position; this version prints the zero-based index."
+    },
+    "contact-prefix-binary-search": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-A-e"
+        }
+      ],
+      "references": [
+        {
+          "topic": "binary-search",
+          "pages": [
+            50,
+            51
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Binary search fits an alphabetically sorted contact list. Compare the typed prefix with the same number of starting letters of the middle name, using the same ordering as the list. Discard the half that cannot contain a match."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "To find the first of several prefix matches, continue to the left when the middle name matches. For example, “An” matches both “Anita” and “Anuj”; find the first match and then read the consecutive matching names."
+        }
+      ]
+    },
+    "linear-search-or-append": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-5"
+        }
+      ],
+      "references": [
+        {
+          "topic": "linear-search-program",
+          "pages": [
+            48,
+            49
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the teacher’s sequential search to locate the first match."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Enter n (1–100), the list and its key, with at most seven decimal digits per value and an optional sign. On success print the one-based position. Otherwise append the key at index n. Reserve one extra array slot."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    long a[101];\n    if (scanf(\"%4d\", &n) != 1 || n < 1 || n > 100)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", &a[i]) != 1)\n            return 1;\n\n    long key;\n    if (scanf(\"%8ld\", &key) != 1)\n        return 1;\n    int i = 0;\n    while (i < n && a[i] != key)\n        ++i;\n    if (i < n) {\n        printf(\"Position: %d\\n\", i + 1);\n        return 0;\n    }\n    a[n++] = key;\n    printf(\"Updated list:\");\n    for (i = 0; i < n; ++i)\n        printf(\" %ld\", a[i]);\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "3\n8 4 7\n6"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Updated list: 8 4 7 6"
+        }
+      ]
+    },
+    "bubble-sort-program": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-6"
+        }
+      ],
+      "references": [
+        {
+          "topic": "bubble-sort-program",
+          "pages": [
+            53,
+            54
+          ]
+        },
+        {
+          "topic": "bubble-sort",
+          "pages": [
+            52
+          ],
+          "related": false
+        },
+        {
+          "topic": "time-complexity",
+          "pages": [
+            67
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare adjacent elements from left to right. Swap when the left element is greater. Each pass moves the largest remaining value to the end of the unsorted portion. Shorten that portion by one on the next pass."
+        },
+        {
+          "type": "paragraph",
+          "text": "Enter n (1–100), then n integers of at most seven decimal digits each, with an optional sign."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    long a[100];\n    if (scanf(\"%4d\", &n) != 1 || n < 1 || n > 100)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", &a[i]) != 1)\n            return 1;\n\n    for (int pass = 0; pass < n - 1; ++pass) {\n        for (int j = 0; j < n - 1 - pass; ++j) {\n            if (a[j] > a[j + 1]) {\n                long temp = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = temp;\n            }\n        }\n    }\n\n    for (int i = 0; i < n; ++i)\n        printf(\"%s%ld\", i == 0 ? \"\" : \" \", a[i]);\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "6\n5 1 4 2 8 7"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "1 2 4 5 7 8"
+        },
+        {
+          "type": "paragraph",
+          "text": "This fixed-pass version performs n(n − 1)/2 comparisons for any input order. It uses constant extra space."
+        }
+      ],
+      "clarification": "The notes’ O(1) sorting best case does not apply here. The shown bubble-sort loop has Θ(n²) comparisons even when the array is sorted. A separate early-exit check would reduce that case to Θ(n)."
+    },
+    "advantages-of-functions": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-A-a",
+          "views": {
+            "mid-2.html": "mid2-2026-a"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-A-d",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-d"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "functions-introduction",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A function is a separate block of code for a specific task."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Functions break a program into smaller tasks, let the same code be called repeatedly, and make each task easier to read, test and maintain."
+        }
+      ]
+    },
+    "function-argument-return-categories": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-1a",
+          "views": {
+            "mid-2.html": "mid2-2026-1-a"
+          }
+        },
+        {
+          "question_id": "2026-01-EndSem-B-5b",
+          "views": {
+            "end-semester.html": "endsem-2026-5-b"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-7a",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-7-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "function-categories",
+          "pages": [
+            69,
+            70,
+            71
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Classify functions by whether the caller supplies arguments and whether the function returns a value."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Category",
+            "Example definition",
+            "Example call"
+          ],
+          "rows": [
+            [
+              "Arguments and result",
+              "int square(int x) { return x * x; }",
+              "int y = square(3); /* 9 */"
+            ],
+            [
+              "Arguments, no result",
+              "void show(int x) { printf(\"%d\", x); }",
+              "show(3);"
+            ],
+            [
+              "No arguments, result",
+              "int get_limit(void) { return 10; }",
+              "int n = get_limit();"
+            ],
+            [
+              "No arguments, no result",
+              "void greet(void) { puts(\"Hello\"); }",
+              "greet();"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In a C17 prototype, use (void) for no parameters. A void return type means the function returns no value. The displayed output functions use <stdio.h>."
+        }
+      ],
+      "clarification": "Use (void) in a no-parameter prototype in C17. An empty parenthesized list in a declaration does not specify the parameter types."
+    },
+    "recursive-factorial": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-2a",
+          "views": {
+            "mid-2.html": "mid2-2026-2-a"
+          }
+        },
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-7b",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-7-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "factorial-recursion",
+          "pages": [
+            76
+          ]
+        },
+        {
+          "topic": "recursion-introduction",
+          "pages": [
+            75
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recursion occurs when a function calls itself. A base case returns directly. Every recursive call must move closer to a base case."
+        },
+        {
+          "type": "paragraph",
+          "text": "0! and 1! equal 1. For n > 1, compute n! as n × (n − 1)!. For example, 4! = 4 × 3 × 2 × 1 = 24."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstatic unsigned long long factorial(unsigned n)\n{\n    if (n <= 1)\n        return 1;\n    return n * factorial(n - 1);\n}\n\nint main(void)\n{\n    int n;\n    if (scanf(\"%3d\", &n) != 1 || n < 0 || n > 20)\n        return 1;\n    printf(\"%llu\\n\", factorial((unsigned)n));\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "5"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "120"
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u3-p076-f01.png",
+          "alt": "The recursive factorial trace shows the calls for 5 and the products on return.",
+          "caption": "Teacher’s notes · PDF p. 76"
+        }
+      ],
+      "clarification": "The source stops only at 1 and uses int. This program also handles 0, rejects negatives, and limits input to 20 so the result fits."
+    },
+    "function-definition-syntax": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-A-c",
+          "views": {
+            "end-semester.html": "endsem-2026-c"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "parts-of-function",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Function definition syntax",
+          "code": "return_type name(parameter_list)\n{\n    /* declarations and statements */\n    return expression;    /* for a function returning a value */\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "The return type describes the result, the name identifies the function, and the parameter list specifies inputs. Use void for a function with no returned value and omit the value from any return statement."
+        }
+      ]
+    },
+    "pointer-swap-function": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-5a",
+          "views": {
+            "end-semester.html": "endsem-2026-5-a"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-7b",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-7-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "call-by-reference-swap-program",
+          "pages": [
+            74,
+            75
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pass the addresses of two variables. Dereference the pointer parameters to exchange the caller’s values. Enter two signed integers with at most seven decimal digits each."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstatic void swap(long *x, long *y)\n{\n    long temp = *x;\n    *x = *y;\n    *y = temp;\n}\n\nint main(void)\n{\n    long a, b;\n    if (scanf(\"%8ld %8ld\", &a, &b) != 2)\n        return 1;\n    swap(&a, &b);\n    printf(\"%ld %ld\\n\", a, b);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "3 5"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "5 3"
+        }
+      ],
+      "clarification": "C passes all arguments by value, including pointers. Assigning through a copied pointer can change the caller’s object; assigning a different address to the local pointer itself does not."
+    },
+    "selection-sort-algorithm-and-program": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-6",
+          "views": {
+            "end-semester.html": "endsem-2026-6"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "selection-sort",
+          "pages": [
+            54,
+            55,
+            56
+          ]
+        },
+        {
+          "topic": "selection-sort-program",
+          "pages": [
+            55,
+            56
+          ],
+          "related": false
+        },
+        {
+          "topic": "time-complexity",
+          "pages": [
+            67
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Read n and the n array values."
+            },
+            {
+              "text": "For each position i from 0 to n − 2, set min = i."
+            },
+            {
+              "text": "Scan from i + 1 to n − 1. Update min whenever a smaller value is found."
+            },
+            {
+              "text": "If min differs from i, swap a[i] and a[min]. After the pass, positions 0 through i hold the smallest values in order."
+            },
+            {
+              "text": "Print the sorted array."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Enter n (1–100), then n integers of at most seven decimal digits each, with an optional sign."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    long a[100];\n    if (scanf(\"%4d\", &n) != 1 || n < 1 || n > 100)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", &a[i]) != 1)\n            return 1;\n\n    for (int i = 0; i < n - 1; ++i) {\n        int min = i;\n        for (int j = i + 1; j < n; ++j)\n            if (a[j] < a[min])\n                min = j;\n        if (min != i) {\n            long temp = a[i];\n            a[i] = a[min];\n            a[min] = temp;\n        }\n    }\n\n    for (int i = 0; i < n; ++i)\n        printf(\"%s%ld\", i == 0 ? \"\" : \" \", a[i]);\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "5\n5 7 2 5 1"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "1 2 5 5 7"
+        },
+        {
+          "type": "paragraph",
+          "text": "The algorithm uses constant extra space. There is at most one swap per pass and n(n − 1)/2 comparisons in every input order. Bubble sort can make many adjacent swaps per pass. Insertion sort moves a key into a sorted prefix and can finish in linear time on sorted input."
+        }
+      ],
+      "clarification": "Selection sort still scans the unsorted suffix on sorted input. Best, average and worst comparison counts are Θ(n²)."
+    },
+    "recursive-function-definition": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-A-d",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-d"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "recursion-introduction",
+          "pages": [
+            75
+          ]
+        },
+        {
+          "topic": "factorial-recursion",
+          "pages": [
+            76
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recursion occurs when a function calls itself. A base case returns directly. Every recursive call must move closer to a base case."
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, factorial(3) calls factorial(2), which calls factorial(1). The base value 1 returns to produce 2 and then 6."
+        }
+      ]
+    },
+    "compare-value-and-address-passing": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-7a",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-7-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "methods-passing-arguments",
+          "pages": [
+            73,
+            74,
+            75
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Passing an ordinary value",
+            "Passing an address"
+          ],
+          "rows": [
+            [
+              "Call",
+              "f(a)",
+              "g(&a)"
+            ],
+            [
+              "Parameter",
+              "int x receives a copy of a",
+              "int *p receives a copy of the address of a"
+            ],
+            [
+              "Effect of update",
+              "x = 5 changes only the local parameter",
+              "*p = 5 changes the caller’s a"
+            ],
+            [
+              "Use",
+              "Process a value without changing the caller’s object",
+              "Update a caller’s object, e.g. swap two variables"
+            ]
+          ]
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u3-p074-f01.png",
+          "alt": "The teacher’s memory sketch illustrates named objects and their stored values.",
+          "caption": "Teacher’s notes · PDF p. 74"
+        }
+      ],
+      "clarification": "C passes all arguments by value, including pointers. Assigning through a copied pointer can change the caller’s object; assigning a different address to the local pointer itself does not."
+    },
+    "recursive-fibonacci-series": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-8a",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-8-a"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-8",
+          "variant": "explanation",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-8"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "fibonacci-recursion",
+          "pages": [
+            77,
+            78
+          ]
+        },
+        {
+          "topic": "recursion-introduction",
+          "pages": [
+            75
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recursion occurs when a function calls itself. A base case returns directly. Every recursive call must move closer to a base case."
+        },
+        {
+          "type": "paragraph",
+          "text": "F(0) = 0, F(1) = 1, and F(n) = F(n − 1) + F(n − 2) for n ≥ 2. Read the number of terms (0–25), then call the function for indices 0 through n − 1."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstatic unsigned long fibonacci(int n)\n{\n    if (n <= 1)\n        return (unsigned long)n;\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nint main(void)\n{\n    int n;\n    if (scanf(\"%3d\", &n) != 1 || n < 0 || n > 25)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        printf(\"%s%lu\", i == 0 ? \"\" : \" \", fibonacci(i));\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "6"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "0 1 1 2 3 5"
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u3-p078-f01.png",
+          "alt": "The fib(2) call splits into fib(1) and fib(0), returning 1.",
+          "caption": "Teacher’s notes · PDF p. 78"
+        }
+      ],
+      "clarification": "Two base cases handle indices 0 and 1. This direct recursive method repeats calls and takes exponential time as the index grows. The term limit keeps this classroom implementation practical.",
+      "variants": {
+        "explanation": [
+          {
+            "type": "paragraph",
+            "text": "For example, F(4) expands to F(3) + F(2). F(3) expands to F(2) + F(1), so F(2) is computed twice. The base calls return 0 or 1. Combining the results gives F(4) = 3. The maximum number of nested calls grows linearly with the index."
+          }
+        ]
+      }
+    },
+    "function-declaration-call-definition": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-5b",
+          "views": {
+            "end-semester.html": "endsem-2024-5-b"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-7a",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-7-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "parts-of-function",
+          "pages": [
+            68
+          ]
+        },
+        {
+          "topic": "actual-formal-parameters",
+          "pages": [
+            69
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A user-defined function packages a task so it can be called by name. Its declaration tells the compiler the return type and parameter types before the call. The definition gives the body. A call supplies arguments and can use the returned result."
+        },
+        {
+          "type": "code",
+          "label": "Declaration (prototype)",
+          "code": "int add(int x, int y);"
+        },
+        {
+          "type": "code",
+          "label": "Call inside a function",
+          "code": "int total = add(2, 3);"
+        },
+        {
+          "type": "code",
+          "label": "Definition",
+          "code": "int add(int x, int y)\n{\n    return x + y;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "The call evaluates the actual arguments 2 and 3. Their values initialize the formal parameters x and y. The return expression produces 5, which is assigned to total. A void function performs a task without returning a value."
+        }
+      ]
+    },
+    "linear-vs-binary-search": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-6a",
+          "views": {
+            "end-semester.html": "endsem-2024-6-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "linear-search",
+          "pages": [
+            48,
+            49
+          ]
+        },
+        {
+          "topic": "binary-search",
+          "pages": [
+            50,
+            51
+          ]
+        },
+        {
+          "topic": "time-complexity",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Aspect",
+            "Linear search",
+            "Binary search"
+          ],
+          "rows": [
+            [
+              "Input",
+              "Any order",
+              "Sorted array for this method"
+            ],
+            [
+              "How it narrows the search",
+              "Checks one element at a time",
+              "Checks the middle and discards half the remaining interval"
+            ],
+            [
+              "Best case",
+              "Θ(1) when the first item matches",
+              "Θ(1) when the middle item matches"
+            ],
+            [
+              "Average and worst (usual assumptions)",
+              "Θ(n)",
+              "Θ(log n)"
+            ],
+            [
+              "When to use",
+              "Short or unsorted lists",
+              "Large sorted arrays and repeated searches"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Worked example: find 23 in [4, 7, 11, 15, 19, 23, 31]. Linear search checks 4, 7, 11, 15, 19 and 23. Binary search starts at low=0 and high=6. The middle value is 15 at index 3, so set low=4. The new middle is 23 at index 5, so stop. Both return index 5."
+        },
+        {
+          "type": "paragraph",
+          "text": "For an absent key, linear search stops when the index reaches the length. Binary search stops when low exceeds high."
+        }
+      ],
+      "clarification": "The average linear-search count is proportional to n, so O(n/2) simplifies to O(n). For the sorted-array method, average binary search is logarithmic under the usual search assumptions."
+    },
+    "insertion-sort-trace-ten": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-6b",
+          "views": {
+            "end-semester.html": "endsem-2024-6-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "insertion-sort",
+          "pages": [
+            56,
+            57,
+            58
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Treat the first element as a sorted prefix. Take the first element outside that prefix as the key and move it left across larger values. The prefix is one element longer after each insertion."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Insertion",
+            "Array after this step"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "67 19 81 77 56 29 99 37 41 7"
+            ],
+            [
+              "1 (key 19)",
+              "19 67 81 77 56 29 99 37 41 7"
+            ],
+            [
+              "2 (key 81)",
+              "19 67 81 77 56 29 99 37 41 7"
+            ],
+            [
+              "3 (key 77)",
+              "19 67 77 81 56 29 99 37 41 7"
+            ],
+            [
+              "4 (key 56)",
+              "19 56 67 77 81 29 99 37 41 7"
+            ],
+            [
+              "5 (key 29)",
+              "19 29 56 67 77 81 99 37 41 7"
+            ],
+            [
+              "6 (key 99)",
+              "19 29 56 67 77 81 99 37 41 7"
+            ],
+            [
+              "7 (key 37)",
+              "19 29 37 56 67 77 81 99 41 7"
+            ],
+            [
+              "8 (key 41)",
+              "19 29 37 41 56 67 77 81 99 7"
+            ],
+            [
+              "9 (key 7)",
+              "7 19 29 37 41 56 67 77 81 99"
+            ]
+          ]
+        }
+      ]
+    },
+    "standard-c-headers": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-A-d",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-d"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "functions-introduction",
+          "pages": [
+            68
+          ]
+        },
+        {
+          "topic": "string-library-functions",
+          "pages": [
+            60,
+            61
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The notes distinguish predefined functions from user-defined functions and use <string.h> for string routines."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "table",
+          "headers": [
+            "Standard header",
+            "Use",
+            "Example"
+          ],
+          "rows": [
+            [
+              "<stdio.h>",
+              "Input and output",
+              "printf"
+            ],
+            [
+              "<stdlib.h>",
+              "General utilities and memory allocation",
+              "malloc"
+            ],
+            [
+              "<string.h>",
+              "String and byte operations",
+              "strlen"
+            ],
+            [
+              "<math.h>",
+              "Mathematical functions",
+              "sqrt"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Headers declare the library functions so the compiler can check calls and their argument types."
+        }
+      ]
+    },
+    "array-sum-by-function": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-7b",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-7-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "passing-arrays-to-functions",
+          "pages": [
+            79,
+            80
+          ],
+          "related": false
+        },
+        {
+          "topic": "parts-of-function",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pass the array name and length to the function. The parameter receives a copy of the pointer to the first element. A separate length is needed."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Enter n (1–100), then n integers of at most seven decimal digits each, with an optional sign."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstatic long long sum_values(const long a[], int n)\n{\n    long long sum = 0;\n    for (int i = 0; i < n; ++i)\n        sum += a[i];\n    return sum;\n}\n\nint main(void)\n{\n    int n;\n    long a[100];\n    if (scanf(\"%4d\", &n) != 1 || n < 1 || n > 100)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", &a[i]) != 1)\n            return 1;\n    printf(\"%lld\\n\", sum_values(a, n));\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "4\n2 5 -1 9"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "15"
+        }
+      ],
+      "clarification": "The teacher’s array example uses the address of the first element. A parameter declared as an array is adjusted to a pointer parameter in C, and the pointer is passed by value."
+    },
+    "actual-vs-formal-parameters": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-A-c",
+          "views": {
+            "end-semester.html": "endsem-2025-c"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "actual-formal-parameters",
+          "pages": [
+            69
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Actual arguments",
+            "Formal parameters"
+          ],
+          "rows": [
+            [
+              "Expressions supplied in the call",
+              "Named inputs declared in the function definition"
+            ],
+            [
+              "In add(2, x), 2 and x are actual arguments",
+              "In int add(int a, int b), a and b are formal parameters"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The actual expressions supply values used to initialize the formal parameters."
+        }
+      ]
+    },
+    "functions-and-parameter-passing": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-5b",
+          "views": {
+            "end-semester.html": "endsem-2025-5-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "functions-introduction",
+          "pages": [
+            68
+          ]
+        },
+        {
+          "topic": "methods-passing-arguments",
+          "pages": [
+            73,
+            74,
+            75
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A function is a named block of code that performs a particular task."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Passing an ordinary value",
+            "Passing an address"
+          ],
+          "rows": [
+            [
+              "Call",
+              "f(a)",
+              "g(&a)"
+            ],
+            [
+              "Parameter",
+              "int x receives a copy of a",
+              "int *p receives a copy of the address of a"
+            ],
+            [
+              "Effect of update",
+              "x = 5 changes only the local parameter",
+              "*p = 5 changes the caller’s a"
+            ],
+            [
+              "Use",
+              "Process a value without changing the caller’s object",
+              "Update a caller’s object, e.g. swap two variables"
+            ]
+          ]
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Functions break a program into smaller tasks, let the same code be called repeatedly, and make each task easier to read, test and maintain."
+        }
+      ],
+      "clarification": "C passes all arguments by value, including pointers. Assigning through a copied pointer can change the caller’s object; assigning a different address to the local pointer itself does not."
+    },
+    "insertion-sort-trace-and-program": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-6",
+          "views": {
+            "end-semester.html": "endsem-2025-6"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "insertion-sort",
+          "pages": [
+            56,
+            57,
+            58
+          ]
+        },
+        {
+          "topic": "insertion-sort-program",
+          "pages": [
+            56,
+            57
+          ],
+          "related": false
+        },
+        {
+          "topic": "time-complexity",
+          "pages": [
+            67
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Treat the first element as a sorted prefix. Take the first element outside that prefix as the key and move it left across larger values. The prefix is one element longer after each insertion."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Insertion",
+            "Array after this step"
+          ],
+          "rows": [
+            [
+              "Initial",
+              "25 6 15 12 8 34 9 18 2"
+            ],
+            [
+              "1 (key 6)",
+              "6 25 15 12 8 34 9 18 2"
+            ],
+            [
+              "2 (key 15)",
+              "6 15 25 12 8 34 9 18 2"
+            ],
+            [
+              "3 (key 12)",
+              "6 12 15 25 8 34 9 18 2"
+            ],
+            [
+              "4 (key 8)",
+              "6 8 12 15 25 34 9 18 2"
+            ],
+            [
+              "5 (key 34)",
+              "6 8 12 15 25 34 9 18 2"
+            ],
+            [
+              "6 (key 9)",
+              "6 8 9 12 15 25 34 18 2"
+            ],
+            [
+              "7 (key 18)",
+              "6 8 9 12 15 18 25 34 2"
+            ],
+            [
+              "8 (key 2)",
+              "2 6 8 9 12 15 18 25 34"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Enter n (1–100), then n integers of at most seven decimal digits each, with an optional sign."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    long a[100];\n    if (scanf(\"%4d\", &n) != 1 || n < 1 || n > 100)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", &a[i]) != 1)\n            return 1;\n\n    for (int i = 1; i < n; ++i) {\n        for (int j = i; j > 0 && a[j - 1] > a[j]; --j) {\n            long temp = a[j - 1];\n            a[j - 1] = a[j];\n            a[j] = temp;\n        }\n    }\n\n    for (int i = 0; i < n; ++i)\n        printf(\"%s%ld\", i == 0 ? \"\" : \" \", a[i]);\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "9\n25 6 15 12 8 34 9 18 2"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "2 6 8 9 12 15 18 25 34"
+        },
+        {
+          "type": "paragraph",
+          "text": "Best case Θ(n) on sorted input and worst case Θ(n²) on descending input. The usual average case is Θ(n²). Strict comparison preserves the order of equal values."
+        }
+      ],
+      "clarification": "The index guard j > 0 precedes access to a[j − 1]. Even the best case visits each element after the first, giving Θ(n)."
+    },
+    "sort-names-bubble": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-5b",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-5-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "bubble-sort",
+          "pages": [
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "topic": "two-dimensional-strings",
+          "pages": [
+            63
+          ],
+          "related": false
+        },
+        {
+          "topic": "strcmp-function",
+          "pages": [
+            61,
+            62
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Apply the teacher’s bubble sort to rows of a character array. Use strcmp for lexical comparison rather than comparing the addresses of the rows."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Enter the number of names (1–20) on the first line and one name per subsequent line. Each name can contain up to 39 characters. The comparison is case-sensitive."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    int n;\n    char names[20][40];\n    if (scanf(\"%3d\", &n) != 1 || n < 1 || n > 20 || getchar() != '\\n')\n        return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%39[^\\n]\", names[i]) != 1)\n            return 1;\n        int end = getchar();\n        if (end != '\\n' && !(end == EOF && i == n - 1))\n            return 1;\n    }\n    for (int pass = 0; pass < n - 1; ++pass) {\n        for (int j = 0; j < n - 1 - pass; ++j) {\n            if (strcmp(names[j], names[j + 1]) > 0) {\n                char temp[40];\n                strcpy(temp, names[j]);\n                strcpy(names[j], names[j + 1]);\n                strcpy(names[j + 1], temp);\n            }\n        }\n    }\n    for (int i = 0; i < n; ++i)\n        puts(names[i]);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "3\nRavi\nAnita\nLakshmi Devi"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Anita\nLakshmi Devi\nRavi"
+        }
+      ]
     }
   }
 }
