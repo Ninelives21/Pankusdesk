@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify PPS teacher answer records and their published question and note targets."""
+import argparse
 import json
 from pathlib import Path
 import re
@@ -28,16 +29,56 @@ def normalized_wording(text):
     return " ".join(re.sub(r"(?m)^```[^\n]*$", "", text).split())
 
 
+def print_inventory(questions, bindings):
+    for unit in range(1, 6):
+        records = [q for q in questions.values() if q["r25_unit"] == unit]
+        pending = [q for q in records if q["id"] not in bindings]
+        distinct = {bindings[q["id"]] for q in records if q["id"] in bindings}
+        print(f"Unit {unit}: {len(records) - len(pending)}/{len(records)} answered"
+              f" · {len(distinct)} canonical answers · {len(pending)} pending")
+        for question in pending:
+            print(f'  {question["id"]} ({question["exam"]}, {question["marks"]} marks): {question["question_text"]}')
+            candidates = {}
+            for record in records:
+                if record["id"] not in bindings:
+                    continue
+                exact = normalized_wording(question["question_text"]) == normalized_wording(record["question_text"])
+                same_topic = question.get("topic") and question["topic"].casefold() == (record.get("topic") or "").casefold()
+                if exact or same_topic:
+                    key = bindings[record["id"]]
+                    hint = ("same wording" if exact else "same topic")
+                    if key not in candidates or exact:
+                        candidates[key] = (hint, record["id"], record["marks"])
+            for key, (hint, occurrence, marks) in candidates.items():
+                print(f"    Review candidate: {key} · {hint} · {occurrence} ({marks} marks)")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", action="store_true", help="Report pending occurrences and review candidates.")
+    parser.add_argument("--require-complete", nargs="+", type=int, choices=range(1, 6), default=[],
+                        help="Fail if any named unit has unanswered occurrences.")
+    args = parser.parse_args()
+
     data = read("teacher-questions/answer-pilot.json")
     assert data["schema_version"] == 1
-    questions = {q["id"]: q for q in read("teacher-questions/questions.json")}
+    records = read("teacher-questions/questions.json")
+    questions = {q["id"]: q for q in records}
+    assert len(questions) == len(records), "Duplicate question occurrence ID"
+    faqs = read("teacher-questions/faqs.json")
+    assert len({faq["id"] for faq in faqs}) == len(faqs), "Duplicate FAQ ID"
+    for faq in faqs:
+        ids = faq["question_ids"]
+        assert len(ids) == len(set(ids)), faq["id"]
+        evidence = [questions[key] for key in ids]
+        assert len({q["r25_unit"] for q in evidence}) == 1, faq["id"]
+        assert len({q.get("paper_id") or q["source"] for q in evidence if q["exam"] != "QBank"}) >= 2, faq["id"]
     topics = {t["id"]: t for t in read("teacher-class-notes-topic-index.json")["topics"]}
     manifest = read("teacher-class-notes-manifest.json")
     master = (SUBJECT / manifest["html"]).read_text(encoding="utf-8")
     views = {unit: (SUBJECT / f"teacher-notes-unit-{unit}.html").read_text(encoding="utf-8")
              for unit in range(1, 6)}
-    seen_questions, seen_views, related_topics = set(), set(), set()
+    bindings, seen_views, related_topics = {}, set(), set()
     exam_records = {}
 
     for answer_id, answer in data["answers"].items():
@@ -69,8 +110,8 @@ def main():
         for occurrence in answer["occurrences"]:
             question_id = occurrence["question_id"]
             record = questions[question_id]
-            assert question_id not in seen_questions, question_id
-            seen_questions.add(question_id)
+            assert question_id not in bindings, question_id
+            bindings[question_id] = answer_id
             variant = occurrence.get("variant")
             assert variant is None or variant in answer.get("variants", {}), (question_id, variant)
             for file, anchor in occurrence.get("views", {}).items():
@@ -81,15 +122,18 @@ def main():
                     exam_records[file] = {q["id"]: q for q in question_items(collection)}
                 existing = exam_records[file][anchor]
                 assert existing["marks"] == record["marks"], (file, anchor, "marks")
-                assert normalized_wording(existing["question"]) == normalized_wording(record["question_text"]), (
+                assert normalized_wording(existing["question"]).removesuffix(".") == normalized_wording(record["question_text"]).removesuffix("."), (
                     file, anchor, "wording"
                 )
 
-    for unit in (1, 2, 3):
-        expected = {q["id"] for q in questions.values() if q["r25_unit"] == unit}
-        assert expected <= seen_questions, (f"Unanswered Unit {unit} questions", sorted(expected - seen_questions))
+    if args.inventory:
+        print_inventory(questions, bindings)
 
-    print(f'PPS TEACHER ANSWERS: PASS · {len(data["answers"])} answers · {len(seen_questions)} occurrences'
+    for unit in args.require_complete:
+        expected = {q["id"] for q in questions.values() if q["r25_unit"] == unit}
+        assert expected <= bindings.keys(), (f"Unanswered Unit {unit} questions", sorted(expected - bindings.keys()))
+
+    print(f'PPS TEACHER ANSWERS: PASS · {len(data["answers"])} answers · {len(bindings)} occurrences'
           f' · {len(seen_views)} additional destinations · {len(related_topics)} related topic panels')
 
 

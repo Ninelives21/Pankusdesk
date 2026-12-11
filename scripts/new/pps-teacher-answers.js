@@ -19,12 +19,16 @@
         return response.json();
     }
 
+    function paperIdentity(record) {
+        return record.paper_id || record.source;
+    }
+
     function faqEvidence(group, byId) {
         const occurrences = group.question_ids.map(id => byId.get(id));
         const unit = occurrences[0]?.r25_unit;
         if (!unit || occurrences.some(record => record?.r25_unit !== unit)) return null;
         const papers = new Set(occurrences.filter(record => record.exam !== 'QBank')
-            .map(record => record.paper_id || record.source)).size;
+            .map(paperIdentity)).size;
         return papers >= 2 ? { occurrences, unit, papers } : null;
     }
 
@@ -156,7 +160,7 @@
         notes.dataset.ppsRelatedReady = 'true';
     }
 
-    window.PankuPPSAnswers = { load, render, faqEvidence };
+    window.PankuPPSAnswers = { load, render, faqEvidence, paperIdentity };
     const notes = document.querySelector('.teacher-notes-collection .document-body:has(.source-page)');
     if (notes) addRelatedQuestions(notes);
 })();
