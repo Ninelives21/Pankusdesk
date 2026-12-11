@@ -6,7 +6,7 @@ The consolidated page uses `r25_unit` as the primary placement and `exam` to sel
 
 `faqs.json` references occurrences by ID. Each group should have an ID that remains stable, at least two distinct source papers in the same mapped unit, and substantively equivalent prompts. The first ID supplies the display wording. Evidence links show the original variants, marks and metadata in their exam sections. FAQ coverage is provisional and limited to the papers reviewed.
 
-Units 1 and 2 have complete teacher-led answer coverage. Unmapped occurrences in other units show “Answer pending.” Published answers are stored separately from the original question wording.
+Units 1–3 have complete teacher-led answer coverage. Unmapped occurrences in other units show “Answer pending.” Published answers are stored separately from the original question wording.
 
 
 ## Batch 2 coverage
@@ -59,3 +59,5 @@ coverage, correction and compilation records.
 
 See the [Unit 1 completion audit](../audits/unit-1-teacher-answers.md) for the complete coverage inventory, technical clarifications and verification results.
 See the [Unit 2 completion audit](../audits/unit-2-teacher-answers.md) for its inventory, coverage and C17 verification.
+
+See the [Unit 3 completion audit](../audits/unit-3-teacher-answers.md) for its inventory, coverage and C17 verification.
