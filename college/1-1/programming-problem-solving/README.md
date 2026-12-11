@@ -71,3 +71,16 @@ The inventory and validators are read-only. An unchanged inventory produces
 the same pending list and creates no records. Answer-only changes appear in
 both notes views on the next page load. Regenerate the unit HTML only when
 the canonical notes HTML changes.
+
+### First-pass baseline
+
+The first answering pass covers the currently integrated consolidated
+inventory. See the [five-unit completeness audit](audits/teacher-answers-first-pass.md)
+and the [Unit 5 verification report](audits/unit-5-teacher-answers.md).
+As each new source batch is staged, start with `--inventory`, review the
+candidate matches and verify the relevant units again. To reproduce the
+first-pass completion check on the baseline inventory, run:
+
+```sh
+python3 scripts/tools/verify_pps_teacher_answers.py --inventory --require-complete 1 2 3 4 5
+```

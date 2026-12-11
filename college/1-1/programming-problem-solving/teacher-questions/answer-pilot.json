@@ -6654,6 +6654,1297 @@
         }
       ],
       "clarification": "The source passes float pointers to scanf with %d. Here each input is read into a matching int temporary and validated before storage as float. For direct float input use %f with a float pointer."
+    },
+    "square-macro-expansion": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-A-d",
+          "views": {
+            "mid-2.html": "mid2-2026-d"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "macro-expansion-class-notes",
+          "pages": [
+            123,
+            124
+          ]
+        },
+        {
+          "topic": "function-like-macro-class-notes",
+          "pages": [
+            124
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For the intended program, with int main(void), sqr(a+b) substitutes a+b in both positions of (x*x)."
+        },
+        {
+          "type": "code",
+          "label": "Expansion and result",
+          "code": "sqr(a+b) → (a+b*a+b)\n         → (5+6*5+6)\n         → 41"
+        },
+        {
+          "type": "paragraph",
+          "text": "Multiplication has higher precedence than addition, so the output is 41."
+        }
+      ],
+      "clarification": "Use int main(void) for a standard hosted C program. The printed macro lacks parentheses around its argument. A corrected macro is #define sqr(x) ((x) * (x)), which gives 121 for a+b. Do not call it with i++."
+    },
+    "text-versus-binary-files": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-A-e",
+          "views": {
+            "mid-2.html": "mid2-2026-e"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-A-e",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-e"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "text-and-binary-files",
+          "pages": [
+            103
+          ]
+        },
+        {
+          "topic": "binary-file-operations",
+          "pages": [
+            112,
+            113
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Text file",
+            "Binary file"
+          ],
+          "rows": [
+            [
+              "Representation",
+              "Characters according to a text encoding",
+              "Bytes arranged according to a data format"
+            ],
+            [
+              "Typical use",
+              "Readable reports and tabular data",
+              "Images or records encoded as bytes"
+            ],
+            [
+              "C mode examples",
+              "r, w",
+              "rb, wb"
+            ],
+            [
+              "Stream behavior",
+              "The implementation may translate newlines",
+              "Binary mode avoids text translation"
+            ]
+          ]
+        }
+      ],
+      "clarification": "The file extension is a convention. A binary file is not inherently encrypted, and direct dumps of C structures can depend on padding, integer representation and byte order."
+    },
+    "file-open-close-modes": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-9b",
+          "views": {
+            "end-semester.html": "endsem-2024-9-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "file-opening-modes",
+          "pages": [
+            104,
+            105
+          ]
+        },
+        {
+          "topic": "fclose-file-function",
+          "pages": [
+            105
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Syntax",
+          "code": "FILE *fp = fopen(\"data.txt\", \"r\");\n/* Use fp only if it is non-NULL. */\n/* When finished: fclose(fp); */"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Mode",
+            "Access",
+            "If the file exists",
+            "If missing"
+          ],
+          "rows": [
+            [
+              "r",
+              "Read",
+              "Start at beginning",
+              "Fail"
+            ],
+            [
+              "w",
+              "Write",
+              "Truncate to empty",
+              "Create"
+            ],
+            [
+              "a",
+              "Write at end",
+              "Preserve content",
+              "Create"
+            ],
+            [
+              "r+",
+              "Read and write",
+              "Preserve content; start at beginning",
+              "Fail"
+            ],
+            [
+              "w+",
+              "Read and write",
+              "Truncate to empty",
+              "Create"
+            ],
+            [
+              "a+",
+              "Read and append",
+              "Preserve content; every write goes to the end",
+              "Create"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Add b for binary mode, for example rb, wb, ab, rb+, wb+, ab+. In update modes, use a positioning operation when switching from reading to writing unless the read reached EOF. Between writing and reading, use fflush or a positioning operation."
+        },
+        {
+          "type": "paragraph",
+          "text": "fopen returns a FILE * or NULL on failure. fclose flushes output and closes the stream; it returns 0 on success or EOF on failure. After calling fclose, stop using that stream."
+        }
+      ],
+      "clarification": "w and w+ truncate existing files. r and r+ require an existing file. Append writes go to the end even after seeking. fclose ends access to the stream."
+    },
+    "file-handling-function-overview": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-5",
+          "views": {
+            "mid-2.html": "mid2-2026-5"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "files-introduction",
+          "pages": [
+            103
+          ]
+        },
+        {
+          "topic": "file-functions-list",
+          "pages": [
+            103,
+            104
+          ]
+        },
+        {
+          "topic": "fprintf-file-function",
+          "pages": [
+            105
+          ]
+        },
+        {
+          "topic": "fgetc-file-function",
+          "pages": [
+            108,
+            109
+          ]
+        },
+        {
+          "topic": "fgets-file-function",
+          "pages": [
+            110,
+            111
+          ]
+        },
+        {
+          "topic": "binary-file-operations",
+          "pages": [
+            112,
+            113,
+            114
+          ]
+        },
+        {
+          "topic": "random-access-files",
+          "pages": [
+            114,
+            115
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A file is a named collection of data kept on secondary storage. A program uses a FILE pointer for the open stream. The functions below are declared in <stdio.h>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Operation",
+            "Main functions and use"
+          ],
+          "rows": [
+            [
+              "Open and close",
+              "fopen(name, mode) opens a stream; fclose(fp) releases it."
+            ],
+            [
+              "Formatted I/O",
+              "fprintf(fp, format, values) writes formatted text; fscanf(fp, format, addresses) reads and returns the number of successful assignments."
+            ],
+            [
+              "Character I/O",
+              "fgetc(fp) reads one byte as an int or returns EOF; fputc(ch, fp) writes one byte."
+            ],
+            [
+              "String I/O",
+              "fgets(buf, size, fp) reads up to size − 1 characters and terminates a successful read with a null character; fputs(s, fp) writes the string without its terminator or an added newline."
+            ],
+            [
+              "Block I/O",
+              "fread(buf, size, count, fp) and fwrite(buf, size, count, fp) return the number of complete items transferred."
+            ],
+            [
+              "Positioning",
+              "fseek moves the position, ftell reports it, and rewind returns to the beginning and clears stream indicators."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Check fopen before using fp. Read using the input function’s return value, then check ferror when a read fails. Check writes and fclose, especially on an output stream."
+        }
+      ],
+      "clarification": "Store fgetc in an int to distinguish valid byte values from EOF. Bound string conversions, such as %19s for a 20-byte character array. A binary structure dump is only suitable when reader and writer agree on the exact layout and representation."
+    },
+    "command-line-arguments-summary": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-9b",
+          "views": {
+            "end-semester.html": "endsem-2025-9-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "command-line-arguments-class-notes",
+          "pages": [
+            116,
+            117,
+            118
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use int main(int argc, char *argv[]). argc counts argument strings including the program name when present. argv[0] holds the program name when available; user arguments begin at argv[1]. argv[argc] is NULL. Check argc before accessing any argument."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "./show \"good afternoon\" 7"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here argc is 3, argv[1] is one string containing a space, and argv[2] is the string \"7\"."
+        }
+      ]
+    },
+    "command-line-string-length": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-6a",
+          "views": {
+            "mid-2.html": "mid2-2026-6-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "command-line-arguments-class-notes",
+          "pages": [
+            116,
+            117,
+            118
+          ]
+        },
+        {
+          "topic": "string-library-functions",
+          "pages": [
+            60
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use int main(int argc, char *argv[]). argc counts argument strings including the program name when present. argv[0] holds the program name when available; user arguments begin at argv[1]. argv[argc] is NULL. Check argc before accessing any argument."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Count the length of the one supplied string. Quote a multiword string in the shell. strlen counts bytes before the null terminator."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n#include <string.h>\n\nint main(int argc, char *argv[])\n{\n    if (argc != 2) {\n        fputs(\"Supply one string.\\n\", stderr);\n        return 1;\n    }\n    printf(\"%zu\\n\", strlen(argv[1]));\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample run",
+          "code": "./length \"hello world\""
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "11"
+        }
+      ]
+    },
+    "command-line-factorial": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-9a",
+          "views": {
+            "end-semester.html": "endsem-2024-9-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "command-line-arguments-class-notes",
+          "pages": [
+            116,
+            117
+          ]
+        },
+        {
+          "topic": "factorial-program",
+          "pages": [
+            33
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read the number from argv[1] and use the teacher’s repeated multiplication. The program accepts one decimal integer from 0 through 20."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n#include <errno.h>\n#include <stdlib.h>\n\nint main(int argc, char *argv[])\n{\n    if (argc != 2) {\n        fputs(\"Supply one integer from 0 to 20.\\n\", stderr);\n        return 1;\n    }\n    char *end;\n    errno = 0;\n    long n = strtol(argv[1], &end, 10);\n    if (end == argv[1] || *end != '\\0' || errno == ERANGE ||\n        n < 0 || n > 20) {\n        fputs(\"Invalid integer.\\n\", stderr);\n        return 1;\n    }\n    unsigned long long fact = 1;\n    long i = 1;\n    while (i <= n) {\n        fact *= (unsigned long long)i;\n        ++i;\n    }\n    printf(\"%llu\\n\", fact);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample run",
+          "code": "./factorial 5"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "120"
+        }
+      ],
+      "clarification": "Validate argc before reading argv. Use strtol with a checked end pointer and range instead of atoi. The 0–20 bound prevents factorial overflow, and zero returns 1."
+    },
+    "enum-definition-example": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-10a",
+          "views": {
+            "end-semester.html": "endsem-2025-10-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "enumerations-class-notes",
+          "pages": [
+            118
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An enum defines a type with named integer constants. By default the first constant is zero and each later one is one more than the previous one. You may assign a starting value explicitly."
+        },
+        {
+          "type": "code",
+          "label": "Enumeration example",
+          "code": "enum weekday { MON = 1, TUE, WED };\nenum weekday today = TUE;  /* TUE is 2 */"
+        }
+      ]
+    },
+    "enum-and-typedef": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-10a",
+          "views": {
+            "end-semester.html": "endsem-2024-10-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "enumerations-class-notes",
+          "pages": [
+            118
+          ]
+        },
+        {
+          "topic": "typedef-class-notes",
+          "pages": [
+            111,
+            112
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "enum gives names to integer constants and declares an enumeration type. typedef introduces another name for an existing type."
+        },
+        {
+          "type": "code",
+          "label": "Enumeration example",
+          "code": "enum weekday { MON = 1, TUE, WED };\nenum weekday today = TUE;  /* TUE is 2 */"
+        },
+        {
+          "type": "code",
+          "label": "Type name example",
+          "code": "typedef unsigned int UI;\nUI count = 10;"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use enum for readable named choices, such as days of the week. Use typedef to make frequently used type declarations shorter."
+        }
+      ]
+    },
+    "user-defined-c-types": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-02-Mid2-B-6b",
+          "views": {
+            "mid-2.html": "mid2-2026-6-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "structures-introduction",
+          "pages": [
+            82
+          ],
+          "related": false
+        },
+        {
+          "topic": "union-definition",
+          "pages": [
+            87
+          ],
+          "related": false
+        },
+        {
+          "topic": "enumerations-class-notes",
+          "pages": [
+            118
+          ]
+        },
+        {
+          "topic": "typedef-class-notes",
+          "pages": [
+            111,
+            112
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Construct",
+            "Purpose",
+            "Example"
+          ],
+          "rows": [
+            [
+              "struct",
+              "Groups named members in separate storage",
+              "struct Student { int roll; float mark; };"
+            ],
+            [
+              "union",
+              "Groups alternatives in shared storage",
+              "union Value { int i; float f; };"
+            ],
+            [
+              "enum",
+              "Defines a type with named integer constants",
+              "enum Day { MON = 1, TUE };"
+            ],
+            [
+              "typedef",
+              "Creates an alias for an existing type",
+              "typedef unsigned int UI;"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, struct Student s = {7, 82.5f}; initializes two fields, and enum Day d = TUE; initializes a named day value."
+        }
+      ]
+    },
+    "file-error-handling-functions": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-A-e",
+          "views": {
+            "end-semester.html": "endsem-2026-e"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "error-handling-functions-class-notes",
+          "pages": [
+            119,
+            120,
+            121
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Check fopen for NULL and check each input and output operation. perror(\"open\") prints a description of errno to stderr; strerror(errno) returns the message as a string."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "For an open stream use ferror(fp) to detect an I/O error; feof(fp) identifies end of file after an attempted read."
+        }
+      ],
+      "clarification": "Check the operation’s return value first. errno is a modifiable error indicator, not a fixed numeric constant. Use it only when the failed operation documents that it sets errno. perror takes a message prefix, not a printf format string."
+    },
+    "fseek-syntax-arguments": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-A-e",
+          "views": {
+            "end-semester.html": "endsem-2025-e"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "fseek-file-function",
+          "pages": [
+            114
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Syntax",
+          "code": "int fseek(FILE *stream, long offset, int origin);"
+        },
+        {
+          "type": "paragraph",
+          "text": "fseek(fp, offset, origin) takes an open FILE pointer, a long offset, and SEEK_SET (start), SEEK_CUR (current position) or SEEK_END (end). It returns zero on success and nonzero on failure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Numeric byte offsets are suitable for binary streams where the origin is supported. For a text stream, use a zero offset or use a position previously returned by ftell on the same stream with SEEK_SET."
+        }
+      ],
+      "clarification": "Use the named origin constants. Do not assume that their integer values are portable."
+    },
+    "file-errors-position-and-arguments": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-10",
+          "views": {
+            "end-semester.html": "endsem-2026-10"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "error-handling-functions-class-notes",
+          "pages": [
+            119,
+            120,
+            121
+          ]
+        },
+        {
+          "topic": "random-access-files",
+          "pages": [
+            114,
+            115
+          ]
+        },
+        {
+          "topic": "command-line-arguments-class-notes",
+          "pages": [
+            116,
+            117,
+            118
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "File errors"
+        },
+        {
+          "type": "paragraph",
+          "text": "Check fopen for NULL, check the I/O result, and report a failure before continuing. EXIT_SUCCESS and EXIT_FAILURE from <stdlib.h> can describe the result returned to the environment."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tool",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "ferror(fp)",
+              "Tests the stream error indicator after a failed read or write."
+            ],
+            [
+              "feof(fp)",
+              "Tests whether a previous read reached the end of the stream."
+            ],
+            [
+              "clearerr(fp)",
+              "Clears both stream indicators."
+            ],
+            [
+              "perror(\"open\")",
+              "Writes a prefix and the message for the current errno to stderr."
+            ],
+            [
+              "strerror(errno)",
+              "Returns a string describing the error number."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Random access"
+        },
+        {
+          "type": "paragraph",
+          "text": "fseek(fp, offset, origin) takes an open FILE pointer, a long offset, and SEEK_SET (start), SEEK_CUR (current position) or SEEK_END (end). It returns zero on success and nonzero on failure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Numeric byte offsets are suitable for binary streams where the origin is supported. For a text stream, use a zero offset or use a position previously returned by ftell on the same stream with SEEK_SET."
+        },
+        {
+          "type": "paragraph",
+          "text": "ftell(fp) returns a long position or −1L on failure. Use %ld to print the position. rewind(fp) returns to the beginning and clears error and end-of-file indicators. It has no return status."
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u5-p115-f01.png",
+          "alt": "The teacher’s illustration marks the sixth character at offset five.",
+          "caption": "Teacher’s notes · PDF p. 115"
+        },
+        {
+          "type": "heading",
+          "text": "Command-line arguments"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use int main(int argc, char *argv[]). argc counts argument strings including the program name when present. argv[0] holds the program name when available; user arguments begin at argv[1]. argv[argc] is NULL. Check argc before accessing any argument."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "./show notes.txt"
+        },
+        {
+          "type": "paragraph",
+          "text": "argc is 2 and argv[1] names the file to open."
+        }
+      ],
+      "clarification": "Check the operation’s return value first. errno is a modifiable error indicator, not a fixed numeric constant. Use it only when the failed operation documents that it sets errno. perror takes a message prefix, not a printf format string. Use named fseek origins and a long value for ftell."
+    },
+    "include-and-define-directives": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-9a",
+          "views": {
+            "end-semester.html": "endsem-2026-9-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "file-inclusion-class-notes",
+          "pages": [
+            124
+          ]
+        },
+        {
+          "topic": "macro-expansion-class-notes",
+          "pages": [
+            123,
+            124
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "#include makes the selected header available before compilation. Angle brackets normally search implementation header locations; quotes use an implementation-defined search typically starting with the source directory."
+        },
+        {
+          "type": "code",
+          "label": "File inclusion",
+          "code": "#include <stdio.h>\n#include \"project.h\""
+        },
+        {
+          "type": "paragraph",
+          "text": "#define associates a macro name with replacement tokens. LIMIT is object-like. AREA is function-like and substitutes the argument tokens."
+        },
+        {
+          "type": "code",
+          "label": "Macro definitions",
+          "code": "#define LIMIT 20\n#define AREA(w, h) ((w) * (h))"
+        }
+      ],
+      "clarification": "Parenthesize each macro parameter and the entire replacement expression. A function-like macro can evaluate a parameter more than once, so avoid arguments with side effects such as i++."
+    },
+    "preprocessor-directives-short": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-A-c",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-c"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "preprocessor-directives-class-notes",
+          "pages": [
+            123,
+            124,
+            125
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A preprocessor directive starts with # and is handled before compilation. Common directives include #include for header inclusion, #define for macro replacement, #undef for removing a macro, and #if or #ifdef for selecting code at compile time."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "#define LIMIT 20"
+        }
+      ]
+    },
+    "macro-definition-example": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-A-e",
+          "views": {
+            "end-semester.html": "endsem-2024-e"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "object-like-macro-class-notes",
+          "pages": [
+            123
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A macro is a name that the preprocessor replaces with specified tokens. For example, the object-like macro below replaces LIMIT with 20 wherever expanded."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "#define LIMIT 20\nint count = LIMIT;"
+        }
+      ]
+    },
+    "preprocessor-directives-detailed": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-6",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-6"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "preprocessor-directives-class-notes",
+          "pages": [
+            123,
+            124,
+            125
+          ]
+        },
+        {
+          "topic": "macro-expansion-class-notes",
+          "pages": [
+            123,
+            124
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A preprocessor directive starts with # and is handled before compilation. Common directives include #include for header inclusion, #define for macro replacement, #undef for removing a macro, and #if or #ifdef for selecting code at compile time."
+        },
+        {
+          "type": "code",
+          "label": "File inclusion",
+          "code": "#include <stdio.h>\n#include \"project.h\""
+        },
+        {
+          "type": "code",
+          "label": "Macro definitions",
+          "code": "#define LIMIT 20\n#define AREA(w, h) ((w) * (h))"
+        },
+        {
+          "type": "code",
+          "label": "Removing a macro",
+          "code": "#undef LIMIT"
+        },
+        {
+          "type": "code",
+          "label": "Conditional compilation",
+          "code": "#ifdef DEBUG\n#define MESSAGE \"debug build\"\n#else\n#define MESSAGE \"normal build\"\n#endif"
+        },
+        {
+          "type": "paragraph",
+          "text": "#ifndef selects the branch if a name is undefined. #if tests a preprocessor constant expression. End each conditional group with #endif. Define DEBUG before this block to select the first message."
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u5-p125-f01.png",
+          "alt": "The teacher’s diagram pairs both #ifdef and #ifndef with #endif.",
+          "caption": "Teacher’s notes · PDF p. 125"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Aspect",
+            "Function-like macro",
+            "C function"
+          ],
+          "rows": [
+            [
+              "When handled",
+              "Substitutes argument tokens during preprocessing",
+              "Called using arguments of the declared parameter types"
+            ],
+            [
+              "Evaluation",
+              "A substituted argument may be evaluated more than once",
+              "Each argument expression is evaluated once for a call"
+            ],
+            [
+              "Example",
+              "AREA(2, 3) expands to ((2) * (3))",
+              "An int area(int w, int h) can return w * h"
+            ]
+          ]
+        }
+      ],
+      "clarification": "Parenthesize each macro parameter and the entire replacement expression. A function-like macro can evaluate a parameter more than once, so avoid arguments with side effects such as i++."
+    },
+    "copy-file-byte-for-byte": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-10b",
+          "views": {
+            "end-semester.html": "endsem-2024-10-b"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-9a",
+          "views": {
+            "end-semester.html": "endsem-2025-9-a"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-10",
+          "variant": "modes",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-10"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "copy-file-shortcut-program",
+          "pages": [
+            121
+          ]
+        },
+        {
+          "topic": "fgetc-file-function",
+          "pages": [
+            108,
+            109
+          ]
+        },
+        {
+          "topic": "fputc-file-function",
+          "pages": [
+            108
+          ],
+          "related": false
+        },
+        {
+          "topic": "file-opening-modes",
+          "pages": [
+            104,
+            105
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Open the source for reading and the destination for writing, transfer the content, and close both streams."
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u5-p121-f01.png",
+          "alt": "The teacher’s diagram shows the source and destination files.",
+          "caption": "Teacher’s notes · PDF p. 121"
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Run the program with the source and destination file names. Open the source in binary read mode. Create a new destination using wbx so an existing file, including the source, cannot be overwritten. Copy each byte with fgetc and fputc."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(int argc, char *argv[])\n{\n    if (argc != 3) {\n        fputs(\"Supply source and new destination names.\\n\", stderr);\n        return 1;\n    }\n    FILE *in = fopen(argv[1], \"rb\");\n    if (in == NULL) {\n        fputs(\"Cannot open source.\\n\", stderr);\n        return 1;\n    }\n    FILE *out = fopen(argv[2], \"wbx\");\n    if (out == NULL) {\n        fputs(\"Cannot create destination.\\n\", stderr);\n        fclose(in);\n        return 1;\n    }\n\n    int ch, failed = 0;\n    while ((ch = fgetc(in)) != EOF) {\n        if (fputc(ch, out) == EOF) {\n            failed = 1;\n            break;\n        }\n    }\n    if (ferror(in))\n        failed = 1;\n    if (fclose(in) == EOF)\n        failed = 1;\n    if (fclose(out) == EOF)\n        failed = 1;\n    if (failed) {\n        fputs(\"Copy failed; destination may be incomplete.\\n\", stderr);\n        return 1;\n    }\n    puts(\"Copy complete.\");\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample run",
+          "code": "./copy file1.txt file2.txt"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Copy complete."
+        },
+        {
+          "type": "paragraph",
+          "text": "If file1.txt contains “Hello everyone” followed by a newline, the new file2.txt contains the same bytes, including the space and newline."
+        }
+      ],
+      "clarification": "A formatted %s read stops at whitespace, so it does not copy a whole file. Keep the fgetc result in an int, distinguish EOF from error, and check output and close results.",
+      "variants": {
+        "modes": [
+          {
+            "type": "heading",
+            "text": "Opening modes"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Mode",
+              "Access",
+              "If the file exists",
+              "If missing"
+            ],
+            "rows": [
+              [
+                "r",
+                "Read",
+                "Start at beginning",
+                "Fail"
+              ],
+              [
+                "w",
+                "Write",
+                "Truncate to empty",
+                "Create"
+              ],
+              [
+                "a",
+                "Write at end",
+                "Preserve content",
+                "Create"
+              ],
+              [
+                "r+",
+                "Read and write",
+                "Preserve content; start at beginning",
+                "Fail"
+              ],
+              [
+                "w+",
+                "Read and write",
+                "Truncate to empty",
+                "Create"
+              ],
+              [
+                "a+",
+                "Read and append",
+                "Preserve content; every write goes to the end",
+                "Create"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Add b for binary mode, for example rb, wb, ab, rb+, wb+, ab+. In update modes, use a positioning operation when switching from reading to writing unless the read reached EOF. Between writing and reading, use fflush or a positioning operation."
+          },
+          {
+            "type": "paragraph",
+            "text": "fopen returns a FILE * or NULL on failure. fclose flushes output and closes the stream; it returns 0 on success or EOF on failure. After calling fclose, stop using that stream."
+          }
+        ]
+      }
+    },
+    "display-file-contents": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-9b",
+          "views": {
+            "end-semester.html": "endsem-2026-9-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "fgetc-file-function",
+          "pages": [
+            108,
+            109
+          ]
+        },
+        {
+          "topic": "fopen-file-function",
+          "pages": [
+            105
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The notes use fgetc to read the next character from a file. A read loop can send each character to standard output."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Enter the name of a text file on one line. The program accepts up to 255 filename bytes, including spaces."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    char name[256];\n    if (scanf(\"%255[^\\n]\", name) != 1)\n        return 1;\n    int end = getchar();\n    if (end != '\\n' && end != EOF)\n        return 1;\n\n    FILE *fp = fopen(name, \"r\");\n    if (fp == NULL) {\n        fputs(\"Cannot open input file.\\n\", stderr);\n        return 1;\n    }\n    int ch, failed = 0;\n    while ((ch = fgetc(fp)) != EOF) {\n        if (putchar(ch) == EOF) {\n            failed = 1;\n            break;\n        }\n    }\n    if (ferror(fp))\n        failed = 1;\n    if (fclose(fp) == EOF)\n        failed = 1;\n    if (fflush(stdout) == EOF)\n        failed = 1;\n    if (failed)\n        fputs(\"Display failed.\\n\", stderr);\n    return failed;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample run",
+          "code": "Enter notes.txt, containing “Hello everyone” and a newline."
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Hello everyone"
+        }
+      ],
+      "clarification": "Use int for the fgetc result and test the read result before using it. Check ferror to tell a read failure from normal end of file."
+    },
+    "count-file-words-and-whitespace": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-10b",
+          "views": {
+            "end-semester.html": "endsem-2025-10-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "file-character-word-sentence-count",
+          "pages": [
+            109,
+            110
+          ]
+        },
+        {
+          "topic": "fgetc-file-function",
+          "pages": [
+            108,
+            109
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read one character at a time, as in the teacher’s file counting example."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "A word is a nonempty run of non-whitespace bytes. Count a word when entering such a run. Count all whitespace and also report literal spaces and tabs separately, since tabs are a kind of whitespace. Supply the text file name as one argument."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n#include <ctype.h>\n\nint main(int argc, char *argv[])\n{\n    if (argc != 2) {\n        fputs(\"Supply one file name.\\n\", stderr);\n        return 1;\n    }\n    FILE *fp = fopen(argv[1], \"r\");\n    if (fp == NULL) {\n        fputs(\"Cannot open input file.\\n\", stderr);\n        return 1;\n    }\n\n    unsigned long long words = 0, white = 0, spaces = 0, tabs = 0;\n    int ch, in_word = 0;\n    while ((ch = fgetc(fp)) != EOF) {\n        if (isspace((unsigned char)ch)) {\n            ++white;\n            if (ch == ' ')\n                ++spaces;\n            if (ch == '\\t')\n                ++tabs;\n            in_word = 0;\n        } else if (!in_word) {\n            ++words;\n            in_word = 1;\n        }\n    }\n    int failed = ferror(fp);\n    if (fclose(fp) == EOF)\n        failed = 1;\n    if (failed) {\n        fputs(\"Read failed.\\n\", stderr);\n        return 1;\n    }\n    printf(\"Words: %llu\\nWhitespace: %llu\\nSpaces: %llu\\nTabs: %llu\\n\",\n           words, white, spaces, tabs);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample run",
+          "code": "./count words.txt, with one space between One and two, a tab after two, a newline, and then three plus a final newline."
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Words: 3\nWhitespace: 4\nSpaces: 1\nTabs: 1"
+        }
+      ],
+      "clarification": "Counting spaces does not count words reliably. Count transitions into words to handle repeated whitespace, tabs, newlines and a final word without a newline. fgetc returns int; pass a valid unsigned-char value to isspace."
     }
   }
 }

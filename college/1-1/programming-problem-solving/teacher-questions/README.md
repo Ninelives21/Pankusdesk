@@ -63,3 +63,6 @@ See the [Unit 2 completion audit](../audits/unit-2-teacher-answers.md) for its i
 See the [Unit 3 completion audit](../audits/unit-3-teacher-answers.md) for its inventory, coverage and C17 verification.
 
 See the [Unit 4 completion audit](../audits/unit-4-teacher-answers.md) and the [incremental batch workflow](../README.md#incremental-question-and-answer-batches).
+
+See the [Unit 5 completion audit](../audits/unit-5-teacher-answers.md) and the
+[consolidated first-pass audit](../audits/teacher-answers-first-pass.md).
