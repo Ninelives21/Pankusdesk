@@ -2414,6 +2414,1597 @@
           "code": "Vowel"
         }
       ]
+    },
+    "while-vs-do-while": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-A-c"
+        },
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-3b",
+          "variant": "example",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-3-b"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-3a",
+          "variant": "example",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-3-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "while-loop",
+          "pages": [
+            28,
+            29,
+            30
+          ]
+        },
+        {
+          "topic": "do-while-loop",
+          "pages": [
+            30,
+            31
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Aspect",
+            "while",
+            "do–while"
+          ],
+          "rows": [
+            [
+              "Control",
+              "Entry-controlled",
+              "Exit-controlled"
+            ],
+            [
+              "Condition",
+              "Checked before the body",
+              "Checked after the body"
+            ],
+            [
+              "Minimum executions",
+              "Zero",
+              "One"
+            ],
+            [
+              "Syntax",
+              "while (condition) { body; }",
+              "do { body; } while (condition);"
+            ]
+          ]
+        }
+      ],
+      "variants": {
+        "example": [
+          {
+            "type": "code",
+            "label": "Same initially false condition",
+            "code": "int i = 3;\nwhile (i < 3) { printf(\"%d\", i); ++i; }  /* no output */\ni = 3;\ndo { printf(\"%d\", i); ++i; } while (i < 3);  /* prints 3 */"
+          }
+        ]
+      }
+    },
+    "one-dimensional-array-initialization": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-A-d"
+        },
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-3a",
+          "variant": "detail",
+          "views": {
+            "end-semester.html": "endsem-2025-3-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-initialization",
+          "pages": [
+            43
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An array is a collection of elements of the same type, stored contiguously. Indexing starts at 0."
+        },
+        {
+          "type": "code",
+          "label": "One-dimensional initialization",
+          "code": "int a[4] = {10, 20, 30, 40};  /* size explicit */\nint b[] = {2, 4, 6};          /* size inferred as 3 */\nint c[4] = {5, 6};            /* remaining elements are 0 */"
+        }
+      ],
+      "variants": {
+        "detail": [
+          {
+            "type": "code",
+            "label": "Integer and character arrays",
+            "code": "int values[] = {2, 4, 6};\nchar word[] = \"cat\";    /* equivalent to {'c', 'a', 't', '\\0'} */"
+          },
+          {
+            "type": "paragraph",
+            "text": "Initialization supplies values in the declaration. To enter values later, use a loop with a[i] for i from 0 to n − 1 and store each input in that element."
+          }
+        ]
+      }
+    },
+    "integer-character-array-initialization": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-A-c",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-c"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-initialization",
+          "pages": [
+            43
+          ]
+        },
+        {
+          "topic": "strings-introduction",
+          "pages": [
+            58
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Integer and character arrays",
+          "code": "int values[] = {2, 4, 6};\nchar word[] = \"cat\";    /* equivalent to {'c', 'a', 't', '\\0'} */"
+        }
+      ]
+    },
+    "array-initialization-definition": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-A-c",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-c"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-initialization",
+          "pages": [
+            43
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Array initialization gives elements their initial values as part of the declaration."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "int a[3] = {10, 20, 30};"
+        }
+      ]
+    },
+    "string-length-vs-sizeof-output": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-A-e"
+        }
+      ],
+      "references": [
+        {
+          "topic": "string-null-character",
+          "pages": [
+            59
+          ]
+        },
+        {
+          "topic": "string-library-functions",
+          "pages": [
+            60
+          ]
+        },
+        {
+          "topic": "sizeof-operator",
+          "pages": [
+            14
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Output",
+          "code": "2 6 HE"
+        },
+        {
+          "type": "paragraph",
+          "text": "The assignment writes a terminator after H and E, so strlen stops at length 2 and %s prints HE. The original array still has six bytes for the five letters and original terminator, so sizeof(s) is 6."
+        }
+      ]
+    },
+    "break-vs-continue": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-A-c"
+        },
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-A-b",
+          "views": {
+            "end-semester.html": "endsem-2024-b"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-A-b",
+          "views": {
+            "end-semester.html": "endsem-2025-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "break-statement",
+          "pages": [
+            37,
+            38
+          ]
+        },
+        {
+          "topic": "continue-statement",
+          "pages": [
+            39,
+            40
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Statement",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "break",
+              "Exits the nearest enclosing loop or switch."
+            ],
+            [
+              "continue",
+              "Skips the rest of the current loop iteration. In for, execution proceeds to the update, then the condition. In while and do–while, it proceeds to the condition."
+            ]
+          ]
+        }
+      ]
+    },
+    "break-continue-goto": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-3a"
+        }
+      ],
+      "references": [
+        {
+          "topic": "break-statement",
+          "pages": [
+            37,
+            38
+          ]
+        },
+        {
+          "topic": "continue-statement",
+          "pages": [
+            39,
+            40
+          ]
+        },
+        {
+          "topic": "goto-statement",
+          "pages": [
+            27
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Statement",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "break",
+              "Exits the nearest enclosing loop or switch."
+            ],
+            [
+              "continue",
+              "Skips the rest of the current loop iteration. In for, execution proceeds to the update, then the condition. In while and do–while, it proceeds to the condition."
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "label": "Examples inside a loop",
+          "code": "if (i == 5) break;     /* stop the loop */\nif (i == 5) continue;  /* skip this iteration */"
+        },
+        {
+          "type": "paragraph",
+          "text": "goto jumps unconditionally to a label in the same function."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "goto done;\nputs(\"Skipped\");\ndone: puts(\"Finished\");"
+        }
+      ]
+    },
+    "matrix-multiply-runtime": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-3b"
+        }
+      ],
+      "references": [
+        {
+          "topic": "two-dimensional-arrays",
+          "pages": [
+            45
+          ]
+        },
+        {
+          "topic": "read-two-dimensional-array",
+          "pages": [
+            46
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the teacher’s nested row and column loops for reading and traversing 2-D arrays."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Enter r m n c first for A[r][m] and B[n][c], followed by both matrices in row order. Dimensions are 1–10 and m must equal n. Use signed entries with at most three decimal digits. Each result is the dot product of row i of A and column j of B. Reset sum to 0 for every cell."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long a[10][10], b[10][10];\n    int r, m, n, c;\n\n    if (scanf(\"%2d %2d %2d %2d\", &r, &m, &n, &c) != 4 ||\n        r < 1 || r > 10 || m < 1 || m > 10 ||\n        n != m || c < 1 || c > 10) {\n        puts(\"Invalid or incompatible dimensions\");\n        return 1;\n    }\n    for (int i = 0; i < r; ++i)\n        for (int j = 0; j < m; ++j)\n            if (scanf(\"%4ld\", &a[i][j]) != 1) return 1;\n    for (int i = 0; i < n; ++i)\n        for (int j = 0; j < c; ++j)\n            if (scanf(\"%4ld\", &b[i][j]) != 1) return 1;\n\n    for (int i = 0; i < r; ++i) {\n        for (int j = 0; j < c; ++j) {\n            long sum = 0;\n            for (int k = 0; k < m; ++k)\n                sum += a[i][k] * b[k][j];\n            printf(\"%s%ld\", j ? \" \" : \"\", sum);\n        }\n        putchar('\\n');\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "2 3 3 2\n1 2 3\n4 5 6\n7 8\n9 10\n11 12"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "58 64\n139 154"
+        }
+      ]
+    },
+    "matrix-multiply-three-by-three": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-4a",
+          "views": {
+            "end-semester.html": "endsem-2025-4-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "two-dimensional-arrays",
+          "pages": [
+            45
+          ]
+        },
+        {
+          "topic": "read-two-dimensional-array",
+          "pages": [
+            46
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the teacher’s nested row and column loops for reading and traversing 2-D arrays."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Read the two 3×3 matrices in row order, with signed entries of at most three decimal digits. For each output cell, multiply the corresponding row and column elements and add their three products."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long a[3][3], b[3][3];\n    for (int i = 0; i < 3; ++i)\n        for (int j = 0; j < 3; ++j)\n            if (scanf(\"%4ld\", &a[i][j]) != 1) return 1;\n    for (int i = 0; i < 3; ++i)\n        for (int j = 0; j < 3; ++j)\n            if (scanf(\"%4ld\", &b[i][j]) != 1) return 1;\n\n    for (int i = 0; i < 3; ++i) {\n        for (int j = 0; j < 3; ++j) {\n            long sum = 0;\n            for (int k = 0; k < 3; ++k)\n                sum += a[i][k] * b[k][j];\n            printf(\"%s%ld\", j ? \" \" : \"\", sum);\n        }\n        putchar('\\n');\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "1 2 3\n4 5 6\n7 8 9\n1 0 0\n0 1 0\n0 0 1"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "1 2 3\n4 5 6\n7 8 9"
+        }
+      ]
+    },
+    "pascal-triangle-five-rows": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-4a"
+        }
+      ],
+      "references": [
+        {
+          "topic": "nested-loop-patterns",
+          "pages": [
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "topic": "centered-number-pattern",
+          "pages": [
+            42
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use an outer loop for rows, an inner loop for entries and a spacing loop as in the centered pattern."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "In each row r (starting at 0), begin with 1. After column c, the next coefficient is current × (r − c) / (c + 1). The divisions are exact."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    for (int r = 0; r < 5; ++r) {\n        for (int s = 0; s < 4 - r; ++s)\n            printf(\"  \");\n        int value = 1;\n        for (int c = 0; c <= r; ++c) {\n            printf(\"%s%d\", c ? \"   \" : \"\", value);\n            value = value * (r - c) / (c + 1);\n        }\n        putchar('\\n');\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "        1\n      1   1\n    1   2   1\n  1   3   3   1\n1   4   6   4   1"
+        }
+      ]
+    },
+    "manual-string-concatenation": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-10-08-Mid1-B-4b"
+        },
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-5a",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-5-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "concatenate-string-without-library",
+          "pages": [
+            64,
+            65
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Find the terminator of the first word, copy in the second word and add a new terminator. Enter two nonempty words on separate lines, each at most 20 characters."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    char a[41], b[21];\n    if (scanf(\"%20[^\\n]\", a) != 1 || getchar() != '\\n' ||\n        scanf(\"%20[^\\n]\", b) != 1)\n        return 1;\n    int end = getchar();\n    if (end != '\\n' && end != EOF)\n        return 1;\n\n    int i = 0;\n    while (a[i] != '\\0')\n        ++i;\n    for (int j = 0; b[j] != '\\0'; ++j)\n        a[i++] = b[j];\n    a[i] = '\\0';\n    puts(a);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "Hello\nWorld"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "HelloWorld"
+        }
+      ],
+      "clarification": "The original %s reads without a limit and the first array may overflow during concatenation. Bounded reads and 41 slots accommodate both 20-character inputs and the terminator."
+    },
+    "while-to-for-countdown": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-A-d"
+        }
+      ],
+      "references": [
+        {
+          "topic": "while-loop",
+          "pages": [
+            28,
+            29
+          ]
+        },
+        {
+          "topic": "for-loop",
+          "pages": [
+            31,
+            32
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "code",
+          "label": "Equivalent for loop",
+          "code": "int i;\nfor (i = 10; i >= 2; i -= 2) {\n    printf(\"%d \", i);\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "The values printed are 10 8 6 4 2. After the loop i is 0."
+        }
+      ]
+    },
+    "primes-from-one-to-hundred": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-3b"
+        }
+      ],
+      "references": [
+        {
+          "topic": "prime-number-program",
+          "pages": [
+            38,
+            39
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use trial division as in the teacher’s single-number test. A composite number has a divisor no greater than its square root."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstatic int is_prime(long n)\n{\n    if (n < 2)\n        return 0;\n    for (long d = 2; d <= n / d; ++d)\n        if (n % d == 0)\n            return 0;\n    return 1;\n}\n\nint main(void)\n{\n    for (long n = 2; n <= 100; ++n)\n        if (is_prime(n))\n            printf(\"%s%ld\", n == 2 ? \"\" : \" \", n);\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97"
+        }
+      ],
+      "clarification": "The teacher’s loop needs an explicit n < 2 check. Trial division can stop once d > n / d, which avoids evaluating d * d."
+    },
+    "test-prime-with-for": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-3b",
+          "views": {
+            "end-semester.html": "endsem-2025-3-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "prime-number-program",
+          "pages": [
+            38,
+            39
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Read one signed decimal integer with at most seven digits. Test divisors in a for loop and stop as soon as one divides n."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstatic int is_prime(long n)\n{\n    if (n < 2)\n        return 0;\n    for (long d = 2; d <= n / d; ++d)\n        if (n % d == 0)\n            return 0;\n    return 1;\n}\n\nint main(void)\n{\n    long n;\n    if (scanf(\"%8ld\", &n) != 1)\n        return 1;\n    puts(is_prime(n) ? \"Prime\" : \"Not prime\");\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "11"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Prime"
+        }
+      ],
+      "clarification": "The teacher’s loop needs an explicit n < 2 check. Trial division can stop once d > n / d, which avoids evaluating d * d."
+    },
+    "generate-primes-through-limit": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-3b",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-3-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "prime-number-program",
+          "pages": [
+            38,
+            39
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The teacher’s for-loop example tests whether one number is prime by trial division."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Interpret “generate” as printing every prime through a user-supplied upper bound. Enter an integer from 0 to 10000. The outer for loop tries each candidate and the inner for loop tests its divisors."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nstatic int is_prime(long n)\n{\n    if (n < 2)\n        return 0;\n    for (long d = 2; d <= n / d; ++d)\n        if (n % d == 0)\n            return 0;\n    return 1;\n}\n\nint main(void)\n{\n    long limit;\n    if (scanf(\"%6ld\", &limit) != 1 || limit < 0 || limit > 10000)\n        return 1;\n    for (long n = 2; n <= limit; ++n)\n        if (is_prime(n))\n            printf(\"%s%ld\", n == 2 ? \"\" : \" \", n);\n    putchar('\\n');\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "15"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "2 3 5 7 11 13"
+        }
+      ],
+      "clarification": "The teacher’s loop needs an explicit n < 2 check. Trial division can stop once d > n / d, which avoids evaluating d * d."
+    },
+    "one-and-two-dimensional-arrays": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-4a"
+        },
+        {
+          "question_id": "2026-01-EndSem-B-3",
+          "variant": "detail",
+          "views": {
+            "end-semester.html": "endsem-2026-3"
+          }
+        },
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-6",
+          "variant": "detail",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-6"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "array-initialization",
+          "pages": [
+            43
+          ]
+        },
+        {
+          "topic": "two-dimensional-arrays",
+          "pages": [
+            45
+          ]
+        },
+        {
+          "topic": "two-dimensional-array-initialization",
+          "pages": [
+            45
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An array is a collection of elements of the same type, stored contiguously. Indexing starts at 0."
+        },
+        {
+          "type": "code",
+          "label": "One-dimensional declaration and initialization",
+          "code": "int list[3];\nint values[3] = {10, 20, 30};\nint inferredSize[] = {10, 20, 30};"
+        },
+        {
+          "type": "code",
+          "label": "Two-dimensional declaration and initialization",
+          "code": "int grid[2][3];                        /* declaration */\nint table[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint inferred[][3] = {{7, 8, 9}, {10, 11, 12}};"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use one subscript for a 1-D array, e.g. values[1] is 20. For 2-D arrays, use row and column, e.g. table[1][2] is 6."
+        }
+      ],
+      "variants": {
+        "detail": [
+          {
+            "type": "paragraph",
+            "text": "A 2-D array is an array of rows, laid out in row-major order. In an initialized declaration, C can infer the number of rows from the initializer. The column dimension is required. Omitted initializer elements are set to zero."
+          },
+          {
+            "type": "code",
+            "label": "Traversing a 2×3 array",
+            "code": "for (int row = 0; row < 2; ++row) {\n    for (int col = 0; col < 3; ++col)\n        printf(\"%d \", table[row][col]);\n    putchar('\\n');\n}"
+          },
+          {
+            "type": "paragraph",
+            "text": "The first row prints 1 2 3 and the second prints 4 5 6. The final valid index pair is [1][2]."
+          }
+        ]
+      }
+    },
+    "string-palindrome": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-10-31-Mid1-B-4b"
+        }
+      ],
+      "references": [
+        {
+          "topic": "string-null-character",
+          "pages": [
+            59
+          ]
+        },
+        {
+          "topic": "palindrome-number-program",
+          "pages": [
+            36
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The notes explain the terminator marking the end of a string, and demonstrate the palindrome idea with numbers."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "For a word, count characters up to the terminator and compare matching characters from the two ends. This comparison is case-sensitive. Enter a nonempty line up to 80 characters."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    char word[81];\n    if (scanf(\"%80[^\\n]\", word) != 1)\n        return 1;\n    int end = getchar();\n    if (end != '\\n' && end != EOF)\n        return 1;\n    int length = 0;\n    while (word[length] != '\\0')\n        ++length;\n    for (int i = 0; i < length / 2; ++i) {\n        if (word[i] != word[length - 1 - i]) {\n            puts(\"Not a palindrome\");\n            return 0;\n        }\n    }\n    puts(\"Palindrome\");\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "level"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "Palindrome"
+        }
+      ]
+    },
+    "array-of-strings": {
+      "coverage": "full",
+      "technical_correction": false,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-A-b",
+          "views": {
+            "end-semester.html": "endsem-2026-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "two-dimensional-strings",
+          "pages": [
+            63
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An array of strings stores several null-terminated character sequences. In a 2-D character array, each row stores one string."
+        },
+        {
+          "type": "code",
+          "label": "Example",
+          "code": "char names[3][10] = {\"Rama\", \"Sita\", \"Bharat\"};"
+        },
+        {
+          "type": "paragraph",
+          "text": "names[1] is \"Sita\". Each row can hold up to nine characters plus the terminator."
+        }
+      ]
+    },
+    "three-c-loop-types": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2026-01-EndSem-B-4",
+          "views": {
+            "end-semester.html": "endsem-2026-4"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "while-loop",
+          "pages": [
+            28,
+            29,
+            30
+          ]
+        },
+        {
+          "topic": "do-while-loop",
+          "pages": [
+            30,
+            31
+          ]
+        },
+        {
+          "topic": "for-loop",
+          "pages": [
+            31,
+            32
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A loop repeats a block. Initialise the control variable, test it, and update it so the condition can eventually become false."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Loop",
+            "When test occurs",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "while",
+              "Before each iteration",
+              "Repeat while a condition holds"
+            ],
+            [
+              "do–while",
+              "After each iteration",
+              "Run the body at least once"
+            ],
+            [
+              "for",
+              "Before each iteration",
+              "Keep initialization, test and update together"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "label": "while (entry-controlled)",
+          "code": "int i = 1;\nwhile (i <= 3) {\n    printf(\"%d \", i);\n    ++i;\n}"
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u2-p030-f01.png",
+          "alt": "The while loop tests its condition before executing the body.",
+          "caption": "Teacher’s flowchart · PDF p. 30"
+        },
+        {
+          "type": "code",
+          "label": "do–while (exit-controlled)",
+          "code": "int j = 1;\ndo {\n    printf(\"%d \", j);\n    ++j;\n} while (j <= 3);"
+        },
+        {
+          "type": "figure",
+          "path": "assets/teacher-class-notes/pps-u2-p031-f01.png",
+          "alt": "The do–while loop executes its body before testing.",
+          "caption": "Teacher’s flowchart · PDF p. 31"
+        },
+        {
+          "type": "code",
+          "label": "for (entry-controlled)",
+          "code": "for (int k = 1; k <= 3; ++k)\n    printf(\"%d \", k);"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each example prints 1 2 3. In a for loop, the initializer runs once. Each successful test runs the body and then the update."
+        }
+      ],
+      "clarification": "The for-loop sequence is initialization, test, body, update and back to the test. The update runs after the body."
+    },
+    "while-factorial": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-4",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-4"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "factorial-program",
+          "pages": [
+            33
+          ]
+        },
+        {
+          "topic": "while-loop",
+          "pages": [
+            28,
+            29
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A loop repeats statements until its condition becomes false. While is entry-controlled. To calculate n!, start the product at 1, multiply by each integer from 1 through n, and increment the control variable after each multiplication. For 0!, the loop does not run and the product stays 1."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    if (scanf(\"%3d\", &n) != 1 || n < 0 || n > 20)\n        return 1;\n    int i = 1;\n    unsigned long long fact = 1;\n    while (i <= n) {\n        fact *= (unsigned)i;\n        ++i;\n    }\n    printf(\"%llu\\n\", fact);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "5"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "120"
+        }
+      ],
+      "clarification": "The source uses an int accumulator and accepts negative input without a check. This version limits input to 0–20 so the result fits unsigned long long."
+    },
+    "string-handling-functions": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-3b",
+          "views": {
+            "end-semester.html": "endsem-2024-3-b"
+          }
+        },
+        {
+          "question_id": "2025-01-R22-22ES1IT101-EndSem-B-5b",
+          "views": {
+            "end-semester.html": "endsem-ae-2025-5-b"
+          }
+        },
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-5",
+          "variant": "detail",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-5"
+          }
+        },
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-6",
+          "variant": "detail",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-6"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "string-library-functions",
+          "pages": [
+            60,
+            61
+          ]
+        },
+        {
+          "topic": "strcmp-function",
+          "pages": [
+            61,
+            62
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Include <string.h>. These standard functions operate on null-terminated strings."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Function",
+            "Purpose",
+            "Example"
+          ],
+          "rows": [
+            [
+              "strlen(s)",
+              "Number of characters before the terminator",
+              "strlen(\"cat\") gives 3"
+            ],
+            [
+              "strcpy(dest, src)",
+              "Copies src, including the terminator",
+              "char a[8]; strcpy(a, \"cat\");"
+            ],
+            [
+              "strcat(dest, src)",
+              "Appends src and writes a final terminator",
+              "char b[8] = \"cat\"; strcat(b, \"s\"); gives \"cats\""
+            ],
+            [
+              "strcmp(a, b)",
+              "Returns zero for equal strings, negative or positive for lexical order",
+              "strcmp(\"cat\", \"cat\") gives 0"
+            ]
+          ]
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "table",
+          "headers": [
+            "Fifth standard function",
+            "Purpose",
+            "Example"
+          ],
+          "rows": [
+            [
+              "strchr(s, ch)",
+              "Returns a pointer to the first matching character, or NULL if absent",
+              "strchr(\"banana\", 'n') points to the first n (index 2)"
+            ]
+          ]
+        }
+      ],
+      "clarification": "strlen returns size_t, printed with %zu. strcpy and strcat require sufficient destination space including the final terminator. The notes’ strrev, strlwr and strupr are compiler extensions, outside standard C.",
+      "variants": {
+        "detail": [
+          {
+            "type": "paragraph",
+            "text": "strcmp compares the first differing characters as unsigned char values. Only the sign of its result matters. For example, strcmp(\"car\", \"cart\") returns a negative value because the shorter string ends first."
+          },
+          {
+            "type": "code",
+            "label": "Before and after copying and appending",
+            "code": "char dest[12];\nstrcpy(dest, \"lab\");     /* dest is \"lab\" */\nstrcat(dest, \" work\");   /* dest is \"lab work\" */\nprintf(\"%zu\", strlen(dest));  /* prints 8 */"
+          }
+        ]
+      }
+    },
+    "gcd-euclidean-program": {
+      "coverage": "not-covered",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1IT101-EndSem-B-8b",
+          "views": {
+            "end-semester.html": "endsem-ae-2024-8-b"
+          }
+        }
+      ],
+      "references": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For two nonnegative integers a and b, Euclid’s algorithm replaces (a, b) with (b, a % b) until b is zero. The last a is the greatest common divisor. Accept values up to 999999 and reject the pair (0, 0)."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long a, b;\n    if (scanf(\"%7ld %7ld\", &a, &b) != 2 ||\n        a < 0 || b < 0 || a > 999999 || b > 999999 ||\n        (a == 0 && b == 0))\n        return 1;\n\n    while (b != 0) {\n        long remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    printf(\"%ld\\n\", a);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "48 18"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "6"
+        }
+      ]
+    },
+    "array-index-trace": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "source-reviewed",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-A-c",
+          "views": {
+            "end-semester.html": "endsem-2024-c"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "arrays",
+          "pages": [
+            43
+          ]
+        },
+        {
+          "topic": "print-array-runtime",
+          "pages": [
+            44
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With the printed Void main() corrected to int main(void), the trace starts with a[0] = 1. At i = 0, a[a[0]] is a[1], which receives 2. The next three iterations assign a[2] = 3, a[3] = 4 and a[4] = 5. Every value used as a subscript has already been initialized."
+        },
+        {
+          "type": "code",
+          "label": "Output (no spaces)",
+          "code": "12345"
+        }
+      ],
+      "clarification": "As printed, Void is not the standard C type name. With the required headers and a standard main declaration, the intended loop prints the value shown."
+    },
+    "count-multiples-of-eleven": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-3a",
+          "views": {
+            "end-semester.html": "endsem-2024-3-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "for-loop",
+          "pages": [
+            31,
+            32
+          ]
+        },
+        {
+          "topic": "operators",
+          "pages": [
+            8
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Apply the teacher’s counted for loop and the remainder operator to test all integers from 1 through 100."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int count = 0;\n    for (int n = 1; n <= 100; ++n) {\n        if (n % 11 == 0) {\n            printf(\"%s%d\", count ? \" \" : \"\", n);\n            ++count;\n        }\n    }\n    printf(\"\\nCount = %d\\n\", count);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "11 22 33 44 55 66 77 88 99\nCount = 9"
+        }
+      ]
+    },
+    "armstrong-numbers-in-range": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-4a",
+          "views": {
+            "end-semester.html": "endsem-2024-4-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "armstrong-number-program",
+          "pages": [
+            36,
+            37
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Extract digits using remainder and integer division as in the notes. An Armstrong number equals the sum of its digits, each raised to the number of decimal digits."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Read inclusive bounds from 0 to 99999. For each candidate, count its digits and compute the sum with integer multiplication. A do–while counts 0 as one digit."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long low, high;\n    if (scanf(\"%6ld %6ld\", &low, &high) != 2 ||\n        low < 0 || high > 99999 || low > high)\n        return 1;\n\n    for (long n = low; n <= high; ++n) {\n        int digits = 0;\n        long t = n;\n        do {\n            ++digits;\n            t /= 10;\n        } while (t != 0);\n        long sum = 0;\n        t = n;\n        do {\n            long digit = t % 10;\n            long power = 1;\n            for (int i = 0; i < digits; ++i)\n                power *= digit;\n            sum += power;\n            t /= 10;\n        } while (t != 0);\n        if (sum == n)\n            printf(\"%ld\\n\", n);\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "100 500"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "153\n370\n371\n407"
+        }
+      ],
+      "clarification": "The source cubes each digit, which works for three-digit candidates. A general range may contain other lengths, so use the actual digit count as the exponent."
+    },
+    "array-operations-and-minimum-position": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2024-01-R22-22ES1CS101-EndSem-B-4b",
+          "views": {
+            "end-semester.html": "endsem-2024-4-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "arrays",
+          "pages": [
+            43,
+            44
+          ]
+        },
+        {
+          "topic": "read-array-runtime",
+          "pages": [
+            43
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The notes traverse the array from index 0 to n − 1 using a for loop. Reading, displaying and updating elements use their subscripts."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Other operations include searching for a value, inserting by shifting later elements right when spare capacity exists, and deleting by shifting them left. To find the smallest element, start with index 0 and update the index whenever a strictly smaller element is found. This returns the first position in a tie."
+        },
+        {
+          "type": "paragraph",
+          "text": "Enter a count from 1 to 50, then that many signed integers of at most seven decimal digits. The printed position starts at 1."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    long a[50];\n    if (scanf(\"%3d\", &n) != 1 || n < 1 || n > 50)\n        return 1;\n    for (int i = 0; i < n; ++i)\n        if (scanf(\"%8ld\", &a[i]) != 1)\n            return 1;\n    int pos = 0;\n    for (int i = 1; i < n; ++i)\n        if (a[i] < a[pos])\n            pos = i;\n    printf(\"%d\\n\", pos + 1);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "5\n7 -1 4 -1 8"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "2"
+        }
+      ]
+    },
+    "uppercase-without-library": {
+      "coverage": "partial",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2025-01-R22-22ES1CS101-EndSem-B-4b",
+          "views": {
+            "end-semester.html": "endsem-2025-4-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "string-library-functions",
+          "pages": [
+            61
+          ]
+        },
+        {
+          "topic": "string-null-character",
+          "pages": [
+            59
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The notes identify uppercasing and show how to traverse a string until its null terminator."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "paragraph",
+          "text": "Scan a nonempty line of up to 80 characters. For each character, find a match in the lowercase alphabet and replace it by the uppercase letter at the same index. Other characters stay unchanged."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    const char lower[] = \"abcdefghijklmnopqrstuvwxyz\";\n    const char upper[] = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\";\n    char s[81];\n    if (scanf(\"%80[^\\n]\", s) != 1)\n        return 1;\n    int end = getchar();\n    if (end != '\\n' && end != EOF)\n        return 1;\n    for (int i = 0; s[i] != '\\0'; ++i) {\n        for (int j = 0; lower[j] != '\\0'; ++j) {\n            if (s[i] == lower[j]) {\n                s[i] = upper[j];\n                break;\n            }\n        }\n    }\n    puts(s);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "hello c-17"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "HELLO C-17"
+        }
+      ],
+      "clarification": "The notes’ strupr is a compiler extension. The paired alphabets work without relying on ASCII numeric offsets or a library conversion function."
+    },
+    "sum-one-to-n": {
+      "coverage": "partial",
+      "technical_correction": false,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-1b",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-1-b"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "sum-even-numbers-program",
+          "pages": [
+            32
+          ]
+        },
+        {
+          "topic": "while-loop",
+          "pages": [
+            28,
+            29
+          ],
+          "related": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Adapt the notes’ while-loop accumulator for even numbers by starting at 1 and stepping by 1."
+        }
+      ],
+      "supplementary": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            {
+              "text": "Read n from 0 to 100000. Set sum = 0 and i = 1."
+            },
+            {
+              "text": "While i <= n, add i to sum and increment i."
+            },
+            {
+              "text": "Print sum and stop. For n = 0 the loop runs zero times."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "label": "Flowchart",
+          "code": "(Start) → / Read n /\n   ↓\n[ sum ← 0, i ← 1 ]\n   ↓\n< i ≤ n? > ─ No → / Print sum / → (Stop)\n   │ Yes\n   ↓\n[ sum ← sum + i, i ← i + 1 ]\n   └──→ back to the decision"
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    long n;\n    if (scanf(\"%7ld\", &n) != 1 || n < 0 || n > 100000)\n        return 1;\n    long long sum = 0;\n    long i = 1;\n    while (i <= n) {\n        sum += i;\n        ++i;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample input",
+          "code": "5"
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "15"
+        }
+      ]
+    },
+    "two-dimensional-array-example": {
+      "coverage": "full",
+      "technical_correction": true,
+      "verification": "compiled-and-tested",
+      "occurrences": [
+        {
+          "question_id": "2026-01-R25-25ES1DS101-EndSem-B-5a",
+          "views": {
+            "end-semester.html": "endsem-ae-2026-5-a"
+          }
+        }
+      ],
+      "references": [
+        {
+          "topic": "two-dimensional-arrays",
+          "pages": [
+            45
+          ]
+        },
+        {
+          "topic": "print-two-dimensional-array",
+          "pages": [
+            46
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A 2-D array is an array of rows. In int a[2][3], there are two rows and three columns. Use a[i][j] to access row i and column j. Both subscripts start from 0. The program initializes a before the nested loops print its elements."
+        },
+        {
+          "type": "code",
+          "label": "C program",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    for (int i = 0; i < 2; ++i) {\n        for (int j = 0; j < 3; ++j)\n            printf(\"%s%d\", j ? \" \" : \"\", a[i][j]);\n        putchar('\\n');\n    }\n    return 0;\n}",
+          "executable": true
+        },
+        {
+          "type": "code",
+          "label": "Sample output",
+          "code": "1 2 3\n4 5 6"
+        }
+      ],
+      "clarification": "The standalone print fragment on p. 46 declares a without initializing it. Initialize or read the matrix before printing its elements."
     }
   }
 }
