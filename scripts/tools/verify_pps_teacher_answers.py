@@ -23,6 +23,11 @@ def question_items(data):
             yield from question_items(value)
 
 
+def normalized_wording(text):
+    # The consolidated collection wraps printed code in Markdown fences.
+    return " ".join(re.sub(r"(?m)^```[^\n]*$", "", text).split())
+
+
 def main():
     data = read("teacher-questions/answer-pilot.json")
     assert data["schema_version"] == 1
@@ -76,12 +81,13 @@ def main():
                     exam_records[file] = {q["id"]: q for q in question_items(collection)}
                 existing = exam_records[file][anchor]
                 assert existing["marks"] == record["marks"], (file, anchor, "marks")
-                assert " ".join(existing["question"].split()) == " ".join(record["question_text"].split()), (
+                assert normalized_wording(existing["question"]) == normalized_wording(record["question_text"]), (
                     file, anchor, "wording"
                 )
 
-    unit_one = {q["id"] for q in questions.values() if q["r25_unit"] == 1}
-    assert unit_one <= seen_questions, ("Unanswered Unit 1 questions", sorted(unit_one - seen_questions))
+    for unit in (1, 2):
+        expected = {q["id"] for q in questions.values() if q["r25_unit"] == unit}
+        assert expected <= seen_questions, (f"Unanswered Unit {unit} questions", sorted(expected - seen_questions))
 
     print(f'PPS TEACHER ANSWERS: PASS · {len(data["answers"])} answers · {len(seen_questions)} occurrences'
           f' · {len(seen_views)} additional destinations · {len(related_topics)} related topic panels')
