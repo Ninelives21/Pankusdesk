@@ -32,7 +32,7 @@ function renderExamHome(page, extra, subject, root) {
  page.querySelector('[data-notes]').innerHTML = units.map(({number,title}) => {
   const status = extra.teacherUnits[number];
   return card({label:`Unit ${number}`, title, description:status || 'Teacher’s notes unavailable',
-   href:status ? subject.shortNotes.hrefPattern.replace('{unit}',number) + '#teacher-notes-heading' : '', action:'Open teacher’s notes'}, root);
+   href:extra.teacherUnitPages?.[number] || (status ? subject.shortNotes.hrefPattern.replace('{unit}',number) + '#teacher-notes-heading' : ''), action:'Open teacher’s notes'}, root);
  }).join('');
  page.querySelector('[data-textbooks]').innerHTML = units.map(({number,title}) =>
   row(`Unit ${number} · ${title}`, link(`unit-${number}.html`, 'Notes') + link(practice.unitQuestions.hrefPattern.replace('{unit}',number), 'Exercises'))
