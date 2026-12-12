@@ -858,7 +858,7 @@
                     "steps": [
                       "Average value over a positive half-cycle: \\(V_{avg}=\\frac1\\pi\\int_0^\\pi V_m\\sin\\theta\\,d\\theta=2V_m/\\pi\\).",
                       "RMS value: \\(V_{rms}=\\sqrt{\\frac1{2\\pi}\\int_0^{2\\pi}V_m^2\\sin^2\\theta\\,d\\theta}=V_m/\\sqrt2\\).",
-                      "Form factor = RMS / average.",
+                      "Form factor = RMS / rectified mean (positive half-cycle mean for this sine wave, Babu Ch. 2, pp. 80–88).",
                       "Peak (crest) factor = maximum / RMS."
                     ],
                     "result": "Sine wave: form factor \\(1.11\\), peak factor \\(1.414\\)."
@@ -1545,7 +1545,7 @@
                 ],
                 "bullets": [
                   "To refer secondary quantities to the primary: \\(R_2' = R_2/k^2\\), \\(X_2' = X_2/k^2\\), where \\(k=N_2/N_1\\).",
-                  "Equivalent series resistance and reactance can then be combined on one side for regulation and efficiency calculations."
+                  "Referral preserves the excitation tap between the two winding impedances. In the approximate circuit, move the shunt branch to the input before adding the winding resistances and leakage reactances. Retain core loss in efficiency calculations."
                 ],
                 "equations": [
                   "\\[\\eta=\\frac{\\text{Output}}{\\text{Input}}\\times100=\\frac{P_{out}}{P_{out}+P_i+P_{cu}}\\times100\\]",
@@ -1555,7 +1555,7 @@
                   "\\[\\%VR_{lead}\\approx\\frac{I_2(R_{02}\\cos\\phi-X_{02}\\sin\\phi)}{E_2}\\times100\\]"
                 ],
                 "diagram": "V1 → R1 → jX1 → [ideal transformer] → R2 → jX2 → Load\n             │\n             ├── R0 (core-loss branch)\n             └── jXm (magnetising branch)",
-                "note": "The regulation expressions above follow the prescribed textbook convention used in the current Unit III text."
+                "note": "Babu, Ch. 3, pp. 139–148 and 149–157. Regulation uses the no-load EMF as its base. The approximate drop is the projection of the series voltage drop onto the terminal voltage."
               }
             }
           ]

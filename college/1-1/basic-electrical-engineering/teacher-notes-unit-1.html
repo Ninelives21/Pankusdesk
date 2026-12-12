@@ -39,6 +39,31 @@ h2,h3{break-after:avoid}
 .document-table td img{max-width:70px}
 .document-table,.source-equation{overflow:visible}
 }
+/* Annotate source material without changing the teacher's figures or text. */
+.document-page .academic-note {
+  margin: 1rem 0;
+  padding: .9rem 1rem;
+  border: 1px solid #b96523;
+  border-left-width: 5px;
+  border-radius: .45rem;
+  color: #532704;
+  background: #fff7ed;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.document-page .academic-note.clarification {
+  color: #174362;
+  background: #f1f7fb;
+  border-color: #44779c;
+}
+.academic-note strong, .academic-note small { display: block; }
+.academic-note small { margin-top: .45rem; font-size: .82rem; }
+.academic-note strong { margin-bottom: .3rem; }
+@media print {
+  .document-page .academic-note { padding: .55rem; color: #111; line-height: 1.35; }
+  .document-page > :has(+ .academic-note) { break-after: avoid; }
+}
 </style></head><body><div id="navbar-new"></div>
 <main class="page-shell institutional-document notes-collection teacher-notes-collection" id="document-top"><nav class="breadcrumbs"><a href="index.html">Panku’s Desk</a> › <a href="college/1-1/basic-electrical-engineering/index.html#notes">Basic Electrical Engineering</a> › Teacher’s Notes</nav>
 <header><h1>Unit 1 · Teacher’s Notes</h1><p>Basic Electrical Engineering · <a href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/bee-unit-1.pdf">Original teacher-supplied PDF (17 pages)</a></p></header>
@@ -168,6 +193,7 @@ h2,h3{break-after:avoid}
 <p>\(N\) = Number of turns, \(A\) = Cross-sectional area (\(m^2\)), \(\ell\) = Length of coil (m), \(r\) = Mean radius of toroid (m), \(\mu\) = Permeability of core material</p>
 <h3 class="teacher-notes-group">7. Effects of Inductance</h3>
 <ul><li>Inductor opposes the change in current.</li><li>At steady state (DC), inductor behaves as a short circuit.</li><li>At instant switching (\(t=0\)), inductor opposes the current.</li><li>Inductance causes voltage to lead current by \(90^\circ\) in a pure inductive circuit.</li></ul>
+<aside class="academic-note clarification"><strong>Clarification · Switching current</strong>An inductor opposes a change in current. With finite voltage, \(i_L(0^+)=i_L(0^-)\). A pre-existing current need not be zero.<small>Babu · Ch. 1, pp. 5–8</small></aside>
 <h3 class="teacher-notes-group">8. Applications</h3>
 <ul><li>Filters in power supplies</li><li>Chokes and reactors</li><li>Energy storage</li><li>Tuned circuits and oscillators</li><li>Induction heating</li><li>Transformers</li></ul>
 <h3 class="teacher-notes-group">Important Symbols</h3>
@@ -203,6 +229,7 @@ h2,h3{break-after:avoid}
 <p>Where, \(W\) = Energy stored (Joule), \(C\) = Capacitance (F), \(V\) = Potential difference (Volt)</p>
 <h3 class="teacher-notes-group">6. Voltage–Current Relationship</h3>
 <div class="source-equation teacher-answer-part">\[i(t)=C\dfrac{dv(t)}{dt}\quad\text{or}\quad v(t)=\dfrac1C\int i(t)\,dt\]</div>
+<aside class="academic-note clarification"><strong>Clarification · Initial charge</strong>The indefinite integral includes a constant. With a specified initial voltage, \(v(t)=v(t_0)+\dfrac1C\int_{t_0}^{t}i(\tau)\,d\tau\).<small>Babu · Ch. 1, pp. 5–8</small></aside>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p05-03.png" width="180" height="161" alt="Capacitor voltage and current directions"><figcaption>PDF p. 05 · Capacitor voltage and current directions</figcaption></figure>
 <p>This shows that current through a capacitor is proportional to the rate of change of voltage across it.</p>
 <h3 class="teacher-notes-group">7. Combination of Capacitors</h3>
@@ -276,6 +303,7 @@ h2,h3{break-after:avoid}
 <p class="source-notes-editorial">The voltage source is in series with the same resistance.</p>
 <h3 class="teacher-notes-group">Key Points</h3>
 <ul><li>Both transformed circuits are electrically equivalent at terminals a–b.</li><li>Applicable for any linear circuit.</li><li>Power remains the same in both forms.</li></ul>
+<aside class="academic-note clarification"><strong>Clarification · Power at the load</strong>For the same load, terminal voltage and current are unchanged, so \(P_L=V_L I_L\) is unchanged. Internal losses can differ.<small>Babu · Ch. 1, pp. 13–16 · Singh · Ch. 2, pp. 2.72–2.75 (related examples)</small></aside>
 <h3 class="teacher-notes-group">Applications</h3>
 <ul><li>Simplification of circuit analysis.</li><li>Thevenin and Norton equivalent circuits.</li><li>Useful in network theorems.</li></ul>
 <h3 class="teacher-notes-group">Example</h3>
@@ -283,6 +311,7 @@ h2,h3{break-after:avoid}
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p07-03.png" width="514" height="232" alt="Voltage source circuit and equivalent current source circuit"><figcaption>PDF p. 07 · Voltage source circuit and equivalent current source circuit</figcaption></figure>
 <div class="source-equation teacher-answer-part">\[I_s=\dfrac{V_s}{R_s}=\dfrac{12}4=3\,A\]</div>
 <p class="source-notes-editorial">Note — Power remains the same in both forms. (\(P=V\times I\))</p>
+<aside class="academic-note clarification"><strong>Clarification · Open-circuit check</strong>With the load disconnected, both deliver zero load power. The series resistor dissipates zero, but the parallel resistor dissipates \(12^2/4=36\) W.<small>Babu · Ch. 1, pp. 13–16 · Singh · Ch. 2, pp. 2.72–2.75 (related examples)</small></aside>
 
 </section>
 <section class="document-page" id="page-08">
@@ -294,6 +323,7 @@ h2,h3{break-after:avoid}
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p08-01.png" width="145" height="157" alt="Symbol of independent voltage source"><figcaption>PDF p. 08 · Symbol of independent voltage source</figcaption></figure>
 <p>Characteristics</p>
 <ul><li>Delivers a fixed voltage \(V_s\).</li><li>Voltage across the source can vary depending on the circuit.</li><li>Internal resistance of an ideal voltage source is zero.</li></ul>
+<aside class="academic-note"><strong>Academic correction · Fixed voltage source</strong>An ideal fixed source maintains \(V=V_s\). The load can change the current, not the prescribed voltage.<small>Babu · Ch. 1, pp. 8–13</small></aside>
 <p class="source-notes-editorial">Example — A 12 V battery idealized as an independent voltage source of \(V_s=12\,V\).</p>
 <h3 class="teacher-notes-group">Characteristics Figures (Voltage Source)</h3>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p08-02.png" width="412" height="223" alt="V–I characteristic"><figcaption>PDF p. 08 · V–I characteristic</figcaption></figure>
@@ -310,6 +340,7 @@ h2,h3{break-after:avoid}
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p08-05.png" width="409" height="179" alt="I–V characteristic"><figcaption>PDF p. 08 · I–V characteristic</figcaption></figure>
 <p>\(I=I_s\) (constant). Current remains constant at \(I_s\) for any voltage \(V\).</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p08-06.png" width="412" height="183" alt="Internal resistance of current source"><figcaption>PDF p. 08 · Internal resistance of current source</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Current-source graph</strong>Read the horizontal \(I=I_s\) line. Its slope is zero, giving infinite incremental resistance. The dashed vertical guide is not a voltage limit.<small>Babu · Ch. 1, pp. 8–13</small></aside>
 <p>Ideal internal resistance \(R_{in}=\infty\).</p>
 <h3 class="teacher-notes-group">Key Points</h3>
 <ul><li>Independent sources are idealized components.</li><li>They are used to model real sources like batteries (voltage source) and current generators.</li><li>They are not controlled by any other circuit variable.</li></ul>
@@ -330,6 +361,7 @@ h2,h3{break-after:avoid}
 </tbody></table></div>
 <h3 class="teacher-notes-group">Characteristics</h3>
 <ul><li>Dependent sources do not supply energy on their own, they control or transfer energy.</li><li>Their value is determined by another voltage or current in the circuit.</li><li>They can have positive, negative or zero gain.</li><li>They are widely used in modeling amplifiers, transistors, op-amps and active circuits.</li><li>In circuit analysis, dependent sources are treated like independent sources.</li></ul>
+<aside class="academic-note"><strong>Academic correction · Power and source suppression</strong>With current entering the positive terminal, \(p=vi\). A controlled source delivers power when \(p&lt;0\) and absorbs it when \(p&gt;0\). Keep its control equation active when independent sources are set to zero. Physical amplifiers draw energy from their supplies.<small>Babu · Ch. 1, pp. 8–13</small></aside>
 <h3 class="teacher-notes-group">Key Points</h3>
 <ul><li>The diamond shape indicates a dependent source.</li><li>The arrow indicates a current source.</li><li>The + and − signs indicate the reference polarity of voltage.</li><li>The controlling variable (\(V_x\) or \(i_x\)) must be measured in the same circuit.</li><li>Units of gain are V/V, A/V, V/A, A/A (depending on source type).</li></ul>
 
@@ -355,6 +387,7 @@ h2,h3{break-after:avoid}
 <p>Example — In the given loop,</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p10-02.png" width="394" height="305" alt="Source E and three resistors with clockwise traversal"><figcaption>PDF p. 10 · Source E and three resistors with clockwise traversal</figcaption></figure>
 <div class="source-equation teacher-answer-part">\[+V_1-V_2-V_3=0\]</div>
+<aside class="academic-note"><strong>Academic correction · Loop equation</strong>Crossing the source from minus to plus gives a rise \(E\). The three resistors give drops. Use \(E-V_1-V_2-V_3=0\).<small>Babu · Ch. 1, pp. 16–31 · Singh · Ch. 2, pp. 2.4–2.10 (related examples)</small></aside>
 <p class="source-notes-editorial">Note — KCL is applied at nodes (junctions). KVL is applied in closed loops (meshes).</p>
 
 </section>
@@ -377,6 +410,7 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[\dfrac1{R_{eq}}=\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}+\cdots+\dfrac1{R_n}\]</div>
 <p>Example</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p11-02.png" width="454" height="146" alt="Parallel branches between A and B"><figcaption>PDF p. 11 · Parallel branches between A and B</figcaption></figure>
+<aside class="academic-note"><strong>Academic correction · Diagram · terminal B</strong>A and B are drawn on the same ideal wire, giving \(R_{AB}=0\). For the parallel formula below, take A on the upper rail and B on the lower rail.<small>Babu · Ch. 1, pp. 31–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p11-03.png" width="209" height="66" alt="Equivalent resistance between A and B"><figcaption>PDF p. 11 · Equivalent resistance between A and B</figcaption></figure>
 <div class="source-equation teacher-answer-part">\[R_{eq}=\left(\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}+\cdots+\dfrac1{R_n}\right)^{-1}\]</div>
 <h3 class="teacher-notes-group">3. Series–Parallel Reduction</h3>
@@ -401,6 +435,7 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[R_B=\dfrac{R_{AB}R_{BC}}{R_{AB}+R_{BC}+R_{CA}}\]</div>
 <div class="source-equation teacher-answer-part">\[R_C=\dfrac{R_{BC}R_{CA}}{R_{AB}+R_{BC}+R_{CA}}\]</div>
 <p class="source-notes-editorial">These techniques simplify complex circuits and make analysis faster and easier.</p>
+<aside class="academic-note clarification"><strong>Clarification · Which formulas to use</strong>The conversion formulas on this page are correct. Pages 12–13 retain the source derivations with the faulty steps flagged.<small>Babu · Ch. 1, pp. 31–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 
 </section>
 <section class="document-page" id="page-12">
@@ -420,6 +455,7 @@ h2,h3{break-after:avoid}
 <p>Equating (1) and (2)</p>
 <div class="source-equation teacher-answer-part">\[R_A+R_B=\dfrac{R_{AB}(R_{CA}+R_{BC})}{R_{AB}+R_{CA}+R_{BC}}\]</div>
 <div class="source-equation teacher-answer-part">\[\Rightarrow R_{AB}=\dfrac{(R_A+R_B)(R_A+R_C+R_B)}{R_C}\quad(i)\]</div>
+<aside class="academic-note"><strong>Academic correction · Derivation · solve all three pairs</strong>One terminal equation cannot determine the three delta arms. Write \(x=R_{AB},\,y=R_{BC},\,z=R_{CA}\) and \(D=x+y+z\). Adding the AB and CA terminal equations and subtracting BC gives \(2R_A=2xz/D\). Similarly \(R_B=xy/D\) and \(R_C=yz/D\). Thus \(S=R_AR_B+R_BR_C+R_CR_A=xyz/D\) and \(x=S/R_C\).<small>Babu · Ch. 1, pp. 36–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 <h3 class="teacher-notes-group">2) Resistance between B and C</h3>
 <p>In Star (Y) network,</p>
 <div class="source-equation teacher-answer-part">\[R_{BC}(Y)=R_B+R_C\quad(3)\]</div>
@@ -428,6 +464,7 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[=\dfrac{R_{BC}(R_{AB}+R_{CA})}{R_{AB}+R_{BC}+R_{CA}}\quad(4)\]</div>
 <p>Equating (3) and (4)</p>
 <div class="source-equation teacher-answer-part">\[\Rightarrow R_{BC}=\dfrac{(R_B+R_C)(R_A+R_B+R_C)}{R_A}\quad(ii)\]</div>
+<aside class="academic-note"><strong>Academic correction · Arm BC</strong>Use \(R_{BC}=S/R_A\), where \(S=R_AR_B+R_BR_C+R_CR_A\).<small>Babu · Ch. 1, pp. 36–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 <h3 class="teacher-notes-group">3) Resistance between C and A</h3>
 <p>In Star (Y) network,</p>
 <div class="source-equation teacher-answer-part">\[R_{CA}(Y)=R_C+R_A\quad(5)\]</div>
@@ -436,11 +473,13 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[=\dfrac{R_{CA}(R_{AB}+R_{BC})}{R_{AB}+R_{BC}+R_{CA}}\quad(6)\]</div>
 <p>Equating (5) and (6)</p>
 <div class="source-equation teacher-answer-part">\[\Rightarrow R_{CA}=\dfrac{(R_C+R_A)(R_A+R_B+R_C)}{R_B}\quad(iii)\]</div>
+<aside class="academic-note"><strong>Academic correction · Arm CA</strong>Use \(R_{CA}=S/R_B\). The product of sums above introduces extra terms.<small>Babu · Ch. 1, pp. 36–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 <h3 class="teacher-notes-group">Hence, Star (Y) to Delta (\(\Delta\)) Transformation Formulae</h3>
 <div class="source-equation teacher-answer-part">\[R_{AB}=\dfrac{(R_A+R_B)(R_A+R_B+R_C)}{R_C}\]</div>
 <div class="source-equation teacher-answer-part">\[R_{BC}=\dfrac{(R_B+R_C)(R_A+R_B+R_C)}{R_A}\]</div>
 <div class="source-equation teacher-answer-part">\[R_{CA}=\dfrac{(R_C+R_A)(R_A+R_B+R_C)}{R_B}\]</div>
 <p class="source-notes-editorial">These equations are used to convert Star (Y) network to Delta (\(\Delta\)) network.</p>
+<aside class="academic-note"><strong>Academic correction · Star to delta · exam answer</strong>For \(S=R_AR_B+R_BR_C+R_CR_A\), use \(R_{AB}=S/R_C\), \(R_{BC}=S/R_A\) and \(R_{CA}=S/R_B\). Three \(1\,\Omega\) star arms give \(3\,\Omega\) per delta branch. The printed \(6\,\Omega\) gives the wrong terminal resistance.<small>Babu · Ch. 1, pp. 36–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 
 </section>
 <section class="document-page" id="page-13">
@@ -453,6 +492,7 @@ h2,h3{break-after:avoid}
 <p>For equivalence, the resistance between any two terminals must be the same in both networks.</p>
 <p>In \(\Delta\) Network</p>
 <div class="source-equation teacher-answer-part">\[R_{ab}=R_{ab},\quad R_{bc}=R_{bc},\quad R_{ca}=R_{ca}\]</div>
+<aside class="academic-note"><strong>Academic correction · Two paths between each pair</strong>With the third terminal externally open, \(D=R_{ab}+R_{bc}+R_{ca}\). The measured resistances are \(P=R_{ab}(R_{bc}+R_{ca})/D\), \(Q=R_{bc}(R_{ca}+R_{ab})/D\) and \(T=R_{ca}(R_{ab}+R_{bc})/D\). Use \(P,Q,T\) on the right of (1)–(3), respectively.<small>Babu · Ch. 1, pp. 36–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 <p>In Y Network</p>
 <div class="source-equation teacher-answer-part">\[R_{ab}=R_a+R_b,\quad R_{bc}=R_b+R_c,\quad R_{ca}=R_c+R_a\]</div>
 <p>From above,</p>
@@ -467,6 +507,7 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[=R_{ab}-\left(\dfrac{R_a+R_b+R_c-R_a}2\right)\]</div>
 <div class="source-equation teacher-answer-part">\[=\dfrac{2R_{ab}-(R_b+R_c)}2\]</div>
 <div class="source-equation teacher-answer-part">\[=\dfrac{R_{ab}-R_b-R_c}2\]</div>
+<aside class="academic-note"><strong>Academic correction · Derivation · recover the star arms</strong>The source replaces \(R_b\) by \((R_b+R_c)/2\) and loses a factor of two. Instead \(2R_a=P+T-Q=2R_{ab}R_{ca}/D\). Similarly \(2R_b=P+Q-T\) and \(2R_c=Q+T-P\). These give the final product-over-sum formulas below.<small>Babu · Ch. 1, pp. 36–48 · Singh · Ch. 2, pp. 2.89–2.110 (related examples)</small></aside>
 <div class="source-equation teacher-answer-part">\[R_a=\dfrac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}}\]</div>
 <p>Similarly,</p>
 <div class="source-equation teacher-answer-part">\[R_b=\dfrac{R_{ab}R_{bc}}{R_{ab}+R_{bc}+R_{ca}}\]</div>
@@ -498,16 +539,19 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[=2+\dfrac{24}{10}=2+2.4\]</div>
 <div class="source-equation teacher-answer-part">\[=4.4\,\Omega\]</div>
 <div class="source-equation teacher-answer-part">\[I_1=\dfrac{10}{4.4}=2.273\,A\quad\text{(downward)}\]</div>
+<aside class="academic-note"><strong>Academic correction · Voltage source acting alone</strong>The open current source leaves the \(4\,\Omega\) branch open. Only \(2\,\Omega\) and \(6\,\Omega\) conduct, in series. \(I_1=10/(2+6)=1.250\) A downward.<small>Babu · Ch. 1, pp. 48–50 · Singh · Ch. 2, pp. 2.117–2.134 (related examples)</small></aside>
 <p>2) Due to \(I_s\) only (\(V_1\) shorted)</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p14-03.png" width="304" height="169" alt="Shorted voltage source and downward I₂"><figcaption>PDF p. 14 · Shorted voltage source and downward I₂</figcaption></figure>
 <p>Using current division,</p>
 <div class="source-equation teacher-answer-part">\[I_2=2\times\dfrac2{2+4}\]</div>
 <div class="source-equation teacher-answer-part">\[=2\times\dfrac26=\dfrac23\]</div>
 <div class="source-equation teacher-answer-part">\[=0.667\,A\quad\text{(downward)}\]</div>
+<aside class="academic-note"><strong>Academic correction · Current source acting alone</strong>All 2 A pass through \(4\,\Omega\) before dividing between \(2\,\Omega\) and \(6\,\Omega\). The \(6\,\Omega\) share is \(I_2=2(2)/(2+6)=0.500\) A downward.<small>Babu · Ch. 1, pp. 48–50 · Singh · Ch. 2, pp. 2.117–2.134 (related examples)</small></aside>
 <p>Step 3 — Total current through \(R\),</p>
 <div class="source-equation teacher-answer-part">\[I=I_1+I_2=2.273+0.667=2.940\,A\]</div>
 <p>(downward)</p>
 <p class="source-notes-editorial">Conclusion — Current through \(6\,\Omega\) resistor \(I=2.940\,A\) downward.</p>
+<aside class="academic-note"><strong>Academic correction · Exam answer · 1.750 A downward</strong>\(I=1.250+0.500=1.750\) A. Independently, \((V-10)/2+V/6=2\) gives \(V=10.5\) V and \(I=10.5/6=1.750\) A.<small>Babu · Ch. 1, pp. 48–50 · Singh · Ch. 2, pp. 2.117–2.134 (related examples)</small></aside>
 
 </section>
 <section class="document-page" id="page-15">
@@ -531,13 +575,16 @@ h2,h3{break-after:avoid}
 <p>(i) Effect of \(V_1\) acting alone (\(I_2\) opened)</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p15-02.png" width="312" height="226" alt="Open branch at B and current I₃₍₁₎"><figcaption>PDF p. 15 · Open branch at B and current I₃₍₁₎</figcaption></figure>
 <div class="source-equation teacher-answer-part">\[I_{3(1)}=\dfrac{V_1 R_2}{R_1 R_2+R_2 R_3+R_3 R_1}\]</div>
+<aside class="academic-note"><strong>Academic correction · Open branch at B</strong>Use the external positive mark at A, as in the original battery drawing. The two internal strokes in the reduced symbol are ambiguous. No current flows in \(R_2\), so \(I_{3(1)}=V_1/(R_1+R_3)\).<small>Babu · Ch. 1, pp. 48–50 · Singh · Ch. 2, pp. 2.117–2.134 (related examples)</small></aside>
 <p>(ii) Effect of \(I_2\) acting alone (\(V_1\) shorted)</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p15-03.png" width="302" height="203" alt="Shorted branch at A and current I₃₍₂₎"><figcaption>PDF p. 15 · Shorted branch at A and current I₃₍₂₎</figcaption></figure>
 <div class="source-equation teacher-answer-part">\[I_{3(2)}=\dfrac{I_2 R_1}{R_1 R_2+R_2 R_3+R_3 R_1}\]</div>
+<aside class="academic-note"><strong>Academic correction · Current division</strong>The ideal source forces \(I_2\) through \(R_2\). At C it divides between \(R_1\) and \(R_3\). Thus \(I_{3(2)}=I_2R_1/(R_1+R_3)\). The printed expression has units A/Ω.<small>Babu · Ch. 1, pp. 48–50 · Singh · Ch. 2, pp. 2.117–2.134 (related examples)</small></aside>
 <p>(iii) Total current through \(R_3\)</p>
 <div class="source-equation teacher-answer-part">\[I_3=I_{3(1)}+I_{3(2)}\]</div>
 <div class="source-equation teacher-answer-part">\[=\dfrac{V_1 R_2}{R_1 R_2+R_2 R_3+R_3 R_1}+\dfrac{I_2 R_1}{R_1 R_2+R_2 R_3+R_3 R_1}\]</div>
 <div class="source-equation teacher-answer-part">\[=\dfrac{V_1 R_2+I_2 R_1}{R_1 R_2+R_2 R_3+R_3 R_1}\]</div>
+<aside class="academic-note"><strong>Academic correction · Exam answer · current through R₃</strong>Adding the two contributions gives \(I_3=\dfrac{V_1+I_2R_1}{R_1+R_3}\) downward. The numerator is in volts. With the page 14 values this gives \((10+2\times2)/(2+6)=1.750\) A.<small>Babu · Ch. 1, pp. 48–50 · Singh · Ch. 2, pp. 2.117–2.134 (related examples)</small></aside>
 <p>Thus, current through \(R_3\) is the algebraic sum of currents produced by each independent source acting alone.</p>
 <h3 class="teacher-notes-group">Notes</h3>
 <ul><li>For deactivating — Voltage source → Short circuit, Current source → Open circuit</li><li>The sign of each term depends on the assumed direction.</li><li>Superposition theorem cannot be applied directly to power.</li></ul>
@@ -565,13 +612,16 @@ h2,h3{break-after:avoid}
 <ul><li>\(V_{th}\) is the open circuit voltage at the terminals.</li><li>\(R_{th}\) is the resistance seen into the network with all independent sources deactivated.</li><li>The theorem is applicable to both DC and AC circuits.</li><li>It is very useful for analyzing circuits with different values of load resistance.</li></ul>
 <h3 class="teacher-notes-group">Example</h3>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p16-02.png" width="436" height="198" alt="10 V source, 2 kΩ and 4 kΩ resistors and 8 kΩ load"><figcaption>PDF p. 16 · 10 V source, 2 kΩ and 4 kΩ resistors and 8 kΩ load</figcaption></figure>
+<aside class="academic-note"><strong>Academic correction · Diagram · both resistors are in series</strong>The \(4\,\mathrm{k}\Omega\) resistor is on the upper rail. The printed divider calculation would require it across A–B, as on page 17.<small>Babu · Ch. 1, pp. 51–62 · Singh · Ch. 2, pp. 2.156–2.162 (related examples)</small></aside>
 <p>Open circuit voltage (\(V_{th}\))</p>
 <div class="source-equation teacher-answer-part">\[V_{th}=10\times\left(\dfrac{R_2}{R_1+R_2}\right)=10\times\left(\dfrac4{2+4}\right)\]</div>
 <div class="source-equation teacher-answer-part">\[V_{th}=6.67\,V\]</div>
+<aside class="academic-note"><strong>Academic correction · Open circuit</strong>With \(R_L\) removed, \(I=0\). Neither series resistor has a voltage drop, so \(V_{th}=10\) V.<small>Babu · Ch. 1, pp. 51–62 · Singh · Ch. 2, pp. 2.156–2.162 (related examples)</small></aside>
 <p>Thevenin resistance (\(R_{th}\))</p>
 <div class="source-equation teacher-answer-part">\[R_{th}=R_1\parallel R_2=\dfrac{2\times4}{2+4}=\dfrac86=1.33\,k\Omega\]</div>
 <div class="source-equation teacher-answer-part">\[R_{th}=1.33\,k\Omega\]</div>
 <p class="source-notes-editorial">Thus, the network is equivalent to a 6.67 V source in series with 1.33 kΩ resistance.</p>
+<aside class="academic-note"><strong>Academic correction · Exam answer · circuit as drawn</strong>Short the ideal voltage source. Looking into A–B, \(R_{th}=2+4=6\,\mathrm{k}\Omega\). Use a 10 V source in series with \(6\,\mathrm{k}\Omega\). Reconnecting \(8\,\mathrm{k}\Omega\) gives \(I_L=10/14=0.714\) mA.<small>Babu · Ch. 1, pp. 51–62 · Singh · Ch. 2, pp. 2.156–2.162 (related examples)</small></aside>
 
 </section>
 <section class="document-page" id="page-17">
@@ -580,6 +630,7 @@ h2,h3{break-after:avoid}
 <h3 class="teacher-notes-group">1. Thevenin’s Theorem</h3>
 <p>Thevenin’s theorem states that any linear bilateral two-terminal network containing independent sources and resistances can be replaced by an equivalent circuit consisting of a single voltage source \(V_{th}\) in series with a single resistance \(R_{th}\) as shown in the figure.</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p17-01.png" width="572" height="292" alt="Original network and Thevenin equivalent circuit"><figcaption>PDF p. 17 · Original network and Thevenin equivalent circuit</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Polarity and topology</strong>Use the external positive mark at the top of the equivalent source. Here \(R_2\) really is across A–B in step 3, unlike the page 16 drawing.<small>Babu · Ch. 1, pp. 51–62 · Singh · Ch. 2, pp. 2.156–2.162 (related examples)</small></aside>
 <p class="source-notes-editorial">\(V_{th}\) = Thevenin voltage (open circuit voltage), \(R_{th}\) = Thevenin resistance</p>
 <h3 class="teacher-notes-group">2. Procedure to find Thevenin Equivalent</h3>
 <ul style="list-style:none;padding-left:.5rem"><li>(1) Remove the load \(R_L\) from the network and find the open circuit voltage across the terminals A–B. This is \(V_{th}\).</li><li>(2) Deactivate all independent sources in the network. (Voltage sources → short circuit, Current sources → open circuit)</li><li>(3) Find the equivalent resistance seen from terminals A–B. This is \(R_{th}\).</li><li>(4) Replace the network by \(V_{th}\) in series with \(R_{th}\) and reconnect the load \(R_L\).</li></ul>
@@ -599,6 +650,7 @@ h2,h3{break-after:avoid}
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-1/u1-p17-05.png" width="276" height="154" alt="Network N with terminal voltage V and load current I"><figcaption>PDF p. 17 · Network N with terminal voltage V and load current I</figcaption></figure>
 <p>By KVL,</p>
 <div class="source-equation teacher-answer-part">\[V=E-IR_{th}\quad(1)\]</div>
+<aside class="academic-note"><strong>Academic correction · Justification for equation (1)</strong>Take load current \(I\) leaving A. With the port open, \(V=V_{oc}=E\). With independent sources zeroed, the same outward current contributes \(-IR_{th}\) by linearity. Superposition gives \(V=E-IR_{th}\). Keep dependent sources active and use a test voltage and current to find \(R_{th}\) when necessary.<small>Babu · Ch. 1, pp. 51–62 · Singh · Ch. 2, pp. 2.156–2.162 (related examples)</small></aside>
 <p>Where, \(E\) = open circuit voltage across A–B = \(V_{th}\)</p>
 <p>\(R_{th}\) = resistance seen from A–B with independent sources deactivated.</p>
 <p>From (1), current through load,</p>
@@ -607,6 +659,7 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[V=E-\left(\dfrac V{R_L}\right)R_{th}\]</div>
 <div class="source-equation teacher-answer-part">\[V\left(1+\dfrac{R_{th}}{R_L}\right)=E\]</div>
 <div class="source-equation teacher-answer-part">\[V=E\times\dfrac{R_L}{R_L+R_{th}}\quad(2)\]</div>
+<aside class="academic-note clarification"><strong>Clarification · Load check</strong>Since \(V=IR_L\), equation (1) gives \(I=E/(R_L+R_{th})\) and the printed equation (2) follows.<small>Babu · Ch. 1, pp. 51–62 · Singh · Ch. 2, pp. 2.156–2.162 (related examples)</small></aside>
 <p>Thus, the original network N behaves exactly like a circuit consisting of a voltage source \(E\) (\(=V_{th}\)) in series with a resistance \(R_{th}\).</p>
 <p>Hence Thevenin’s theorem is proved.</p>
 <p class="source-notes-editorial">This theorem is very useful for simplifying complex circuits and analyzing the effect of varying loads.</p>

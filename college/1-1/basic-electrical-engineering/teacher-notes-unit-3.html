@@ -54,6 +54,31 @@ h2,h3{break-after:avoid}
 .document-page .teacher-answer-part{margin:.25rem 0;padding:.25rem}
 .teacher-notes-collection .teacher-notes-figure img{max-height:225px}
 }
+/* Annotate source material without changing the teacher's figures or text. */
+.document-page .academic-note {
+  margin: 1rem 0;
+  padding: .9rem 1rem;
+  border: 1px solid #b96523;
+  border-left-width: 5px;
+  border-radius: .45rem;
+  color: #532704;
+  background: #fff7ed;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.document-page .academic-note.clarification {
+  color: #174362;
+  background: #f1f7fb;
+  border-color: #44779c;
+}
+.academic-note strong, .academic-note small { display: block; }
+.academic-note small { margin-top: .45rem; font-size: .82rem; }
+.academic-note strong { margin-bottom: .3rem; }
+@media print {
+  .document-page .academic-note { padding: .55rem; color: #111; line-height: 1.35; }
+  .document-page > :has(+ .academic-note) { break-after: avoid; }
+}
 </style></head><body><div id="navbar-new"></div>
 <main class="page-shell institutional-document notes-collection teacher-notes-collection" id="document-top"><nav class="breadcrumbs"><a href="index.html">Panku’s Desk</a> › <a href="college/1-1/basic-electrical-engineering/index.html#notes">Basic Electrical Engineering</a> › Teacher’s Notes</nav>
 <header><h1>Unit 3 · Transformers and DC Machines</h1><p><strong>SA-1 · Transformers · Partial Unit 3</strong></p><p>Basic Electrical Engineering · <a href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/bee-unit-3.pdf">Original teacher-supplied PDF (9 pages)</a></p></header>
@@ -87,7 +112,7 @@ h2,h3{break-after:avoid}
 <h3 class="teacher-notes-group">6. Waveforms</h3>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p01-02.png" width="339" height="180" alt="Flux φ and induced EMFs e₁ and e₂ against time"><figcaption>PDF p. 01 · Flux φ and induced EMFs e₁ and e₂ against time</figcaption></figure>
 <p>Induced emf leads the flux by \(90^\circ\).</p>
-<aside class="correction"><strong>Editorial correction</strong>With \(\phi=\phi_m\sin\omega t\) and \(e=-N\,d\phi/dt\), the induced EMF lags the flux by \(90^\circ\), as derived on page 2. The leading waveform corresponds to the opposite voltage polarity.</aside>
+<aside class="academic-note"><strong>Academic correction · Flux and induced EMF</strong>With \(\phi=\phi_m\sin\omega t\) and \(e=-N\,d\phi/dt\), the induced EMF lags the flux by \(90^\circ\), as derived on page 2. The leading waveform corresponds to the opposite voltage polarity.<small>Babu · Ch. 3, pp. 130–137 · Singh · Ch. 6, pp. 6.6–6.12 (related examples)</small></aside>
 <h3 class="teacher-notes-group">7. EMF Equations</h3>
 <p>For a sinusoidal flux, the rms value of induced emf in each winding is</p>
 <div class="source-equation teacher-answer-part">\[E_1=4.44\,fN_1\phi_m\]</div>
@@ -166,7 +191,7 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[I_w=I_0\cos\phi_0\]</div>
 <div class="source-equation teacher-answer-part">\[I_m=I_0\sin\phi_0\]</div>
 <p>\(\phi_0\) = no-load power factor angle (usually \(70^\circ\)–\(80^\circ\) lagging)</p>
-<aside class="correction"><strong>Editorial correction</strong>With \(V_1\) on the positive real axis and \(I_m\) a positive magnitude, a lagging magnetizing current contributes \(-jI_m\). The current phasor is \(\underline I_0=I_w-jI_m\).</aside>
+<aside class="academic-note"><strong>Academic correction · No-load phasors</strong>With \(V_1\) on the positive real axis and \(I_m\) a positive magnitude, a lagging magnetizing current contributes \(-jI_m\). The current phasor is \(\underline I_0=I_w-jI_m\).<small>Babu · Ch. 3, pp. 137–139</small></aside>
 <h3 class="teacher-notes-group">5. Core Loss and Magnetizing Reactance</h3>
 <div class="source-equation teacher-answer-part">\[I_w=\dfrac{V_1}{R_0}\quad\Rightarrow\quad R_0=\dfrac{V_1}{I_w}\]</div>
 <div class="source-equation teacher-answer-part">\[I_m=\dfrac{V_1}{X_m}\quad\Rightarrow\quad X_m=\dfrac{V_1}{I_m}\]</div>
@@ -175,7 +200,7 @@ h2,h3{break-after:avoid}
 <h3 class="teacher-notes-group">6. Phasor (Vector) Diagram on No-Load</h3>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p03-03.png" width="470" height="341" alt="Fig. 3 Phasor diagram on no-load"><figcaption>PDF p. 03 · Fig. 3 Phasor diagram on no-load</figcaption></figure>
 <p>On no-load, \(I_0\) lags \(V_1\) by a large angle (\(70^\circ\)–\(80^\circ\)) and is highly inductive.</p>
-<aside class="correction"><strong>Editorial correction</strong>The drawn arrows conflict with their labels. With \(V_1\) pointing up, \(I_w\) should point up with it and \(I_m\) should point right, \(90^\circ\) behind it. Their sum lies between those directions.</aside>
+<aside class="academic-note"><strong>Academic correction · No-load phasors</strong>The drawn arrows conflict with their labels. With \(V_1\) pointing up, \(I_w\) should point up with it and \(I_m\) should point right, \(90^\circ\) behind it. Their sum lies between those directions.<small>Babu · Ch. 3, pp. 137–139</small></aside>
 <h3 class="teacher-notes-group">7. Emf and Flux Relations</h3>
 <p>The induced emf in the windings is given by</p>
 <div class="source-equation teacher-answer-part">\[E_1=4.44\,fN_1\phi_m\]</div>
@@ -185,12 +210,12 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[V_1=E_1+I_0(R_1+jX_1)\]</div>
 <p>Since \(I_0\) is small, the drops \(I_0R_1\) and \(I_0X_1\) are very small.</p>
 <div class="source-equation teacher-answer-part">\[\therefore V_1\approx E_1\quad\text{(on no-load)}\]</div>
-<aside class="correction"><strong>Editorial clarification</strong>The approximation holds for magnitudes. In the voltage equation \(E_1\) represents a winding voltage drop. With the induced counter-EMF polarity of page 2, the applied voltage approximately opposes that EMF.</aside>
+<aside class="academic-note clarification"><strong>Clarification · No-load phasors</strong>The approximation holds for magnitudes. In the voltage equation \(E_1\) represents a winding voltage drop. With the induced counter-EMF polarity of page 2, the applied voltage approximately opposes that EMF.<small>Babu · Ch. 3, pp. 137–139</small></aside>
 <h3 class="teacher-notes-group">9. Transformation Ratio</h3>
 <p>At no-load,</p>
 <div class="source-equation teacher-answer-part">\[\dfrac{V_2}{V_1}=\dfrac{E_2}{E_1}=\dfrac{N_2}{N_1}=k\]</div>
 <p>Where, \(k\) = transformation ratio</p>
-<aside class="correction"><strong>Editorial correction</strong>The induced EMF ratio equals the turns ratio. The terminal voltage ratio is approximate when the primary no-load drop is retained.</aside>
+<aside class="academic-note"><strong>Academic correction · No-load phasors</strong>The induced EMF ratio equals the turns ratio. The terminal voltage ratio is approximate when the primary no-load drop is retained.<small>Babu · Ch. 3, pp. 137–139</small></aside>
 <h3 class="teacher-notes-group">10. Key Points</h3>
 <ul style="list-style:none;padding-left:.5rem"><li>1. No-load current is small (2%–5% of full-load current).</li><li>2. It has two components — \(I_w\) (core loss) and \(I_m\) (magnetizing).</li><li>3. \(I_w\) is in phase with \(V_1\) and supplies core losses.</li><li>4. \(I_m\) lags \(V_1\) by \(90^\circ\) and establishes the mutual flux.</li><li>5. The induced emf in both windings lags the flux by \(90^\circ\).</li><li>6. \(R_0\) and \(X_m\) are very large compared to \(R_1\) and \(X_1\).</li><li>7. \(V_1\) is approximately equal to \(E_1\) on no-load.</li><li>8. Power drawn on no-load is small and is mainly the core loss.</li></ul>
 <h3 class="teacher-notes-group">Conclusion</h3>
@@ -217,7 +242,7 @@ h2,h3{break-after:avoid}
 <div class="source-equation teacher-answer-part">\[\dfrac{E_1}{E_2}=\dfrac{4.44\,fN_1\phi_m}{4.44\,fN_2\phi_m}=\dfrac{N_1}{N_2}=K\]</div>
 <div class="source-equation teacher-answer-part">\[\dfrac{V_1}{V_2}=\dfrac{E_1}{E_2}=\dfrac{N_1}{N_2}=K\]</div>
 <p>Where, \(K\) = transformation ratio</p>
-<aside class="correction"><strong>Editorial clarification</strong>This page defines \(K=N_1/N_2\). Pages 1 and 3 use \(k=N_2/N_1\). These conventions are reciprocal, so \(K=1/k\).</aside>
+<aside class="academic-note clarification"><strong>Clarification · Ideal transformer</strong>This page defines \(K=N_1/N_2\). Pages 1 and 3 use \(k=N_2/N_1\). These conventions are reciprocal, so \(K=1/k\).<small>Babu · Ch. 3, pp. 133–143 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <h3 class="teacher-notes-group">6. Current Ratio</h3>
 <p>In an ideal transformer, input power equals output power (no losses).</p>
 <div class="source-equation teacher-answer-part">\[V_1I_1=V_2I_2\]</div>
@@ -227,7 +252,7 @@ h2,h3{break-after:avoid}
 <h3 class="teacher-notes-group">7. Phasor Diagram (Ideal Transformer)</h3>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p04-02.png" width="471" height="341" alt="Fig. 2 Phasor diagram on no-load / load (Ideal transformer)"><figcaption>PDF p. 04 · Fig. 2 Phasor diagram on no-load / load (Ideal transformer)</figcaption></figure>
 <p>In an ideal transformer, \(V_1\) and \(E_1\) are in phase. \(V_2\) and \(E_2\) are in phase. Both voltages lag the flux \(\phi\) by \(90^\circ\).</p>
-<aside class="correction"><strong>Editorial correction</strong>The upper arrow leads the rightward flux by \(90^\circ\) and the lower arrow lags it by \(90^\circ\). They cannot both lag as drawn. With page 2’s counter-EMF polarity, the induced primary EMF opposes the ideal applied voltage. Winding polarity and terminal references determine the secondary sign.</aside>
+<aside class="academic-note"><strong>Academic correction · Ideal transformer</strong>The upper arrow leads the rightward flux by \(90^\circ\) and the lower arrow lags it by \(90^\circ\). They cannot both lag as drawn. With page 2’s counter-EMF polarity, the induced primary EMF opposes the ideal applied voltage. Winding polarity and terminal references determine the secondary sign.<small>Babu · Ch. 3, pp. 133–143 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <h3 class="teacher-notes-group">8. Key Points</h3>
 <ul style="list-style:none;padding-left:.5rem"><li>1. All the flux produced by the primary winding links the secondary winding (no leakage flux).</li><li>2. No winding resistance, hence no copper loss.</li><li>3. Infinite core permeability, hence magnetizing current is zero.</li><li>4. No core losses (no hysteresis and eddy current losses).</li><li>5. 100% efficiency (\(\eta=1\)).</li><li>6. \(\dfrac{V_1}{V_2}=\dfrac{N_1}{N_2}\) and \(\dfrac{I_1}{I_2}=\dfrac{N_2}{N_1}\).</li><li>7. Input power equals output power (\(V_1I_1=V_2I_2\)).</li><li>8. It is an ideal or theoretical model, practical transformers are never ideal.</li></ul>
 
@@ -241,7 +266,7 @@ h2,h3{break-after:avoid}
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p05-01.png" width="863" height="243" alt="Practical transformer with flux path, series winding elements and load"><figcaption>PDF p. 05 · Practical transformer with flux path, series winding elements and load</figcaption></figure>
 <h3 class="teacher-notes-group">3. Exact Equivalent Circuit</h3>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p05-02.png" width="846" height="207" alt="Exact equivalent circuit with excitation branch and ideal turns ratio"><figcaption>PDF p. 05 · Exact equivalent circuit with excitation branch and ideal turns ratio</figcaption></figure>
-<aside class="correction"><strong>Editorial correction</strong>The no-load current \(I_0\) is the total excitation-branch current. The arrow on the wire from the ideal transformer does not represent that branch current. The leftward \(I_2\) arrow defines a reference into the winding, opposite to load delivery.</aside>
+<aside class="academic-note"><strong>Academic correction · Exact network</strong>The no-load current \(I_0\) is the total excitation-branch current. The arrow on the wire from the ideal transformer does not represent that branch current. The leftward \(I_2\) arrow defines a reference into the winding, opposite to load delivery.<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">4. Elements of the Equivalent Circuit</h3>
 <ul style="list-style:none;padding-left:.5rem"><li>1. \(R_1\) — Primary winding resistance (Copper loss in primary)</li><li>2. \(X_1\) — Primary leakage reactance (due to leakage flux)</li><li>3. \(R_c\) — Core loss resistance (represents hysteresis and eddy current losses in the core)</li><li>4. \(X_m\) — Magnetizing reactance (represents the magnetizing current required to establish mutual flux)</li><li>5. \(R_2\) — Secondary winding resistance (Copper loss in secondary)</li><li>6. \(X_2\) — Secondary leakage reactance (due to leakage flux)</li><li>7. \(N_1:N_2\) — Turns ratio of the transformer</li><li>8. \(Z_L\) — Load connected to secondary</li></ul>
 <h3 class="teacher-notes-group">5. Referred to Primary Side</h3>
@@ -270,18 +295,18 @@ h2,h3{break-after:avoid}
 <h3 class="teacher-notes-group">3. Equivalent circuit referred to primary side (without windings)</h3>
 <p>Replace the transformer by the referred secondary parameters. The equivalent circuit referred to primary side is</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p06-02.png" width="571" height="172" alt="Primary-referred circuit with rightward referred current and load"><figcaption>PDF p. 06 · Primary-referred circuit with rightward referred current and load</figcaption></figure>
-<aside class="correction"><strong>Editorial clarification</strong>The \(I_2\) arrow in step 1 points toward the transformer. The \(I_2&#x27;\) arrow in step 3 points toward the load. Use consistent reference directions when comparing signed phasors.</aside>
+<aside class="academic-note clarification"><strong>Clarification · Primary referral A</strong>The \(I_2\) arrow in step 1 points toward the transformer. The \(I_2&#x27;\) arrow in step 3 points toward the load. Use consistent reference directions when comparing signed phasors.<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">4. Combine the series elements</h3>
 <p>The primary and referred secondary series elements are combined. The parallel branch (\(R_c\) and \(X_m\)) is kept in parallel with the supply \(V_1\). The equivalent circuit is</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p06-03.png" width="558" height="194" alt="Combined series branch and excitation branch across V₁"><figcaption>PDF p. 06 · Combined series branch and excitation branch across V₁</figcaption></figure>
 <div class="source-equation teacher-answer-part">\[R_{eq}=R_1+R_2&#x27;\]</div>
 <div class="source-equation teacher-answer-part">\[X_{eq}=X_1+X_2&#x27;\]</div>
-<aside class="correction"><strong>Editorial clarification</strong>Moving the excitation branch to the input is an approximation. The input arrow labelled \(I_0\) carries the total primary current \(I_1\). Only the shunt branch carries \(I_0\).</aside>
+<aside class="academic-note"><strong>Academic correction · Primary referral A</strong>Moving the excitation branch to the input is an approximation. The input arrow labelled \(I_0\) carries the total primary current \(I_1\). Only the shunt branch carries \(I_0\).<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">5. Simplified equivalent circuit referred to primary side</h3>
 <p>Since \(R_c\) is very large and \(X_m\) is very large, the no-load current \(I_0\) is small (typically 2–5% of full load current). Hence, for many calculations (voltage regulation, efficiency, etc.), the shunt branch (\(R_c\) and \(X_m\)) is neglected.</p>
 <p>This gives the simplified equivalent circuit referred to primary side</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p06-04.png" width="435" height="234" alt="Simplified equivalent circuit (referred to primary side)"><figcaption>PDF p. 06 · Simplified equivalent circuit (referred to primary side)</figcaption></figure>
-<aside class="correction"><strong>Editorial clarification</strong>Neglecting the branch is a further approximation. Include core loss separately when calculating efficiency.</aside>
+<aside class="academic-note clarification"><strong>Clarification · Primary referral A</strong>Neglecting the branch is a further approximation. Include core loss separately when calculating efficiency.<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">6. Final expressions</h3>
 <div class="source-equation teacher-answer-part">\[R_{eq}=R_1+a^2R_2\]</div>
 <div class="source-equation teacher-answer-part">\[X_{eq}=X_1+a^2X_2\]</div>
@@ -314,12 +339,12 @@ h2,h3{break-after:avoid}
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p07-03.png" width="579" height="198" alt="Input shunt branch and combined resistance and reactance"><figcaption>PDF p. 07 · Input shunt branch and combined resistance and reactance</figcaption></figure>
 <div class="source-equation teacher-answer-part">\[R_{eq}=R_1+R_2&#x27;\]</div>
 <div class="source-equation teacher-answer-part">\[X_{eq}=X_1+X_2&#x27;\]</div>
-<aside class="correction"><strong>Editorial correction</strong>In step 3 the winding impedances carry different currents. They combine in series after the shunt branch is approximately moved to the input. The input current is \(I_1\), while \(I_0\) flows in the shunt branch. The load-side current is referred to the primary, \(I_2&#x27;\).</aside>
+<aside class="academic-note"><strong>Academic correction · Primary referral B</strong>In step 3 the winding impedances carry different currents. They combine in series after the shunt branch is approximately moved to the input. The input current is \(I_1\), while \(I_0\) flows in the shunt branch. The load-side current is referred to the primary, \(I_2&#x27;\).<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">5. Simplified equivalent circuit referred to primary side</h3>
 <p>Since \(R_c\) is very large and \(X_m\) is very large, the no-load current \(I_0\) is small (typically 2–5% of full load current). Hence, the shunt branch (\(R_c\) and \(X_m\)) is neglected.</p>
 <ul><li>This gives the simplified equivalent circuit referred to primary side</li></ul>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p07-04.png" width="430" height="206" alt="Simplified equivalent circuit (referred to primary side)"><figcaption>PDF p. 07 · Simplified equivalent circuit (referred to primary side)</figcaption></figure>
-<aside class="correction"><strong>Editorial clarification</strong>This further approximation omits core loss. Account for it separately when calculating efficiency.</aside>
+<aside class="academic-note clarification"><strong>Clarification · Primary referral B</strong>This further approximation omits core loss. Account for it separately when calculating efficiency.<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">6. Final expressions</h3>
 <div class="source-equation teacher-answer-part">\[R_{eq}=R_1+a^2R_2\]</div>
 <div class="source-equation teacher-answer-part">\[X_{eq}=X_1+a^2X_2\]</div>
@@ -344,13 +369,13 @@ h2,h3{break-after:avoid}
 <h3 class="teacher-notes-group">3. Equivalent circuit referred to secondary side (without windings)</h3>
 <p>Replace the transformer by the referred primary parameters. The equivalent circuit referred to secondary side is</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p08-02.png" width="533" height="162" alt="Secondary-referred circuit with referred excitation branch and load ZL"><figcaption>PDF p. 08 · Secondary-referred circuit with referred excitation branch and load ZL</figcaption></figure>
-<aside class="correction"><strong>Editorial correction</strong>The source at the left of steps 3–5 is the referred input \(V_1&#x27;=V_1/a\). The loaded secondary terminal voltage \(V_2\) is measured across \(Z_L\).</aside>
+<aside class="academic-note"><strong>Academic correction · Secondary referral</strong>The source at the left of steps 3–5 is the referred input \(V_1&#x27;=V_1/a\). The loaded secondary terminal voltage \(V_2\) is measured across \(Z_L\).<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">4. Combine the series elements</h3>
 <p>The referred primary and actual secondary series elements are combined. The equivalent series resistance and reactance are</p>
 <div class="source-equation teacher-answer-part">\[R_{eq}=R_1&#x27;+R_2\]</div>
 <div class="source-equation teacher-answer-part">\[X_{eq}=X_1&#x27;+X_2\]</div>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p08-03.png" width="486" height="179" alt="Combined elements with shunt branch drawn between them and load marked Z′L"><figcaption>PDF p. 08 · Combined elements with shunt branch drawn between them and load marked Z′L</figcaption></figure>
-<aside class="correction"><strong>Editorial correction</strong>The shunt tap between \(R_{eq}\) and \(X_{eq}\) breaks the series path. In the usual approximation, move the shunt branch across the referred supply before combining impedances. The actual secondary load stays \(Z_L\). The input and load currents differ by the excitation current while that branch remains.</aside>
+<aside class="academic-note"><strong>Academic correction · Secondary referral</strong>The shunt tap between \(R_{eq}\) and \(X_{eq}\) breaks the series path. In the usual approximation, move the shunt branch across the referred supply before combining impedances. The actual secondary load stays \(Z_L\). The input and load currents differ by the excitation current while that branch remains.<small>Babu · Ch. 3, pp. 139–143</small></aside>
 <h3 class="teacher-notes-group">5. Simplified equivalent circuit referred to secondary side</h3>
 <ul><li>Since \(R_c&#x27;\) is very large and \(X_m&#x27;\) is very large, the no-load current is small (typically 2–5% of full load current).</li><li>Hence, the shunt branch (\(R_c&#x27;\) and \(X_m&#x27;\)) is neglected.</li><li>This gives the simplified equivalent circuit referred to secondary side</li></ul>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p08-04.png" width="418" height="206" alt="Simplified equivalent circuit (referred to secondary side)"><figcaption>PDF p. 08 · Simplified equivalent circuit (referred to secondary side)</figcaption></figure>
@@ -373,20 +398,22 @@ h2,h3{break-after:avoid}
 <p>The simplified equivalent circuit of a transformer referred to secondary side is shown below.</p>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p09-01.png" width="560" height="290" alt="Simplified transformer circuit referred to secondary side, showing Z₀₂ and the load"><figcaption>PDF p. 09 · Simplified transformer circuit referred to secondary side, showing Z₀₂ and the load</figcaption></figure>
 <ul><li>\(R_{02}\) — Equivalent resistance referred to secondary side (\(\Omega\))</li><li>\(X_{02}\) — Equivalent leakage reactance referred to secondary side (\(\Omega\))</li><li>\(Z_{02}=R_{02}+jX_{02}\)</li><li>\(I_2\) — Secondary current (A)</li><li>\(V_2\) — Secondary terminal voltage at load (V)</li><li>\(E_2\) — No-load secondary induced emf (V) (taken as reference)</li></ul>
-<aside class="correction"><strong>Editorial clarification</strong>The diagram below takes \(V_2\) as the angular reference. \(E_2\) is the no-load voltage used as a comparison magnitude in the simplified model.</aside>
+<aside class="academic-note clarification"><strong>Clarification · Lagging regulation</strong>The diagram below takes \(V_2\) as the angular reference. \(E_2\) is the no-load voltage used as a comparison magnitude in the simplified model.<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <h3 class="teacher-notes-group">2. Phasor diagram for lagging p.f.</h3>
 <figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-3/u3-p09-02.png" width="538" height="222" alt="Lagging current I₂, voltage phasors, points O, a, b, c and angle δ"><figcaption>PDF p. 09 · Lagging current I₂, voltage phasors, points O, a, b, c and angle δ</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Reading the original diagram</strong>Use \(Oa\) as \(V_2\) and \(Oc\) as \(E_2\). Starting at \(a\), follow the resistive drop parallel to \(I_2\) to the lower vertex. Then add \(jI_2X_{02}\) upward and right to \(c\). The crossing marked \(b\) is not the end of the resistive drop.<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <p>In the phasor diagram, \(V_2\) is taken as reference.</p>
 <p>The current \(I_2\) lags \(V_2\) by angle \(\phi\) (for lagging p.f.).</p>
 <p>The drop in resistance \(I_2R_{02}\) is in phase with \(I_2\) and the drop in reactance \(I_2X_{02}\) leads \(I_2\) by \(90^\circ\).</p>
 <p>The vector \((E_2-V_2)\) represents the total voltage drop in the transformer at a given current and power factor \(\cos\phi\).</p>
-<aside class="correction"><strong>Editorial clarification</strong>The vector from the tip of \(V_2\) to the tip of \(E_2\) is the phasor drop. Its projection along \(V_2\) gives the longitudinal drop. The original construction labels are retained.</aside>
+<aside class="academic-note clarification"><strong>Clarification · Lagging regulation</strong>The vector from the tip of \(V_2\) to the tip of \(E_2\) is the phasor drop. Its projection along \(V_2\) gives the longitudinal drop. The original construction labels are retained.<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <h3 class="teacher-notes-group">3. Derivation</h3>
 <p>From the phasor diagram,</p>
 <div class="source-equation teacher-answer-part">\[E_2=V_2+I_2R_{02}\cos\phi+I_2X_{02}\sin\phi\]</div>
 <div class="source-equation teacher-answer-part">\[=V_2+I_2(R_{02}\cos\phi+X_{02}\sin\phi)\]</div>
 <div class="source-equation teacher-answer-part">\[\therefore E_2-V_2=I_2(R_{02}\cos\phi+X_{02}\sin\phi)\]</div>
-<aside class="correction"><strong>Editorial correction</strong>For RMS magnitudes this is a first-order approximation. \(E_2-V_2\approx I_2(R_{02}\cos\phi+X_{02}\sin\phi)\) neglects the effect of the quadrature component on the magnitude.</aside>
+<aside class="academic-note"><strong>Academic correction · Lagging regulation</strong>For RMS magnitudes this is a first-order approximation. \(E_2-V_2\approx I_2(R_{02}\cos\phi+X_{02}\sin\phi)\) neglects the effect of the quadrature component on the magnitude.<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
+<aside class="academic-note clarification"><strong>Clarification · Exact magnitude check</strong>In the simplified series model let \(A=I_2(R_{02}\cos\phi+X_{02}\sin\phi)\) and \(B=I_2(X_{02}\cos\phi-R_{02}\sin\phi)\). Then \(E_2=\sqrt{(V_2+A)^2+B^2}\). Neglecting the second-order effect of \(B\) gives the usual small-drop result.<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <h3 class="teacher-notes-group">4. Voltage Regulation</h3>
 <p>Voltage Regulation is defined as the change in secondary terminal voltage from no-load to full-load expressed as a percentage of no-load voltage.</p>
 <p>\(\%\) Voltage Regulation</p>
@@ -397,16 +424,17 @@ h2,h3{break-after:avoid}
 <p>Since at no-load, \(V_1=E_1\) and \(V_2=E_2\), we can write</p>
 <p>\(\%\) Voltage Regulation</p>
 <div class="source-equation teacher-answer-part">\[=\dfrac{I_2(R_{02}\cos\phi+X_{02}\sin\phi)}{V_2}\times100\]</div>
-<aside class="correction"><strong>Editorial correction</strong>The first definition uses the no-load magnitude \(E_2\). Dividing by loaded \(V_2\) uses a different convention. Equality at no-load does not make these denominators interchangeable under load. Both substituted formulas use the approximate drop.</aside>
+<aside class="academic-note clarification"><strong>Clarification · Two regulation bases</strong>The first definition uses the no-load magnitude \(E_2\). Dividing by loaded \(V_2\) uses a different convention. Equality at no-load does not make these denominators interchangeable under load. Both substituted formulas use the approximate drop.<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <h3 class="teacher-notes-group">5. In terms of primary quantities</h3>
 <p>Using \(I_2=kI_1\), \(E_2=kE_1\) and \(R_{02}=k^2R_{01}\), \(X_{02}=k^2X_{01}\)</p>
-<aside class="correction"><strong>Editorial correction</strong>For \(k=N_2/N_1\), ideal current magnitudes satisfy \(I_2=I_1/k\), or \(I_1=kI_2\). In the simplified model \(I_1\) denotes the primary load component. The stated impedance referral factors \(k^2\) are correct.</aside>
+<aside class="academic-note"><strong>Academic correction · Exam answer · current ratio</strong>For \(k=N_2/N_1\), ideal current magnitudes satisfy \(I_2=I_1/k\), or \(I_1=kI_2\). In the simplified model \(I_1\) denotes the primary load component. The stated impedance referral factors \(k^2\) are correct.<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 <p>\(\%\) Voltage Regulation</p>
 <div class="source-equation teacher-answer-part">\[=\dfrac{I_1(R_{01}\cos\phi+X_{01}\sin\phi)}{V_1}\times100\]</div>
 <p>Where,</p>
 <div class="source-equation teacher-answer-part">\[k=\dfrac{N_2}{N_1}\]</div>
 <p>\(R_{01},X_{01}\) — equivalent resistance and reactance referred to primary side.</p>
-<aside class="correction"><strong>Editorial clarification</strong>This primary expression approximates the no-load-base result when \(V_1\approx E_1\) in magnitude. To retain a loaded-voltage base, divide the primary-side drop by the referred loaded voltage \(V_2/k\).</aside>
+<aside class="academic-note clarification"><strong>Clarification · Lagging regulation</strong>This primary expression approximates the no-load-base result when \(V_1\approx E_1\) in magnitude. To retain a loaded-voltage base, divide the primary-side drop by the referred loaded voltage \(V_2/k\).<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
+<aside class="academic-note clarification"><strong>Clarification · Referral check</strong>With \(k=N_2/N_1\), \(I_2=I_1/k\) and \(Z_{02}=k^2Z_{01}\). Thus the secondary longitudinal drop equals \(k\) times the primary drop. Dividing by \(E_2=kE_1\) cancels \(k\).<small>Babu · Ch. 3, pp. 144–148 · Singh · Ch. 6, pp. 6.10 (ratio only)</small></aside>
 
 </section>
 </article></div></main>
