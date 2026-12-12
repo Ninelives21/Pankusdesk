@@ -30,9 +30,9 @@ function renderExamHome(page, extra, subject, root) {
  ];
  page.querySelector('[data-questions]').innerHTML = questions.map(item => card(item, root)).join('');
  page.querySelector('[data-notes]').innerHTML = units.map(({number,title}) => {
-  const status = extra.teacherUnits[number];
-  return card({label:`Unit ${number}`, title, description:status || 'Teacher’s notes unavailable',
-   href:extra.teacherUnitPages?.[number] || (status ? subject.shortNotes.hrefPattern.replace('{unit}',number) + '#teacher-notes-heading' : ''), action:'Open teacher’s notes'}, root);
+  const href = extra.teacherUnitPages?.[number];
+  return card({label:`Unit ${number}`, title, description:href ? extra.teacherUnits[number] : 'Teacher’s notes unavailable',
+   href, action:'Open teacher’s notes'}, root);
  }).join('');
  page.querySelector('[data-textbooks]').innerHTML = units.map(({number,title}) =>
   row(`Unit ${number} · ${title}`, link(`unit-${number}.html`, 'Notes') + link(practice.unitQuestions.hrefPattern.replace('{unit}',number), 'Exercises'))
