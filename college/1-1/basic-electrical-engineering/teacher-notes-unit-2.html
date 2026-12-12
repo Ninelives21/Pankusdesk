@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<base id="site-base" href="../../../"><title>Teacher’s Notes · Unit 2 · BEE · Panku’s Desk</title><link rel="stylesheet" href="styles/new/variables.css"><link rel="stylesheet" href="styles/new/base.css"><link rel="stylesheet" href="styles/new/layout.css"><link rel="stylesheet" href="styles/new/navbar.css"><link rel="stylesheet" href="styles/new/components.css"><link rel="stylesheet" href="styles/new/study-ui.css"><link rel="stylesheet" href="styles/new/pages/institutional-documents.css"><link rel="stylesheet" href="styles/new/pages/notes-collections.css">
+<script src="scripts/new/navbar.js" defer></script><script src="scripts/new/study-ui.js" defer></script><script src="scripts/new/institutional-documents.js" defer></script><link rel="stylesheet" href="styles/new/pages/source-notes.css">
+<link rel="stylesheet" href="styles/new/pages/teacher-notes-unit-wise.css">
+<style>
+.back-to-top-control.is-floating{display:none}
+.document-page > h2 {font-size:1.45rem;color:var(--text-strong);line-height:1.35}
+.document-page h3 {color:var(--primary)}
+.document-page li {line-height:1.65;margin:.4rem 0}
+.document-contents a[aria-current] {box-shadow:inset 3px 0 var(--primary);font-weight:700}
+.source-visual {text-align:center}
+.source-visual img {height:auto;max-width:min(100%,520px)}
+.source-visual figcaption {font-size:.84rem;color:var(--muted)}
+.source-equation {background:var(--primary-soft);border:1px solid var(--line);border-radius:.55rem;padding:.65rem}
+.source-equation mjx-container[display] {margin:.3em 0!important;min-width:max-content}
+.source-notes-editorial {color:#193b56;border-radius:.4rem}
+.document-table th {background:var(--primary-soft);border:1px solid var(--line);padding:.5rem}
+.document-table td img {max-width:110px;height:auto}
+.document-table td {min-width:6rem;line-height:1.45}
+@media screen and (max-width:800px){
+.document-sidebar{position:sticky;top:0;z-index:5;background:var(--surface);gap:2px}
+.document-back-top,.document-contents > summary{padding:.45rem 1rem}
+.document-page{scroll-margin-top:94px}
+.document-contents[open] nav{position:absolute;left:0;right:0;background:var(--surface);border:1px solid var(--line)}
+}
+@media print{
+.document-page{break-before:page;margin:0;font-size:10pt}
+.document-page p,.document-page li{line-height:1.4;margin:.35rem 0}
+.document-page h3{margin:.8rem 0 .3rem}
+.source-visual img{max-width:min(100%,355px);max-height:215px;object-fit:contain}
+.source-equation{margin:.4rem 0;padding:.2rem}
+.source-visual{margin:.6rem 0}
+.document-page:first-child{break-before:auto}
+figure,tr,.source-equation,.source-notes-editorial{break-inside:avoid}
+h2,h3{break-after:avoid}
+.document-table table{font-size:9pt}
+.document-table td,.document-table th{min-width:0;padding:4px}
+.document-table td img{max-width:70px}
+.document-table,.source-equation{overflow:visible}
+}
+
+.correction {border:2px solid #a04b0c;background:#fff6e7;color:#522908;padding:1rem;border-radius:.6rem;line-height:1.65;break-inside:avoid}
+#page-19 .source-notes-editorial{margin-bottom:.5rem}
+.correction strong {display:block;margin-bottom:.4rem}
+#page-19 .source-notes-editorial{break-after:avoid}
+.document-contents nav a{font-size:.93rem;line-height:1.36}
+.document-page .teacher-answer-part{margin:.55rem 0;padding:.5rem}
+@media print{
+.document-page .teacher-answer-part{margin:.25rem 0;padding:.25rem}
+.teacher-notes-collection .teacher-notes-figure img{max-height:200px}
+}
+</style></head><body><div id="navbar-new"></div>
+<main class="page-shell institutional-document notes-collection teacher-notes-collection" id="document-top"><nav class="breadcrumbs"><a href="index.html">Panku’s Desk</a> › <a href="college/1-1/basic-electrical-engineering/index.html#notes">Basic Electrical Engineering</a> › Teacher’s Notes</nav>
+<header><h1>Unit 2 · Steady State AC Circuits</h1><p>Basic Electrical Engineering · <a href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf">Original teacher-supplied PDF (19 pages)</a></p></header>
+<div class="document-layout"><aside class="document-sidebar"><a class="document-back-top" href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#document-top">↑ Back to top</a><details class="document-contents" open><summary>Contents</summary><nav aria-label="Original PDF pages">
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-01">p. 01 — Different Types of AC Waveforms</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-02">p. 02 — Steady State AC Circuits — Representation of Sinusoidal Waveforms</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-03">p. 03 — Phasor Representation of AC Waveform</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-04">p. 04 — Different Ways of Representation of Sinusoidal Waveforms</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-05">p. 05 — Understanding of Average Value of AC Waveform and Its Derivation</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-06">p. 06 — Understanding of RMS Value of AC Waveform and Its Derivation</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-07">p. 07 — Form Factor and Peak Factor</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-08">p. 08 — Understanding of Lagging and Leading in Sinusoidal Waveforms</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-09">p. 09 — Understanding of Lagging and Leading Using Phasor Representation</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-10">p. 10 — Analysis of Single-phase AC Circuits Consisting of R Only</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-11">p. 11 — Analysis of Single-phase AC Circuits Consisting of L Only</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-12">p. 12 — Analysis of Single-phase AC Circuits Consisting of C Only</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-13">p. 13 — Analysis of Single-phase AC Circuits Consisting of Series of R &amp; L</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-14">p. 14 — Analysis of Single-phase AC Circuits Consisting of Series of R &amp; C</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-15">p. 15 — Analysis of Single-phase AC Circuits Consisting of Series of R, L &amp; C</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-16">p. 16 — Real Power, Reactive Power, Apparent Power, Power Factor</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-17">p. 17 — Three-Phase Balanced Circuits</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-18">p. 18 — Derivation of Relationship between Phase and Line Voltages in Star Connection Using Vector Diagram</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-2.html#page-19">p. 19 — Derivation of Relationship between Phase and Line Voltages in Delta Connection Using Vector Diagram</a>
+</nav></details></aside><article class="document-body">
+<section class="document-page" id="page-01">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=1">Teacher’s PDF · p. 01</a>
+<h2>Different Types of AC Waveforms</h2>
+<p>An AC (Alternating Current) waveform is a voltage or current that varies with time and changes its magnitude and direction periodically.</p>
+<h3 class="teacher-notes-group">1. Sine Wave (Sinusoidal Waveform)</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p01-01.png" width="429" height="208" alt="Sine wave with positive and negative peaks"><figcaption>PDF p. 01 · Sine wave with positive and negative peaks</figcaption></figure>
+<ul><li>Most common AC waveform.</li><li>Mathematical form</li></ul>
+<div class="source-equation teacher-answer-part">\[v(t)=V_m\sin\omega t\]</div>
+<ul><li>Smooth and continuous.</li><li>Used in power systems, transformers, motors.</li></ul>
+<p class="source-notes-editorial">Key Features — Peak value \(=V_m\), frequency \(=f\), time period \(=T=\dfrac1f\). Symmetrical about zero.</p>
+<p>Applications — Power generation, AC circuits, communication signals.</p>
+<h3 class="teacher-notes-group">2. Square Wave</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p01-02.png" width="368" height="165" alt="Square wave switching between positive and negative levels"><figcaption>PDF p. 01 · Square wave switching between positive and negative levels</figcaption></figure>
+<ul><li>Alternates between \(+V_m\) and \(-V_m\) instantly.</li><li>Has sharp transitions.</li><li>Contains odd harmonics.</li><li>Used in digital circuits and inverters.</li></ul>
+<p class="source-notes-editorial">Key Features — Sudden changes (discontinuities). Easy to generate.</p>
+<p>Applications — Digital electronics, switching circuits, gate drive signals.</p>
+<h3 class="teacher-notes-group">3. Triangular Wave</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p01-03.png" width="375" height="159" alt="Triangular wave over one period"><figcaption>PDF p. 01 · Triangular wave over one period</figcaption></figure>
+<ul><li>Linear rise and fall between \(+V_m\) and \(-V_m\).</li><li>No sudden jumps.</li><li>Contains both odd and even harmonics.</li><li>Used in signal generation, ramp circuits.</li></ul>
+<p class="source-notes-editorial">Key Features — Linear segments. Symmetrical about zero.</p>
+<p>Applications — Function generators, modulation circuits.</p>
+<h3 class="teacher-notes-group">4. Sawtooth Wave</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p01-04.png" width="369" height="151" alt="Sawtooth wave with sudden drop"><figcaption>PDF p. 01 · Sawtooth wave with sudden drop</figcaption></figure>
+<ul><li>Linear rise (or fall) followed by sudden drop (or rise).</li><li>Not symmetrical about zero.</li><li>Contains both odd and even harmonics.</li><li>Used in oscillators, sweep generators.</li></ul>
+<p class="source-notes-editorial">Key Features — Sudden drop at end of period. Used for time base.</p>
+<p>Applications — CRO time base, oscillators, scanners.</p>
+<h3 class="teacher-notes-group">5. Trapezoidal Wave</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p01-05.png" width="371" height="142" alt="Trapezoidal wave with flat and sloped portions"><figcaption>PDF p. 01 · Trapezoidal wave with flat and sloped portions</figcaption></figure>
+<ul><li>Combination of square and triangular wave.</li><li>Has both flat and sloped portions.</li><li>Less distortion than square wave.</li><li>Used in motor drives, UPS etc.</li></ul>
+<p class="source-notes-editorial">Key Features — Nearly symmetrical. Less harmonic distortion.</p>
+<p>Applications — Power electronics, modulation, control systems.</p>
+<p class="source-notes-editorial">Note — Sine wave is the ideal waveform for AC power systems because it has minimum harmonic content and is smooth in nature.</p>
+
+</section>
+<section class="document-page" id="page-02">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=2">Teacher’s PDF · p. 02</a>
+<h2>Steady State AC Circuits — Representation of Sinusoidal Waveforms</h2>
+<ul><li>In steady state AC analysis, voltages and currents vary sinusoidally with time.</li><li>A sinusoidal waveform is completely described by its amplitude, frequency (or angular frequency) and phase angle.</li></ul>
+<h3 class="teacher-notes-group">General equation</h3>
+<div class="source-equation teacher-answer-part">\[v(t)=V_m\sin(\omega t+\phi)\]</div>
+<p>Where,</p>
+<ul><li>\(V_m\) = Maximum (peak) value (V or A)</li><li>\(\omega\) = Angular frequency (rad/s)</li><li>\(\phi\) = Phase angle (rad or degree)</li><li>\(T\) = Time period (s) \(=\dfrac{2\pi}{\omega}\)</li><li>\(f\) = Frequency (Hz) \(=\dfrac1T=\dfrac{\omega}{2\pi}\)</li></ul>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p02-01.png" width="519" height="370" alt="One cycle with peaks, angular positions and period T"><figcaption>PDF p. 02 · One cycle with peaks, angular positions and period T</figcaption></figure>
+<h3 class="teacher-notes-group">Important features</h3>
+<ul><li>At \(t=0,\ v(0)=V_m\sin\phi\)</li><li>Positive half cycle — \(0\) to \(\pi\)</li><li>Negative half cycle — \(\pi\) to \(2\pi\)</li><li>One complete cycle — \(0\) to \(2\pi\) (or \(T\) sec)</li></ul>
+<h3 class="teacher-notes-group">1. Amplitude (\(V_m\))</h3>
+<p>Maximum value of the waveform measured from the zero reference line.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p02-02.png" width="384" height="174" alt="Amplitude from zero to the positive peak"><figcaption>PDF p. 02 · Amplitude from zero to the positive peak</figcaption></figure>
+<p>Peak to peak value</p>
+<div class="source-equation teacher-answer-part">\[V_{pp}=2V_m\]</div>
+<h3 class="teacher-notes-group">2. Time period (\(T\))</h3>
+<p>Time taken by the waveform to complete one cycle.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p02-03.png" width="380" height="182" alt="Time interval for one complete cycle"><figcaption>PDF p. 02 · Time interval for one complete cycle</figcaption></figure>
+<div class="source-equation teacher-answer-part">\[T=\dfrac{2\pi}{\omega}=\dfrac1f\quad\text{(seconds)}\]</div>
+<h3 class="teacher-notes-group">3. Frequency (\(f\))</h3>
+<p>Number of cycles per second.</p>
+<div class="source-equation teacher-answer-part">\[f=\dfrac1T=\dfrac{\omega}{2\pi}\ \text{Hz}\]</div>
+<p class="source-notes-editorial">Common frequencies — Power frequency = 50 Hz (India) or 60 Hz (USA)</p>
+<h3 class="teacher-notes-group">4. Phase angle (\(\phi\))</h3>
+<ul><li>Represents the initial angular displacement of the waveform at \(t=0\).</li><li>Determines lead or lag of the waveform.</li></ul>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p02-04.png" width="668" height="212" alt="Phase-shifted waves and colour key"><figcaption>PDF p. 02 · Phase-shifted waves and colour key</figcaption></figure>
+<p>Phase shift examples — \(\phi=0^\circ\) (no phase shift), \(\phi=+30^\circ\) (leads), \(\phi=-30^\circ\) (lags)</p>
+<p class="source-notes-editorial">Sinusoidal representation is the most convenient form for analysis of steady state AC circuits using phasors and network theorems.</p>
+
+</section>
+<section class="document-page" id="page-03">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=3">Teacher’s PDF · p. 03</a>
+<h2>Phasor Representation of AC Waveform</h2>
+<h3 class="teacher-notes-group">1. AC Waveform in Time Domain</h3>
+<p>A sinusoidal alternating quantity can be represented in time domain as</p>
+<div class="source-equation teacher-answer-part">\[v(t)=V_m\sin(\omega t+\theta)\]</div>
+<p>Where,</p>
+<ul><li>\(V_m\) = Peak (maximum) value</li><li>\(\omega\) = Angular frequency \(=2\pi f\) rad/s</li><li>\(\theta\) = Initial phase angle (in radians)</li></ul>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p03-01.png" width="492" height="467" alt="Voltage waveform with quarter-period marks"><figcaption>PDF p. 03 · Voltage waveform with quarter-period marks</figcaption></figure>
+<h3 class="teacher-notes-group">2. Phasor Representation</h3>
+<p>A sinusoidal quantity can be represented by a rotating vector (phasor) of constant magnitude \(V_m\) rotating in anticlockwise direction with angular speed \(\omega\).</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p03-02.png" width="558" height="476" alt="Rotating peak phasor on the real and imaginary axes"><figcaption>PDF p. 03 · Rotating peak phasor on the real and imaginary axes</figcaption></figure>
+<h3 class="teacher-notes-group">Phasor at any time \(t\)</h3>
+<ul><li>Length \(=V_m\) (constant)</li><li>Angle with +ve real axis \(=\omega t+\theta\)</li><li>Projection on vertical axis gives instantaneous value \(v(t)=V_m\sin(\omega t+\theta)\)</li></ul>
+
+</section>
+<section class="document-page" id="page-04">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=4">Teacher’s PDF · p. 04</a>
+<h2>Different Ways of Representation of Sinusoidal Waveforms</h2>
+<p>A sinusoidal waveform can be represented in different forms to study its magnitude, phase, frequency and relationships easily.</p>
+<p>The commonly used representations are</p>
+<h3 class="teacher-notes-group">1. Time domain (Waveform) Representation</h3>
+<p>It is the most common representation in which the instantaneous value of the quantity is plotted with respect to time.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p04-01.png" width="407" height="255" alt="Time-domain voltage with period T"><figcaption>PDF p. 04 · Time-domain voltage with period T</figcaption></figure>
+<p>Equation</p>
+<div class="source-equation teacher-answer-part">\[v(t)=V_m\sin\omega t\]</div>
+<p>Where, \(V_m\) = Peak value, \(T\) = Time period, \(\omega=2\pi f\) rad/s, \(f\) = Frequency (Hz)</p>
+<h3 class="teacher-notes-group">2. Phasor (Vector) Representation</h3>
+<p>A sinusoidal quantity is represented by a rotating vector (phasor) of magnitude equal to its RMS value, rotating at angular speed \(\omega\).</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p04-02.png" width="296" height="211" alt="Voltage phasor V at angle θ with vertical projection marked Vm"><figcaption>PDF p. 04 · Voltage phasor V at angle θ with vertical projection marked Vm</figcaption></figure>
+<p>Phasor</p>
+<div class="source-equation teacher-answer-part">\[\overline V=V\angle\theta\]</div>
+<p>Where, \(V\) = RMS value, \(\theta\) = Phase angle (rad or °)</p>
+<h3 class="teacher-notes-group">3. Analytical (Mathematical) Representation</h3>
+<p>The sinusoidal waveform is represented by a mathematical equation.</p>
+<p>Equation</p>
+<div class="source-equation teacher-answer-part">\[v(t)=V_m\sin(\omega t+\theta)\]</div>
+<p>Where, \(V_m\) = Peak value, \(\omega=2\pi f\), \(\theta\) = Phase angle</p>
+<h3 class="teacher-notes-group">4. Frequency domain (Spectral) Representation</h3>
+<p>A sinusoidal waveform of frequency \(f\) is represented by a single line (spike) at that frequency on a frequency axis.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p04-03.png" width="264" height="140" alt="Spectral line at frequency f"><figcaption>PDF p. 04 · Spectral line at frequency f</figcaption></figure>
+<p>Shows the magnitude of the sinusoid at its frequency \(f\).</p>
+<h3 class="teacher-notes-group">5. Complex (Exponential) Representation</h3>
+<p>A sinusoidal quantity is represented using complex exponentials (Euler’s formula).</p>
+<p>Equation</p>
+<div class="source-equation teacher-answer-part">\[v(t)=\operatorname{Re}\left\{\overline V\,e^{j\omega t}\right\}\]</div>
+<p>Where, \(\overline V=V\angle\theta\), \(j=\sqrt{-1}\)</p>
+<p class="source-notes-editorial">Very useful in AC circuit analysis and signal processing.</p>
+<h3 class="teacher-notes-group">Summary</h3>
+<ul style="list-style:none;padding-left:.5rem"><li>(1) Time domain → actual waveform v/s time.</li><li>(2) Phasor domain → rotating vector of RMS value.</li><li>(3) Analytical → mathematical equation.</li><li>(4) Frequency domain → single line at frequency \(f\).</li><li>(5) Complex form → using complex exponentials.</li></ul>
+<p class="source-notes-editorial">Note — All these representations are equivalent and used as per the requirement of the analysis.</p>
+
+</section>
+<section class="document-page" id="page-05">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=5">Teacher’s PDF · p. 05</a>
+<h2>Understanding of Average Value of AC Waveform and Its Derivation</h2>
+<p class="source-notes-editorial">Average value (or Mean value) of an alternating quantity is defined as the arithmetic mean of the instantaneous values over one half cycle.</p>
+<h3 class="teacher-notes-group">Why over half cycle?</h3>
+<ul><li>In a complete cycle, the positive and negative areas are equal and cancel each other.</li><li>Hence, average over one complete cycle is zero.</li></ul>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p05-01.png" width="384" height="360" alt="Positive and negative half-cycle areas"><figcaption>PDF p. 05 · Positive and negative half-cycle areas</figcaption></figure>
+<h3 class="teacher-notes-group">1. Average value of a sinusoidal waveform (over half cycle)</h3>
+<p>Let, \(v=V_m\sin\omega t\) be a sinusoidal voltage.</p>
+<p>Its average value over one half cycle (\(0\) to \(\pi\)) is given by,</p>
+<div class="source-equation teacher-answer-part">\[V_{AV}=\dfrac1{\pi}\int_0^\pi v\,d(\omega t)\quad(1)\]</div>
+<p>Substituting \(v=V_m\sin\omega t\),</p>
+<div class="source-equation teacher-answer-part">\[V_{AV}=\dfrac1{\pi}\int_0^\pi V_m\sin\omega t\,d(\omega t)\]</div>
+<div class="source-equation teacher-answer-part">\[=\dfrac{V_m}{\pi}\int_0^\pi\sin\omega t\,d(\omega t)\]</div>
+<div class="source-equation teacher-answer-part">\[=\dfrac{V_m}{\pi}[-\cos\omega t]_0^\pi\]</div>
+<p>Since \(\int\sin x\,dx=-\cos x\)</p>
+<div class="source-equation teacher-answer-part">\[=\dfrac{V_m}{\pi}[-\cos\pi+\cos0]\]</div>
+<div class="source-equation teacher-answer-part">\[=\dfrac{V_m}{\pi}[-(-1)+1]=\dfrac{2V_m}{\pi}\]</div>
+<div class="source-equation teacher-answer-part">\[V_{AV}=\dfrac{2V_m}{\pi}=0.637\,V_m\quad(2)\]</div>
+<h3 class="teacher-notes-group">Explanation (Graphical)</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p05-02.png" width="356" height="237" alt="Average voltage across the shaded half cycle"><figcaption>PDF p. 05 · Average voltage across the shaded half cycle</figcaption></figure>
+<p class="source-notes-editorial">The average value (\(V_{AV}\)) is equal to the area under the curve over half cycle (\(0\) to \(\pi\)) divided by the base (\(\pi\)).</p>
+<h3 class="teacher-notes-group">2. Average value over full cycle (\(0\) to \(2\pi\))</h3>
+<p>Over a full cycle, the positive and negative areas are equal.</p>
+<div class="source-equation teacher-answer-part">\[V_{AV}=\dfrac1{2\pi}\int_0^{2\pi}V_m\sin\omega t\,d(\omega t)=0\]</div>
+<p>(Because the waveform is symmetrical)</p>
+<h3 class="teacher-notes-group">3. Average value of current</h3>
+<p>If \(i=I_m\sin\omega t\), then</p>
+<div class="source-equation teacher-answer-part">\[I_{AV}=\dfrac{2I_m}{\pi}=0.637\,I_m\]</div>
+<p>(over one half cycle)</p>
+<h3 class="teacher-notes-group">Key Points</h3>
+<ul><li>Average value of a sine wave over half cycle \(=\dfrac2\pi\) times the maximum value (\(\approx0.637\,V_m\)).</li><li>Average over a full cycle \(=0\).</li><li>It is also called Mean (or Arithmetic mean) value.</li></ul>
+
+</section>
+<section class="document-page" id="page-06">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=6">Teacher’s PDF · p. 06</a>
+<h2>Understanding of RMS Value of AC Waveform and Its Derivation</h2>
+<h3 class="teacher-notes-group">1. What is RMS Value?</h3>
+<p class="source-notes-editorial">The RMS (Root Mean Square) value of an AC waveform is the equivalent DC value which would produce the same power (or heating effect) in a resistor as the AC waveform does over one complete cycle.</p>
+<h3 class="teacher-notes-group">2. Why RMS Value Is Important?</h3>
+<ul><li>It represents the effective value of an AC quantity.</li><li>Used in measuring AC voltages, currents, and powers.</li><li>For a sine wave, RMS value is related to the peak (maximum) value by a constant factor.</li></ul>
+<h3 class="teacher-notes-group">3. Derivation of RMS Value for a Sinusoidal Waveform</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p06-01.png" width="472" height="232" alt="Sinusoidal voltage with peak values and quarter periods"><figcaption>PDF p. 06 · Sinusoidal voltage with peak values and quarter periods</figcaption></figure>
+<p>Let \(v(t)=V_m\sin\omega t\) be an AC voltage waveform.</p>
+<ul><li>\(V_m\) = Peak (maximum) value</li><li>\(T\) = Time period</li><li>\(\omega\) = Angular frequency \(=2\pi f\)</li><li>\(f\) = Frequency</li></ul>
+<h3 class="teacher-notes-group">Definition</h3>
+<p>The RMS value (\(V_{rms}\)) is given by</p>
+<div class="source-equation teacher-answer-part">\[V_{rms}=\sqrt{\dfrac1T\int_0^T v^2(t)\,dt}\]</div>
+<p class="source-notes-editorial">It means the square root of the mean of the squared instantaneous values over one period.</p>
+<h3 class="teacher-notes-group">Derivation</h3>
+<div class="source-equation teacher-answer-part">\[V_{rms}=\sqrt{\dfrac1T\int_0^T v^2(t)\,dt}=\sqrt{\dfrac1T\int_0^T(V_m\sin\omega t)^2\,dt}\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{\dfrac{V_m^2}T\int_0^T\sin^2\omega t\,dt}\]</div>
+<p>[\(\because V_m\) is constant]</p>
+<p>We know that \(\sin^2\omega t=\dfrac{1-\cos2\omega t}{2}\)</p>
+<div class="source-equation teacher-answer-part">\[\therefore V_{rms}=\sqrt{\dfrac{V_m^2}T\int_0^T\dfrac{1-\cos2\omega t}2\,dt}\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{\dfrac{V_m^2}{2T}\left[\int_0^T1\,dt-\int_0^T\cos2\omega t\,dt\right]}\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{\dfrac{V_m^2}{2T}[T-0]}\]</div>
+<div class="source-equation teacher-answer-part">\[\because\int\cos2\omega t\,dt=\dfrac{\sin2\omega t}{2\omega}\quad\text{from 0 to }T\]</div>
+<div class="source-equation teacher-answer-part">\[=\dfrac{\sin2\omega T-\sin0}{2\omega}=0\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{\dfrac{V_m^2}2}=\dfrac{V_m}{\sqrt2}\]</div>
+<div class="source-equation teacher-answer-part">\[\therefore V_{rms}=\dfrac{V_m}{\sqrt2}=0.707\,V_m\quad\text{(For sine wave)}\]</div>
+<h3 class="teacher-notes-group">Results &amp; Special Cases</h3>
+<ul><li>For a sinusoidal voltage — \(V_{rms}=\dfrac{V_m}{\sqrt2}=0.707\,V_m\)</li><li>For a sinusoidal current — \(I_{rms}=\dfrac{I_m}{\sqrt2}=0.707\,I_m\)</li><li>Peak value \(=\sqrt2\times\) RMS value (i.e., \(V_m=\sqrt2\,V_{rms}\))</li></ul>
+<h3 class="teacher-notes-group">Example</h3>
+<p>If \(V_{rms}=230\) V (AC mains), then peak value</p>
+<div class="source-equation teacher-answer-part">\[V_m=\sqrt2\times230=325\ \text{V (approx.)}\]</div>
+
+</section>
+<section class="document-page" id="page-07">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=7">Teacher’s PDF · p. 07</a>
+<h2>Form Factor and Peak Factor</h2>
+<h3 class="teacher-notes-group">Introduction</h3>
+<p>In an alternating quantity, the amplitude changes continuously with time. To compare the value of AC quantities, certain factors are used.</p>
+<p>Two important factors are form factor and peak (crest) factor.</p>
+<h3 class="teacher-notes-group">1. Form Factor</h3>
+<p>The form factor of an AC quantity is defined as the ratio of RMS value to the average (mean) value of the quantity over one half cycle.</p>
+<p>Formula</p>
+<div class="source-equation teacher-answer-part">\[\text{Form Factor }(K_f)=\dfrac{\text{RMS value}}{\text{Average value}}\]</div>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p07-01.png" width="469" height="312" alt="RMS and half-cycle average on a sine wave"><figcaption>PDF p. 07 · RMS and half-cycle average on a sine wave</figcaption></figure>
+<p class="source-notes-editorial">Note — Average value is taken over one half cycle because the average over a full cycle is zero.</p>
+<h3 class="teacher-notes-group">2. Peak (Crest) Factor</h3>
+<p>The peak or crest factor of an AC quantity is defined as the ratio of maximum (peak) value to the RMS value.</p>
+<p>Formula</p>
+<div class="source-equation teacher-answer-part">\[\text{Peak Factor }(K_p)=\dfrac{\text{Maximum (Peak) value}}{\text{RMS value}}\]</div>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p07-02.png" width="462" height="297" alt="Maximum and RMS values on a sine wave"><figcaption>PDF p. 07 · Maximum and RMS values on a sine wave</figcaption></figure>
+<h3 class="teacher-notes-group">Values for a Pure Sinusoidal Wave</h3>
+<p>For a sinusoidal wave,</p>
+<div class="source-equation teacher-answer-part">\[\text{RMS value,}\quad V_{rms}=\dfrac{V_m}{\sqrt2}\]</div>
+<div class="source-equation teacher-answer-part">\[\text{Average value,}\quad V_{avg}=\dfrac{2V_m}{\pi}\]</div>
+<p>Therefore,</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p07-03.png" width="523" height="88" alt="Original intermediate form-factor ratio"><figcaption>PDF p. 07 · Original intermediate form-factor ratio</figcaption></figure>
+<p>[Transcription note — The two voltage subscripts in this intermediate ratio are unclear.]</p>
+<div class="source-equation teacher-answer-part">\[\text{Form Factor}\quad K_f=\dfrac{V_{?}/\sqrt2}{V_{?}/\pi}=\dfrac{\pi}{2\sqrt2}=1.11\]</div>
+<div class="source-equation teacher-answer-part">\[\text{Peak Factor}\quad K_p=\dfrac{V_m}{V_m/\sqrt2}=\sqrt2=1.414\]</div>
+<h3 class="teacher-notes-group">Summary</h3>
+<div class="document-table"><table><thead><tr><th>Factor</th><th>Ratio</th><th>For sine wave</th></tr></thead><tbody>
+<tr><td>Form Factor (\(K_f\))</td><td>\(\dfrac{\text{RMS value}}{\text{Average value (over half cycle)}}\)</td><td>\(K_f=1.11\)</td></tr>
+<tr><td>Peak Factor (\(K_p\))</td><td>\(\dfrac{\text{Maximum (Peak) value}}{\text{RMS value}}\)</td><td>\(K_p=1.414\)</td></tr>
+</tbody></table></div>
+
+</section>
+<section class="document-page" id="page-08">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=8">Teacher’s PDF · p. 08</a>
+<h2>Understanding of Lagging and Leading in Sinusoidal Waveforms</h2>
+<h3 class="teacher-notes-group">1. Introduction</h3>
+<p>In AC circuits, voltage and current are sinusoidal quantities. They may not reach their zero, positive or negative peaks at the same instant. This time difference is called phase difference (\(\phi\)).</p>
+<ul><li>\(\omega\) = Angular frequency (rad/s)</li><li>\(T\) = Time period \(=2\pi/\omega\) (s)</li><li>\(\phi\) = Phase difference (radians or degrees)</li></ul>
+<h3 class="teacher-notes-group">2. Reference</h3>
+<p>In AC circuit analysis, voltage is usually taken as the reference phasor.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p08-01.png" width="580" height="158" alt="Take V as reference at 0°, I leads V by φ, I lags V by φ"><figcaption>PDF p. 08 · Take V as reference at 0°, I leads V by φ, I lags V by φ</figcaption></figure>
+<h3 class="teacher-notes-group">3. Lagging and Leading Waveforms</h3>
+<p>(a) Current Lags Voltage (\(I\) lags \(V\))</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p08-02.png" width="501" height="299" alt="Current delayed relative to voltage by φ"><figcaption>PDF p. 08 · Current delayed relative to voltage by φ</figcaption></figure>
+<p>\(v=V_m\sin\omega t\), \(i=I_m\sin(\omega t-\phi)\)</p>
+<p class="source-notes-editorial">Here, current reaches any point \(\phi\) radians (or \(\phi/\omega\) seconds) later than voltage.</p>
+<p>(b) Current Leads Voltage (\(I\) leads \(V\))</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p08-03.png" width="546" height="299" alt="Current advanced relative to voltage by φ"><figcaption>PDF p. 08 · Current advanced relative to voltage by φ</figcaption></figure>
+<p>\(v=V_m\sin\omega t\), \(i=I_m\sin(\omega t+\phi)\)</p>
+<p class="source-notes-editorial">Here, current reaches any point \(\phi\) radians (or \(\phi/\omega\) seconds) earlier than voltage.</p>
+<h3 class="teacher-notes-group">4. Phase Relationship (Mathematical Form)</h3>
+<p>If current lags voltage by \(\phi\),</p>
+<div class="source-equation teacher-answer-part">\[v=V_m\sin\omega t,\quad i=I_m\sin(\omega t-\phi)\]</div>
+<p>If current leads voltage by \(\phi\),</p>
+<div class="source-equation teacher-answer-part">\[v=V_m\sin\omega t,\quad i=I_m\sin(\omega t+\phi)\]</div>
+<p class="source-notes-editorial">Positive \(\phi\) means current leads. Negative \(\phi\) means current lags.</p>
+<h3 class="teacher-notes-group">5. Key Points</h3>
+<ul><li>When current lags voltage, power factor is lagging (inductive circuit).</li><li>When current leads voltage, power factor is leading (capacitive circuit).</li><li>Phase difference \(\phi\) can be expressed in radians or degrees.</li><li>1 radian \(=57.3^\circ\), \(1^\circ=\dfrac{\pi}{180}\) rad.</li><li>Time difference, \(\Delta t=\dfrac{\phi}{\omega}\) seconds.</li></ul>
+<h3 class="teacher-notes-group">Example</h3>
+<p>If \(\phi=30^\circ,\ \omega=100\) rad/s</p>
+<div class="source-equation teacher-answer-part">\[\text{Time difference,}\quad\Delta t=\dfrac{\phi}{\omega}=\dfrac{30^\circ\times\dfrac{\pi}{180}}{100}\]</div>
+<div class="source-equation teacher-answer-part">\[=\dfrac{\pi}{600}\ \text{s}=5.24\ \text{ms}\]</div>
+
+</section>
+<section class="document-page" id="page-09">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=9">Teacher’s PDF · p. 09</a>
+<h2>Understanding of Lagging and Leading Using Phasor Representation</h2>
+<p>Phasor representation is a graphical method used to represent sinusoidal quantities in terms of magnitude and phase angle.</p>
+<h3 class="teacher-notes-group">1. Lagging (Current lags Voltage)</h3>
+<p class="source-notes-editorial">When current lags behind voltage by an angle \(\phi\), the circuit is said to be lagging.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p09-01.png" width="283" height="266" alt="Voltage phasor ahead of current on complex axes"><figcaption>PDF p. 09 · Voltage phasor ahead of current on complex axes</figcaption></figure>
+<p>Here, \(V\) = Voltage phasor, \(I\) = Current phasor, \(\phi\) = Phase angle (\(V\) leads \(I\))</p>
+<p>Example</p>
+<ul><li>RL Circuit (Inductive circuit)</li><li>RLC circuit when \(X_L&gt;X_C\)</li><li>Power factor is lagging</li></ul>
+<h3 class="teacher-notes-group">Key Points</h3>
+<ul><li>Current is behind voltage.</li><li>\(\phi\) is positive.</li><li>Power factor \(=\cos\phi\) (lagging)</li></ul>
+<h3 class="teacher-notes-group">2. Leading (Current leads Voltage)</h3>
+<p class="source-notes-editorial">When current leads voltage by an angle \(\phi\), the circuit is said to be leading.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p09-02.png" width="292" height="242" alt="Current phasor ahead of voltage on complex axes"><figcaption>PDF p. 09 · Current phasor ahead of voltage on complex axes</figcaption></figure>
+<p>Here, \(V\) = Voltage phasor, \(I\) = Current phasor, \(\phi\) = Phase angle (\(I\) leads \(V\))</p>
+<p>Example</p>
+<ul><li>RC Circuit (Capacitive circuit)</li><li>RLC circuit when \(X_C&gt;X_L\)</li><li>Power factor is leading</li></ul>
+<h3 class="teacher-notes-group">Key Points</h3>
+<ul><li>Current is ahead of voltage.</li><li>\(\phi\) is negative.</li><li>Power factor \(=\cos\phi\) (leading)</li></ul>
+<h3 class="teacher-notes-group">Summary</h3>
+<div class="document-table"><table><thead><tr><th>Type</th><th>Phasor Relation</th><th>Phase Angle (\(\phi\))</th><th>Power Factor</th><th>Circuit Example</th></tr></thead><tbody>
+<tr><td>Lagging (\(I\) lags \(V\))</td><td><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p09-03.png" width="235" height="79" alt="Lagging phasor sketch"></td><td>Positive (\(0^\circ&lt;\phi&lt;90^\circ\))</td><td>\(\cos\phi\) (lagging)</td><td>RL circuit (Inductive)</td></tr>
+<tr><td>Leading (\(I\) leads \(V\))</td><td><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p09-04.png" width="235" height="76" alt="Leading phasor sketch"></td><td>Negative (\(-90^\circ&lt;\phi&lt;0^\circ\))</td><td>\(\cos\phi\) (leading)</td><td>RC circuit (Capacitive)</td></tr>
+</tbody></table></div>
+<p class="source-notes-editorial">Note — \(V\) leads \(I\) in lagging circuits, \(I\) leads \(V\) in leading circuits.</p>
+
+</section>
+<section class="document-page" id="page-10">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=10">Teacher’s PDF · p. 10</a>
+<h2>Analysis of Single-phase AC Circuits Consisting of R Only</h2>
+<h3 class="teacher-notes-group">1. Circuit Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p10-01.png" width="332" height="213" alt="AC voltage source connected to R"><figcaption>PDF p. 10 · AC voltage source connected to R</figcaption></figure>
+<h3 class="teacher-notes-group">2. Applied Voltage</h3>
+<div class="source-equation teacher-answer-part">\[v(t)=V_m\sin\omega t\]</div>
+<p>Where,</p>
+<ul><li>\(V_m\) = Peak value of voltage (Volts)</li><li>\(\omega\) = Angular frequency (\(=2\pi f\) rad/s)</li><li>\(f\) = Frequency (Hz)</li></ul>
+<h3 class="teacher-notes-group">3. Current through \(R\)</h3>
+<p>By Ohm’s law,</p>
+<div class="source-equation teacher-answer-part">\[i(t)=\dfrac{v(t)}R=\dfrac{V_m\sin\omega t}R\]</div>
+<div class="source-equation teacher-answer-part">\[i(t)=I_m\sin\omega t\]</div>
+<p>Where,</p>
+<div class="source-equation teacher-answer-part">\[I_m=\dfrac{V_m}R=\text{Peak value of current (Amps)}\]</div>
+<p>Also,</p>
+<div class="source-equation teacher-answer-part">\[V_{rms}=\dfrac{V_m}{\sqrt2},\quad I_{rms}=\dfrac{I_m}{\sqrt2}=\dfrac{V_{rms}}R\]</div>
+<h3 class="teacher-notes-group">4. Voltage and Current Waveforms</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p10-02.png" width="538" height="354" alt="Voltage and current in phase over a full cycle"><figcaption>PDF p. 10 · Voltage and current in phase over a full cycle</figcaption></figure>
+<p class="source-notes-editorial">In a pure resistive AC circuit, voltage and current are in phase with each other.</p>
+<h3 class="teacher-notes-group">5. Phasor Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p10-03.png" width="345" height="102" alt="Voltage and current at zero degrees"><figcaption>PDF p. 10 · Voltage and current at zero degrees</figcaption></figure>
+<p>\(V\) and \(I\) are in phase (\(\phi=0^\circ\))</p>
+<h3 class="teacher-notes-group">6. Power in \(R\) only circuit</h3>
+<p>Instantaneous power,</p>
+<div class="source-equation teacher-answer-part">\[p(t)=v(t)\,i(t)=V_m\sin\omega t\cdot I_m\sin\omega t\]</div>
+<div class="source-equation teacher-answer-part">\[=\dfrac{V_m I_m}2(1-\cos2\omega t)\]</div>
+<p>Average (Real) power,</p>
+<div class="source-equation teacher-answer-part">\[P=V_{rms}I_{rms}=\dfrac{V_{rms}^2}R=I_{rms}^2 R\quad\text{(Watts)}\]</div>
+<h3 class="teacher-notes-group">7. Key Points</h3>
+<ul><li>Current is directly proportional to voltage. (\(i\propto v\))</li><li>Voltage and current are in phase. (\(\phi=0^\circ\))</li><li>Power factor \(=\cos\phi=\cos0^\circ=1\) (Unity)</li><li>All the power is real power.</li></ul>
+
+</section>
+<section class="document-page" id="page-11">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=11">Teacher’s PDF · p. 11</a>
+<h2>Analysis of Single-phase AC Circuits Consisting of L Only</h2>
+<h3 class="teacher-notes-group">1) Circuit Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p11-01.png" width="334" height="227" alt="Single-phase supply and inductor L with current arrow"><figcaption>PDF p. 11 · Single-phase supply and inductor L with current arrow</figcaption></figure>
+<p>Consider a pure inductor \(L\) connected to a single-phase AC supply of voltage \(v\).</p>
+<ul><li>There is no resistance in the circuit.</li><li>Hence, current flows only due to the inductance.</li></ul>
+<h3 class="teacher-notes-group">2) Voltage and Current Equations</h3>
+<p>Let the supply voltage be</p>
+<div class="source-equation teacher-answer-part">\[v=V_m\sin\omega t\]</div>
+<p>For an inductor,</p>
+<div class="source-equation teacher-answer-part">\[v=L\dfrac{di}{dt}\]</div>
+<div class="source-equation teacher-answer-part">\[\dfrac{di}{dt}=\dfrac{V_m}L\sin\omega t\]</div>
+<p>Integrating,</p>
+<div class="source-equation teacher-answer-part">\[i=-\dfrac{V_m}{\omega L}\cos\omega t+C\]</div>
+<p>At \(t=0,\quad i=0\quad\Rightarrow\quad C=0\)</p>
+<div class="source-equation teacher-answer-part">\[i=\dfrac{V_m}{\omega L}\sin(\omega t-90^\circ)\]</div>
+<p class="source-notes-editorial">Thus, in a pure inductor, current lags the voltage by \(90^\circ\).</p>
+<h3 class="teacher-notes-group">3) Waveforms</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p11-02.png" width="445" height="310" alt="Inductor voltage and current over 360°"><figcaption>PDF p. 11 · Inductor voltage and current over 360°</figcaption></figure>
+<p>\(v=V_m\sin\omega t\), \(i=I_m\sin(\omega t-90^\circ)\)</p>
+<h3 class="teacher-notes-group">4) Phasor Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p11-03.png" width="221" height="200" alt="Inductor current drawn 90° below voltage"><figcaption>PDF p. 11 · Inductor current drawn 90° below voltage</figcaption></figure>
+<p>Current (\(I\)) lags voltage (\(V\)) by \(90^\circ\) in a pure inductor.</p>
+<h3 class="teacher-notes-group">5) Impedance of Inductor</h3>
+<div class="source-equation teacher-answer-part">\[\text{Impedance,}\quad Z=\dfrac VI=\dfrac{V_m}{I_m}\angle90^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[Z_L=j\omega L\quad\text{(Inductive Reactance)}\]</div>
+<p>Where, \(X_L=\omega L\) (in ohms)</p>
+<h3 class="teacher-notes-group">6) Key Points</h3>
+<ul><li>In a pure inductor, current lags voltage by \(90^\circ\).</li><li>Impedance is purely imaginary and equal to \(j\omega L\).</li><li>Average power consumed is zero.</li><li>Only reactive power is exchanged between source and inductor.</li></ul>
+<p class="source-notes-editorial">Summary — \(v=V_m\sin\omega t\), \(i=I_m\sin(\omega t-90^\circ)\), \(Z_L=j\omega L\), \(I\) lags \(V\) by \(90^\circ\)</p>
+
+</section>
+<section class="document-page" id="page-12">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=12">Teacher’s PDF · p. 12</a>
+<h2>Analysis of Single-phase AC Circuits Consisting of C Only</h2>
+<h3 class="teacher-notes-group">1. Pure Capacitive AC Circuit</h3>
+<p>Consider a single-phase AC circuit consisting of a capacitor \(C\) connected to an AC source.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p12-01.png" width="356" height="226" alt="Capacitor C with source voltage and current direction"><figcaption>PDF p. 12 · Capacitor C with source voltage and current direction</figcaption></figure>
+<p>Source voltage</p>
+<div class="source-equation teacher-answer-part">\[v(t)=V_m\sin\omega t\]</div>
+<div class="source-equation teacher-answer-part">\[=V_m\angle0^\circ\]</div>
+<p>Capacitive reactance</p>
+<div class="source-equation teacher-answer-part">\[X_C=\dfrac1{\omega C}\]</div>
+<h3 class="teacher-notes-group">2. Current in Capacitive Circuit</h3>
+<p>For a pure capacitor,</p>
+<div class="source-equation teacher-answer-part">\[i(t)=C\left(\dfrac{dv}{dt}\right)=CV_m\omega\cos\omega t\]</div>
+<div class="source-equation teacher-answer-part">\[=I_m\sin(\omega t+90^\circ)\]</div>
+<p>Where \(I_m=\omega CV_m=\dfrac{V_m}{X_C}\)</p>
+<p class="source-notes-editorial">Key result — In a pure capacitive circuit, the current leads the voltage by \(90^\circ\). (i.e., current leads voltage)</p>
+<h3 class="teacher-notes-group">3. Waveforms</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p12-02.png" width="520" height="279" alt="Capacitor voltage and current with 90° interval"><figcaption>PDF p. 12 · Capacitor voltage and current with 90° interval</figcaption></figure>
+<h3 class="teacher-notes-group">4. Phasor Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p12-03.png" width="279" height="239" alt="Current at +90° relative to voltage at 0°"><figcaption>PDF p. 12 · Current at +90° relative to voltage at 0°</figcaption></figure>
+<h3 class="teacher-notes-group">5. Power</h3>
+<p>Instantaneous power</p>
+<div class="source-equation teacher-answer-part">\[p(t)=v(t)i(t)=V_m I_m\sin\omega t\cdot\sin(\omega t+90^\circ)\]</div>
+<div class="source-equation teacher-answer-part">\[=\dfrac{V_m I_m}2\sin2\omega t\]</div>
+<p>Average power</p>
+<div class="source-equation teacher-answer-part">\[P=VI\cos\phi=0\]</div>
+<p class="source-notes-editorial">(No real power is consumed in a pure capacitive circuit)</p>
+
+</section>
+<section class="document-page" id="page-13">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=13">Teacher’s PDF · p. 13</a>
+<h2>Analysis of Single-phase AC Circuits Consisting of Series of R &amp; L</h2>
+<h3 class="teacher-notes-group">1. Circuit Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p13-01.png" width="461" height="253" alt="Series R and L with supply polarity and current I"><figcaption>PDF p. 13 · Series R and L with supply polarity and current I</figcaption></figure>
+<p>\(V=V_m\sin\omega t\)</p>
+<h3 class="teacher-notes-group">2. Voltage Equation</h3>
+<p>By KVL,</p>
+<div class="source-equation teacher-answer-part">\[V=V_R+V_L\]</div>
+<p>Where,</p>
+<div class="source-equation teacher-answer-part">\[V_R=iR,\quad V_L=L\dfrac{di}{dt}\]</div>
+<div class="source-equation teacher-answer-part">\[\therefore V=iR+L\dfrac{di}{dt}\quad(1)\]</div>
+<h3 class="teacher-notes-group">3. Phasor Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p13-02.png" width="495" height="249" alt="Supply voltage V, resistive and inductive drops at angle φ"><figcaption>PDF p. 13 · Supply voltage V, resistive and inductive drops at angle φ</figcaption></figure>
+<p>\(I\) (reference). \(V\) leads \(V_R\) by \(\phi\) and \(V_L\) leads \(I\) by \(90^\circ\).</p>
+<p>Where, \(X_L=\omega L\) (Inductive reactance)</p>
+<h3 class="teacher-notes-group">4. Power in R–L Series Circuit</h3>
+<ul><li>Real Power \((P)=I^2R=VI\cos\phi\) (watts)</li><li>Reactive Power \((Q)=I^2X_L=VI\sin\phi\) (VAR)</li><li>Apparent Power \((S)=VI\) (VA)</li><li>Power Factor \((\cos\phi)=\dfrac RZ\) (lagging)</li></ul>
+<h3 class="teacher-notes-group">5. Impedance</h3>
+<p>Inductive reactance, \(X_L=\omega L\)</p>
+<p>Impedance, \(Z=R+jX_L\)</p>
+<div class="source-equation teacher-answer-part">\[|Z|=\sqrt{R^2+X_L^2}\quad\text{(ohms)}\]</div>
+<div class="source-equation teacher-answer-part">\[\phi=\tan^{-1}\left(\dfrac{X_L}R\right)\]</div>
+<div class="source-equation teacher-answer-part">\[Z=|Z|\angle\phi\]</div>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p13-03.png" width="254" height="183" alt="Impedance triangle with R, XL and Z"><figcaption>PDF p. 13 · Impedance triangle with R, XL and Z</figcaption></figure>
+<h3 class="teacher-notes-group">6. Current</h3>
+<div class="source-equation teacher-answer-part">\[I=\dfrac VZ\quad\text{(phasor)}\]</div>
+<div class="source-equation teacher-answer-part">\[I=\dfrac V{|Z|}\angle{-\phi}\]</div>
+<p class="source-notes-editorial">Current lags the supply voltage by \(\phi\) (lagging power factor)</p>
+<h3 class="teacher-notes-group">7. Voltage Drops</h3>
+<ul><li>\(V_R=IR\) (in phase with \(I\))</li><li>\(V_L=IX_L\) (leads \(I\) by \(90^\circ\))</li></ul>
+<h3 class="teacher-notes-group">8. Summary</h3>
+<ul><li>In a series R–L circuit, current lags the supply voltage by angle \(\phi\).</li><li>Voltage across R is in phase with current.</li><li>Voltage across L leads the current by \(90^\circ\).</li><li>Power factor is lagging.</li></ul>
+<p class="source-notes-editorial">Conclusion — The R–L series circuit has impedance (\(Z\)) with a lagging power factor. Real power is consumed in R while L stores energy in the form of magnetic field.</p>
+
+</section>
+<section class="document-page" id="page-14">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=14">Teacher’s PDF · p. 14</a>
+<h2>Analysis of Single-phase AC Circuits Consisting of Series of R &amp; C</h2>
+<h3 class="teacher-notes-group">1. Circuit Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p14-01.png" width="457" height="258" alt="AC supply V with series R and C and current I"><figcaption>PDF p. 14 · AC supply V with series R and C and current I</figcaption></figure>
+<h3 class="teacher-notes-group">2. Impedance of the circuit</h3>
+<div class="source-equation teacher-answer-part">\[X_C=\dfrac1{\omega C}\quad(\Omega)\]</div>
+<div class="source-equation teacher-answer-part">\[Z=R-jX_C=R-j\dfrac1{\omega C}\quad(\Omega)\]</div>
+<div class="source-equation teacher-answer-part">\[|Z|=\sqrt{R^2+X_C^2}\quad(\Omega)\]</div>
+<div class="source-equation teacher-answer-part">\[\phi=\tan^{-1}\left(\dfrac{X_C}R\right)\]</div>
+<p>(Current leads the voltage)</p>
+<h3 class="teacher-notes-group">3. Phasor Diagram</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p14-02.png" width="384" height="280" alt="RC voltage phasors as drawn with V above VR and VC downward"><figcaption>PDF p. 14 · RC voltage phasors as drawn with V above VR and VC downward</figcaption></figure>
+<p>In series R–C circuit,</p>
+<ul><li>Current (\(I\)) leads the supply voltage (\(V\)) by angle \(\phi\).</li><li>\(V\), \(V_R\) and \(V_C\) form a right-angled triangle.</li><li>\(V_C\) lags behind \(I\) by \(90^\circ\).</li></ul>
+<h3 class="teacher-notes-group">4. Voltage Relations</h3>
+<div class="source-equation teacher-answer-part">\[V_R=IR\]</div>
+<div class="source-equation teacher-answer-part">\[V_C=IX_C=\dfrac I{\omega C}\]</div>
+<div class="source-equation teacher-answer-part">\[V=\sqrt{V_R^2+V_C^2}\]</div>
+<div class="source-equation teacher-answer-part">\[\tan\phi=\dfrac{V_C}{V_R}=\dfrac{X_C}R\]</div>
+<h3 class="teacher-notes-group">5. Current in the circuit</h3>
+<div class="source-equation teacher-answer-part">\[I=\dfrac VZ=\dfrac V{R-jX_C}\]</div>
+<div class="source-equation teacher-answer-part">\[|I|=\dfrac V{|Z|}=\dfrac V{\sqrt{R^2+X_C^2}}\]</div>
+<p>(Current leads \(V\) by angle \(\phi\))</p>
+<h3 class="teacher-notes-group">6. Power in the circuit</h3>
+<p>Real Power,</p>
+<div class="source-equation teacher-answer-part">\[P=I^2R=\dfrac{V^2R}{R^2+X_C^2}\quad\text{watts}\]</div>
+<p>Reactive Power,</p>
+<div class="source-equation teacher-answer-part">\[Q=-I^2X_C=-\dfrac{V^2X_C}{R^2+X_C^2}\quad\text{VAR (negative)}\]</div>
+<p>Apparent Power,</p>
+<div class="source-equation teacher-answer-part">\[S=VI=\dfrac{V^2}{\sqrt{R^2+X_C^2}}\quad\text{VA}\]</div>
+<h3 class="teacher-notes-group">Power Factor</h3>
+<div class="source-equation teacher-answer-part">\[\cos\phi=\dfrac R{|Z|}=\dfrac R{\sqrt{R^2+X_C^2}}\quad\text{(leading)}\]</div>
+<p class="source-notes-editorial">Summary — In a series R–C circuit, the current leads the supply voltage by angle \(\phi\). The circuit has negative reactive power (capacitive nature) and leading power factor.</p>
+
+</section>
+<section class="document-page" id="page-15">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=15">Teacher’s PDF · p. 15</a>
+<h2>Analysis of Single-phase AC Circuits Consisting of Series of R, L &amp; C</h2>
+<p>A single-phase AC circuit consisting of resistance (\(R\)), inductance (\(L\)) and capacitance (\(C\)) connected in series is considered.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p15-01.png" width="572" height="227" alt="Series R, L and C connected to RMS supply V"><figcaption>PDF p. 15 · Series R, L and C connected to RMS supply V</figcaption></figure>
+<ul><li>\(R\) = Resistance (ohms)</li><li>\(L\) = Inductance (henry)</li><li>\(C\) = Capacitance (farad)</li><li>\(V\) = Supply Voltage (rms)</li><li>\(I\) = Circuit Current (rms)</li></ul>
+<p>\(\omega=2\pi f\) (rad/s), \(f\) = frequency (Hz)</p>
+<h3 class="teacher-notes-group">1) Impedances</h3>
+<ul><li>Resistance, \(Z_R=R\) (in phase with \(I\))</li><li>Inductive reactance, \(Z_L=jX_L=j\omega L\) (\(I\) lags \(V\) by \(90^\circ\))</li><li>Capacitive reactance, \(Z_C=-jX_C=-\dfrac j{\omega C}\) (\(I\) leads \(V\) by \(90^\circ\))</li></ul>
+<p class="source-notes-editorial">Net Reactance — \(X=X_L-X_C\) (positive → inductive) (negative → capacitive)</p>
+<h3 class="teacher-notes-group">2) Total Impedance (\(Z\))</h3>
+<p>In a series R–L–C circuit,</p>
+<div class="source-equation teacher-answer-part">\[Z=R+j(X_L-X_C)=R+jX\]</div>
+<div class="source-equation teacher-answer-part">\[|Z|=\sqrt{R^2+(X_L-X_C)^2}\]</div>
+<div class="source-equation teacher-answer-part">\[Z=|Z|\angle\phi\]</div>
+<h3 class="teacher-notes-group">3) Phasor Diagram (Voltage Triangle)</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p15-02.png" width="289" height="260" alt="Voltage triangle with I as reference and opposing reactive drops"><figcaption>PDF p. 15 · Voltage triangle with I as reference and opposing reactive drops</figcaption></figure>
+<div class="source-equation teacher-answer-part">\[V=IZ\]</div>
+<div class="source-equation teacher-answer-part">\[V=\sqrt{V_R^2+(V_L-V_C)^2}\]</div>
+<div class="source-equation teacher-answer-part">\[\tan\phi=\dfrac{V_L-V_C}{V_R}=\dfrac{X_L-X_C}R\]</div>
+<h3 class="teacher-notes-group">4) Circuit Current (\(I\))</h3>
+<div class="source-equation teacher-answer-part">\[I=\dfrac VZ=\dfrac V{\sqrt{R^2+(X_L-X_C)^2}}\]</div>
+<ul><li>If \(X_L&gt;X_C\) → Circuit is inductive (\(I\) lags \(V\) by \(\phi\))</li><li>If \(X_L&lt;X_C\) → Circuit is capacitive (\(I\) leads \(V\) by \(\phi\))</li><li>If \(X_L=X_C\) → Circuit is at resonance, \(\phi=0^\circ\)</li></ul>
+<h3 class="teacher-notes-group">5) Voltage Drops</h3>
+<ul><li>\(V_R=IR\) (in phase with \(I\))</li><li>\(V_L=IX_L\) (leads \(I\) by \(90^\circ\))</li><li>\(V_C=IX_C\) (lags \(I\) by \(90^\circ\))</li></ul>
+<p>Supply Voltage,</p>
+<div class="source-equation teacher-answer-part">\[V=\sqrt{V_R^2+(V_L-V_C)^2}\]</div>
+<h3 class="teacher-notes-group">6) Power</h3>
+<ul><li>Real Power, \(P=I^2R=VI\cos\phi\) (watts)</li><li>Reactive Power, \(Q=I^2(X_L-X_C)=VI\sin\phi\) (VAR)</li><li>Apparent Power, \(S=VI=I^2Z\) (VA)</li><li>Power Factor, \(\cos\phi=\dfrac PS\)</li></ul>
+<p class="source-notes-editorial">At resonance (\(X_L=X_C\)) — \(X=0\), \(Z=R\) (minimum), \(I=\dfrac VR\) (maximum), \(\phi=0^\circ\), Power factor \(=1\)</p>
+
+</section>
+<section class="document-page" id="page-16">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=16">Teacher’s PDF · p. 16</a>
+<h2>Real Power, Reactive Power, Apparent Power, Power Factor</h2>
+<p>In AC circuits, power is not constant as in DC circuits. It varies sinusoidally. Therefore, we use average or RMS values to define different types of power.</p>
+<h3 class="teacher-notes-group">1. Real Power (\(P\))</h3>
+<p>The average power actually consumed by the resistive part of the load and converted into useful work.</p>
+<div class="source-equation teacher-answer-part">\[P=VI\cos\phi\quad\text{(Watt)}\]</div>
+<p>Where, \(V\) = RMS voltage (V), \(I\) = RMS current (A), \(\phi\) = Phase angle between \(V\) and \(I\)</p>
+<p>Unit — Watt (W)</p>
+<ul><li>It is positive for both inductive and capacitive circuits.</li><li>It represents the actual power used in doing useful work.</li></ul>
+<h3 class="teacher-notes-group">2. Reactive Power (\(Q\))</h3>
+<p>The power which oscillates between the source and reactive elements (L or C) of the circuit. It does no useful work.</p>
+<div class="source-equation teacher-answer-part">\[Q=VI\sin\phi\quad\text{(var)}\]</div>
+<ul><li>\(Q\) is positive for inductive load (lagging current).</li><li>\(Q\) is negative for capacitive load (leading current).</li></ul>
+<p>Unit — Var (Volt–Ampere Reactive)</p>
+<ul><li>It indicates the amount of power that oscillates between source and reactive elements.</li><li>It is necessary for the working of inductors and capacitors.</li></ul>
+<h3 class="teacher-notes-group">3. Apparent Power (\(S\))</h3>
+<p>The product of RMS voltage and RMS current. It is the total power supplied by the source.</p>
+<div class="source-equation teacher-answer-part">\[S=VI\quad\text{(VA)}\]</div>
+<p>Also, \(S^2=P^2+Q^2\) or \(S=\sqrt{P^2+Q^2}\)</p>
+<p>Unit — VA (Volt–Ampere)</p>
+<ul><li>It includes both real and reactive powers.</li><li>It is always greater than or equal to real power. (\(S\ge P\))</li></ul>
+<h3 class="teacher-notes-group">4. Power Factor (\(\cos\phi\))</h3>
+<p>It is the ratio of real power to apparent power.</p>
+<div class="source-equation teacher-answer-part">\[\cos\phi=\dfrac PS=\dfrac P{VI}\]</div>
+<ul><li>\(0&lt;\cos\phi&lt;1\) for practical circuits.</li><li>\(\cos\phi=1\) for purely resistive load.</li><li>Low power factor means more current for the same power.</li><li>Higher power factor is desirable.</li></ul>
+<h3 class="teacher-notes-group">Power Triangle</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p16-01.png" width="379" height="228" alt="Real power P, reactive power Q and apparent power S"><figcaption>PDF p. 16 · Real power P, reactive power Q and apparent power S</figcaption></figure>
+<div class="source-equation teacher-answer-part">\[\cos\phi=\dfrac{\text{adjacent side}}{\text{hypotenuse}}=\dfrac PS\]</div>
+
+</section>
+<section class="document-page" id="page-17">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=17">Teacher’s PDF · p. 17</a>
+<h2>Three-Phase Balanced Circuits</h2>
+<h3 class="teacher-notes-group">1. Introduction</h3>
+<p>A three-phase system consists of three sinusoidal voltages (or currents) of equal magnitude and frequency, displaced in phase by \(120^\circ\) from each other. When the three phase quantities are equal in magnitude and phase displacement, the system is said to be balanced.</p>
+<h3 class="teacher-notes-group">Advantages</h3>
+<ul><li>Constant power to the load.</li><li>More economical conductors (for same power).</li><li>Smaller and lighter machines.</li><li>Higher efficiency.</li></ul>
+<h3 class="teacher-notes-group">2. Three-Phase Voltages</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p17-01.png" width="447" height="179" alt="Three sinusoidal voltages VR, VY and VB displaced by 120°"><figcaption>PDF p. 17 · Three sinusoidal voltages VR, VY and VB displaced by 120°</figcaption></figure>
+<p>Instantaneous phase voltages</p>
+<div class="source-equation teacher-answer-part">\[V_R=V_m\sin\omega t\]</div>
+<div class="source-equation teacher-answer-part">\[V_Y=V_m\sin(\omega t-120^\circ)\]</div>
+<div class="source-equation teacher-answer-part">\[V_B=V_m\sin(\omega t-240^\circ)\]</div>
+<p>\(V_m\) = Peak value (maximum), \(V_{ph}\) = RMS value per phase, \(\omega=2\pi f\) (rad/s), \(f\) = frequency (Hz)</p>
+<h3 class="teacher-notes-group">3. Connections of Three-Phase System</h3>
+<h3 class="teacher-notes-group">(A) Star (Y) Connection</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p17-02.png" width="469" height="196" alt="Star with neutral N, phase impedances and line voltages"><figcaption>PDF p. 17 · Star with neutral N, phase impedances and line voltages</figcaption></figure>
+<p>Line current = Phase current</p>
+<div class="source-equation teacher-answer-part">\[I_L=I_{ph}\]</div>
+<p>Line voltage \(=\sqrt3\times\) Phase voltage</p>
+<div class="source-equation teacher-answer-part">\[V_L=\sqrt3\,V_{ph}\]</div>
+<h3 class="teacher-notes-group">Derivation (Voltage relation)</h3>
+<p>Consider phasor diagram of phase voltages.</p>
+<p>\(V_{RN}\), \(V_{YN}\), \(V_{BN}\) are equal in magnitude and \(120^\circ\) apart.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p17-03.png" width="325" height="140" alt="Phase voltage phasors labelled 0°, −120° and +120°"><figcaption>PDF p. 17 · Phase voltage phasors labelled 0°, −120° and +120°</figcaption></figure>
+<p>Line voltage \(V_{RY}=V_{RN}-V_{YN}\)</p>
+<div class="source-equation teacher-answer-part">\[|V_{RY}|=\sqrt{V_{RN}^2+V_{YN}^2-2V_{RN}V_{YN}\cos120^\circ}\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{V_{ph}^2+V_{ph}^2-2V_{ph}^2\left(-\dfrac12\right)}\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{3V_{ph}^2}=\sqrt3\,V_{ph}\]</div>
+<div class="source-equation teacher-answer-part">\[V_L=\sqrt3\,V_{ph}\]</div>
+<p>Also, \(V_{RY}\) leads \(V_{RN}\) by \(30^\circ\).</p>
+<p>(Similarly for other line voltages)</p>
+<div class="document-table"><table><thead><tr><th>Line voltages</th><th>Line currents</th></tr></thead><tbody>
+<tr><td>\(V_{RY}=\sqrt3\,V_{ph}\angle30^\circ\)</td><td>\(I_R=I_{ph}\angle0^\circ\)</td></tr>
+<tr><td>\(V_{YB}=\sqrt3\,V_{ph}\angle30^\circ\)</td><td>\(I_Y=I_{ph}\angle-120^\circ\)</td></tr>
+<tr><td>\(V_{BR}=\sqrt3\,V_{ph}\angle30^\circ\)</td><td>\(I_B=I_{ph}\angle+120^\circ\)</td></tr>
+</tbody></table></div>
+<h3 class="teacher-notes-group">(B) Delta (\(\Delta\)) Connection</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p17-04.png" width="517" height="196" alt="Delta branches, current arrows and line voltages"><figcaption>PDF p. 17 · Delta branches, current arrows and line voltages</figcaption></figure>
+<p>Line voltage = Phase voltage</p>
+<div class="source-equation teacher-answer-part">\[V_L=V_{ph}\]</div>
+<p>Line current \(=\sqrt3\times\) Phase current</p>
+<div class="source-equation teacher-answer-part">\[I_L=\sqrt3\,I_{ph}\]</div>
+<h3 class="teacher-notes-group">Derivation (Current relation)</h3>
+<p>Consider R-junction. \(I_R=I_{RY}-I_{BR}\)</p>
+<p>From phasor diagram of currents,</p>
+<p>\(I_{RY}\) and \(I_{BR}\) are equal in magnitude \(I_{ph}\) and displaced by \(120^\circ\) (phase sequence R–Y–B).</p>
+<p>Hence angle between \(I_{RY}\) and \(I_{BR}=120^\circ\)</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p17-05.png" width="166" height="152" alt="Delta phase currents and resultant line current IR"><figcaption>PDF p. 17 · Delta phase currents and resultant line current IR</figcaption></figure>
+<div class="source-equation teacher-answer-part">\[|I_R|=\sqrt{I_{RY}^2+I_{BR}^2-2I_{RY}I_{BR}\cos120^\circ}\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{I_{ph}^2+I_{ph}^2-2I_{ph}^2\left(-\dfrac12\right)}\]</div>
+<div class="source-equation teacher-answer-part">\[=\sqrt{3I_{ph}^2}=\sqrt3\,I_{ph}\]</div>
+<div class="source-equation teacher-answer-part">\[I_L=\sqrt3\,I_{ph}\]</div>
+<div class="document-table"><table><thead><tr><th>Phase currents</th><th>Line currents</th></tr></thead><tbody>
+<tr><td>\(I_{RY}=I_{ph}\angle0^\circ\)</td><td>\(I_R=\sqrt3\,I_{ph}\angle-30^\circ\)</td></tr>
+<tr><td>\(I_{YB}=I_{ph}\angle-120^\circ\)</td><td>\(I_Y=\sqrt3\,I_{ph}\angle-150^\circ\)</td></tr>
+<tr><td>\(I_{BR}=I_{ph}\angle+120^\circ\)</td><td>\(I_B=\sqrt3\,I_{ph}\angle+90^\circ\)</td></tr>
+</tbody></table></div>
+<h3 class="teacher-notes-group">Note</h3>
+<ul><li>In a balanced system, the sum of the three phase voltages (or currents) at any instant is zero. \(V_{RN}+V_{YN}+V_{BN}=0\) and \(I_R+I_Y+I_B=0\)</li><li>The power delivered to a balanced three-phase load is constant (no pulsation).</li></ul>
+<h3 class="teacher-notes-group">Power in Balanced Three-Phase Circuit</h3>
+<p>Total real power,</p>
+<div class="source-equation teacher-answer-part">\[P=3V_{ph}I_{ph}\cos\phi=\sqrt3\,V_L I_L\cos\phi\quad\text{(Watt)}\]</div>
+<p>Total reactive power,</p>
+<div class="source-equation teacher-answer-part">\[Q=3V_{ph}I_{ph}\sin\phi=\sqrt3\,V_L I_L\sin\phi\quad\text{(VAR)}\]</div>
+<p>Total apparent power,</p>
+<div class="source-equation teacher-answer-part">\[S=3V_{ph}I_{ph}=\sqrt3\,V_L I_L\quad\text{(VA)}\]</div>
+<p>Power factor, \(pf=\cos\phi=\dfrac PS\)</p>
+
+</section>
+<section class="document-page" id="page-18">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=18">Teacher’s PDF · p. 18</a>
+<h2>Derivation of Relationship between Phase and Line Voltages in Star Connection Using Vector Diagram</h2>
+<p>Consider a 3-phase balanced supply connected in star (Y) to a balanced load. Let the phase (line-to-neutral) voltages be</p>
+<div class="source-equation teacher-answer-part">\[V_{RN}=V_{ph}\angle0^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{YN}=V_{ph}\angle-120^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{BN}=V_{ph}\angle+120^\circ\]</div>
+<p>The line (line-to-line) voltages are</p>
+<div class="source-equation teacher-answer-part">\[V_{RY}=V_{RN}-V_{YN}\]</div>
+<div class="source-equation teacher-answer-part">\[V_{YB}=V_{YN}-V_{BN}\]</div>
+<div class="source-equation teacher-answer-part">\[V_{BR}=V_{BN}-V_{RN}\]</div>
+<h3 class="teacher-notes-group">1. Vector Diagram (Phase Voltages)</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p18-01.png" width="491" height="503" alt="Three star phase voltages about neutral N with 120° separation"><figcaption>PDF p. 18 · Three star phase voltages about neutral N with 120° separation</figcaption></figure>
+<h3 class="teacher-notes-group">2. Line Voltages in terms of Phase Voltages</h3>
+<div class="source-equation teacher-answer-part">\[V_{RY}=V_{RN}-V_{YN}\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\angle0^\circ-V_{ph}\angle-120^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}[1-(\cos{-120^\circ}+j\sin{-120^\circ})]\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\left[1-\left(-\dfrac12-j\dfrac{\sqrt3}2\right)\right]\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\left[\dfrac32+j\dfrac{\sqrt3}2\right]\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\sqrt3\angle30^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{YB}=V_{YN}-V_{BN}\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\angle-120^\circ-V_{ph}\angle+120^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\sqrt3\angle-90^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{BR}=V_{BN}-V_{RN}\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\angle+120^\circ-V_{ph}\angle0^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}\sqrt3\angle150^\circ\]</div>
+<h3 class="teacher-notes-group">3. Magnitude Relationship</h3>
+<div class="source-equation teacher-answer-part">\[|V_{\text{Line}}|=\sqrt3\,|V_{\text{Phase}}|\]</div>
+<p>i.e., \(V_L=\sqrt3\,V_{ph}\)</p>
+<h3 class="teacher-notes-group">4. Phase Relationship</h3>
+<ul><li>\(V_{RY}\) leads \(V_{RN}\) by \(30^\circ\)</li><li>\(V_{YB}\) leads \(V_{YN}\) by \(30^\circ\)</li><li>\(V_{BR}\) leads \(V_{BN}\) by \(30^\circ\)</li></ul>
+<p>Therefore, in star (Y) connection,</p>
+<ul><li>The line voltage is \(\sqrt3\) times the phase voltage.</li><li>The line voltage leads the corresponding phase voltage by \(30^\circ\).</li></ul>
+
+</section>
+<section class="document-page" id="page-19">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/bee-unit-2.pdf#page=19">Teacher’s PDF · p. 19</a>
+<h2>Derivation of Relationship between Phase and Line Voltages in Delta Connection Using Vector Diagram</h2>
+<h3 class="teacher-notes-group">1. Delta Connection</h3>
+<p>In a delta connected system, the three phases are connected in closed loop as shown in figure.</p>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p19-01.png" width="343" height="296" alt="Delta loop ABC with phase impedances and voltage markings"><figcaption>PDF p. 19 · Delta loop ABC with phase impedances and voltage markings</figcaption></figure>
+<p>Phase (line to line) voltages — \(V_{AB},\ V_{BC},\ V_{CA}\)</p>
+<h3 class="teacher-notes-group">2. Let the phase (line to line) voltages be</h3>
+<div class="source-equation teacher-answer-part">\[V_{AB}=V_{ph}\angle0^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{BC}=V_{ph}\angle-120^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{CA}=V_{ph}\angle+120^\circ\]</div>
+<h3 class="teacher-notes-group">3. Line Voltages</h3>
+<aside class="correction"><strong>Editorial correction · Delta connection</strong>In delta, each phase is already connected across two lines. The following differences in the teacher’s derivation do not represent line voltages. For the same pair of terminals, \(V_L=V_{ph}\) with no phase shift.</aside>
+<p>Line voltage is the phasor difference between two phase voltages.</p>
+<div class="source-equation teacher-answer-part">\[V_A=V_{AB}-V_{CA}\]</div>
+<div class="source-equation teacher-answer-part">\[V_B=V_{BC}-V_{AB}\]</div>
+<div class="source-equation teacher-answer-part">\[V_C=V_{CA}-V_{BC}\]</div>
+<h3 class="teacher-notes-group">4. Vector Diagram of Phase Voltages</h3>
+<figure class="source-visual teacher-notes-figure"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-2/u2-p19-02.png" width="410" height="303" alt="Delta phase voltages VAB, VBC and VCA at 120° intervals"><figcaption>PDF p. 19 · Delta phase voltages VAB, VBC and VCA at 120° intervals</figcaption></figure>
+<p>Hence,</p>
+<div class="source-equation teacher-answer-part">\[V_{AB}=V_{ph}\angle0^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{BC}=V_{ph}\angle-120^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_{CA}=V_{ph}\angle+120^\circ\]</div>
+<h3 class="teacher-notes-group">5. Derivation (For line voltage \(V_A\))</h3>
+<div class="source-equation teacher-answer-part">\[V_A=V_{AB}-V_{CA}\]</div>
+<p>From vector diagram, \(V_{AB}\) and \(V_{CA}\) are \(120^\circ\) apart.</p>
+<p>Using cosine rule,</p>
+<div class="source-equation teacher-answer-part">\[|V_A|^2=|V_{AB}|^2+|V_{CA}|^2-2|V_{AB}||V_{CA}|\cos120^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[=V_{ph}^2+V_{ph}^2-2V_{ph}V_{ph}\left(-\dfrac12\right)\]</div>
+<div class="source-equation teacher-answer-part">\[=2V_{ph}^2+V_{ph}^2=3V_{ph}^2\]</div>
+<div class="source-equation teacher-answer-part">\[|V_A|=\sqrt3\,V_{ph}\]</div>
+<p>The angle of \(V_A\) with \(V_{AB}\) is \(30^\circ\) (leading).</p>
+<p>Therefore,</p>
+<div class="source-equation teacher-answer-part">\[V_A=\sqrt3\,V_{ph}\angle30^\circ\]</div>
+<p>Similarly,</p>
+<div class="source-equation teacher-answer-part">\[V_B=\sqrt3\,V_{ph}\angle-90^\circ\]</div>
+<div class="source-equation teacher-answer-part">\[V_C=\sqrt3\,V_{ph}\angle150^\circ\]</div>
+<h3 class="teacher-notes-group">6. Results</h3>
+<ul><li>Magnitude of line voltage \(=\sqrt3\) times the phase voltage.</li><li>Line voltage leads its corresponding phase voltage by \(30^\circ\).</li></ul>
+<p class="source-notes-editorial">Hence, in a balanced delta connection, \(V_L=\sqrt3\,V_{ph}\) and line voltage leads phase voltage by \(30^\circ\).</p>
+<aside class="correction"><strong>Editorial correction · Delta connection</strong>In a delta connection, \(V_L=V_{ph}\). The line voltage and the corresponding phase voltage are the same voltage, with no \(30^\circ\) lead. For balanced delta currents, \(I_L=\sqrt3\,I_{ph}\). The direction of the \(30^\circ\) current displacement depends on the reference convention. See page 17.</aside>
+
+</section>
+</article></div></main>
+<script>
+const sections = [...document.querySelectorAll('.document-page')];
+const links = document.querySelectorAll('.document-contents nav a');
+function markPage() {
+  const offset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 8;
+  let current = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= offset) current = index;
+  });
+  const link = links[current];
+  if (link.hasAttribute('aria-current')) return;
+  links.forEach(item => item.removeAttribute('aria-current'));
+  link.setAttribute('aria-current', 'location');
+  const nav = link.parentElement;
+  const box = link.getBoundingClientRect();
+  const bounds = nav.getBoundingClientRect();
+  if (box.top < bounds.top || box.bottom > bounds.bottom)
+    nav.scrollTop += box.top - bounds.top - 20;
+}
+addEventListener('scroll', markPage, {passive:true});
+addEventListener('resize', markPage);
+addEventListener('load', markPage);
+</script></body></html>
