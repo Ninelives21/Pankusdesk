@@ -54,6 +54,19 @@
 .study-example-title-row { display: flex; align-items: center; gap: var(--space-3, .75rem); flex-wrap: wrap; }
 .study-example-title { display: block; font-weight: var(--font-weight-heavy, 800); color: var(--text-strong); }
 .study-example-question { display: grid; gap: 8px; font-weight: var(--font-weight-regular, 400); color: var(--text); }
+.study-accordion-item.collection-question { padding-block: 0; }
+/* Keep standalone titles prominent when there is no separate question. */
+.study-example-summary-copy:has(.study-example-question:not(:empty)) { gap: .3rem; }
+.study-example-summary-copy:has(.study-example-question:not(:empty)) .study-example-title {
+	color: var(--text-secondary);
+	font-size: .875rem;
+	font-weight: 500;
+	line-height: 1.4;
+}
+.study-example-summary-copy .study-example-question {
+	color: var(--text-strong);
+	font-weight: var(--font-weight-semibold, 700);
+}
 .study-example-question > span { display: block; line-height: 1.65; overflow-wrap: anywhere; }
 .study-example-solution { padding-top: 8px; }
 .study-solution-label {
