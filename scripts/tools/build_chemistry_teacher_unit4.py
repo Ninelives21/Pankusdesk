@@ -62,7 +62,7 @@ def render_question(question, notes_footer=""):
 def render(data, notes_footers):
     navigation = f'<details class="source-nav-group" open><summary><a href="{PAGE}#unit-4">Unit 4 · Polymeric Materials</a></summary>'
     navigation += ''.join(f'<a class="document-nav-child" href="{PAGE}#u4-{key}">{label}</a>' for key, label in LABELS.items()) + '</details>'
-    content = ['<section class="document-page teacher-notes-unit" id="unit-4"><h2>Unit 4 · Polymeric Materials</h2><p>Questions and supplied answers from the Unit 4 study PDFs and supplied class-test compilation. Teacher-note references and corrections remain as supplied; supplementary topics and historical R22 material are identified in context.</p>']
+    content = ['<section class="document-page teacher-notes-unit" id="unit-4"><h2>Unit 4 · Polymeric Materials</h2><p>Exam answers follow the teacher handout and supplied question sets. Supplementary explanations and corrections are identified where needed.</p>']
     for document in data['documents']:
         category = document['category']
         content.append(f'<section class="bank-source-group teacher-note-subsection" id="u4-{category}"><h3>{LABELS[category]}</h3>')
@@ -97,8 +97,8 @@ def build(text, data):
                 if footer:
                     notes_footers[identifier] = footer[0]
     nav, body = render(data, notes_footers)
-    # Keep the reviewed exam answers while rebuilding the archived collections.
-    for category in ('mid2', 'endsem', 'faqs'):
+    # Preserve each reviewed section, including QBank and Class test, on rebuild.
+    for category in LABELS:
         current = unit4_section(text, category)
         if current and EXAM_PREP_MARKER in current[0]:
             body = body.replace(unit4_section(body, category)[0], current[0], 1)
