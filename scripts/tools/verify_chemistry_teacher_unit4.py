@@ -108,10 +108,10 @@ def verify_faq_occurrences(doc):
         assert len(ids) == len(set(ids)), identifier
         count = len({paper_for[id_] for id_ in ids})
         label = next(n for n in doc.ids[identifier].elements() if n.has_class('study-example-title'))
-        if count:
-            assert label.text().endswith(f' · {count} of {len(paper_ids)} papers'), identifier
-        else:
-            assert label.text() in {'Short practice', 'Long practice'}, identifier
+        suffix = f' · {count} of {len(paper_ids)} papers'
+        assert label.text().endswith(suffix), identifier
+        if not count:
+            assert label.text().removesuffix(suffix) in {'Short practice', 'Long practice'}, identifier
     print('PASS: Unit 4 FAQ frequencies and additional practice grouping match the eight supplied papers.')
 
 

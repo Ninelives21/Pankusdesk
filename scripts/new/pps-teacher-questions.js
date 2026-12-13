@@ -58,7 +58,7 @@
         details.id = id;
         const summary = node('summary');
         const copy = node('span', 'study-example-summary-copy');
-        if (frequency) copy.append(node('span', 'question-frequency', frequency));
+        if (frequency) copy.append(node('span', 'study-example-title question-frequency', frequency));
         copy.append(questionText(record.question_text));
         if (!frequency) {
             const metadata = [occurrenceLabel(record), ...paperMetadata(record)].filter(Boolean).join(' · ');
@@ -110,7 +110,7 @@
             const { occurrences, papers } = evidence;
 
             const { details, content } = accordion(`faq-${group.id}`, occurrences[0],
-                pilot?.occurrences.get(occurrences[0].id), `${papers} of ${totalPapers} papers`);
+                pilot?.occurrences.get(occurrences[0].id), window.PankuStudyUI.paperFrequency(papers, totalPapers));
             const sources = node('ul');
             for (const record of occurrences) {
                 const item = node('li');
