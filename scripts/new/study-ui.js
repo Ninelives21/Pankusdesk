@@ -409,7 +409,25 @@ function initIndexedNav(root = document, options = {}) {
 	return { setActive, observer: null, items };
 }
 
+// Static collections include the ratio in HTML. Dynamic lists use the same wording.
+function paperFrequency(matches, total) {
+	return `${matches} out of ${total} papers`;
+}
+
+function formatPaperFrequencies() {
+	for (const label of document.querySelectorAll('summary .study-example-title')) {
+		for (const child of label.childNodes) {
+			if (child.nodeType !== Node.TEXT_NODE || !child.data.includes(' papers')) continue;
+			child.data = child.data.replace(/\b(\d+) of (\d+) papers\b/g,
+				(_, matches, total) => paperFrequency(matches, total));
+		}
+	}
+}
+
+formatPaperFrequencies();
+
 window.PankuStudyUI = {
+	paperFrequency,
 	escapeHtml,
 	formatText,
 	typesetMath,
