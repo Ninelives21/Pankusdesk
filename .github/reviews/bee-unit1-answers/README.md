@@ -53,12 +53,14 @@ Rebuilt the original circuits from all ten exam crops. The companion script uses
 
 ## Screenshots
 
+[Mid 1 desktop](desktop-mid1.png) · [Mid 1 mobile](mobile-mid1.png)
+
 [Desktop answer](desktop-answer.png) · [Mobile answer](mobile-answer.png) · [Desktop related questions](desktop-related.png) · [Mobile related questions](mobile-related.png)
 
 [Desktop calculation](desktop-calculation.png) · [Mobile calculation](mobile-calculation.png)
 
 ## Browser and scope verification
 
-Chromium at 1440 and 390 px rendered 250 Unit 1 MathJax expressions without math errors or page-level horizontal overflow. Checked all 49 page citations against the 49 reverse links, all FAQ targets, original images and both textbook topic IDs. Followed E-26BEE-B-2 to page 10 and returned to the expanded question. On the simulated GitHub Pages prefix the unchanged textbook page requested some root assets before applying its base path. Both topic targets subsequently rendered under the correct prefix.
+Chromium at 1440 and 390 px rendered 250 Unit 1 MathJax expressions without math errors or page-level horizontal overflow. Checked all 49 page citations against the 49 reverse links, all FAQ targets, original images and both textbook topic IDs. Followed E-26BEE-B-2 to page 10 and returned to the expanded question. Also followed M1-25-A-b to page 10 and back on desktop and mobile. Both supplementary textbook topics have return links. The textbook page uses the same relative base as the questions page for GitHub Pages.
 
 Compared all question summaries with the merged source. The FAQ block and Units 2–5 are byte-identical. Removing the new Related questions blocks reproduces the original Unit 1 Teacher’s Notes exactly. No changes to source assets, homepage or shared scripts.

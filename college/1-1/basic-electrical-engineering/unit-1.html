@@ -4,13 +4,7 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<base id="site-base" href="/" />
-		<script>
-			const base = document.getElementById('site-base');
-			if (window.location.hostname.endsWith('github.io')) {
-				base.href = '/Pankusdesk/';
-			}
-		</script>
+		<base id="site-base" href="../../../" />
 
 		<title>Unit 1 · Panku's Desk</title>
 
@@ -38,5 +32,32 @@
 		>
 			<div class="unit-loading">Loading unit…</div>
 		</main>
+		<template data-related-topic="u1-electrical-energy">
+			<details class="study-explainer related-questions">
+				<summary>Related questions (1)</summary>
+				<p><strong>End Sem</strong></p>
+				<ul><li><a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-wise.html#E-26BEE-B-1a">Explain the role of electrical energy in modern life and various engineering branches.</a> <small>R25 · End Sem · 2026-01 · B(1a) · 5 marks</small></li></ul>
+			</details>
+		</template>
+		<template data-related-topic="u1-sources">
+			<details class="study-explainer related-questions">
+				<summary>Related questions (1)</summary>
+				<p><strong>End Sem</strong></p>
+				<ul><li><a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-wise.html#E-26BEEE-B-1a">Explain about the different types of sources?</a> <small>R25 · End Sem · 2026-01 · B(1a) · 5 marks</small></li></ul>
+			</details>
+		</template>
+		<script>
+			// The shared unit renderer inserts textbook topics after fetching the KB.
+			const relatedTopics = new MutationObserver(() => {
+				const templates = document.querySelectorAll('template[data-related-topic]');
+				if (![...templates].every(t => document.getElementById(t.dataset.relatedTopic))) return;
+				relatedTopics.disconnect();
+				for (const template of templates) {
+					document.getElementById(template.dataset.relatedTopic)
+						.querySelector('.topic-note-header').after(template.content);
+				}
+			});
+			relatedTopics.observe(document.querySelector('main'), {childList: true, subtree: true});
+		</script>
 	</body>
 </html>
