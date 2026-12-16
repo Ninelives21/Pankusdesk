@@ -27,27 +27,19 @@ async function initUnitClassNotes() {
 			return;
 		}
 
-		const cfg = subject.classNotes || {};
-		const manifestPath = cfg.sourceManifest || 'kb/data/source-manifest.json';
-		const manifest = await fetchJson(new URL(manifestPath, subjectUrl).href);
-		const collectionName = cfg.collection || 'class_sources';
-		const sources = (manifest?.[collectionName] || [])
-			.filter(item => Number(item.unit) === unitNumber && item.entry)
-			.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-		// Undated packets are separate source records: never manufacture calendar dates.
-		const undatedSources = (cfg.undatedCollection ? manifest?.[cfg.undatedCollection] || [] : [])
-			.filter(item => Number(item.unit) === unitNumber && item.entry);
-		sources.push(...undatedSources);
-		if (!sources.length) throw new Error(`No class-note entries are available for Unit ${unitNumber}.`);
-
-		const entries = await Promise.all(sources.map(async source => ({
-			source,
-			entry: await fetchJson(new URL(source.entry, subjectUrl).href),
-		})));
-
-		renderPage(page, subject, subjectUrl, unitMeta, entries);
+		if (unitMeta.classNotesFragment) {
+			const response = await fetch(new URL(unitMeta.classNotesFragment, subjectUrl));
+			if (!response.ok) throw new Error('Could not load topic notes.');
+			const fragment = document.createElement('template');
+			fragment.innerHTML = await response.text();
+			renderPage(page, subject, subjectUrl, unitMeta, [], fragment.content);
+			window.PankuStudyUI.initIndexedNav(page, { navSelector: '[data-topic-nav]', linkSelector: 'a' });
+		} else {
+			const entries = await loadEntries(subject, subjectUrl, unitNumber);
+			renderPage(page, subject, subjectUrl, unitMeta, entries);
+			setupDateNavigation(page);
+		}
 		window.PankuStudyUI?.initAccordions?.(page);
-		setupDateNavigation(page);
 		try {
 			await typesetMath(page);
 		} catch (mathError) {
@@ -60,7 +52,27 @@ async function initUnitClassNotes() {
 	}
 }
 
-function renderPage(page, subject, subjectUrl, unitMeta, entries) {
+async function loadEntries(subject, subjectUrl, unitNumber) {
+	const cfg = subject.classNotes || {};
+	const manifestPath = cfg.sourceManifest || 'kb/data/source-manifest.json';
+	const manifest = await fetchJson(new URL(manifestPath, subjectUrl).href);
+	const collectionName = cfg.collection || 'class_sources';
+	const sources = (manifest?.[collectionName] || [])
+		.filter(item => Number(item.unit) === unitNumber && item.entry)
+		.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+	// Undated packets are separate source records: never manufacture calendar dates.
+	const undatedSources = (cfg.undatedCollection ? manifest?.[cfg.undatedCollection] || [] : [])
+		.filter(item => Number(item.unit) === unitNumber && item.entry);
+	sources.push(...undatedSources);
+	if (!sources.length) throw new Error(`No class-note entries are available for Unit ${unitNumber}.`);
+
+	return Promise.all(sources.map(async source => ({
+		source,
+		entry: await fetchJson(new URL(source.entry, subjectUrl).href),
+	})));
+}
+
+function renderPage(page, subject, subjectUrl, unitMeta, entries, fragment) {
 	const unitNumber = Number(unitMeta.number);
 	const unitLabel = toRoman(unitNumber);
 	const subjectHome = new URL('./index.html', subjectUrl).href;
@@ -88,15 +100,15 @@ function renderPage(page, subject, subjectUrl, unitMeta, entries) {
 			<div class="eyebrow">${escapeHtml(subject.name)} · Unit ${escapeHtml(unitLabel)}</div>
 			<h1>Priyanka's Class Notes</h1>
 			<p>${escapeHtml(unitMeta.title)}</p>
-			<p class="class-notes-policy">Notebook meaning is preserved and awkward English is lightly cleaned for study. When a later class only continues an earlier page, the new material is assimilated into that earlier lesson so the same topic is not repeated. Undated material is labelled separately and is not assigned a calendar date.</p>
+			${fragment ? '' : `<p class="class-notes-policy">Notebook meaning is preserved and awkward English is lightly cleaned for study. When a later class only continues an earlier page, the new material is assimilated into that earlier lesson so the same topic is not repeated. Undated material is labelled separately and is not assigned a calendar date.</p>`}
 		</section>
 
 		${resourceNav}
 
 		<div class="class-notes-layout section">
-			<aside class="class-notes-toc" aria-label="Class-note lessons and dates">
+			<aside class="class-notes-toc" aria-label="${fragment ? 'Class-note topics' : 'Class-note lessons and dates'}">
 				${page.dataset.unitNavigation === 'true' ? window.PankuUnitResourceNav.renderUnitSelector({subject,unitNumber,availableUnits:subject.classNotes.availableUnits}) : ''}
-				<div class="toc-label">${entries.some(({entry}) => !entry.date) ? 'Lessons and dates' : 'By date'}</div>
+				${fragment ? '<details open><summary>Topics</summary><nav data-topic-nav></nav></details>' : `<div class="toc-label">${entries.some(({entry}) => !entry.date) ? 'Lessons and dates' : 'By date'}</div>
 				<nav id="class-notes-date-nav">
 					${entries.map(({ source, entry }) => `
 						<a class="class-notes-date-link" href="#${escapeHtml(entry.date || entry.id)}">
@@ -104,7 +116,7 @@ function renderPage(page, subject, subjectUrl, unitMeta, entries) {
 							<span>${escapeHtml(source.nav_label || entry.nav_summary || entry.title || '')}</span>
 						</a>
 					`).join('')}
-				</nav>
+				</nav>`}
 			</aside>
 
 			<section class="class-notes-content" aria-label="Class notes">
@@ -112,6 +124,18 @@ function renderPage(page, subject, subjectUrl, unitMeta, entries) {
 			</section>
 		</div>
 	`;
+	if (fragment) {
+		page.classList.add('topic-notes');
+		page.querySelector('.class-notes-hero').append(fragment.querySelector('.class-notes-policy'));
+		const nav = page.querySelector('[data-topic-nav]');
+		for (const topic of fragment.querySelectorAll('.class-notes-entry')) {
+			const link = document.createElement('a');
+			link.href = location.pathname + location.search + '#' + topic.id;
+			link.textContent = topic.querySelector('h2').textContent;
+			nav.append(link);
+		}
+		page.querySelector('.class-notes-content').append(fragment);
+	}
 }
 
 function renderSuppliedNotes(page, subject, subjectUrl, entry) {

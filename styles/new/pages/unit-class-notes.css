@@ -280,3 +280,49 @@
  .supplied-notes-toc { position: static; max-height: none; }
  .supplied-notes-toc nav { grid-template-columns: minmax(0, 1fr); }
 }
+
+.topic-notes .class-notes-toc { top: 5rem; max-height: calc(100vh - 6rem); }
+.topic-notes summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+.topic-notes [data-topic-nav] a {
+	padding: .55rem .7rem;
+	border-radius: .65rem;
+	color: var(--text);
+	text-decoration: none;
+	line-height: 1.4;
+}
+.topic-notes [data-topic-nav] a:is(:hover, .is-active) {
+	background: #e6f1fc;
+	color: var(--primary);
+	font-weight: 700;
+}
+.topic-notes .class-notes-entry { min-width: 0; overflow: visible; scroll-margin-top: 5rem; }
+.topic-notes .class-notes-entry-header { border-radius: 22px 22px 0 0; }
+.topic-notes .class-notes-copy aside {
+	margin-block: 1rem;
+	padding: .65rem .9rem;
+	border-left: 3px solid #bc944d;
+	background: #fcf8ee;
+	color: #634e27;
+	font-size: .93rem;
+}
+.topic-notes .class-notes-copy details { margin-top: 1rem; }
+.topic-notes img { display: block; width: min(100%, 650px); margin: 1rem auto; }
+.topic-notes .iters { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.topic-notes .iters :is(td, th) { border-bottom: 1px solid var(--line); text-align: right; padding: .35rem .1rem; }
+.topic-notes .class-notes-copy mjx-container { overflow: visible; }
+@media (max-width: 900px) {
+	.topic-notes .class-notes-toc { max-height: none; }
+}
+@media (max-width: 540px) {
+	.topic-notes .class-notes-copy { padding: 1rem .65rem; }
+	.topic-notes .iters { font-size: clamp(.65rem, 3vw, .9rem); }
+}
+
+/* Keep indivisible matrices and iteration formulas within the notebook column. */
+.topic-notes .class-notes-copy { container-type: inline-size; }
+@container (max-width: 360px) {
+	.topic-notes mjx-container[display="true"] > mjx-math { font-size: 4.9cqi; }
+}
+
+/* Keep MathJax’s screen-reader duplicate from widening wrapped lines. */
+.topic-notes mjx-container mjx-assistive-mml { width: 1px !important; }

@@ -1,0 +1,764 @@
+<!-- MAC_Unit1_Revised_Preview.html · SHA-256 6781849848d41a147e13d5ba45b371d3ad6e945322babb2cacd1a40b521ce2bd -->
+<p class="class-notes-policy">Topic-wise notes from all 31 notebook pages. Original scans are retained. Editorial notes identify corrections, reconstructed working and completed solutions. Iterations use full precision; displayed values are rounded. MathJax requires internet access.</p>
+<section class="class-notes-entry" id="topic1">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 01 / 06</div><h2>Normal Form of a Matrix</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow" id="2026-08-25">SOURCE • PDF PAGE 1 / 31</div>
+<p>Rank gives number of independent rows.</p>
+
+<h3>Normal form (canonical form)</h3>
+
+<p>• Consists of an identity matrix.</p>
+
+<p>• Row and column operations can be used.</p>
+
+<p>• Only row transformations can be used in echelon form.</p>
+
+<p>Matrices of the forms \([I_r\;0]\), \(\begin{bmatrix}I_r\\0\end{bmatrix}\) and \(\begin{bmatrix}I_r&amp;0\\0&amp;0\end{bmatrix}\) are said to be in normal form, where \(I_r\) is an identity matrix.</p>
+
+<h3>Examples</h3>
+<div class="formula">
+\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\end{bmatrix}\]</div>
+<div class="formula">
+\[\begin{bmatrix}1&amp;0\\0&amp;1\\0&amp;0\end{bmatrix}\]</div>
+<div class="formula">
+\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+
+<p><strong>Note:</strong> To reduce a given matrix into normal form, use both row and column transformations. After reducing into normal form, \(\rho(A)\) is given by the order of the identity matrix in it.</p>
+<details><summary>View original handwritten page 1</summary><img alt="Original notebook page 1" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-01.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 2 / 31</div>
+<h3>Example 1 — Rank using normal form</h3>
+\[\begin{bmatrix}2&amp;3&amp;-1&amp;1\\1&amp;-1&amp;-2&amp;-4\\3&amp;1&amp;3&amp;-2\\6&amp;3&amp;0&amp;-7\end{bmatrix}\]
+<p>\(R_2\to2R_2-R_1,\) \(R_3\to2R_3-3R_1,\) \(R_4\to R_4-3R_1\)</p>
+\[\begin{bmatrix}2&amp;3&amp;-1&amp;1\\0&amp;-5&amp;-3&amp;-9\\0&amp;-7&amp;9&amp;-7\\0&amp;-6&amp;3&amp;-10\end{bmatrix}\]
+<p>\(C_2\to2C_2-3C_1,\) \(C_3\to2C_3+C_1,\) \(C_4\to2C_4-C_1\)</p>
+\[\begin{bmatrix}2&amp;0&amp;0&amp;0\\0&amp;-10&amp;-6&amp;-18\\0&amp;-14&amp;18&amp;-14\\0&amp;-12&amp;6&amp;-20\end{bmatrix}\]
+<p>\(R_1\to R_1/2,\) \(R_i\to-R_i/2\ (i=2,3,4)\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;5&amp;3&amp;9\\0&amp;7&amp;-9&amp;7\\0&amp;6&amp;-3&amp;10\end{bmatrix}\]
+<p>\(R_3\to5R_3-7R_2,\) \(R_4\to5R_4-6R_2\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;5&amp;3&amp;9\\0&amp;0&amp;-66&amp;-28\\0&amp;0&amp;-33&amp;-4\end{bmatrix}\]
+<aside><b>Editorial note:</b> Corrected the last-column arithmetic and reconstructed overwritten entries by applying the recorded transformations. Row scaling signs and row 4 scaling have been made explicit.</aside>
+<details><summary>View original handwritten page 2</summary><img alt="Original notebook page 2" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-02.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 3 / 31</div>
+<h3>Example 1 — continued</h3>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;5&amp;3&amp;9\\0&amp;0&amp;-66&amp;-28\\0&amp;0&amp;-33&amp;-4\end{bmatrix}\]
+<p>\(C_3\to5C_3-3C_2,\) \(C_4\to5C_4-9C_2\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;5&amp;0&amp;0\\0&amp;0&amp;-330&amp;-140\\0&amp;0&amp;-165&amp;-20\end{bmatrix}\]
+<p>\(R_4\to2R_4-R_3\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;5&amp;0&amp;0\\0&amp;0&amp;-330&amp;-140\\0&amp;0&amp;0&amp;100\end{bmatrix}\]
+<p>\(R_2\to R_2/5,\) \(R_3\to-R_3/10,\) \(R_4\to R_4/100\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;33&amp;14\\0&amp;0&amp;0&amp;1\end{bmatrix}\]
+<p>\(C_4\to33C_4-14C_3\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;33&amp;0\\0&amp;0&amp;0&amp;33\end{bmatrix}\]
+<p>\(R_3\to R_3/33,\) \(R_4\to R_4/33\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{bmatrix}\]
+\[\rho(A)=4\]
+<aside><b>Editorial note:</b> Reconstructed and checked every transformation; the canonical form is the final identity, not the intermediate diagonal matrix. Rank checked independently.</aside>
+<details><summary>View original handwritten page 3</summary><img alt="Original notebook page 3" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-03.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 4 / 31</div>
+<h3>Example 2 — Rank by normal form</h3>
+\[\begin{bmatrix}0&amp;1&amp;-3&amp;-1\\1&amp;0&amp;1&amp;1\\3&amp;1&amp;0&amp;2\\1&amp;1&amp;-2&amp;0\end{bmatrix}\]
+<p>\(R_1\leftrightarrow R_2\)</p>
+\[\begin{bmatrix}1&amp;0&amp;1&amp;1\\0&amp;1&amp;-3&amp;-1\\3&amp;1&amp;0&amp;2\\1&amp;1&amp;-2&amp;0\end{bmatrix}\]
+<p>\(R_3\to R_3-3R_1,\) \(R_4\to R_4-R_1\)</p>
+\[\begin{bmatrix}1&amp;0&amp;1&amp;1\\0&amp;1&amp;-3&amp;-1\\0&amp;1&amp;-3&amp;-1\\0&amp;1&amp;-3&amp;-1\end{bmatrix}\]
+<p>\(C_3\to C_3-C_1,\) \(C_4\to C_4-C_1\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;-3&amp;-1\\0&amp;1&amp;-3&amp;-1\\0&amp;1&amp;-3&amp;-1\end{bmatrix}\]
+<p>\(R_3\to R_3-R_2,\) \(R_4\to R_4-R_2\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;-3&amp;-1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\]
+<aside><b>Editorial note:</b> Crossed-out working reconstructed using valid row and column operations.</aside>
+<details><summary>View original handwritten page 4</summary><img alt="Original notebook page 4" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-04.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 5 / 31</div>
+<h3>Example 2 — continued</h3>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;-3&amp;-1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\]
+<p>\(C_3\to C_3+3C_2,\) \(C_4\to C_4+C_2\)</p>
+\[\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{bmatrix}\]
+\[\rho(A)=2\]
+<aside><b>Editorial note:</b> Missing operations and rank conclusion supplied and verified.</aside>
+<details><summary>View original handwritten page 5</summary><img alt="Original notebook page 5" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-05.jpg"/></details>
+</article></div>
+</section>
+<section class="class-notes-entry" id="topic2">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 02 / 06</div><h2>Gauss–Jordan Method</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow" id="2026-08-28">SOURCE • PDF PAGE 6 / 31</div>
+<p>Reference written in notebook: B. S. Grewal, p. 39.</p>
+
+<h3>Gauss–Jordan method</h3>
+
+<p>This method is used to find the inverse of a non-singular matrix.</p>
+
+<p>\(A=IA\) — row transformations till you get \(I\).</p>
+
+<h3>Procedure</h3>
+
+<p>Let \(A\) be a non-singular matrix of order \(n\).</p>
+
+<p>1. Write the given matrix in the form \(A=I_n A\), where \(I_n\) is the identity matrix.</p>
+
+<p>2. Using only row transformations, reduce the above into the form \(I_n=BA\). Here, \(B=A^{-1}\).</p>
+
+<h3>Example 1 — Find inverse using Gauss–Jordan</h3>
+<div class="formula">
+\[\begin{bmatrix}-2&amp;1&amp;3\\0&amp;-1&amp;1\\1&amp;2&amp;0\end{bmatrix}\]</div>
+<div class="formula">
+\[\left[\begin{array}{ccc|ccc}-2&amp;1&amp;3&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0&amp;1&amp;0\\1&amp;2&amp;0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p>\(R_1\leftrightarrow R_3\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|ccc}1&amp;2&amp;0&amp;0&amp;0&amp;1\\0&amp;-1&amp;1&amp;0&amp;1&amp;0\\-2&amp;1&amp;3&amp;1&amp;0&amp;0\end{array}\right]\]</div>
+
+<p>\(R_3\to R_3+2R_1\)</p>
+<details><summary>View original handwritten page 6</summary><img alt="Original notebook page 6" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-06.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 7 / 31</div>
+<h3>Example 1 — verified complete reduction</h3>
+\[\left[\begin{array}{ccc|ccc}-2&amp;1&amp;3&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0&amp;1&amp;0\\1&amp;2&amp;0&amp;0&amp;0&amp;1\end{array}\right]\]
+<p>\(R_1\leftrightarrow R_3\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;2&amp;0&amp;0&amp;0&amp;1\\0&amp;-1&amp;1&amp;0&amp;1&amp;0\\-2&amp;1&amp;3&amp;1&amp;0&amp;0\end{array}\right]\]
+<p>\(R_3\to R_3+2R_1\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;2&amp;0&amp;0&amp;0&amp;1\\0&amp;-1&amp;1&amp;0&amp;1&amp;0\\0&amp;5&amp;3&amp;1&amp;0&amp;2\end{array}\right]\]
+<p>\(R_1\to R_1+2R_2,\) \(R_3\to R_3+5R_2\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;2&amp;0&amp;2&amp;1\\0&amp;-1&amp;1&amp;0&amp;1&amp;0\\0&amp;0&amp;8&amp;1&amp;5&amp;2\end{array}\right]\]
+<p>\(R_1\to4R_1-R_3,\) \(R_2\to8R_2-R_3\)</p>
+\[\left[\begin{array}{ccc|ccc}4&amp;0&amp;0&amp;-1&amp;3&amp;2\\0&amp;-8&amp;0&amp;-1&amp;3&amp;-2\\0&amp;0&amp;8&amp;1&amp;5&amp;2\end{array}\right]\]
+<p>\(R_1\to R_1/4,\) \(R_2\to-R_2/8,\) \(R_3\to R_3/8\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;- \frac{1}{4}&amp;\frac{3}{4}&amp;\frac{1}{2}\\0&amp;1&amp;0&amp;\frac{1}{8}&amp;- \frac{3}{8}&amp;\frac{1}{4}\\0&amp;0&amp;1&amp;\frac{1}{8}&amp;\frac{5}{8}&amp;\frac{1}{4}\end{array}\right]\]
+<p>Therefore the inverse is</p>
+\[\begin{bmatrix}- \frac{1}{4}&amp;\frac{3}{4}&amp;\frac{1}{2}\\\frac{1}{8}&amp;- \frac{3}{8}&amp;\frac{1}{4}\\\frac{1}{8}&amp;\frac{5}{8}&amp;\frac{1}{4}\end{bmatrix}\]
+<aside><b>Editorial note:</b> Overwritten entries corrected; augmented operations recomputed and inverse checked by multiplication.</aside>
+<details><summary>View original handwritten page 7</summary><img alt="Original notebook page 7" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-07.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 8 / 31</div>
+<h3>Example 2 — Find inverse</h3>
+\[\left[\begin{array}{ccc|ccc}1&amp;1&amp;3&amp;1&amp;0&amp;0\\1&amp;3&amp;-3&amp;0&amp;1&amp;0\\-2&amp;-4&amp;-4&amp;0&amp;0&amp;1\end{array}\right]\]
+<p>\(R_3\to R_3/2\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;1&amp;3&amp;1&amp;0&amp;0\\1&amp;3&amp;-3&amp;0&amp;1&amp;0\\-1&amp;-2&amp;-2&amp;0&amp;0&amp;\frac{1}{2}\end{array}\right]\]
+<p>\(R_2\to R_2-R_1,\) \(R_3\to R_3+R_1\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;1&amp;3&amp;1&amp;0&amp;0\\0&amp;2&amp;-6&amp;-1&amp;1&amp;0\\0&amp;-1&amp;1&amp;1&amp;0&amp;\frac{1}{2}\end{array}\right]\]
+<p>\(R_2\to R_2/2\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;1&amp;3&amp;1&amp;0&amp;0\\0&amp;1&amp;-3&amp;- \frac{1}{2}&amp;\frac{1}{2}&amp;0\\0&amp;-1&amp;1&amp;1&amp;0&amp;\frac{1}{2}\end{array}\right]\]
+<p>\(R_1\to R_1-R_2,\) \(R_3\to R_3+R_2\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;6&amp;\frac{3}{2}&amp;- \frac{1}{2}&amp;0\\0&amp;1&amp;-3&amp;- \frac{1}{2}&amp;\frac{1}{2}&amp;0\\0&amp;0&amp;-2&amp;\frac{1}{2}&amp;\frac{1}{2}&amp;\frac{1}{2}\end{array}\right]\]
+<p>\(R_3\to-R_3/2\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;6&amp;\frac{3}{2}&amp;- \frac{1}{2}&amp;0\\0&amp;1&amp;-3&amp;- \frac{1}{2}&amp;\frac{1}{2}&amp;0\\0&amp;0&amp;1&amp;- \frac{1}{4}&amp;- \frac{1}{4}&amp;- \frac{1}{4}\end{array}\right]\]
+<p>\(R_1\to R_1-6R_3,\) \(R_2\to R_2+3R_3\)</p>
+\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;3&amp;1&amp;\frac{3}{2}\\0&amp;1&amp;0&amp;- \frac{5}{4}&amp;- \frac{1}{4}&amp;- \frac{3}{4}\\0&amp;0&amp;1&amp;- \frac{1}{4}&amp;- \frac{1}{4}&amp;- \frac{1}{4}\end{array}\right]\]
+<p>Therefore the inverse is</p>
+\[\begin{bmatrix}3&amp;1&amp;\frac{3}{2}\\- \frac{5}{4}&amp;- \frac{1}{4}&amp;- \frac{3}{4}\\- \frac{1}{4}&amp;- \frac{1}{4}&amp;- \frac{1}{4}\end{bmatrix}\]
+<aside><b>Editorial note:</b> Reconstructed the entire augmented working, including the missing scaling of the identity side; checked against the original matrix.</aside>
+<details><summary>View original handwritten page 8</summary><img alt="Original notebook page 8" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-08.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 9 / 31</div>
+<h3>Example 3 — Find inverse</h3>
+<div class="formula">
+\[\begin{bmatrix}0&amp;1&amp;2&amp;2\\1&amp;1&amp;2&amp;3\\2&amp;2&amp;2&amp;3\\2&amp;3&amp;3&amp;3\end{bmatrix}\]</div>
+
+<p>Write \(A=I_4 A\).</p>
+
+<p>\(R_1\leftrightarrow R_2\)</p>
+<div class="formula">
+\[\left[\begin{array}{cccc|cccc}1&amp;1&amp;2&amp;3&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;2&amp;2&amp;1&amp;0&amp;0&amp;0\\2&amp;2&amp;2&amp;3&amp;0&amp;0&amp;1&amp;0\\2&amp;3&amp;3&amp;3&amp;0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p>\(R_3\to R_3-2R_1,\) \(R_4\to R_4-2R_1\)</p>
+<div class="formula">
+\[\left[\begin{array}{cccc|cccc}1&amp;1&amp;2&amp;3&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;2&amp;2&amp;1&amp;0&amp;0&amp;0\\0&amp;0&amp;-2&amp;-3&amp;0&amp;-2&amp;1&amp;0\\0&amp;1&amp;-1&amp;-3&amp;0&amp;-2&amp;0&amp;1\end{array}\right]\]</div>
+
+<p>\(R_1\to R_1-R_2,\) \(R_4\to R_4-R_2\)</p>
+<div class="formula">
+\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;1&amp;2&amp;2&amp;1&amp;0&amp;0&amp;0\\0&amp;0&amp;-2&amp;-3&amp;0&amp;-2&amp;1&amp;0\\0&amp;0&amp;-3&amp;-5&amp;-1&amp;-2&amp;0&amp;1\end{array}\right]\]</div>
+
+<p>\(R_2\to R_2+R_3,\) \(R_4\to2R_4-3R_3\)</p>
+<div class="formula">
+\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;-1&amp;1&amp;-2&amp;1&amp;0\\0&amp;0&amp;-2&amp;-3&amp;0&amp;-2&amp;1&amp;0\\0&amp;0&amp;0&amp;-1&amp;-2&amp;2&amp;-3&amp;2\end{array}\right]\]</div>
+<details><summary>View original handwritten page 9</summary><img alt="Original notebook page 9" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-09.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 10 / 31</div>
+<h3>Example 3 — continued</h3>
+<div class="formula">
+\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;-1&amp;1&amp;-2&amp;1&amp;0\\0&amp;0&amp;-2&amp;-3&amp;0&amp;-2&amp;1&amp;0\\0&amp;0&amp;0&amp;-1&amp;-2&amp;2&amp;-3&amp;2\end{array}\right]\]</div>
+
+<p>\(R_1\to R_1+R_4,\) \(R_2\to R_2-R_4,\) \(R_3\to R_3-3R_4\)</p>
+<div class="formula">
+\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;0&amp;-3&amp;3&amp;-3&amp;2\\0&amp;1&amp;0&amp;0&amp;3&amp;-4&amp;4&amp;-2\\0&amp;0&amp;-2&amp;0&amp;6&amp;-8&amp;10&amp;-6\\0&amp;0&amp;0&amp;-1&amp;-2&amp;2&amp;-3&amp;2\end{array}\right]\]</div>
+
+<p>\(R_3\to-R_3/2,\) \(R_4\to-R_4\)</p>
+
+<p>$$A^{-1}=\begin{bmatrix}-3&amp;3&amp;-3&amp;2\\3&amp;-4&amp;4&amp;-2\\-3&amp;4&amp;-5&amp;3\\2&amp;-2&amp;3&amp;-2\end{bmatrix}$$</p>
+<aside>Editorial note: Final row signs reconstructed from the row operation; the inverse has been independently checked by multiplying by A.</aside>
+<details><summary>View original handwritten page 10</summary><img alt="Original notebook page 10" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-10.jpg"/></details>
+</article></div>
+</section>
+<section class="class-notes-entry" id="topic3">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 03 / 06</div><h2>System of Linear Equations</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow" id="2026-08-29">SOURCE • PDF PAGE 11 / 31</div>
+<h3>System of linear equations</h3>
+
+<p>A set of linear equations in two or more unknowns is called a system of linear equations.</p>
+
+<p>Consider \(m\) linear equations in \(n\) unknowns:</p>
+
+<p>$$\begin{aligned}a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n&amp;=b_1\\a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n&amp;=b_2\\\vdots&amp;\\a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n&amp;=b_m\end{aligned}$$</p>
+
+<p>The above system can be written in matrix form as \(AX=B\), where</p>
+
+<p>$$A_{m\times n}=\begin{bmatrix}a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\a_{m1}&amp;a_{m2}&amp;\cdots&amp;a_{mn}\end{bmatrix}$$</p>
+
+<p>
+\[X=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}_{n\times1}\]
+\[B=\begin{bmatrix}b_1\\b_2\\\vdots\\b_m\end{bmatrix}_{m\times1}\]</p>
+
+<p>Margin notes: a system is consistent if it has at least one solution. Compare \(\rho(A)\) and \(\rho([A|B])\); if equal, compare the rank with \(n\).</p>
+<details><summary>View original handwritten page 11</summary><img alt="Original notebook page 11" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-11.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 12 / 31</div>
+<h3>Consistency of a system</h3>
+
+<p>A system is said to be consistent if it has at least one solution.</p>
+
+<p>Consider the above system \(AX=B\). The system is said to be consistent if and only if \(\rho(A)=\rho([A|B])\).</p>
+
+<p><strong>Case (i):</strong> \(\rho(A)=\rho([A|B])=n\) (number of unknowns) ⇒ unique solution.</p>
+
+<p><strong>Case (ii):</strong> \(\rho(A)=\rho([A|B])=r&lt;n\) ⇒ infinitely many solutions, among which \((n-r)\) are independent (as worded in the notebook).</p>
+
+<p>If \(\rho(A)\ne\rho([A|B])\), the system has no solution and is inconsistent.</p>
+
+<h3>Note</h3>
+
+<p>• System \(AX=B\) is said to be non-homogeneous if \(B\ne0\).</p>
+
+<p>• A non-homogeneous system may or may not be consistent.</p>
+
+<p>• A system of form \(AX=0\) is called homogeneous, where 0 is the null vector.</p>
+
+<p>• A homogeneous system is always consistent as it possesses a trivial solution.</p>
+
+<p>• A homogeneous system \(AX=0\) will have a non-trivial solution if and only if \(\rho(A)&lt;n\), or \(|A|=0\).</p>
+
+<aside><strong>Transcription / verification note:</strong> The determinant criterion applies when A is square. The number n−r is the number of free variables.</aside>
+<details><summary>View original handwritten page 12</summary><img alt="Original notebook page 12" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-12.jpg"/></details>
+</article></div>
+</section>
+<section class="class-notes-entry" id="topic4">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 04 / 06</div><h2>Gauss Elimination Method</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow" id="2026-09-01">SOURCE • PDF PAGE 13 / 31</div>
+<h3>Gauss elimination method (row-rank method)</h3>
+
+<p><strong>Procedure:</strong> It is used to test if the given system is consistent or not and solve it if it is consistent. In this method, the unknowns are eliminated successively and it is reduced to echelon form with row transformations, from which unknowns are calculated by the back-substitution method.</p>
+
+<h3>Example 1</h3>
+
+<p>Using Gauss elimination, solve:</p>
+
+<p>
+\[x+2y+z=8\]
+\[2x+3y+4z=20\]
+\[4x+3y+2z=16\]</p>
+
+<p>The above system can be written as \(AX=B\).</p>
+
+<p>$$A=\begin{bmatrix}1&amp;2&amp;1\\2&amp;3&amp;4\\4&amp;3&amp;2\end{bmatrix},$$
+$$B=\begin{bmatrix}8\\20\\16\end{bmatrix},$$
+$$X=\begin{bmatrix}x\\y\\z\end{bmatrix}$$</p>
+
+<p>Consider the augmented matrix:</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;2&amp;1&amp;8\\2&amp;3&amp;4&amp;20\\4&amp;3&amp;2&amp;16\end{array}\right]\]</div>
+
+<p>\(R_2\to R_2-2R_1,\) \(R_3\to R_3-4R_1\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;2&amp;1&amp;8\\0&amp;-1&amp;2&amp;4\\0&amp;-5&amp;-2&amp;-16\end{array}\right]\]</div>
+
+<p>\(R_3\to R_3-5R_2\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;2&amp;1&amp;8\\0&amp;-1&amp;2&amp;4\\0&amp;0&amp;-12&amp;-36\end{array}\right]\]</div>
+<details><summary>View original handwritten page 13</summary><img alt="Original notebook page 13" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-13.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 14 / 31</div>
+<h3>Example 1 — continued</h3>
+
+<p>\(\rho(A)=3,\ \rho([A|B])=3\).</p>
+
+<p>Here \(\rho(A)=\rho([A|B])=3=n\).</p>
+
+<p>The above system can be written in equation form as:</p>
+
+<p>$$-12z=-36\Rightarrow z=3$$</p>
+
+<p>$$-y+2z=4\Rightarrow y=2$$</p>
+
+<p>$$x+2y+z=8\Rightarrow x=1$$</p>
+
+<h3>Example 2 — Test for consistency and solve if consistent</h3>
+
+<p>
+\[x+y+z=6\]
+\[x+2y+3z=14\]
+\[x+4y+7z=30\]</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\1&amp;2&amp;3&amp;14\\1&amp;4&amp;7&amp;30\end{array}\right]\]</div>
+
+<p>\(R_2\to R_2-R_1,\) \(R_3\to R_3-R_1\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;1&amp;2&amp;8\\0&amp;3&amp;6&amp;24\end{array}\right]\]</div>
+
+<p>\(R_3\to R_3-3R_2\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;1&amp;2&amp;8\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+
+<p>\(\rho(A)=\rho([A|B])=2&lt;n\).</p>
+
+<p>System is consistent and has infinitely many solutions.</p>
+<details><summary>View original handwritten page 14</summary><img alt="Original notebook page 14" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-14.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 15 / 31</div>
+<h3>Example 2 — continued</h3>
+
+<p>\(y+2z=8,\quad x+y+z=6\)</p>
+
+<p>Let \(z=k\Rightarrow y=8-2k\).</p>
+
+<p>$$x=6-y-z=6-(8-2k)-k=k-2$$</p>
+
+<p>$$X=\begin{bmatrix}k-2\\8-2k\\k\end{bmatrix}$$</p>
+
+<h3>Example 3 — Test for consistency and solve</h3>
+
+<p>
+\[x+y+z=4\]
+\[2x+5y-2z=3\]
+\[x+7y-7z=5\]</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;4\\2&amp;5&amp;-2&amp;3\\1&amp;7&amp;-7&amp;5\end{array}\right]\]</div>
+
+<p>\(R_2\to R_2-2R_1,\) \(R_3\to R_3-R_1\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;4\\0&amp;3&amp;-4&amp;-5\\0&amp;6&amp;-8&amp;1\end{array}\right]\]</div>
+
+<p>\(R_3\to R_3-2R_2\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;4\\0&amp;3&amp;-4&amp;-5\\0&amp;0&amp;0&amp;11\end{array}\right]\]</div>
+
+<p>\(\rho(A)\ne\rho([A|B])\). It is inconsistent.</p>
+<details><summary>View original handwritten page 15</summary><img alt="Original notebook page 15" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-15.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 16 / 31</div>
+<h3>Example 4 — Homogeneous system</h3>
+
+<p>
+\[x_1+2x_2+x_3=0\]
+\[2x_1+2x_2+3x_3=0\]
+\[3x_1+2x_2+x_3=0\]</p>
+<div class="formula">
+\[\begin{bmatrix}1&amp;2&amp;1\\2&amp;2&amp;3\\3&amp;2&amp;1\end{bmatrix}\]</div>
+
+<p>\(R_2\to R_2-2R_1,\) \(R_3\to R_3-3R_1\)</p>
+<div class="formula">
+\[\begin{bmatrix}1&amp;2&amp;1\\0&amp;-2&amp;1\\0&amp;-4&amp;-2\end{bmatrix}\]</div>
+
+\[\begin{bmatrix}1&amp;2&amp;1\\0&amp;-2&amp;1\\0&amp;0&amp;-4\end{bmatrix}\]
+<aside>Editorial note: Overwritten final row reconstructed using R₃ → R₃ − 2R₂; determinant checked independently.</aside>
+
+<p>\(\rho(A)=n\). System has unique solution \(X=[0,0,0]^T\).</p>
+
+<h3>Example 5 — Find λ and μ</h3>
+
+<p>Find the values of \(\lambda\) and \(\mu\) so that the system</p>
+
+<p>
+\[2x+3y+5z=9\]
+\[7x+5y-2z=8\]
+\[2x+3y+\lambda z=\mu\]</p>
+
+<p>will have (i) unique solution, (ii) many solutions, (iii) no solution.</p>
+
+<aside><strong>Transcription / verification note:</strong> The right edge of this scan overlaps the next notebook page; continuation is on PDF page 17.</aside>
+<details><summary>View original handwritten page 16</summary><img alt="Original notebook page 16" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-16.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 17 / 31</div>
+<h3>Example 5 — continued</h3>
+
+<p>$$[A|B]=\begin{bmatrix}2&amp;3&amp;5&amp;9\\7&amp;5&amp;-2&amp;8\\2&amp;3&amp;\lambda&amp;\mu\end{bmatrix}$$</p>
+
+<p>\(R_2\to2R_2-7R_1,\) \(R_3\to R_3-R_1\)</p>
+<div class="formula">
+\[\left[\begin{array}{ccc|c}2&amp;3&amp;5&amp;9\\0&amp;-11&amp;-39&amp;-47\\0&amp;0&amp;\lambda-5&amp;\mu-9\end{array}\right]\]</div>
+
+<p>(i) If \(\rho(A)=\rho([A|B])=3\), the system will have a unique solution. It is possible when \(\lambda-5\ne0\), and μ can be any real value, i.e. \(\lambda\ne5,\ \mu\in\mathbb R\).</p>
+
+<p>(ii) If \(\rho(A)=\rho([A|B])&lt;3\), the system will have many solutions. \(\lambda-5=0\) and \(\mu-9=0\), hence \(\lambda=5,\ \mu=9\).</p>
+
+<p>(iii) If \(\rho(A)\ne\rho([A|B])\), the system will have no solution. \(\lambda=5,\ \mu\ne9\).</p>
+
+<aside><strong>Transcription / verification note:</strong> The line immediately above the final answer in (iii) appears to say λ−5&lt;0; the final condition λ=5 is correct.</aside>
+<details><summary>View original handwritten page 17</summary><img alt="Original notebook page 17" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-17.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 18 / 31</div>
+<h3>Example 6 — Non-trivial solutions</h3>Find λ for which the system has non-trivial solutions, and solve in each case.
+\[\begin{aligned}3x_1+x_2-\lambda x_3&amp;=0\\4x_1-2x_2-3x_3&amp;=0\\2\lambda x_1+4x_2+\lambda x_3&amp;=0\end{aligned}\]
+\[\begin{bmatrix}3&amp;1&amp;- \lambda\\4&amp;-2&amp;-3\\2 \lambda&amp;4&amp;\lambda\end{bmatrix}\]
+<p>Apply \(R_2\to3R_2-4R_1\), \(R_3\to3R_3-2\lambda R_1\).</p>
+\[\begin{bmatrix}3&amp;1&amp;- \lambda\\0&amp;-10&amp;4 \lambda - 9\\0&amp;12 - 2 \lambda&amp;2 \lambda^{2} + 3 \lambda\end{bmatrix}\]
+<p>Apply \(R_3\to10R_3+(12-2\lambda)R_2\).</p>
+\[\begin{bmatrix}3&amp;1&amp;- \lambda\\0&amp;-10&amp;4 \lambda - 9\\0&amp;0&amp;\left(\lambda + 9\right) \left(12 \lambda - 12\right)\end{bmatrix}\]
+\[ (\lambda-1)(\lambda+9)=0\]
+\[\lambda=1\quad\text{or}\quad\lambda=-9\]
+<p>For λ = 1, let \(x_3=2t\). The second row gives \(x_2=-t\), and the first gives \(x_1=t\).</p>
+\[X=t\begin{bmatrix}1\\-1\\2\end{bmatrix}\]
+<p>For λ = −9, let \(x_3=2t\). The second row gives \(x_2=-9t\), and the first gives \(x_1=-3t\).</p>
+\[X=t\begin{bmatrix}-3\\-9\\2\end{bmatrix},\quad t\ne0\]
+<aside><b>Editorial note:</b> Corrected the sign of the coefficient of x₃ in row 2 to match the question. Completed the unfinished example; determinant and both nullspaces independently checked.</aside>
+<details><summary>View original handwritten page 18</summary><img alt="Original notebook page 18" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-18.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow" id="2026-09-02">SOURCE • PDF PAGE 19 / 31</div>
+<h3>Example 7 — Test consistency and solve</h3>
+\[\begin{aligned}5x+3y+7z&amp;=4\\3x+26y+2z&amp;=9\\7x+2y+10z&amp;=5\end{aligned}\]
+\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\3&amp;26&amp;2&amp;9\\7&amp;2&amp;10&amp;5\end{array}\right]\]
+<p>\(R_2\to5R_2-3R_1,\) \(R_3\to5R_3-7R_1\)</p>
+\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\0&amp;121&amp;-11&amp;33\\0&amp;-11&amp;1&amp;-3\end{array}\right]\]
+<p>\(R_2\to R_2/11\)</p>
+\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\0&amp;11&amp;-1&amp;3\\0&amp;-11&amp;1&amp;-3\end{array}\right]\]
+<p>\(R_3\to R_3+R_2\)</p>
+\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\0&amp;11&amp;-1&amp;3\\0&amp;0&amp;0&amp;0\end{array}\right]\]
+<p>Both ranks are 2, so there are infinitely many solutions. Let \(z=t\).</p>
+\[11y-z=3\Rightarrow y=(3+t)/11\]
+\[x=(7-16t)/11\]
+\[X=\begin{bmatrix}(7-16t)/11\\(3+t)/11\\t\end{bmatrix}\]
+<aside><b>Editorial note:</b> Corrected 36 to 33 and completed back-substitution. Verified the parametric solution in all three equations.</aside>
+<details><summary>View original handwritten page 19</summary><img alt="Original notebook page 19" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-19.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 20 / 31</div>
+<h3>Further homogeneous example</h3>
+
+<p>
+\[-x_1+x_2=0\]
+\[-x_1-2x_2+3x_3=0\]
+\[2x_1+x_2-3x_3=0\]</p>
+<div class="formula">
+\[\begin{bmatrix}-1&amp;1&amp;0\\-1&amp;-2&amp;3\\2&amp;1&amp;-3\end{bmatrix}\]</div>
+
+<p>\(R_2\to R_2-R_1,\) \(R_3\to R_3+2R_1\)</p>
+<div class="formula">
+\[\begin{bmatrix}-1&amp;1&amp;0\\0&amp;-3&amp;3\\0&amp;3&amp;-3\end{bmatrix}\]</div>
+<div class="formula">
+\[\begin{bmatrix}-1&amp;1&amp;0\\0&amp;3&amp;-3\\0&amp;0&amp;0\end{bmatrix}\]</div>
+
+<p>Infinitely many solutions.</p>
+
+<p>\(-x+y=0,\quad3y-3z=0\).</p>
+
+<p>Let \(z=k\Rightarrow y=k,\ x=k\).</p>
+
+<p>$$X=\begin{bmatrix}k\\k\\k\end{bmatrix}$$</p>
+<details><summary>View original handwritten page 20</summary><img alt="Original notebook page 20" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-20.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 21 / 31</div>
+<h3>Four unknowns</h3>
+\[\begin{aligned}2x_1+x_2+2x_3+x_4&amp;=6\\6x_1-6x_2+6x_3+12x_4&amp;=36\\4x_1+3x_2+3x_3-3x_4&amp;=-1\\2x_1+2x_2-x_3+x_4&amp;=10\end{aligned}\]
+\[\left[\begin{array}{cccc|c}2&amp;1&amp;2&amp;1&amp;6\\6&amp;-6&amp;6&amp;12&amp;36\\4&amp;3&amp;3&amp;-3&amp;-1\\2&amp;2&amp;-1&amp;1&amp;10\end{array}\right]\]
+<p>\(R_2\to R_2/6\)</p>
+\[\left[\begin{array}{cccc|c}2&amp;1&amp;2&amp;1&amp;6\\1&amp;-1&amp;1&amp;2&amp;6\\4&amp;3&amp;3&amp;-3&amp;-1\\2&amp;2&amp;-1&amp;1&amp;10\end{array}\right]\]
+<p>\(R_2\to2R_2-R_1,\) \(R_3\to R_3-2R_1,\) \(R_4\to R_4-R_1\)</p>
+\[\left[\begin{array}{cccc|c}2&amp;1&amp;2&amp;1&amp;6\\0&amp;-3&amp;0&amp;3&amp;6\\0&amp;1&amp;-1&amp;-5&amp;-13\\0&amp;1&amp;-3&amp;0&amp;4\end{array}\right]\]
+<p>\(R_2\to-R_2/3\)</p>
+\[\left[\begin{array}{cccc|c}2&amp;1&amp;2&amp;1&amp;6\\0&amp;1&amp;0&amp;-1&amp;-2\\0&amp;1&amp;-1&amp;-5&amp;-13\\0&amp;1&amp;-3&amp;0&amp;4\end{array}\right]\]
+<p>\(R_3\to R_3-R_2,\) \(R_4\to R_4-R_2\)</p>
+\[\left[\begin{array}{cccc|c}2&amp;1&amp;2&amp;1&amp;6\\0&amp;1&amp;0&amp;-1&amp;-2\\0&amp;0&amp;-1&amp;-4&amp;-11\\0&amp;0&amp;-3&amp;1&amp;6\end{array}\right]\]
+<p>\(R_4\to R_4-3R_3\)</p>
+\[\left[\begin{array}{cccc|c}2&amp;1&amp;2&amp;1&amp;6\\0&amp;1&amp;0&amp;-1&amp;-2\\0&amp;0&amp;-1&amp;-4&amp;-11\\0&amp;0&amp;0&amp;13&amp;39\end{array}\right]\]
+<p>Back-substitution gives</p>
+\[x_4=3,\quad x_3=-1\]
+\[x_2=1,\quad x_1=2\]
+<aside><b>Editorial note:</b> Heavily overwritten elimination replaced with verified steps; unfinished back-substitution completed. Checked in all four original equations.</aside>
+<details><summary>View original handwritten page 21</summary><img alt="Original notebook page 21" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-21.jpg"/></details>
+</article></div>
+</section>
+<section class="class-notes-entry" id="topic5">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 05 / 06</div><h2>Gauss–Seidel Iterative Method</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow" id="2026-09-04">SOURCE • PDF PAGE 22 / 31</div>
+<h3>Gauss–Seidel iterative method</h3>
+
+<p>Start with initial guesses for unknowns.</p>
+
+<p>$$AX=B$$</p>
+
+<p>$$\begin{aligned}a_{11}x_1+a_{12}x_2+a_{13}x_3&amp;=b_1\\a_{21}x_1+a_{22}x_2+a_{23}x_3&amp;=b_2\\a_{31}x_1+a_{32}x_2+a_{33}x_3&amp;=b_3\end{aligned}\tag{1}$$</p>
+
+<p>Gives approximate solution to the given system of linear equations. This method will converge rapidly if the given system is diagonally dominant.</p>
+
+<p>A system of linear equations is said to be diagonally dominant if in each equation a coefficient of a different unknown is greater in absolute value than the sum of the absolute values of the other coefficients.</p>
+
+<h3>Procedure</h3>
+
+<p>Consider the system \(AX=B\) in three unknowns with three equations (1).</p>
+<details><summary>View original handwritten page 22</summary><img alt="Original notebook page 22" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-22.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 23 / 31</div>
+<h3>Procedure — continued</h3>
+
+<p><strong>Step 1:</strong> Check for diagonal dominance of the given system. If it is diagonally dominant, proceed for step 2.</p>
+
+<p>$$|a_{ii}|&gt;\sum_{j\ne i}|a_{ij}|$$</p>
+
+<p><strong>Step 2:</strong> Above equations can be written as</p>
+
+<p>$$x_1=\frac1{a_{11}}[b_1-a_{12}x_2-a_{13}x_3]$$</p>
+
+<p>$$x_2=\frac1{a_{22}}[b_2-a_{21}x_1-a_{23}x_3]$$</p>
+
+<p>$$x_3=\frac1{a_{33}}[b_3-a_{31}x_1-a_{32}x_2]$$</p>
+
+<p>Let \([x_1^{(0)},x_2^{(0)},x_3^{(0)}]=[0,0,0]\) be the initial approximation.</p>
+
+<p><strong>Step 3:</strong> Using Gauss–Seidel method, first approximation is given by</p>
+
+<p>$$x_1^{(1)}=\frac1{a_{11}}[b_1-a_{12}x_2^{(0)}-a_{13}x_3^{(0)}]$$</p>
+
+<p>$$x_2^{(1)}=\frac1{a_{22}}[b_2-a_{21}x_1^{(1)}-a_{23}x_3^{(0)}]$$</p>
+
+<p>$$x_3^{(1)}=\frac1{a_{33}}[b_3-a_{31}x_1^{(1)}-a_{32}x_2^{(1)}]$$</p>
+<details><summary>View original handwritten page 23</summary><img alt="Original notebook page 23" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-23.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 24 / 31</div>
+<h3>General iteration</h3>
+
+<p>$$x_1^{(i+1)}=\frac1{a_{11}}[b_1-a_{12}x_2^{(i)}-a_{13}x_3^{(i)}]$$</p>
+
+<p>$$x_2^{(i+1)}=\frac1{a_{22}}[b_2-a_{21}x_1^{(i+1)}-a_{23}x_3^{(i)}]$$</p>
+
+<p>$$x_3^{(i+1)}=\frac1{a_{33}}[b_3-a_{31}x_1^{(i+1)}-a_{32}x_2^{(i+1)}]$$</p>
+
+<p>\(i=0,1,2,\ldots\)</p>
+
+<p><strong>Step 4:</strong> Repeat step 3 until required accuracy is obtained, i.e. two successive approximations are same up to the specified decimal places.</p>
+
+<h3>Example 1 — Using Gauss–Seidel method, solve</h3>
+
+<p>
+\[5x_1-x_2=9\]
+\[-x_1+5x_2-x_3=4\]
+\[-x_2+5x_3=-6\]</p>
+
+<p>\(|5|&gt;|-1|\), \(|5|&gt;|-1|+|-1|\), \(|5|&gt;|-1|\).</p>
+
+<p>Given system is diagonally dominant.</p>
+
+<p>
+\[x_1=\frac15[9+x_2]\]
+\[x_2=\frac15[4+x_1+x_3]\]</p>
+<details><summary>View original handwritten page 24</summary><img alt="Original notebook page 24" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-24.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 25 / 31</div>
+<h3>Example 1 — continued</h3>
+
+<p>$$x_3=\frac15[-6+x_2]$$</p>
+
+<p>Let \(x_1^{(0)},x_2^{(0)},x_3^{(0)}=0,0,0\).</p>
+
+<p><strong>First approximation</strong></p>
+
+<p>$$x_1^{(1)}=\frac15[9+x_2^{(0)}]=\frac95=1.8$$</p>
+
+<p>$$x_2^{(1)}=\frac15[4+x_1^{(1)}+x_3^{(0)}]=\frac{29}{25}=1.16$$</p>
+
+<p>$$x_3^{(1)}=\frac15[-6+\frac{29}{25}]=-0.968$$</p>
+
+<p><strong>Second approximation</strong></p>
+
+<p>$$x_1^{(2)}=\frac15[9+1.16]=2.032$$</p>
+
+<p>$$x_2^{(2)}=\frac15[4+2.032-0.968]=1.0128$$</p>
+
+<p>$$x_3^{(2)}=\frac15[-6+1.0128]=-0.9974$$</p>
+<details><summary>View original handwritten page 25</summary><img alt="Original notebook page 25" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-25.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 26 / 31</div>
+<h3>Example 1 — verified iterations</h3>
+\[x_1^{(1)}=\frac{9}{5}\approx 1.800000\]
+\[x_2^{(1)}=\frac{29}{25}\approx 1.160000\]
+\[x_3^{(1)}=- \frac{121}{125}\approx -0.968000\]
+\[x_1^{(2)}=\frac{254}{125}\approx 2.032000\]
+\[x_2^{(2)}=\frac{633}{625}\approx 1.012800\]
+\[x_3^{(2)}=- \frac{3117}{3125}\approx -0.997440\]
+<table class="iters"><thead>
+<tr><th>Iteration</th><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>x<sub>3</sub></th></tr></thead><tbody>
+<tr><td>1</td><td>1.800000</td><td>1.160000</td><td>-0.968000</td></tr>
+<tr><td>2</td><td>2.032000</td><td>1.012800</td><td>-0.997440</td></tr>
+<tr><td>3</td><td>2.002560</td><td>1.001024</td><td>-0.999795</td></tr>
+<tr><td>4</td><td>2.000205</td><td>1.000082</td><td>-0.999984</td></tr>
+<tr><td>5</td><td>2.000016</td><td>1.000007</td><td>-0.999999</td></tr>
+<tr><td>6</td><td>2.000001</td><td>1.000001</td><td>-1.000000</td></tr></tbody></table>
+<p>Verified exact solution:</p>
+\[\begin{bmatrix}2\\1\\-1\end{bmatrix}\]
+<aside><b>Editorial note:</b> Faint fourth and fifth iterations reconstructed from zero initial values without intermediate rounding; negative signs corrected. Exact solution verified.</aside>
+<details><summary>View original handwritten page 26</summary><img alt="Original notebook page 26" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-26.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 27 / 31</div>
+<h3>Example 1 — conclusion</h3>
+
+<p>The required solution is \(x_1\approx2,\ x_2\approx1,\ x_3\approx-1\).</p>
+
+<h3>Example 2</h3>
+
+<p>$$5x_1-x_2+x_3=10$$</p>
+
+<p>$$2x_1+4x_2=12$$</p>
+
+<p>$$x_1+x_2+5x_3=-1$$</p>
+
+<p>Dominant (as written).</p>
+
+<h3>Example 3</h3>
+
+<p>$$8x_1+x_2-x_3=8$$</p>
+
+<p>$$2x_1+x_2+9x_3=12$$</p>
+
+<p>$$x_1-7x_2+2x_3=-4$$</p>
+
+<p>Dominant (as written).</p>
+
+<aside><strong>Transcription / verification note:</strong> Example 3 needs its equations reordered to exhibit diagonal dominance in the usual x₁,x₂,x₃ order. No worked solution is visible for Example 3 in this PDF.</aside>
+<details><summary>View original handwritten page 27</summary><img alt="Original notebook page 27" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-27.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 28 / 31</div>
+<h3>Example 2 — complete iterative working</h3>
+\[x_1=(10+x_2-x_3)/5\]
+\[x_2=(12-2x_1)/4\]
+\[x_3=(-1-x_1-x_2)/5\]
+\[x_1^{(1)}=2\approx 2.000000\]
+\[x_2^{(1)}=2\approx 2.000000\]
+\[x_3^{(1)}=-1\approx -1.000000\]
+\[x_1^{(2)}=\frac{13}{5}\approx 2.600000\]
+\[x_2^{(2)}=\frac{17}{10}\approx 1.700000\]
+\[x_3^{(2)}=- \frac{53}{50}\approx -1.060000\]
+<table class="iters"><thead>
+<tr><th>Iteration</th><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>x<sub>3</sub></th></tr></thead><tbody>
+<tr><td>1</td><td>2.000000</td><td>2.000000</td><td>-1.000000</td></tr>
+<tr><td>2</td><td>2.600000</td><td>1.700000</td><td>-1.060000</td></tr>
+<tr><td>3</td><td>2.552000</td><td>1.724000</td><td>-1.055200</td></tr>
+<tr><td>4</td><td>2.555840</td><td>1.722080</td><td>-1.055584</td></tr>
+<tr><td>5</td><td>2.555533</td><td>1.722234</td><td>-1.055553</td></tr>
+<tr><td>6</td><td>2.555557</td><td>1.722221</td><td>-1.055556</td></tr>
+<tr><td>7</td><td>2.555555</td><td>1.722222</td><td>-1.055556</td></tr></tbody></table>
+<p>Verified exact solution:</p>
+\[\begin{bmatrix}\frac{23}{9}\\\frac{31}{18}\\- \frac{19}{18}\end{bmatrix}\]
+<h3>Example 3 — completed solution</h3>
+<p>Reorder equations as 1, 3, 2 to obtain diagonal dominance.</p>
+\[x_1=(8-x_2+x_3)/8\]
+\[x_2=(4+x_1+2x_3)/7\]
+\[x_3=(12-2x_1-x_2)/9\]
+\[x_1^{(1)}=1\approx 1.000000\]
+\[x_2^{(1)}=\frac{5}{7}\approx 0.714286\]
+\[x_3^{(1)}=\frac{65}{63}\approx 1.031746\]
+\[x_1^{(2)}=\frac{131}{126}\approx 1.039683\]
+\[x_2^{(2)}=\frac{895}{882}\approx 1.014739\]
+\[x_3^{(2)}=\frac{7855}{7938}\approx 0.989544\]
+<table class="iters"><thead>
+<tr><th>Iteration</th><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>x<sub>3</sub></th></tr></thead><tbody>
+<tr><td>1</td><td>1.000000</td><td>0.714286</td><td>1.031746</td></tr>
+<tr><td>2</td><td>1.039683</td><td>1.014739</td><td>0.989544</td></tr>
+<tr><td>3</td><td>0.996851</td><td>0.996563</td><td>1.001082</td></tr>
+<tr><td>4</td><td>1.000565</td><td>1.000390</td><td>0.999831</td></tr>
+<tr><td>5</td><td>0.999930</td><td>0.999942</td><td>1.000022</td></tr>
+<tr><td>6</td><td>1.000010</td><td>1.000008</td><td>0.999997</td></tr>
+<tr><td>7</td><td>0.999999</td><td>0.999999</td><td>1.000000</td></tr></tbody></table>
+<p>Verified exact solution:</p>
+\[\begin{bmatrix}1\\1\\1\end{bmatrix}\]
+<aside><b>Editorial note:</b> Example 2: missing initial iterations and overwritten values reconstructed starting from zero. Example 3: source contains only the question; solution added and independently checked.</aside>
+<details><summary>View original handwritten page 28</summary><img alt="Original notebook page 28" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-28.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 29 / 31</div>
+<h3>Example 4 — Four unknowns</h3>
+
+<p>Using Gauss–Seidel method, solve</p>
+
+<p>$$\begin{aligned}10x_1-2x_2-x_3-x_4&amp;=3\\-2x_1+10x_2-x_3-x_4&amp;=15\\-x_1-x_2+10x_3-2x_4&amp;=27\\-x_1-x_2-2x_3+10x_4&amp;=-9\end{aligned}$$</p>
+
+<p>Given system is diagonally dominant.</p>
+
+<p>$$x_1=\frac1{10}[3+2x_2+x_3+x_4]$$</p>
+
+<p>$$x_2=\frac1{10}[15+2x_1+x_3+x_4]$$</p>
+
+<p>$$x_3=\frac1{10}[27+x_1+x_2+2x_4]$$</p>
+
+<p>$$x_4=\frac1{10}[-9+x_1+x_2+2x_3]$$</p>
+
+<p><strong>First approximation</strong></p>
+
+<p>\(x_1^{(1)}=0.3,\) \(x_2^{(1)}=1.56,\) \(x_3^{(1)}=2.886\).</p>
+
+<p>\(x_4^{(1)}=-0.1368\).</p>
+
+<aside>Editorial note: Corrected the first x₄ iteration from −1.1368 in the source to −0.1368; subsequent iterations are recalculated on the next page.</aside>
+<details><summary>View original handwritten page 29</summary><img alt="Original notebook page 29" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-29.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 30 / 31</div>
+<h3>Example 4 — corrected iterations</h3>
+\[x_1^{(1)}=\frac{3}{10}\approx 0.300000\]
+\[x_2^{(1)}=\frac{39}{25}\approx 1.560000\]
+\[x_3^{(1)}=\frac{1443}{500}\approx 2.886000\]
+\[x_4^{(1)}=- \frac{171}{1250}\approx -0.136800\]
+\[x_1^{(2)}=\frac{22173}{25000}\approx 0.886920\]
+\[x_2^{(2)}=\frac{122019}{62500}\approx 1.952304\]
+\[x_3^{(2)}=\frac{3695703}{1250000}\approx 2.956562\]
+\[x_4^{(2)}=- \frac{77391}{3125000}\approx -0.024765\]
+<table class="iters"><thead>
+<tr><th>Iteration</th><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>x<sub>3</sub></th><th>x<sub>4</sub></th></tr></thead><tbody>
+<tr><td>1</td><td>0.300000</td><td>1.560000</td><td>2.886000</td><td>-0.136800</td></tr>
+<tr><td>2</td><td>0.886920</td><td>1.952304</td><td>2.956562</td><td>-0.024765</td></tr>
+<tr><td>3</td><td>0.983641</td><td>1.989908</td><td>2.992402</td><td>-0.004165</td></tr>
+<tr><td>4</td><td>0.996805</td><td>1.998185</td><td>2.998666</td><td>-0.000768</td></tr>
+<tr><td>5</td><td>0.999427</td><td>1.999675</td><td>2.999757</td><td>-0.000138</td></tr>
+<tr><td>6</td><td>0.999897</td><td>1.999941</td><td>2.999956</td><td>-0.000025</td></tr>
+<tr><td>7</td><td>0.999981</td><td>1.999989</td><td>2.999992</td><td>-0.000005</td></tr>
+<tr><td>8</td><td>0.999997</td><td>1.999998</td><td>2.999999</td><td>-0.000001</td></tr></tbody></table>
+<p>Verified exact solution:</p>
+\[\begin{bmatrix}1\\2\\3\\0\end{bmatrix}\]
+<aside><b>Editorial note:</b> All overwritten and erroneous iterations recalculated from zero. Exact solution verified by substitution.</aside>
+<details><summary>View original handwritten page 30</summary><img alt="Original notebook page 30" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-30.jpg"/></details>
+</article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 31 / 31</div>
+<h3>Example 4 — conclusion</h3>
+
+<p>
+\[x_1\approx1\]
+\[x_2\approx2\]
+\[x_3\approx3\]
+\[x_4\approx0\]</p>
+<details><summary>View original handwritten page 31</summary><img alt="Original notebook page 31" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-31.jpg"/></details>
+</article></div>
+</section>
+<section class="class-notes-entry" id="topic6">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 06 / 06</div><h2>Eigenvalues and Characteristic Roots</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE 31 / 31</div>
+<h3>Characteristic roots of an equation</h3>
+
+<p>Eigenvalues = characteristic roots of an equation.</p>
+
+<p>Another way of getting eigenvalues for a 3 × 3 matrix:</p>
+
+<p>$$\lambda^3-S_1\lambda^2+S_2\lambda-\det(A)=0$$</p>
+
+<p>where \(S_1\) = sum of diagonal elements and \(S_2\) = sum of principal minors.</p>
+
+<h3>Example</h3>
+<div class="formula">
+\[\begin{bmatrix}8&amp;-6&amp;2\\-6&amp;7&amp;-4\\2&amp;-4&amp;3\end{bmatrix}\]</div>
+
+<p>$$S_1=8+7+3=18$$</p>
+
+<p>$$\begin{aligned}S_2&amp;=[(7\times3)-(-4\times-4)]\\&amp;{}+[(8\times7)-(-6\times-6)]\\&amp;{}+[(8\times3)-(2\times2)]\\&amp;=45\end{aligned}$$</p>
+
+<p>$$\lambda^3-18\lambda^2+45\lambda=0$$</p>
+
+<p>$$\lambda=15,3,0$$</p>
+
+<aside><strong>Transcription / verification note:</strong> This is the only eigenvalues example in the supplied PDF. No additional topics are invented.</aside>
+<details><summary>View original handwritten page 31</summary><img alt="Original notebook page 31" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-1-notebook/page-31.jpg"/></details>
+</article></div>
+</section>
