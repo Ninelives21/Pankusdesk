@@ -1,8 +1,14 @@
 (function () {
 'use strict';
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
  const page = document.querySelector('.institutional-document');
  if (!page) return;
+ if (page.hasAttribute('data-dynamic-document')) {
+  page.addEventListener('document-loaded', () => initDocument(page), { once: true });
+ } else initDocument(page);
+});
+
+async function initDocument(page) {
  const contents = page.querySelector('.document-contents');
  const narrow = matchMedia('(max-width: 800px)');
  const setContents = () => { contents.open = !narrow.matches; };
@@ -27,5 +33,5 @@ document.addEventListener('DOMContentLoaded', async () => {
  }
  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant', block: 'start' });
  page.dataset.documentReady = 'true';
-});
+}
 })();

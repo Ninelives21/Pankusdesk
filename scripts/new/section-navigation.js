@@ -90,7 +90,13 @@ function update() {
         positioned.sort((a, b) => a.box.top - b.box.top || (a.target === b.target ? 0 : a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
         const passed = positioned.filter(item => item.box.top <= line);
         let selected = passed.at(-1) || positioned.find(item => item.box.top < innerHeight);
-        if (atEnd) selected = positioned.filter(item => item.box.top < innerHeight && item.box.bottom > 0).at(-1) || selected;
+        if (atEnd) {
+            const inView = positioned.filter(item => item.box.top < innerHeight && item.box.bottom > 0);
+            // Several short categories can share the final scroll position.
+            const requested = group.root.hasAttribute('data-prefer-visible-hash')
+                && inView.find(item => item.id === location.hash.slice(1) && item.box.top >= 0);
+            selected = requested || inView.at(-1) || selected;
+        }
         for (const item of group.items) {
             const active = selected && item.target === selected.target;
             if (active) {

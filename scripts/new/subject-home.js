@@ -19,23 +19,6 @@ function unitLinks(config, subject, root) {
 }
 function renderUnitResources(page, extra, subject, root) {
  const worksheet = subject.studyResources.find(item => extra.visibleStudyResources.includes(item.title));
- const questionGrid = page.querySelector('[data-question-units]');
- if (questionGrid) {
-  questionGrid.innerHTML = extra.questionUnits.map(({unit, worksheetAnchor, mids}) => {
-   const {title} = subject.units.find(item => item.number === unit);
-   const categories = [...mids.map(mid => `Mid ${mid}`), 'End-Sem', 'FAQs'];
-   return card({
-    id: `unit-${unit}`, label: `Unit ${unit}`, title, description: 'QBank',
-    links: `<ul class="subject-resource-links">
-     <li><a href="${esc(new URL(extra.textbookQuestionsPage, root))}?unit=${unit}">Textbook Questions</a></li>
-     <li><a href="${esc(new URL(worksheet.href, root))}#${esc(worksheetAnchor)}">${esc(worksheet.title)}</a></li>
-     ${categories.map(name => `<li>${esc(name)} <small>Unavailable</small></li>`).join('')}
-    </ul>`
-   }, root);
-  }).join('');
-  return;
- }
-
  const bank = {
   label:'Practice', title:'Existing Question Bank', description:'Textbook questions and worked worksheet solutions.',
   href:extra.textbookQuestionsPage, action:'Open textbook questions',
@@ -44,12 +27,12 @@ function renderUnitResources(page, extra, subject, root) {
  page.querySelector('[data-questions]').innerHTML = [...extra.questions, bank].map(item => card(item, root)).join('');
  page.querySelector('[data-class-units]').innerHTML = subject.units.map(({number, title}) => {
   const available = subject.classNotes.availableUnits.includes(number);
-  const supplement = extra.notes.find(item => item.unit === number);
   return card({
-   id:supplement?.id, label:`Unit ${number}`, title,
+   id:extra.notes.find(item => item.unit === number)?.id,
+   label:`Unit ${number}`, title,
    description:available ? '' : 'Class notes unavailable',
-   href:available ? `${extra.classNotesPage}?unit=${number}` : '', action:'Open class notes',
-   items:supplement ? [{title:supplement.label, href:supplement.href}] : null
+   href:subject.classNotes.hrefPattern.replace('{unit}', number),
+   action:available ? 'Open class notes' : 'View availability'
   }, root);
  }).join('');
  page.querySelector('[data-notes]').innerHTML = card(textbookCard(extra), root);
@@ -88,7 +71,7 @@ function renderExamHome(page, extra, subject, root) {
 document.addEventListener('DOMContentLoaded', async () => {
  const page = document.querySelector('.subject-home');
  if (!page) return;
- const targets = page.querySelectorAll('[data-questions], [data-notes], [data-class-units], [data-question-units], [data-textbooks], [data-other]');
+ const targets = page.querySelectorAll('[data-questions], [data-notes], [data-class-units], [data-textbooks], [data-other]');
  try {
   const [extra, subject] = await Promise.all([json(page.dataset.indexResourcesJson), page.dataset.subjectJson ? json(page.dataset.subjectJson) : Promise.resolve(null)]);
   const root = new URL(page.dataset.indexResourcesJson, document.baseURI);
@@ -99,8 +82,7 @@ document.addEventListener('DOMContentLoaded', async () => {
    identity.textContent = `${subject.code} · ${subject.credits} credits`;
    page.querySelector('h1').after(identity);
   }
-  if (extra.questionUnits) {
-   page.classList.add('subject-home--note-cards');
+  if (page.querySelector('[data-class-units]')) {
    renderUnitResources(page, extra, subject, root);
    page.dataset.homeReady = 'true';
    const hash = decodeURIComponent(location.hash.slice(1));

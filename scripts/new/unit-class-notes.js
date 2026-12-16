@@ -27,18 +27,16 @@ async function initUnitClassNotes() {
 			return;
 		}
 
-		if (unitMeta.classNotesFragment) {
-			const response = await fetch(new URL(unitMeta.classNotesFragment, subjectUrl));
-			if (!response.ok) throw new Error('Could not load topic notes.');
-			const fragment = document.createElement('template');
-			fragment.innerHTML = await response.text();
-			renderPage(page, subject, subjectUrl, unitMeta, [], fragment.content);
-			window.PankuStudyUI.initIndexedNav(page, { navSelector: '[data-topic-nav]', linkSelector: 'a' });
-		} else {
-			const entries = await loadEntries(subject, subjectUrl, unitNumber);
-			renderPage(page, subject, subjectUrl, unitMeta, entries);
-			setupDateNavigation(page);
+		if (page.hasAttribute('data-dynamic-document')) {
+			await renderClassDocument(page, subject, subjectUrl, unitMeta);
+			window.PankuStudyUI.initAccordions(page);
+			page.dispatchEvent(new Event('document-loaded'));
+			return;
 		}
+
+		const entries = await loadEntries(subject, subjectUrl, unitNumber);
+		renderPage(page, subject, subjectUrl, unitMeta, entries);
+		setupDateNavigation(page);
 		window.PankuStudyUI?.initAccordions?.(page);
 		try {
 			await typesetMath(page);
@@ -72,7 +70,64 @@ async function loadEntries(subject, subjectUrl, unitNumber) {
 	})));
 }
 
-function renderPage(page, subject, subjectUrl, unitMeta, entries, fragment) {
+async function renderClassDocument(page, subject, subjectUrl, unit) {
+	const title = `Unit ${unit.number} · ${unit.title}`;
+	const home = new URL('index.html', subjectUrl);
+	const questions = new URL(`class-notes-questions.html#unit-${unit.number}`, subjectUrl);
+	document.title = `${title} · ${subject.shortName} Class Notes`;
+	page.innerHTML = `
+		<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Panku’s Desk</a> › <a href="${home.href}#class-notes">${escapeHtml(subject.shortName)} Class Notes</a> › Unit ${unit.number}</nav>
+		<header><h1>${escapeHtml(title)}</h1>
+			<p class="document-source"><a href="${questions.href}">Unit ${unit.number} Class Notes Questions</a></p>
+		</header>
+		<div class="document-layout">
+			<aside class="document-sidebar" aria-label="Notes navigation">
+				${window.PankuUnitResourceNav.classNotesHome(subjectUrl, subject.shortName)}
+				<details class="document-contents" open><summary>Contents</summary><nav aria-label="Unit ${unit.number} contents" data-prefer-visible-hash data-topic-nav></nav></details>
+			</aside>
+			<article class="document-body"></article>
+		</div>`;
+	const body = page.querySelector('.document-body');
+	if (unit.classNotesFragment) {
+		const response = await fetch(new URL(unit.classNotesFragment, subjectUrl));
+		if (!response.ok) throw new Error('Could not load topic notes.');
+		page.classList.add('topic-notes');
+		body.innerHTML = await response.text();
+		page.querySelector('header').append(body.querySelector('.class-notes-policy'));
+	} else if (subject.classNotes.availableUnits.includes(unit.number)) {
+		const entries = await loadEntries(subject, subjectUrl, unit.number);
+		body.innerHTML = entries.map(({entry}) => renderEntry(entry)).join('');
+	} else {
+		body.innerHTML = '<section class="document-page" id="availability"><h2>Availability</h2><p>Class notes for this unit have not been supplied.</p></section>';
+	}
+
+	if (page.dataset.supplements) {
+		const resources = await fetchJson(new URL(page.dataset.supplements, subjectUrl).href);
+		for (const item of resources.notes.filter(note => note.unit === unit.number)) {
+			const href = new URL(item.href, subjectUrl);
+			body.insertAdjacentHTML('afterbegin', `<section class="document-page" id="${escapeHtml(item.id)}">
+				<h2>${escapeHtml(item.label)}</h2><p>${escapeHtml(item.description)}</p>
+				<a href="${escapeHtml(href.href)}">${escapeHtml(item.action)}</a></section>`);
+		}
+	}
+
+	const nav = page.querySelector('[data-topic-nav]');
+	for (const section of body.children) {
+		const heading = section.querySelector('h2');
+		const header = section.querySelector('.class-notes-entry-header');
+		if (header) {
+			header.before(heading);
+			header.replaceWith(...header.children);
+		}
+		section.className = 'document-page';
+		const link = document.createElement('a');
+		link.href = location.pathname + location.search + '#' + section.id;
+		link.textContent = heading.textContent;
+		nav.append(link);
+	}
+}
+
+function renderPage(page, subject, subjectUrl, unitMeta, entries) {
 	const unitNumber = Number(unitMeta.number);
 	const unitLabel = toRoman(unitNumber);
 	const subjectHome = new URL('./index.html', subjectUrl).href;
@@ -100,15 +155,15 @@ function renderPage(page, subject, subjectUrl, unitMeta, entries, fragment) {
 			<div class="eyebrow">${escapeHtml(subject.name)} · Unit ${escapeHtml(unitLabel)}</div>
 			<h1>Priyanka's Class Notes</h1>
 			<p>${escapeHtml(unitMeta.title)}</p>
-			${fragment ? '' : `<p class="class-notes-policy">Notebook meaning is preserved and awkward English is lightly cleaned for study. When a later class only continues an earlier page, the new material is assimilated into that earlier lesson so the same topic is not repeated. Undated material is labelled separately and is not assigned a calendar date.</p>`}
+			<p class="class-notes-policy">Notebook meaning is preserved and awkward English is lightly cleaned for study. When a later class only continues an earlier page, the new material is assimilated into that earlier lesson so the same topic is not repeated. Undated material is labelled separately and is not assigned a calendar date.</p>
 		</section>
 
 		${resourceNav}
 
 		<div class="class-notes-layout section">
-			<aside class="class-notes-toc" aria-label="${fragment ? 'Class-note topics' : 'Class-note lessons and dates'}">
+			<aside class="class-notes-toc" aria-label="Class-note lessons and dates">
 				${page.dataset.unitNavigation === 'true' ? window.PankuUnitResourceNav.renderUnitSelector({subject,unitNumber,availableUnits:subject.classNotes.availableUnits}) : ''}
-				${fragment ? '<details open><summary>Topics</summary><nav data-topic-nav></nav></details>' : `<div class="toc-label">${entries.some(({entry}) => !entry.date) ? 'Lessons and dates' : 'By date'}</div>
+				<div class="toc-label">${entries.some(({entry}) => !entry.date) ? 'Lessons and dates' : 'By date'}</div>
 				<nav id="class-notes-date-nav">
 					${entries.map(({ source, entry }) => `
 						<a class="class-notes-date-link" href="#${escapeHtml(entry.date || entry.id)}">
@@ -116,7 +171,7 @@ function renderPage(page, subject, subjectUrl, unitMeta, entries, fragment) {
 							<span>${escapeHtml(source.nav_label || entry.nav_summary || entry.title || '')}</span>
 						</a>
 					`).join('')}
-				</nav>`}
+				</nav>
 			</aside>
 
 			<section class="class-notes-content" aria-label="Class notes">
@@ -124,18 +179,6 @@ function renderPage(page, subject, subjectUrl, unitMeta, entries, fragment) {
 			</section>
 		</div>
 	`;
-	if (fragment) {
-		page.classList.add('topic-notes');
-		page.querySelector('.class-notes-hero').append(fragment.querySelector('.class-notes-policy'));
-		const nav = page.querySelector('[data-topic-nav]');
-		for (const topic of fragment.querySelectorAll('.class-notes-entry')) {
-			const link = document.createElement('a');
-			link.href = location.pathname + location.search + '#' + topic.id;
-			link.textContent = topic.querySelector('h2').textContent;
-			nav.append(link);
-		}
-		page.querySelector('.class-notes-content').append(fragment);
-	}
 }
 
 function renderSuppliedNotes(page, subject, subjectUrl, entry) {
