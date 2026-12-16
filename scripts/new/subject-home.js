@@ -22,9 +22,8 @@ function renderExamHome(page, extra, subject, root) {
  const row = (title, actions, detail = '') => `<div class="resource-row"><div><strong>${esc(title)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</div><div class="resource-actions">${actions}</div></div>`;
  const {units, practice, classNotes} = subject;
  const short = extra.notes[0];
- const pending = units.map(({number}) => `<span>Unit ${number}</span>`).join('');
  const questions = [
-  {label:'Exam practice', title:'Unit-wise Questions & Answers', description:'QBank, Mid 1, Mid 2, End Sem and FAQs are pending for all five units.', links:`<div class="pending-units">${pending}</div>`},
+  ...extra.questions,
   {label:'Previous papers', title:'End Sem Papers & Solutions', description:'R25 · 2025–26 opens first. Includes R22 papers from 2024–25 and 2023–24.', href:practice.pyqs.href, action:'Open solved papers'},
   {label:'SE 1', title:'School-recommended Questions', description:'Assigned problems by unit with worked textbook solutions.', href:subject.studyResources.find(item => item.practiceKey === 'schoolGuidance').href, action:'Open SE 1 questions'}
  ];
