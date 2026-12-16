@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<base id="site-base" href="../../../"><title>Teacher’s Notes · Unit 4 · BEE · Panku’s Desk</title><link rel="stylesheet" href="styles/new/variables.css"><link rel="stylesheet" href="styles/new/base.css"><link rel="stylesheet" href="styles/new/layout.css"><link rel="stylesheet" href="styles/new/navbar.css"><link rel="stylesheet" href="styles/new/components.css"><link rel="stylesheet" href="styles/new/study-ui.css"><link rel="stylesheet" href="styles/new/pages/institutional-documents.css"><link rel="stylesheet" href="styles/new/pages/notes-collections.css">
+<script src="scripts/new/navbar.js" defer></script><script src="scripts/new/study-ui.js" defer></script><script src="scripts/new/institutional-documents.js" defer></script><link rel="stylesheet" href="styles/new/pages/source-notes.css">
+<link rel="stylesheet" href="styles/new/pages/teacher-notes-unit-wise.css">
+<style>
+.back-to-top-control.is-floating{display:none}
+.document-page > h2 {font-size:1.45rem;color:var(--text-strong);line-height:1.35}
+.document-page h3 {color:var(--primary)}
+.document-page li {line-height:1.65;margin:.4rem 0}
+.document-contents a[aria-current] {box-shadow:inset 3px 0 var(--primary);font-weight:700}
+.source-visual {text-align:center}
+.source-visual img {height:auto;max-width:min(100%,520px)}
+.source-visual figcaption {font-size:.84rem;color:var(--muted)}
+.source-equation {background:var(--primary-soft);border:1px solid var(--line);border-radius:.55rem;padding:.65rem}
+.source-equation mjx-container[display] {margin:.3em 0!important;min-width:max-content}
+.source-notes-editorial {color:#193b56;border-radius:.4rem}
+.document-table th {background:var(--primary-soft);border:1px solid var(--line);padding:.5rem}
+.document-table td img {max-width:110px;height:auto}
+.document-table td {min-width:6rem;line-height:1.45}
+@media screen and (max-width:800px){
+.document-sidebar{position:sticky;top:0;z-index:5;background:var(--surface);gap:2px}
+.document-back-top,.document-contents > summary{padding:.45rem 1rem}
+.document-page{scroll-margin-top:94px}
+.document-contents[open] nav{position:absolute;left:0;right:0;background:var(--surface);border:1px solid var(--line)}
+}
+@media print{
+.document-page{break-before:page;margin:0;font-size:10pt}
+.document-page p,.document-page li{line-height:1.4;margin:.35rem 0}
+.document-page h3{margin:.8rem 0 .3rem}
+.source-visual img{max-width:min(100%,355px);max-height:215px;object-fit:contain}
+.source-equation{margin:.4rem 0;padding:.2rem}
+.source-visual{margin:.6rem 0}
+.document-page:first-child{break-before:auto}
+figure,tr,.source-equation,.source-notes-editorial{break-inside:avoid}
+h2,h3{break-after:avoid}
+.document-table table{font-size:9pt}
+.document-table td,.document-table th{min-width:0;padding:4px}
+.document-table td img{max-width:70px}
+.document-table,.source-equation{overflow:visible}
+}
+
+.correction {border:2px solid #a04b0c;background:#fff6e7;color:#522908;padding:1rem;border-radius:.6rem;line-height:1.65;break-inside:avoid}
+.correction{margin:1rem 0}
+@media screen and (max-width:500px){
+.document-page .source-equation{font-size:.88rem;padding:.45rem .25rem}
+.document-page .source-equation mjx-container[display]{font-size:100%!important}
+}
+.correction strong {display:block;margin-bottom:.4rem}
+.document-page :has(+ .correction){break-after:avoid}
+.document-contents nav a{font-size:.93rem;line-height:1.36}
+.document-page .teacher-answer-part{margin:.55rem 0;padding:.5rem}
+@media print{
+.document-page .teacher-answer-part{margin:.25rem 0;padding:.25rem}
+.teacher-notes-collection .teacher-notes-figure img{max-height:225px}
+}
+/* Annotate source material without changing the teacher's figures or text. */
+.document-page .academic-note {
+  margin: 1rem 0;
+  padding: .9rem 1rem;
+  border: 1px solid #b96523;
+  border-left-width: 5px;
+  border-radius: .45rem;
+  color: #532704;
+  background: #fff7ed;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.document-page .academic-note.clarification {
+  color: #174362;
+  background: #f1f7fb;
+  border-color: #44779c;
+}
+.academic-note strong, .academic-note small { display: block; }
+.academic-note small { margin-top: .45rem; font-size: .82rem; }
+.academic-note strong { margin-bottom: .3rem; }
+@media print {
+  .document-page .academic-note { padding: .55rem; color: #111; line-height: 1.35; }
+  .document-page > :has(+ .academic-note) { break-after: avoid; }
+}
+.document-contents nav summary{cursor:pointer;color:var(--primary);padding:.45rem 0}
+.document-contents nav details a{padding-left:.85rem}
+.document-page .source-equation{overflow-x:auto}
+.document-page .source-visual{margin:1rem auto}
+.applications{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1rem}
+.applications figure{width:100%}
+.applications img{width:100%;height:150px;object-fit:contain}
+@media print{.applications{grid-template-columns:repeat(3,1fr)}.document-page .source-equation{overflow:visible}}
+@media screen{#page-67{min-height:calc(100vh - 90px)}}
+
+@media print {
+ #page-36 .source-visual img {max-height:135px}
+ #page-36 .source-visual {margin:.25rem auto}
+ #page-36 h3 {margin:.4rem 0}
+}
+</style></head><body><div id="navbar-new"></div>
+<main class="page-shell institutional-document notes-collection teacher-notes-collection" id="document-top"><nav class="breadcrumbs"><a href="index.html">Panku’s Desk</a> › <a href="college/1-1/basic-electrical-engineering/index.html#notes">Basic Electrical Engineering</a> › Teacher’s Notes</nav>
+<header><h1>Unit 4 · Alternating Current Machines</h1><p>Mrs. S. Poornima · R25 BEE IT-A · <a href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf">Original teacher-supplied PDF (67 pages)</a></p></header>
+<div class="document-layout"><aside class="document-sidebar"><a class="document-back-top" href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#document-top">↑ Back to top</a><details class="document-contents" open><summary>Contents</summary><nav aria-label="Original PDF pages">
+<details open><summary>Introduction</summary>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-01">p. 01 — Title and teacher attribution</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-02">p. 02 — Unit IV syllabus outline</a>
+</details>
+<details><summary>Three-Phase Induction Motor</summary>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-03">p. 03 — Three-phase induction motor — introduction</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-04">p. 04 — Rotating magnetic field</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-05">p. 05 — Speed of RMF and applications</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-06">p. 06 — Induction motor construction</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-07">p. 07 — Stator and rotor</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-08">p. 08 — Squirrel cage versus slip ring rotor</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-09">p. 09 — Rotor types — illustrations</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-10">p. 10 — Induction motor test circuit</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-11">p. 11 — Principle of operation — induction</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-12">p. 12 — Principle of operation — flux interaction diagrams</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-13">p. 13 — Principle of operation — torque</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-14">p. 14 — Stator and rotor — schematic</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-15">p. 15 — Slip</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-16">p. 16 — Effect of slip</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-17">p. 17 — Numerical problems</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-18">p. 18 — Torque equation — factors</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-19">p. 19 — Torque equation — substitution</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-20">p. 20 — Torque equation — final expression</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-21">p. 21 — Starting torque</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-22">p. 22 — Torque-slip characteristics — introduction</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-23">p. 23 — Low slip region</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-24">p. 24 — High slip region</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-25">p. 25 — Torque-slip characteristic curve</a>
+</details>
+<details><summary>Alternator / Synchronous Generator</summary>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-26">p. 26 — Alternator — title</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-27">p. 27 — Synchronous generator — diagram and video</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-28">p. 28 — Alternator — introduction</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-29">p. 29 — Generator versus alternator and uses</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-30">p. 30 — Synchronous generator — diagram</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-31">p. 31 — Construction of alternator</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-32">p. 32 — Stator</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-33">p. 33 — Salient pole rotor</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-34">p. 34 — Cylindrical rotor</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-35">p. 35 — Alternator test circuit</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-36">p. 36 — Alternator construction and comparison</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-37">p. 37 — Principle of operation — alternator</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-38">p. 38 — Practical alternator operation</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-39">p. 39 — Synchronous generator — excitation diagram</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-40">p. 40 — Three-phase generated waveforms</a>
+</details>
+<details><summary>Voltage Regulation — EMF Method</summary>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-41">p. 41 — Voltage regulation — synchronous impedance method</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-42">p. 42 — Required tests</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-43">p. 43 — DC resistance test — circuit</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-44">p. 44 — DC resistance test — procedure</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-45">p. 45 — Open-circuit test — circuit</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-46">p. 46 — Open-circuit test — procedure</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-47">p. 47 — Open-circuit characteristic</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-48">p. 48 — Short-circuit test — circuit</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-49">p. 49 — Short-circuit test — procedure</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-50">p. 50 — Short-circuit characteristic — procedure</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-51">p. 51 — Short-circuit characteristic — graph</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-52">p. 52 — Combined OCC and SCC</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-53">p. 53 — Calculation of synchronous impedance</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-54">p. 54 — Reactance and voltage regulation formulas</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-55">p. 55 — Numerical problem — alternator</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-56">p. 56 — Numerical solution</a>
+</details>
+<details><summary>Synchronous Motor</summary>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-57">p. 57 — Synchronous motor — principle</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-58">p. 58 — Synchronous motor — magnetic locking</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-59">p. 59 — Synchronous motor — diagram and video</a>
+</details>
+<details><summary>Stepper Motor</summary>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-60">p. 60 — Stepper motor — principle</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-61">p. 61 — Stepper motor — construction diagram</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-62">p. 62 — Stepper motor — step angle and position</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-63">p. 63 — Sequential energization and magnetic alignment</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-64">p. 64 — Coil switching sequence</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-65">p. 65 — Stepper motor — alignment illustrations</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-66">p. 66 — Stepper motor — video and applications</a>
+<a href="college/1-1/basic-electrical-engineering/teacher-notes-unit-4.html#page-67">p. 67 — Stepper motor — application illustrations</a>
+</details></nav></details></aside><article class="document-body">
+<section class="document-page" id="page-01">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=1">Teacher’s PDF · p. 01</a>
+<h2>Title and teacher attribution</h2>
+<h3>Unit – IV<br>Alternating Current Machines</h3><p>R25 BEE IT-A</p><p>Mrs.S.Poornima<br>Assistant Professor<br>EEE Dept</p>
+</section>
+<section class="document-page" id="page-02">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=2">Teacher’s PDF · p. 02</a>
+<h2>Unit IV syllabus outline</h2>
+<h3>Alternating Current Machines</h3><ul><li>Three phase Induction motor</li><li>Types</li><li>Principle</li><li>Torque Slip Characteristics</li><li>Working principle of Synchronous generator</li><li>Voltage regulation using synchronous impedance method</li><li>Principle of operation of synchronous motor</li><li>Stepper motor principle and Applications</li></ul>
+</section>
+<section class="document-page" id="page-03">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=3">Teacher’s PDF · p. 03</a>
+<h2>Three-phase induction motor — introduction</h2>
+<h3>3-φ Induction Motor</h3><ul><li>An electric motor is a device which converts an electrical energy into a mechanical energy. This mechanical energy then can be supplied to various types of loads. The motors can operate on DC as well as 1-φ and 3-φ supply.</li><li>The motors operating on DC supply are called DC motors, while motors operating on AC supply are called AC motors.</li><li>The AC motors are classified as 1-φ and 3-φ Induction motors, Synchronous motors and some special purpose motors. Out of all these types, 3-φ Induction motors are widely used for various industrial applications.</li><li>The important Advantages of 3-φ Induction motors over other types are Self starting property, No need of starting device, High power factor, Good speed regulation and Robust construction.<aside class="academic-note"><strong>Academic correction · Starting and power factor</strong>A balanced three-phase supply gives starting torque without an auxiliary starting winding. A starter may still be needed to limit current and provide protection. Magnetising current makes power factor low at light load.<small>Independent check · Babu · Ch. 4 topic index · pp. 186–188</small></aside></li><li>The working principle of 3-φ Induction motors is based on the production of Rotating Magnetic Field (RMF).</li></ul>
+</section>
+<section class="document-page" id="page-04">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=4">Teacher’s PDF · p. 04</a>
+<h2>Rotating magnetic field</h2>
+<h3>Rotating Magnetic Field (RMF)</h3><ul><li>The Rotating magnetic field can be defined as the field or flux having constant amplitude but whose axis is continuously rotating in a plane with a certain speed (Synchronous speed \(N_{s}\))</li><li>In 3-φ Induction motors, such a rotating magnetic field is produced by supplying currents to a set of stationary windings, with the help of 3-φ AC supply.</li><li>The current carrying windings produce the magnetic field or flux. And due to interaction of three fluxes produced due to 3-φ supply, resultant flux has a constant magnitude (\(1.5\phi_m\)) and its axis rotating in space, without physically rotating three windings.</li><li>This type of field is nothing but Rotating Magnetic Field (RMF).</li></ul><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p04-01.png" width="355" height="205" alt="Fluxes produced by line currents"><figcaption>Fluxes produced by line currents</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Field amplitude</strong>The constant \(1.5\phi_m\) resultant assumes three equal sinusoidal fundamental fields displaced by 120 electrical degrees in space and time.<small>Independent check · Babu · Ch. 4 topic index · pp. 188–194</small></aside>
+</section>
+<section class="document-page" id="page-05">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=5">Teacher’s PDF · p. 05</a>
+<h2>Speed of RMF and applications</h2>
+<h3>Speed of RMF</h3><ul><li>There exists a fixed relation between frequency (f ) of AC supply to the windings, the number of poles P for which winding is wounded and speed N rpm of the rotating magnetic field.</li><li>For a standard frequency whatever speed of RMF results is called Synchronous Speed, in case of induction motors, it is denoted as \(N_{s}\)</li><li>For a 4 pole machine, 415V, 50Hz, what is my \(N_{s}\)?</li><li>\(N_s=\frac{120f}{P}=\text{Speed of RMF}=\frac{120\times50}{4}=1500\)<br> f- supply frequency <br>P= number of poles for which stator winding is wounded <br>This is the speed with which RMF rotates in space.</li><li>Applications of Induction Motors:</li><li>Fan, Blowers, Machine tools</li><li>Compressor, Crushers, Conveyors,</li><li>Cranes, Compressors, Elevators, Hoist etc</li></ul>
+</section>
+<section class="document-page" id="page-06">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=6">Teacher’s PDF · p. 06</a>
+<h2>Induction motor construction</h2>
+<h3>3-φ Induction Motor Construction</h3><p>Like any other type of electrical motor induction motor, a 3 phase induction motor is constructed from two main parts, namely the rotor and stator:</p><ol><li>Stator: As its name indicates stator is a stationary part of induction motor. A stator winding is placed in the stator of induction motor and the three phase supply is given to it.</li><li>Rotor: The rotor is a rotating part of induction motor. The rotor is connected to the mechanical load through the shaft.</li></ol><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p06-01.png" width="953" height="445" alt="Induction motor cutaway with rotor, stator, shaft and cooling fan"><figcaption>Induction motor cutaway with rotor, stator, shaft and cooling fan</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-07">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=7">Teacher’s PDF · p. 07</a>
+<h2>Stator and rotor</h2>
+<h3>Stator:</h3><ul><li>Stator of an IM consists of steel frame which contains hallow cylindrical hole made up of thin laminations of silicon steel to reduce hysteresis and eddy current losses.</li><li>The number of evenly spaced slots are provided on inner periphery of the laminations.</li><li>The insulated conductors are placed in the stator slots and are suitably connected to form a balanced 3-φ star or delta connections.</li></ul><h3>Rotor:</h3><ul><li>Rotor is placed inside the stator.</li><li>Rotor is mounted on the shaft of a hallow laminated core having slots on its outer periphery, the windings are placed in these slots are called rotor windings and they may be of many types like:</li><li>Squirrel Cage Rotor Type IM</li><li>Slip Ring Rotor Type IM</li></ul><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p07-01.png" width="617" height="300" alt="Stator and rotor"><figcaption>Stator and rotor</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-08">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=8">Teacher’s PDF · p. 08</a>
+<h2>Squirrel cage versus slip ring rotor</h2>
+<h3>Types of 3-φ Induction Motor</h3><div class="document-table"><table><thead><tr><th>Squirrel Cage Rotor</th><th>Slip Ring Rotor</th></tr></thead><tbody><tr><td>Rotor consists of bars which are shorted at the ends with the help of end rings</td><td>Rotor consists of a three phase winding similar to the stator winding</td></tr><tr><td>Construction is very simple. As permanently shorted, external resistance cannot be added</td><td>Construction is complicated. Resistance can be added externally</td></tr><tr><td>Very common and almost 95% induction motors use this type of rotor</td><td>Only 5% of induction motors in industry use slip ring rotor</td></tr><tr><td>Rotor copper losses are less, hence have higher efficiency.</td><td>Rotor copper losses are high , hence efficiency is less</td></tr><tr><td>Used for Lathes, drilling machines, Fans, Blowers, Water pumps, Grinders and Printing machines etc</td><td>Used for Lifts, Hoists, Cranes, Elevators and Compressors etc</td></tr></tbody></table></div><aside class="academic-note clarification"><strong>Clarification · Comparison limits</strong>The 95/5 split is an unsourced estimate. Rotor copper loss and efficiency depend on design, slip, external resistance and loading.<small>Independent check · Babu · Ch. 4 topic index · pp. 186–188</small></aside>
+</section>
+<section class="document-page" id="page-09">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=9">Teacher’s PDF · p. 09</a>
+<h2>Rotor types — illustrations</h2>
+<h3>Types of 3-φ Induction Motor</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p09-01.png" width="642" height="509" alt="Squirrel Cage Induction Motor"><figcaption>Squirrel Cage Induction Motor</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p09-02.png" width="424" height="318" alt="Slip Ring Induction Motor"><figcaption>Slip Ring Induction Motor</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-10">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=10">Teacher’s PDF · p. 10</a>
+<h2>Induction motor test circuit</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p10-01.png" width="751" height="430" alt="Induction motor test circuit"><figcaption>Induction motor test circuit</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-11">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=11">Teacher’s PDF · p. 11</a>
+<h2>Principle of operation — induction</h2>
+<h3>Principle of Operation of 3-φ Induction Motor</h3><ul><li>Induction motor works on the principle of Electromagnetic induction.</li><li>When a 3-φ supply is given to the 3-φ stator winding, a rotating magnetic field of constant magnitude is produced. The speed of this rotating magnetic field is synchronous speed, \(N_s=\frac{120f}{P}\) rpm.</li><li>This rotating field produces an effect of rotating poles around a rotor, Let direction of rotation of this rotating magnetic field is clockwise as shown below:</li><li>Now at this instant rotor is stationary and stator flux RMF is rotating. So its obvious that there exists a relative motion between the RMF and rotor conductors.</li><li>Now RMF gets cut by the rotor conductors as RMF sweeps over rotor conductors. Whenever conductor cuts the flux, EMF gets induced in it called Rotor Induced EMF (Faradays laws).</li><li>As rotor forms closed circuit, induced emf circulates current through rotor called rotor current.</li></ul>
+</section>
+<section class="document-page" id="page-12">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=12">Teacher’s PDF · p. 12</a>
+<h2>Principle of operation — flux interaction diagrams</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p12-01.png" width="662" height="241" alt="Rotor conductors, induced current and interacting fluxes (a–c)"><figcaption>Rotor conductors, induced current and interacting fluxes (a–c)</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p12-02.png" width="360" height="233" alt="Addition and cancellation of fluxes and mechanical force"><figcaption>Addition and cancellation of fluxes and mechanical force</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-13">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=13">Teacher’s PDF · p. 13</a>
+<h2>Principle of operation — torque</h2>
+<h3>Principle of Operation of 3-φ Induction Motor</h3><ul><li>Let direction of this current is going into the paper denoted by (X).</li><li>Any current carrying conductor produces its own flux, so rotor produces its flux called Rotor flux. For assumed direction of rotor current, the direction of rotor flux is clockwise.</li><li>Now there exists two fluxes, one RMF and other is rotor flux. Both the fluxes interact with each as shown below:</li><li>On left of rotor conductor, two fluxes are in same direction hence add up to get high flux area. On the right side, two fluxes cancel each other to produce low flux area. As flux lines act like a stretched rubber band, high flux density area exerts a push on rotor conductor towards low flux density area. So rotor conductors experiences a force from left to right.</li><li>As all the rotor conductors experiences a force, the overall rotor experiences a torque and starts rotating, So interaction of the two fluxes is very essential for a motoring action.</li><li>Hence Rotor starts rotating in the same direction as that of Rotating Magnetic Field.</li></ul>
+</section>
+<section class="document-page" id="page-14">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=14">Teacher’s PDF · p. 14</a>
+<h2>Stator and rotor — schematic</h2>
+<h3>3-φ Induction Motor</h3><p>(i) The part i.e three phase windings, which is stationary is called Stator. </p><p>(ii) The part which rotates and is connected to the mechanical load through shaft is called Rotor. The conversion of electrical power to mechanical power takes places in a rotor. Hence rotor develops a driving torque and rotates.</p><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p14-01.png" width="486" height="300" alt="Stator and rotor — schematic"><figcaption>Stator and rotor — schematic</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-15">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=15">Teacher’s PDF · p. 15</a>
+<h2>Slip</h2>
+<h3>Slip of 3-φ Induction Motor</h3><p>So<br>\(N_s\) = Speed of rotating magnetic field in rpm<br>\(N\) = Speed of rotor i.e motor in rpm<br>\((N_s-N)\) = Relative Speed between the two speed which is called as Slip speed \((s)\)</p><ul><li>In practical, rotor continues to rotate with a speed slightly less than the synchronous speed of the rotating magnetic field (N &lt; \(N_{s}\)) .</li><li>Induction motor never rotates at synchronous speed.</li></ul><div class="source-equation">\[S=\frac{N_s-N}{N_s}\quad\text{absolute slip}\]</div><div class="source-equation">\[\%S=\frac{N_s-N}{N_s}\times100\quad\text{percentage slip}\]</div><p>At starting, actual speed N is zero, so S=1</p><aside class="academic-note"><strong>Academic correction · Slip speed and slip</strong>Slip speed \(N_s-N\) is in rpm. Fractional slip \(s=(N_s-N)/N_s\) is dimensionless. At synchronous speed the rotating fundamental induces no rotor EMF or torque. An external drive can bring the rotor to or above this speed.<small>Independent check · Babu · Ch. 4 topic index · pp. 188–194</small></aside>
+</section>
+<section class="document-page" id="page-16">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=16">Teacher’s PDF · p. 16</a>
+<h2>Effect of slip</h2>
+<h3>Effect of Slip of 3-φ Induction Motor</h3><p>At start, N=0, and S=1. Under this condition the frequency of induced emf in rotor is same as the voltage applied to the stator. But as Motor gathers speed, IM has some slip corresponding to speed N. In such case, the frequency of induced emf in rotor is no longer same as that of stator voltage. Slip effects the frequency of rotor induced emf. Due to this, other rotor parameters also gets affected.</p><ol type="i"><li>Rotor Frequency : \(f_r=sf\)</li><li>Magnitude of Rotor induced EMF : \(E_{2r}=sE_2\)</li><li>Rotor Reactance : \(X_{2r}=sX_2\)</li><li>Rotor Power factor : \(\cos\phi_{2r}=R_2/Z_{2r}\)</li><li>Rotor Current : \(I_{2r}=E_{2r}/Z_{2r}\)</li></ol><aside class="academic-note clarification"><strong>Clarification · Rotor quantities</strong>At rest, rotor frequency equals the supply frequency. Here \(0\le s\le1\), \(E_2\) and \(X_2\) are standstill per-phase values and air-gap flux is assumed constant. \(Z_{2r}\) denotes impedance magnitude.<small>Independent check · Babu · Ch. 4 topic index · pp. 188–194</small></aside>
+</section>
+<section class="document-page" id="page-17">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=17">Teacher’s PDF · p. 17</a>
+<h2>Numerical problems</h2>
+<h3>Numerical Problems</h3><ul><li>A 4 pole, three phase IM is supplied from 50 Hz, AC supply. Determine its synchronous speed. On full load its speed is observed to be 1410 rpm. Calculate full load slip. <br>\([\%S=6\%]\)</li><li>A 4 pole, 3 phase , 50 Hz star connected IM has a full load slip of 4%. Calculate full load speed of the motor. <br>\([N=1440\,\mathrm{rpm}]\)</li></ul><aside class="academic-note clarification"><strong>Clarification · Numerical check</strong>Both have \(N_s=120(50)/4=1500\) rpm. First, \((1500-1410)/1500=0.06=6\%\). Second, \(1500(1-0.04)=1440\) rpm.<small>Independent check · Babu · Ch. 4 topic index · pp. 188–194</small></aside>
+</section>
+<section class="document-page" id="page-18">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=18">Teacher’s PDF · p. 18</a>
+<h2>Torque equation — factors</h2>
+<h3>Torque Equation of 3-φ Induction Motor</h3><ul><li>The torque produced in the induction motor depends on the following factor:<br>(i) The part of rotating magnetic field which reacts with rotor and is responsible to produce induced emf in the rotor (\(\phi\))<br>(ii) The magnitude of rotor current in running condition (\(I_{2r}\))<br>(iii) The power factor of the rotor circuit in running condition (\(\cos\phi_{2r}\))</li></ul><div class="source-equation">\[T\propto\phi I_{2r}\cos\phi_{2r}\]</div><p>Where \(\cos\phi_{2r}\) is running p.f of rotor<br>\(\phi I_{2r}\cos\phi_{2r}\) rotor running current</p><p>The flux produced by stator is proportional to stator voltage \(E_1\) and rotor voltage too \(E_2\)</p><div class="source-equation">\[\Phi\propto E_1\quad\&\quad\Phi\propto E_2\]</div><aside class="academic-note"><strong>Academic correction · Running current</strong>The current alone is \(I_{2r}\). The full product \(\Phi I_{2r}\cos\phi_{2r}\) is proportional to torque. At fixed frequency, flux is proportional to induced EMF. Treating terminal voltage as \(E_1\) neglects stator drops.<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside>
+</section>
+<section class="document-page" id="page-19">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=19">Teacher’s PDF · p. 19</a>
+<h2>Torque equation — substitution</h2>
+<p>Rotor current \(I_2\) is defined as the ratio of rotor induced emf under running condition, \(sE_2\) to total impedance, \(Z_2\) of rotor side,</p><div class="source-equation">\[\text{i.e. } I_2=\frac{sE_2}{Z_2}\]</div><p>and total impedance \(Z_2\) on rotor side is given by,</p><div class="source-equation">\[Z_2=\sqrt{R_2^2+(sX_2)^2}\]</div><p>Putting this value in above equation we get,</p><div class="source-equation">\[I_2=\frac{sE_2}{\sqrt{R_2^2+(sX_2)^2}}\]</div><p>s = slip of Induction motor</p><p>We know that power factor is defined as ratio of resistance to that of impedance. The power factor of the rotor circuit is</p><div class="source-equation">\[\cos\theta_2=\frac{R_2}{Z_2}=\frac{R_2}{\sqrt{R_2^2+(sX_2)^2}}\]</div><p>Putting the value of flux \(\phi\), rotor current \(I_2\), power factor \(\cos\theta_2\) in the equation of torque we get,</p><div class="source-equation">\[T\propto E_2\frac{sE_2}{\sqrt{R_2^2+(sX_2)^2}}\times\frac{R_2}{\sqrt{R_2^2+(sX_2)^2}}\]</div><aside class="academic-note clarification"><strong>Clarification · Impedance magnitude</strong>Here \(Z_2\) means \(|R_2+jsX_2|\) at slip \(s\). Multiplying the two denominators gives \(R_2^2+(sX_2)^2\).<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside>
+</section>
+<section class="document-page" id="page-20">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=20">Teacher’s PDF · p. 20</a>
+<h2>Torque equation — final expression</h2>
+<p>Removing proportionality constant we get,</p><div class="source-equation">\[T=KsE_2^2\frac{R_2}{\sqrt{R_2^2+(sX_2)^2}}\]</div><aside class="academic-note"><strong>Academic correction · Intermediate denominator</strong>The two square roots multiply to the full radicand. With \(I_2=sE_2/|Z_2|\), air-gap power is \(3I_2^2R_2/s\) for \(s>0\). Divide by \(2\pi n_s\) to obtain \(T=\frac{3sE_2^2R_2}{2\pi n_s[R_2^2+(sX_2)^2]}\). The final box agrees.<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside><p>This constant \(K=\frac{3}{2\pi n_s}\)</p><p>Where, \(n_s\) is synchronous speed in r. p. s, \(n_s=N_s/60\). So, finally the equation of torque becomes,</p><div class="source-equation">\[T=sE_2^2\times\frac{R_2}{R_2^2+(sX_2)^2}\times\frac{3}{2\pi n_s}\,\mathrm{N\,m}\]</div>
+</section>
+<section class="document-page" id="page-21">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=21">Teacher’s PDF · p. 21</a>
+<h2>Starting torque</h2>
+<h3>Equation for Starting Torque</h3><p>Starting torque is the torque produced by induction motor when it starts. We know that at the start the rotor speed, N is zero.</p><p>So, slip \(s=\frac{N_s-N}{N_s}\) becomes 1</p><p>So, the equation of starting torque is easily obtained by simply putting the value of s = 1 in the equation of torque of three phase induction motor,</p><div class="source-equation">\[T=\frac{E_2^2R_2}{R_2^2+X_2^2}\times\frac{3}{2\pi n_s}\,\mathrm{N\,m}\]</div><p>The starting torque is also known as standstill torque.</p><aside class="academic-note clarification"><strong>Clarification · Standstill check</strong>Setting \(s=1\) in the corrected torque equation gives the displayed starting torque with \(n_s=N_s/60\) in revolutions per second.<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside>
+</section>
+<section class="document-page" id="page-22">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=22">Teacher’s PDF · p. 22</a>
+<h2>Torque-slip characteristics — introduction</h2>
+<h3>Torque Slip Characteristics of Three phase IM</h3><ul><li>As the IM is loaded from No load to Full load, its speed decreases hence slip increases.</li><li>The curve obtained by plotting torque against slip from s =1 (start) to s = 0 (at synchronous speed) is called Torque – Slip characteristics.</li><li>At constant supply voltage, \(E_{2}\) is also constant, so we write torque equation as <div class="source-equation">\[T\propto E_2\frac{sE_2}{\sqrt{R_2^2+(sX_2)^2}}\times\frac{R_2}{\sqrt{R_2^2+(sX_2)^2}}\]</div><div class="source-equation">\[T=\frac{sR_2}{R_2^2+(sX_2)^2}\]</div><aside class="academic-note"><strong>Academic correction · Torque scale</strong>Use \(T\propto sR_2/[R_2^2+(sX_2)^2]\). Equality requires the multiplier \(3E_2^2/(2\pi n_s)\) in this model.<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside></li><li>Now to judge the nature of torque-slip characteristics, let us divide the slip range ( s = 0 to s = 1) into two parts and analyze them independently. (i) Low Slip Region (ii) High Slip Region</li></ul>
+</section>
+<section class="document-page" id="page-23">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=23">Teacher’s PDF · p. 23</a>
+<h2>Low slip region</h2>
+<h3>Torque Slip Characteristics of Three phase IM</h3><ul><li>(i) Low Slip Region : In low slip region, s is very very small. Due to this the term \((sX_2)^2\) is so small as compared to \(R_2^2\) , that it can be neglected \(T\propto sR_2/R_2^2\propto s\) --- as \(R_{2}\) is constant</li><li>Hence in low slip region torque is directly proportional to slip. So as load increases, speed decreases, increasing the slip. This increases the torque which satisfied the load demand. Hence the graph is straight line in nature</li><li>At N=\(N_{s}\), s = 0 hence T= 0. As no torque is generated at N=\(N_{s}\), motor stops if it tries to achieve the synchronous speed. Torque increases linearly in this region, of low slip values.</li><li>So range s = 0 to s = \(s_{m}\) is called low slip region, known as Stable region of operation.</li></ul><aside class="academic-note"><strong>Academic correction · Speed and low-slip limit</strong>At \(s=0\) torque vanishes. Inertia keeps the rotor moving while losses or load slow it. Use \(T\propto s\) only for \(sX_2\ll R_2\). The slope has the sign of \(R_2^2-s^2X_2^2\) and vanishes at \(s_m=R_2/X_2\).<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside>
+</section>
+<section class="document-page" id="page-24">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=24">Teacher’s PDF · p. 24</a>
+<h2>High slip region</h2>
+<h3>Torque Slip Characteristics of Three Phase IM (ii) High Slip Region :</h3><ul><li>In this region, slip is very high i.e slip value is approaching to 1. Here it can be assumed that the term \(R_2^2\) is very very small as compared to \((sX_2)^2\) Hence neglecting \(R_2^2\) from the denominator, we get. \(T\propto sR_2/(sX_2)^2\propto 1/s\) --- as \(X_{2}\) &amp; \(R_{2}\) are constants</li><li>So in high slip region torque is inversely proportional to the slip. Hence it is like rectangular hyperbola.</li><li>Now when load increases, load demand increases but speed decreases. As speed decrease, Slip increases, In high slip region as \(T\propto1/s\) , torque decreases as slip increases. But torque must increase to satisfy the load demand. Again torque decreases as \(T\propto1/s\) hence same load acts as an extra load due to reduction in torque produced. Hence speed further drops. Eventually motor comes to standstill condition. The motor cannot continue to rotate at any point in this high slip region. Hence this region is called Unstable region of operation.</li><li>So range s = \(s_{m}\) to s = 1 is called High slip region, known as Unstable region of operation.</li></ul><aside class="academic-note"><strong>Academic correction · High-slip stability</strong>Use \(T\propto1/s\) only for \(sX_2\gg R_2\). Beyond the peak, a constant-load equilibrium is unstable. A motor can accelerate through this region when motor torque exceeds load torque. Stability requires net accelerating torque to decrease with speed near equilibrium.<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside>
+</section>
+<section class="document-page" id="page-25">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=25">Teacher’s PDF · p. 25</a>
+<h2>Torque-slip characteristic curve</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p25-01.png" width="762" height="413" alt="OA stable, AB unstable. A maximum torque, B starting torque, C full-load torque."><figcaption>OA stable, AB unstable. A maximum torque, B starting torque, C full-load torque.</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Curve labels</strong>OA and AB assume constant resisting torque and a peak inside the motoring range. The peak itself is the boundary.<small>Independent check · Babu · Ch. 4 topic index · pp. 195–197</small></aside>
+</section>
+<section class="document-page" id="page-26">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=26">Teacher’s PDF · p. 26</a>
+<h2>Alternator — title</h2>
+<h3>Alternator (or) Synchronous Generator (or) AC Generator</h3>
+</section>
+<section class="document-page" id="page-27">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=27">Teacher’s PDF · p. 27</a>
+<h2>Synchronous generator — diagram and video</h2>
+<p><a href="https://www.youtube.com/watch?v=tiKH48EMgKE">https://www.youtube.com/watch?v=tiKH48EMgKE</a></p><h3>Synchronous Generator / Alternator</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p27-01.png" width="406" height="359" alt="Synchronous generator — diagram and video"><figcaption>Synchronous generator — diagram and video</figcaption></figure>
+<aside class="academic-note"><strong>Academic correction · Generator terminals</strong>In generator operation the three-phase stator terminals deliver AC output. The prime mover supplies mechanical power and DC excites the rotor field. Read “Supply” on the stator as output.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-28">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=28">Teacher’s PDF · p. 28</a>
+<h2>Alternator — introduction</h2>
+<h3>Alternator (or) Synchronous Generator (or) AC Generator</h3><p>A.C. system has a number of advantages over d.c. system. These days 3-phase a.c. system is being exclusively used for generation, transmission and distribution of power. The machine which produces 3-phase power from mechanical power is called an alternator or synchronous generator. Alternators are the primary source of all the electrical energy we consume. These machines are the largest energy converters found in the world. They convert mechanical energy into a.c. energy.</p><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p28-01.png" width="347" height="442" alt="Alternator — introduction"><figcaption>Alternator — introduction</figcaption></figure>
+<aside class="academic-note"><strong>Academic correction · Power conversion</strong>The diagram’s three-phase terminals are generator output. Alternators are a major source. Inverters and DC transmission also exist.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-29">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=29">Teacher’s PDF · p. 29</a>
+<h2>Generator versus alternator and uses</h2>
+<h3>Difference between a Generator and an Alternator</h3><ul><li>A Generator is a machine that converts mechanical energy into electrical energy. It is of two types I,e AC and DC generators. DC generator converts the ME to unidirectional EE whereas the AC generator converts the ME to an alternating EE. An AC generator is classified as a synchronous generator and an Induction generator.</li><li>It is also a type of generator that converts the input mechanical energy into an output alternating electrical energy. It rotates at the synchronous speed I,e \(N_r=N_s\) and constant frequency. Simply, it is an AC generator that is used commonly in automotive. It is also suitable for conventional energy power station I,e thermal, nuclear, hydro and gas power stations.</li></ul><h3>Uses of Alternator</h3><ul><li>It is commonly used in automobiles.</li><li>It is used in conventional energy power stations like thermal, nuclear, hydro and gas power stations.</li><li>Used in Diesel engines.</li></ul><aside class="academic-note clarification"><strong>Clarification · Frequency</strong>For \(P\) poles, \(f=PN_s/120\) with speed in rpm. Frequency is constant only at constant speed for fixed pole count. Automotive alternators commonly run at varying speed.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-30">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=30">Teacher’s PDF · p. 30</a>
+<h2>Synchronous generator — diagram</h2>
+<h3>Synchronous Generator (or) Alternator</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p30-01.png" width="406" height="359" alt="Synchronous generator — diagram"><figcaption>Synchronous generator — diagram</figcaption></figure>
+<aside class="academic-note"><strong>Academic correction · Stator label</strong>The three-phase winding supplies the load. DC is field excitation and the rotor receives mechanical input.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-31">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=31">Teacher’s PDF · p. 31</a>
+<h2>Construction of alternator</h2>
+<h3>Construction of Alternator</h3><p>An alternator has 3,-phase winding on the stator and a d.c. field winding on the rotor.</p><h3>1. Stator</h3><p>It is the stationary part of the machine and is built up of sheet-steel laminations having slots on its inner periphery. A 3-phase winding is placed in these slots and serves as the armature winding of the alternator. The armature winding is always connected in star and the neutral is connected to ground.</p><h3>2. Rotor</h3><p>The rotor carries a field winding which is supplied with direct current through two slip rings by a separate d.c. source. This d.c. source (called exciter) is generally a small d.c. shunt or compound generator mounted on the shaft of the alternator. Rotor construction is of two types, namely,</p><ol type="i"><li>Salient (or projecting) pole type</li><li>Non-salient (or cylindrical) pole type</li></ol><aside class="academic-note"><strong>Academic correction · Construction options</strong>Star connection is common. Delta windings, different neutral grounding arrangements and brushless excitation are also possible.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-32">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=32">Teacher’s PDF · p. 32</a>
+<h2>Stator</h2>
+<h3>stator:</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p32-01.png" width="775" height="475" alt="Figure (8.36) · Stator of an alternator"><figcaption>Figure (8.36) · Stator of an alternator</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-33">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=33">Teacher’s PDF · p. 33</a>
+<h2>Salient pole rotor</h2>
+<h3>salient pole type rotor:</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p33-01.png" width="701" height="475" alt="Figure (8.37) · A 4-pole salient pole rotor"><figcaption>Figure (8.37) · A 4-pole salient pole rotor</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-34">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=34">Teacher’s PDF · p. 34</a>
+<h2>Cylindrical rotor</h2>
+<h3>smooth cylindrical type rotor:</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p34-01.png" width="1097" height="502" alt="Cylindrical rotor"><figcaption>Cylindrical rotor</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-35">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=35">Teacher’s PDF · p. 35</a>
+<h2>Alternator test circuit</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p35-01.png" width="800" height="612" alt="Alternator test circuit"><figcaption>Alternator test circuit</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-36">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=36">Teacher’s PDF · p. 36</a>
+<h2>Alternator construction and comparison</h2>
+<h3>ALTERNATOR : CONSTRUCTION</h3><ul><li>STATOR (ARMATURE)</li><li>ROTOR (FIELD SYSTEM)</li></ul><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p36-01.png" width="482" height="335" alt="Stator (armature) and rotor (field system)"><figcaption>Stator (armature) and rotor (field system)</figcaption></figure><h3>CONSTRUCTION</h3>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p36-02.png" width="350" height="204" alt="Stationary field and rotating armature type · Used in DC generators"><figcaption>Stationary field and rotating armature type · Used in DC generators</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p36-03.png" width="329" height="219" alt="Rotating field and stationary armature type · Used in alternators"><figcaption>Rotating field and stationary armature type · Used in alternators</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Comparing the figures</strong>The upper diagram identifies the AC output and DC field input. The lower alternator’s three-phase leads are output in generating mode. The two constructions are typical examples.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-37">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=37">Teacher’s PDF · p. 37</a>
+<h2>Principle of operation — alternator</h2>
+<h3>Principle of Operation of an Alternator</h3><ul><li>The working principle of an alternator is very simple. It is just like basic principle of DC Generator. It also depends upon Faradays laws of electromagnetic induction which says the current is induced in the conductor inside a magnetic field when there is a relative motion between that conductor and the magnetic field. As armature is connected to commutator in a d.c generator, armature must be rotating member while field as a stationary. But in case of Alternators it is possible to have Rotating field &amp; Stationary armature<aside class="academic-note"><strong>Academic correction · Faraday’s law</strong>Changing flux linkage induces EMF, \(e=-d\lambda/dt\). Current needs a closed circuit. The rotating-field arrangement is typical. Low field voltage reduces insulation requirements but does not determine mechanical inertia.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside></li><li>The generation level of AC voltage may be higher as 11 kV to 33 kV. This gets induced in the armature. For stationary armature large space can be provided to accommodate large number of conductors and the insulation.</li><li>It is easier to collect large currents at very high voltages from a stationary member than from slip ring and brush assembly.</li><li>Due to low voltage level of the field side, the insulation required is less and hence field system has very low inertia.</li><li>\(I_{f}\) field is rotating, to excite it by an external DC supply two slip rings are enough. One each for positive and negative terminals.</li></ul>
+</section>
+<section class="document-page" id="page-38">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=38">Teacher’s PDF · p. 38</a>
+<h2>Practical alternator operation</h2>
+<ul><li>With the very basic principle of an Alternator, let us now have an insight into its Basic Operational Principle of a Practical Alternator.</li><li>During the discussion of the basic working principle of an Alternator, we have considered that the magnetic field is stationary and conductors (armature) is rotating, but generally in practical construction of Alternator : Armature conductors are stationary and Field magnets rotate between them.</li><li>The Rotor of an Alternator or a Synchronous generator is mechanically coupled to the shaft or the turbine blades, which is made to rotate at Synchronous speed \(N_{s}\) under some mechanical force results in magnetic flux cutting of the stationary armature conductors housed on the stator.</li><li>As a direct consequence of this flux cutting, an induced emf and current starts to flow through the armature conductors which first flow in one direction for the first half cycle and then in the other direction for the second half cycle for each winding with a definite time lag of 120° due to the space displaced arrangement of 120° between them as shown in the figure below.</li><li>This particular phenomenon results in three-phase power flow out of the alternator which is then transmitted to the distribution stations for domestic and industrial uses.</li></ul><aside class="academic-note"><strong>Academic correction · Electrical displacement</strong>EMF exists on open circuit. Current and output power require a load. A balanced winding gives 120° electrical separation, or one third of a period. Electrical angle equals mechanical angle times \(P/2\).<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-39">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=39">Teacher’s PDF · p. 39</a>
+<h2>Synchronous generator — excitation diagram</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p39-01.png" width="547" height="499" alt="Synchronous Generator"><figcaption>Synchronous Generator</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-40">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=40">Teacher’s PDF · p. 40</a>
+<h2>Three-phase generated waveforms</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p40-01.png" width="1016" height="551" alt="Voltage waveforms separated by 120°"><figcaption>Voltage waveforms separated by 120°</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p40-02.png" width="547" height="499" alt="Synchronous Generator"><figcaption>Synchronous Generator</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Waveform axis</strong>The degree marks show electrical angle \(\theta_e=360^\circ ft\) for time \(t\) in seconds. One period spans 360°.<small>Independent check · Babu · Ch. 4 topic index · pp. 197–199</small></aside>
+</section>
+<section class="document-page" id="page-41">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=41">Teacher’s PDF · p. 41</a>
+<h2>Voltage regulation — synchronous impedance method</h2>
+<h3>Voltage regulation using synchronous impedance method</h3><ul><li>The synchronous impedance method or EMF method is used to determine the voltage regulation of the larger alternators.</li><li>The synchronous impedance method is based on the concept of replacing the effect of armature reaction by an imaginary reactance. For an alternator,</li><li>\(V=E_a-I_aZ_s=E_a-I_a(R_a+jX_s)\quad(1)\)<aside class="academic-note clarification"><strong>Clarification · Generator phasors</strong>For outward current use per-phase RMS phasors \(\underline E_a=\underline V+\underline I_a(R_a+jX_s)\). The grouped expression above is correct. The EMF method approximates armature reaction and saturation and generally overestimates regulation at lagging power factor.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside></li><li>At first, the synchronous impedance (\(Z_{s}\)) is measured</li><li>and then, the value of actual generated EMF (\(E_{a}\)) is calculated.</li><li>Thus, from the values of (\(E_{a}\)) and V, the voltage regulation of the alternator can be calculated.</li></ul>
+</section>
+<section class="document-page" id="page-42">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=42">Teacher’s PDF · p. 42</a>
+<h2>Required tests</h2>
+<h3>To determine the value of synchronous impedance, following tests are performed on an alternator</h3><ul><li>DC Resistance Test</li><li>Open-Circuit Test</li><li>Short-Circuit Test</li></ul>
+</section>
+<section class="document-page" id="page-43">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=43">Teacher’s PDF · p. 43</a>
+<h2>DC resistance test — circuit</h2>
+<h3>DC Resistance Test</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p43-01.png" width="700" height="220" alt="Figure 1 · DC resistance test"><figcaption>Figure 1 · DC resistance test</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-44">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=44">Teacher’s PDF · p. 44</a>
+<h2>DC resistance test — procedure</h2>
+<ul><li>Consider the alternator is star-connected with the field winding open-circuited.</li><li>Now, measure the DC resistance between each pair of terminals either by using Wheatstone’s bridge or ammeter-voltmeter method.</li><li>The average of three sets of resistance values \(R_{t}\) is taken. This value of \(R_{t}\) is divided by 2 to obtain the DC resistance per phase.</li><li>While performing the test, the alternator should be at rest, because the AC effective resistance is greater than DC resistance due to skin effect.</li><li>The AC effective resistance per phase may be obtained by multiplying the DC resistance by a factor 1.20 to 1.75 depending upon the size of the alternator.</li></ul><aside class="academic-note"><strong>Academic correction · Reason for standstill</strong>Keeping the machine stationary avoids rotational EMF. In star, the DC reading spans two phases, so \(R_{dc,ph}=R_t/2\). AC loss corrections are separate empirical estimates. The given multiplier is machine-dependent.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-45">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=45">Teacher’s PDF · p. 45</a>
+<h2>Open-circuit test — circuit</h2>
+<h3>Open Circuit test</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p45-01.png" width="700" height="230" alt="Figure 2 · Open circuit test"><figcaption>Figure 2 · Open circuit test</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-46">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=46">Teacher’s PDF · p. 46</a>
+<h2>Open-circuit test — procedure</h2>
+<ul><li>To perform the open-circuit test, the load terminals are kept open and the alternator is run at rated synchronous speed</li><li>Initially, the field current is set to zero. Then, the field current is gradually increased in steps and the open-circuit terminal voltage \(E_{t}\) is measured in each step.</li><li>The field current may be increased to obtain 25 % more than rated voltage of the alternator</li></ul><aside class="academic-note clarification"><strong>Clarification · Test limit</strong>The 125% figure belongs to this example. Use the equipment ratings and instructor-approved limits for the actual test.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-47">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=47">Teacher’s PDF · p. 47</a>
+<h2>Open-circuit characteristic</h2>
+<ul><li>A graph is plotted between the open-circuit phase voltage \(((E_{ph}=E_t/\sqrt{3}))\) and the field current (\(I_{f}\))</li><li>The obtained characteristic curve is known as open-circuit characteristic (O.C.C) of the alternator</li></ul><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p47-01.png" width="700" height="200" alt="Figure 3 · Air-gap line and O.C.C."><figcaption>Figure 3 · Air-gap line and O.C.C.</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Star conversion</strong>The original radical is correct. For balanced star \(E_{ph}=E_t/\sqrt3\) when \(E_t\) is line voltage.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-48">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=48">Teacher’s PDF · p. 48</a>
+<h2>Short-circuit test — circuit</h2>
+<h3>Short Circuit Test</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p48-01.png" width="700" height="230" alt="Figure 4 · Short circuit test"><figcaption>Figure 4 · Short circuit test</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-49">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=49">Teacher’s PDF · p. 49</a>
+<h2>Short-circuit test — procedure</h2>
+<ul><li>Before starting the alternator, the field current should be decreased to zero.</li><li>Each ammeter should have a range more than the rated full-load value. Now, the alternator is run at synchronous speed.</li><li>Then, the field current is gradually increased in steps and the armature current is measured at each step.</li><li>The field current may be increased to obtain the armature currents up to 150 % of the rated value.</li></ul><aside class="academic-note clarification"><strong>Clarification · Test limit</strong>The slide’s 150% is not a general operating limit. Ratings, permitted duration and supervised laboratory procedure govern the test.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-50">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=50">Teacher’s PDF · p. 50</a>
+<h2>Short-circuit characteristic — procedure</h2>
+<ul><li>The field current (\(I_{f}\)) and the average of the three ammeter readings is taken at each step. A graph is plotted between the armature current (\(I_{a}\)) and the field current (\(I_{f}\)).</li><li>The obtained characteristic is known as short- circuit characteristic (S.C.C.) of the alternator and this characteristic is a straight line as shown in Figure-5.</li></ul>
+</section>
+<section class="document-page" id="page-51">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=51">Teacher’s PDF · p. 51</a>
+<h2>Short-circuit characteristic — graph</h2>
+<h3>SC Characteristics</h3><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p51-01.png" width="700" height="200" alt="Figure 5 · S.C.C."><figcaption>Figure 5 · S.C.C.</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-52">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=52">Teacher’s PDF · p. 52</a>
+<h2>Combined OCC and SCC</h2>
+<h3>Calculation of Synchronous Impedance (\(Z_{s}\))</h3><ul><li>In order to calculate the synchronous impedance of the alternator,</li><li>The O.C.C. and the S.C.C. are drawn on the same curve sheet</li></ul><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p52-01.png" width="700" height="210" alt="Figure 6 · O.C.C. and S.C.C. at common field current"><figcaption>Figure 6 · O.C.C. and S.C.C. at common field current</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Graph readings</strong>At one field current A read B on the voltage scale and C on the current scale. Use phase values. A ratio of ruler lengths alone does not give ohms.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-53">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=53">Teacher’s PDF · p. 53</a>
+<h2>Calculation of synchronous impedance</h2>
+<ul><li>Then, determine the value of short-circuit current (\(I_{SC}\)) at the field current that gives the rated voltage per phase of the alternator.</li><li>The synchronous impedance (\(Z_{s}\)) will then be equal to the ratio of the open-circuit voltage to the short-circuit current at the field current which gives the rated voltage per phase, i.e.,</li></ul><div class="source-equation">\[Z_s=\frac{\text{open circuit voltage per phase}}{\text{short circuit armature current}}\quad(2)\]</div><aside class="academic-note clarification"><strong>Clarification · Current base</strong>Use \(Z_s=E_{oc,ph}/I_{sc,ph}\) at the same field current and speed. In star, line current equals phase current.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-54">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=54">Teacher’s PDF · p. 54</a>
+<h2>Reactance and voltage regulation formulas</h2>
+<div class="source-equation">\[Z_s=\frac{\text{Open Circuit voltage per phase}}{\text{Short circuit Armature Current}}\]</div><div class="source-equation">\[Z_s=AB/AC\]</div><div class="source-equation">\[X_S=\sqrt{\big(Z_s^2}{-}R_a^2\big)\]</div><div class="source-equation">\[\%\,VR=(E_a-V)/V\]</div><aside class="academic-note"><strong>Academic correction · Reactance and percentage</strong>Use the calibrated phase readings at common excitation. Since \(Z_s^2=R_a^2+X_s^2\), write \(X_s=\sqrt{Z_s^2-R_a^2}\). The radical covers the entire difference. At unchanged speed and excitation, \(\%VR=100(|E_a|-|V|)/|V|\) using loaded terminal voltage as base.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-55">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=55">Teacher’s PDF · p. 55</a>
+<h2>Numerical problem — alternator</h2>
+<ul><li>A 400 V, 35 kVA single-phase alternator has an effective armature resistance of 0.3Ω. An excitation current 15 A produces 250 A armature current on short-circuit and an EMF of 380 V on open-circuit. Calculate the synchronous impedance and synchronous reactance of the alternator.</li></ul><aside class="academic-note clarification"><strong>Clarification · Test data</strong>Use the measured 380 V and 250 A at 15 A excitation. The 400 V nameplate value is not the open-circuit reading.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-56">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=56">Teacher’s PDF · p. 56</a>
+<h2>Numerical solution</h2>
+<p>Synchronous impedance of the given alternator</p><div class="source-equation">\[Z_s=380/250=1.52\,\mathrm{ohm}\]</div><p>\(X_s\) = Square root of \(Z_s^2-R_a^2\)</p><div class="source-equation">\[1.49\]</div><aside class="academic-note clarification"><strong>Clarification · Numerical check</strong>Single phase requires no star conversion. \(Z_s=380/250=1.52\,\Omega\) and \(X_s=\sqrt{1.52^2-0.30^2}=1.4901\,\Omega\) to four decimal places.<small>Independent check · KB · EMF method · NPTEL, BIET and IARE</small></aside>
+</section>
+<section class="document-page" id="page-57">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=57">Teacher’s PDF · p. 57</a>
+<h2>Synchronous motor — principle</h2>
+<h3>Principle of operation of synchronous motor</h3><ul><li>A synchronous motor(AC Motor) works through the magnetic locking interaction between</li><li><strong>A Rotating magnetic field in the stator</strong><br>AC power is supplied to the stator windings, it generates a rotating magnetic field (RMF) which moves at a constant speed(synchronous speed-\(\frac{120f}{p}\)) and is synchronised with the frequency of the power supply(i.e 50Hz or 60Hz)</li><li>Synchronous speed is the speed at which RMF of the synchronous motor rotates</li><li><strong>A Fixed magnetic field in the rotor</strong></li><li>The rotor has its own magnetic field, produced by supplying DC power to the windings</li></ul><aside class="academic-note clarification"><strong>Clarification · Reference frame</strong>The DC field is fixed relative to the rotor and rotates with it in the stator frame.<small>Independent check · KB · Synchronous motor · NPTEL</small></aside>
+</section>
+<section class="document-page" id="page-58">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=58">Teacher’s PDF · p. 58</a>
+<h2>Synchronous motor — magnetic locking</h2>
+<ul><li>When the stator’s magnetic field rotates, it interacts with the rotor's magnetic field and pulls the rotor with it.</li><li>Once the rotor matches the speed of the stator’s magnetic field, both fields lock together and rotate at the same speed</li><li>(Stator)Electrical energy → Mechanical energy(Rotor) It is used in constant-speed applications</li></ul><aside class="academic-note"><strong>Academic correction · Starting versus locking</strong>A conventional wound-field motor on fixed-frequency AC has zero average synchronous starting torque at rest. Damper windings or an auxiliary drive can bring it near synchronous speed for pull-in. A suitable variable-frequency drive can ramp the rotating field from low speed.<small>Independent check · KB · Synchronous motor · NPTEL</small></aside>
+</section>
+<section class="document-page" id="page-59">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=59">Teacher’s PDF · p. 59</a>
+<h2>Synchronous motor — diagram and video</h2>
+<p><a href="https://www.youtube.com/watch?v=Vk2jDXxZIhs">https://www.youtube.com/watch?v=Vk2jDXxZIhs</a></p><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p59-01.png" width="479" height="252" alt="Working of Synchronous Motor"><figcaption>Working of Synchronous Motor</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Supply diagram</strong>Three-phase AC feeds the stator. DC excites the rotor. The diagram shows the operating connections and omits starting arrangements.<small>Independent check · KB · Synchronous motor · NPTEL</small></aside>
+</section>
+<section class="document-page" id="page-60">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=60">Teacher’s PDF · p. 60</a>
+<h2>Stepper motor — principle</h2>
+<h3>Stepper Motor Principle</h3><ul><li>Stationary outer part (the stator)- on which coils are wired</li><li>Moving inner part (the rotor)- Teeth Permanent magnet or soft iron teeth or a variable reluctance iron core.</li><li>By energizing one or more of the stator phases, a magnetic field is generated by the current flowing in the coil and the rotor aligns with this field</li><li>By supplying different phases in sequence, the rotor can be rotated by a specific amount to reach the desired final position</li></ul>
+</section>
+<section class="document-page" id="page-61">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=61">Teacher’s PDF · p. 61</a>
+<h2>Stepper motor — construction diagram</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p61-01.png" width="802" height="642" alt="Stepper motor — construction diagram"><figcaption>Stepper motor — construction diagram</figcaption></figure>
+
+</section>
+<section class="document-page" id="page-62">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=62">Teacher’s PDF · p. 62</a>
+<h2>Stepper motor — step angle and position</h2>
+<ul><li>A stepper motor is an electric motor whose main feature is that its shaft rotates by performing steps, that is, by moving by a fixed amount of degrees.</li><li>This feature is obtained by the internal structure of the motor, and allows to know the exact angular position of the shaft by simply counting how may steps have been performed, with no need for a sensor.</li></ul><aside class="academic-note"><strong>Academic correction · Position from pulses</strong>For equal steps in one direction, \(\theta=\theta_0+n\alpha\) requires a known initial position and no missed steps. Counting commands alone cannot verify actual position.<small>Independent check · Babu · Ch. 4 topic index · pp. 199–200</small></aside>
+</section>
+<section class="document-page" id="page-63">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=63">Teacher’s PDF · p. 63</a>
+<h2>Sequential energization and magnetic alignment</h2>
+<ul><li>Sequential Energization: When electrical current passes through the stator coils in a specific sequence, they turn into electromagnets.</li><li>Magnetic Alignment: The rotor aligns its poles or teeth with the currently energized stator coils. Switching the power to the next coil forces the rotor to move to a new, precise angular position (step)</li></ul><aside class="academic-note clarification"><strong>Clarification · Following the sequence</strong>The rotor must have enough torque and settling time to follow each commanded alignment.<small>Independent check · Babu · Ch. 4 topic index · pp. 199–200</small></aside>
+</section>
+<section class="document-page" id="page-64">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=64">Teacher’s PDF · p. 64</a>
+<h2>Coil switching sequence</h2>
+<ul><li>At the beginning, coil A is energized and the rotor is aligned with the magnetic field it produces.</li><li>When coil B is energized, the rotor rotates clockwise by 60° to align with the new magnetic field.</li><li>The same happens when coil C is energized. In the pictures,</li><li>The colours of the stator teeth indicate the direction of the magnetic field generated by the stator winding.</li></ul><aside class="academic-note clarification"><strong>Clarification · Direction and angle</strong>The stated 60° belongs to this example. Step size depends on geometry and drive sequence. Reversing the phase sequence reverses motion.<small>Independent check · Babu · Ch. 4 topic index · pp. 199–200</small></aside>
+</section>
+<section class="document-page" id="page-65">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=65">Teacher’s PDF · p. 65</a>
+<h2>Stepper motor — alignment illustrations</h2>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p65-01.png" width="759" height="345" alt="Stepper motor — alignment illustrations"><figcaption>Stepper motor — alignment illustrations</figcaption></figure>
+<aside class="academic-note clarification"><strong>Clarification · Reading the arrows</strong>The arrows appear to go from up to upper left to lower left as viewed here. Coil polarity, viewing side and the rotor’s equivalent tooth positions make the stated clockwise shaft motion uncertain. Do not infer a universal direction or angle from the sketch.<small>Independent check · Babu · Ch. 4 topic index · pp. 199–200</small></aside>
+</section>
+<section class="document-page" id="page-66">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=66">Teacher’s PDF · p. 66</a>
+<h2>Stepper motor — video and applications</h2>
+<p><a href="https://www.youtube.com/watch?v=eyqwLiowZiU">https://www.youtube.com/watch?v=eyqwLiowZiU</a></p><h3>Applications</h3><ul><li>Due to their properties, stepper motors are used in many applications where a simple position control and the ability to hold a position are needed</li></ul>
+</section>
+<section class="document-page" id="page-67">
+<a class="document-source" href="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-original.pdf#page=67">Teacher’s PDF · p. 67</a>
+<h2>Stepper motor — application illustrations</h2>
+<div class="applications"><figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p67-01.png" width="221" height="192" alt="Printers: Printheads, Paper Feed, Scan Bar"><figcaption>Printers: Printheads, Paper Feed, Scan Bar</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p67-02.png" width="199" height="171" alt="DSLR Cameras: Aperture/Focus Regulation"><figcaption>DSLR Cameras: Aperture/Focus Regulation</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p67-03.png" width="191" height="153" alt="3D Printers: XY Table Drive, Media Drive"><figcaption>3D Printers: XY Table Drive, Media Drive</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p67-04.png" width="478" height="353" alt="ATM Machines: Bill Movement, Tray Elevators"><figcaption>ATM Machines: Bill Movement, Tray Elevators</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p67-05.png" width="225" height="225" alt="Video Cameras: Pan, Tilt, Zoom, Focus"><figcaption>Video Cameras: Pan, Tilt, Zoom, Focus</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p67-06.png" width="308" height="286" alt="Robots: Arms, End Effectors"><figcaption>Robots: Arms, End Effectors</figcaption></figure>
+<figure class="source-visual"><img src="college/1-1/basic-electrical-engineering/assets/teacher/teacher-notes/unit-4/u4-p67-07.png" width="303" height="177" alt="Engraving Machines: XY Table Motion"><figcaption>Engraving Machines: XY Table Motion</figcaption></figure>
+</div>
+</section>
+</article></div></main>
+<script>
+const sections = [...document.querySelectorAll('.document-page')];
+const links = document.querySelectorAll('.document-contents nav a');
+function markPage() {
+  const offset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 8;
+  let current = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= offset) current = index;
+  });
+  const link = links[current];
+  if (link.hasAttribute('aria-current')) return;
+  links.forEach(item => item.removeAttribute('aria-current'));
+  link.setAttribute('aria-current', 'location');
+  link.closest('details').open = true;
+  const nav = link.closest('nav');
+  const box = link.getBoundingClientRect();
+  const bounds = nav.getBoundingClientRect();
+  if (box.top < bounds.top || box.bottom > bounds.bottom)
+    nav.scrollTop += box.top - bounds.top - 20;
+}
+const contents = document.querySelector('.document-contents');
+contents.addEventListener('toggle', () => {
+  if (contents.open) {
+    links.forEach(link => link.removeAttribute('aria-current'));
+    markPage();
+  }
+});
+addEventListener('scroll', markPage, {passive:true});
+addEventListener('resize', markPage);
+addEventListener('load', markPage);
+// The initial hash can move while fonts and display equations settle.
+const initialPage = sections.find(section => '#' + section.id === location.hash);
+if (initialPage) {
+  const align = new ResizeObserver(() => {
+    if (location.hash === '#' + initialPage.id) {
+      initialPage.scrollIntoView({behavior: 'instant', block: 'start'});
+      markPage();
+    }
+  });
+  align.observe(document.querySelector('.document-body'));
+  const release = () => align.disconnect();
+  for (const event of ['pointerdown', 'wheel', 'keydown', 'touchstart', 'hashchange'])
+    addEventListener(event, release, {once:true, passive:true});
+  addEventListener('beforeprint', release, {once:true});
+}
+</script></body></html>
