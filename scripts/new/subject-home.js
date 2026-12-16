@@ -17,6 +17,32 @@ function unitLinks(config, subject, root) {
   return `<li><a href="${esc(href)}">Unit ${number} · ${esc(unit?.title || '')}</a></li>`;
  }).join('');
 }
+function renderUnitCollections(page, collections, subject, root) {
+ const {questionBanks, midtermUnits, teacherNotes} = collections;
+ const grid = (selector, resource) => {
+  page.querySelector(selector).innerHTML = subject.units.map(unit =>
+   card({label:`Unit ${unit.number}`, title:unit.title, ...resource(unit)}, root)
+  ).join('');
+ };
+ grid('[data-questions]', ({number}) => {
+  const mids = Object.keys(midtermUnits).filter(name => midtermUnits[name].includes(number));
+  return {
+   links:`<ul class="subject-resource-links"><li><a href="${esc(new URL(questionBanks[number], root))}">QBank · Worksheet &amp; Solutions 1</a></li>` +
+    [...mids, 'End-Sem', 'FAQs'].map(name => `<li>${esc(name)} <small>Not yet available</small></li>`).join('') + '</ul>'
+  };
+ });
+ grid('[data-teachers]', ({number}) => ({
+  description:'Teacher’s notes unavailable',
+  ...teacherNotes[number],
+  action:'Read teacher’s notes'
+ }));
+ grid('[data-notes]', ({number, publicationStatus}) => ({
+  description:publicationStatus === 'ready' ? 'Textbook notes' : 'Textbook notes · Draft',
+  href:`unit-${number}.html`,
+  action:'Read textbook notes',
+  items:[{title:'Textbook Questions', href:subject.practice.unitQuestions.hrefPattern.replace('{unit}', number)}]
+ }));
+}
 function renderExamHome(page, extra, subject, root) {
  const link = (href, title) => `<a href="${esc(new URL(href, root))}">${esc(title)}</a>`;
  const row = (title, actions, detail = '') => `<div class="resource-row"><div><strong>${esc(title)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</div><div class="resource-actions">${actions}</div></div>`;
@@ -47,16 +73,26 @@ document.addEventListener('DOMContentLoaded', async () => {
  const page = document.querySelector('.subject-home');
  if (!page) return;
  const targets = page.querySelector('[data-textbooks]') ? ['questions','notes','textbooks','other'] : ['questions','notes'];
+ if (page.querySelector('[data-teachers]')) targets.push('teachers');
  try {
   const [extra, subject] = await Promise.all([json(page.dataset.indexResourcesJson), page.dataset.subjectJson ? json(page.dataset.subjectJson) : Promise.resolve(null)]);
   const root = new URL(page.dataset.indexResourcesJson, document.baseURI);
-  const questions = [...extra.questions], notes = [...extra.notes];
+
   if (subject) {
    const identity = document.createElement('p');
    identity.className = 'subject-identity';
    identity.textContent = `${subject.code} · ${subject.credits} credits`;
    page.querySelector('h1').after(identity);
   }
+  if (extra.unitCollections) {
+   renderUnitCollections(page, extra.unitCollections, subject, root);
+   page.dataset.homeReady = 'true';
+   const hash = decodeURIComponent(location.hash.slice(1));
+   const aliases = {'school-guidance-title':'questions','textbook-study':'notes','subject-unit-grid':'notes'};
+   document.getElementById(aliases[hash] || hash)?.scrollIntoView();
+   return;
+  }
+  const questions = [...extra.questions], notes = [...extra.notes];
   if (extra.teacherUnits) {
    renderExamHome(page, extra, subject, root);
    page.dataset.homeReady = 'true';
