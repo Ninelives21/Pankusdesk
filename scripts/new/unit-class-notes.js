@@ -118,6 +118,12 @@ function renderSuppliedNotes(page, subject, subjectUrl, entry) {
 	const unitLabel = toRoman(entry.unit.number);
 	const currentPath = `${location.pathname}${location.search}`;
 	const link = (id, title, className = '') => `<a class="${className}" href="${escapeHtml(currentPath)}#${escapeHtml(id)}">${escapeHtml(title)}</a>`;
+	const sectionLabel = section => {
+		if (page.dataset.pageNavigation !== 'true') return section.heading;
+		const pages = section.source_pages || [section.page];
+		const range = pages.length > 1 ? `Pages ${pages[0]}–${pages.at(-1)}` : `Page ${pages[0]}`;
+		return `${range} · ${section.heading}`;
+	};
 	const children = section => section.blocks.flatMap(block => {
 		if (block.type === 'subheading') return [{ id: block.id, title: block.text }];
 		if (block.type === 'accordions') return block.items.map(item => ({ id: item.id, title: item.title }));
@@ -131,7 +137,7 @@ function renderSuppliedNotes(page, subject, subjectUrl, entry) {
 		<header class="class-notes-hero"><div class="eyebrow">Supplied notebook · Unit ${escapeHtml(unitLabel)}</div><h1>${escapeHtml(entry.title)}</h1><p>${escapeHtml(entry.summary)}</p><p class="class-notes-policy">Source wording and working are retained, including errors and unfinished work. Amber notes are separate mathematical checks; they do not replace the transcription. Open a question to read its original working.</p></header>
 		<div class="class-notes-layout section">
 			<aside class="class-notes-toc supplied-notes-toc" aria-label="Notes contents">
-				<details open><summary>Contents</summary><nav data-supplied-toc>${entry.pages.map(section => `${link(section.id, section.heading, 'supplied-section-link')}<div class="supplied-subsection-links">${children(section).map(item => link(item.id, item.title)).join('')}</div>`).join('')}</nav></details>
+				<details open><summary>Contents</summary><nav data-supplied-toc>${entry.pages.map(section => `${link(section.id, sectionLabel(section), 'supplied-section-link')}<div class="supplied-subsection-links">${children(section).map(item => link(item.id, item.title)).join('')}</div>`).join('')}</nav></details>
 			</aside>
 			<div class="class-notes-content"><article class="class-notes-entry"><div class="class-notes-pages">${entry.pages.map(renderNotebookPage).join('')}</div></article></div>
 		</div>
