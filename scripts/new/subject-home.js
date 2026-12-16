@@ -25,11 +25,18 @@ function renderUnitCollections(page, extra, subject, root) {
   ).join('');
  };
  page.querySelector('[data-questions]').innerHTML = extra.questions.map(item => card(item, root)).join('');
- grid('[data-teachers]', ({number}) => ({
-  description:'Teacher’s notes unavailable',
-  ...teacherNotes[number],
-  action:'Read teacher’s notes'
- }));
+ grid('[data-teachers]', ({number}) => {
+  const classes = subject.classNotes;
+  const href = classes.availableUnits.includes(number) ? classes.hrefPattern.replace('{unit}', number) : '';
+  const notebook = teacherNotes[number];
+  return {
+   description:href ? classes.label : 'Class notes unavailable',
+   href, action:'Read class notes',
+   ...notebook,
+   ...(notebook && {action:'Read supplied notebook'}),
+   items:notebook && href ? [{title:classes.label, href}] : undefined
+  };
+ });
  grid('[data-notes]', ({number, publicationStatus}) => ({
   description:publicationStatus === 'ready' ? 'Textbook notes' : 'Textbook notes · Draft',
   href:`unit-${number}.html`,
