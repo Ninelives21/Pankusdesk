@@ -17,20 +17,14 @@ function unitLinks(config, subject, root) {
   return `<li><a href="${esc(href)}">Unit ${number} · ${esc(unit?.title || '')}</a></li>`;
  }).join('');
 }
-function renderUnitCollections(page, collections, subject, root) {
- const {questionBanks, midtermUnits, teacherNotes} = collections;
+function renderUnitCollections(page, extra, subject, root) {
+ const {teacherNotes} = extra.unitCollections;
  const grid = (selector, resource) => {
   page.querySelector(selector).innerHTML = subject.units.map(unit =>
    card({label:`Unit ${unit.number}`, title:unit.title, ...resource(unit)}, root)
   ).join('');
  };
- grid('[data-questions]', ({number}) => {
-  const mids = Object.keys(midtermUnits).filter(name => midtermUnits[name].includes(number));
-  return {
-   links:`<ul class="subject-resource-links"><li><a href="${esc(new URL(questionBanks[number], root))}">QBank · Worksheet &amp; Solutions 1</a></li>` +
-    [...mids, 'End-Sem', 'FAQs'].map(name => `<li>${esc(name)} <small>Not yet available</small></li>`).join('') + '</ul>'
-  };
- });
+ page.querySelector('[data-questions]').innerHTML = extra.questions.map(item => card(item, root)).join('');
  grid('[data-teachers]', ({number}) => ({
   description:'Teacher’s notes unavailable',
   ...teacherNotes[number],
@@ -85,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
    page.querySelector('h1').after(identity);
   }
   if (extra.unitCollections) {
-   renderUnitCollections(page, extra.unitCollections, subject, root);
+   renderUnitCollections(page, extra, subject, root);
    page.dataset.homeReady = 'true';
    const hash = decodeURIComponent(location.hash.slice(1));
    const aliases = {'school-guidance-title':'questions','textbook-study':'notes','subject-unit-grid':'notes'};
