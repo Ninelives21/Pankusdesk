@@ -101,4 +101,4 @@ The supplied 121 inclusions are retained. One of eight reviewed records adds a U
 Desktop · [home](desktop-home.png) · [units](desktop-units.png) · [circuit](desktop-circuit.png) · [faq](desktop-faq.png)
 Mobile · [home](mobile-home.png) · [units](mobile-units.png) · [circuit](mobile-circuit.png) · [faq](mobile-faq.png)
 
-Chromium at 1440 × 960 on the local root and 390 × 844 with a simulated GitHub Pages prefix. Checked the single unit-wise card and five-unit navigation, all question IDs, category and FAQ destinations, full-size PNG links, loaded images and horizontal fit. Followed FAQ links on every unit at both widths.
+Chromium at 1440 × 960 on the local root and 390 × 844 with a simulated GitHub Pages prefix. Checked the single unit-wise card and five-unit navigation, all question IDs, category and FAQ destinations, full-size PNG links, loaded images and horizontal fit. Followed a Unit 1 FAQ link and opened a circuit at both widths.
