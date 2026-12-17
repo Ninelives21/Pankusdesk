@@ -1,0 +1,399 @@
+<!-- MAC_Unit2_Revised_Preview.html · SHA-256 deec6e59e22bea5c920e7be1a1561086724c7dd10ce54a86374b079b3be17444 -->
+<p class="class-notes-policy">Topic-wise notes from all 26 notebook pages. Original scans are retained. Editorial notes distinguish corrections, reconstructed working and completed solutions. Exact symbolic checks were used for eigenvalues, eigenvectors and diagonalisation. MathJax requires internet access.</p>
+<section class="class-notes-entry" id="topic1">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 01 / 07</div><h2>Eigenvalues and Eigenvectors — Definition</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 1 / 26</div>
+<h3>Definition and characteristic equation</h3>
+<p>Let \(A\) be a square matrix of order \(n\). If there exists a non-zero column vector \(X\) and a scalar \(\lambda\) such that</p>
+<div class="formula">\[AX=\lambda X\]</div>
+<p>then \(\lambda\) is an eigenvalue of \(A\), and \(X\) is an eigenvector of \(A\) corresponding to \(\lambda\).</p>
+<h4>Example</h4>
+<div class="formula">\[A=\left[\begin{matrix}5 &amp; 4\\1 &amp; 2\end{matrix}\right],\quad X=\left[\begin{matrix}4\\1\end{matrix}\right]\]</div>
+<div class="formula">\[AX=\left[\begin{matrix}24\\6\end{matrix}\right]=6\left[\begin{matrix}4\\1\end{matrix}\right]\]</div>
+<p>Therefore \(\lambda=6\) is an eigenvalue. The above equation can be written as</p>
+<div class="formula">\[(A-\lambda I)X=0\tag{2}\]</div>
+<p>Equation (2) represents a homogeneous system which has a non-trivial solution if</p>
+<div class="formula">\[|A-\lambda I|=0\tag{3}\]</div>
+<p>Equation (3) is called the characteristic equation of the matrix. Its roots are called eigenvalues, characteristic roots or latent roots. For each eigenvalue there corresponds a non-zero column vector called the eigenvector or characteristic vector of A.</p>
+<details><summary>View original handwritten page 1</summary><img alt="Original notebook page 1" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-01.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic2">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 02 / 07</div><h2>Properties of Eigenvalues and Eigenvectors</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 2–3 / 26</div>
+<h3>Properties</h3><ol><li>If \(\lambda\) is an eigenvalue of a non-singular matrix \(A\), then \(1/\lambda\) is an eigenvalue of \(A^{-1}\).
+<p><b>Proof:</b> Given \(AX=\lambda X\).</p>
+<div class="formula">\[A^{-1}(AX)=A^{-1}(\lambda X)\]</div>
+<div class="formula">\[X=\lambda A^{-1}X\]</div>
+<div class="formula">\[A^{-1}X=\frac1\lambda X\]</div></li><li>Eigenvalues of \(A\) and \(A^T\) are the same.</li><li>If \(\lambda\) is an eigenvalue of a non-singular \(A\), then \(|A|/\lambda\) is an eigenvalue of \(\operatorname{adj}A\).</li><li>If \(\lambda\) is an eigenvalue of \(A\), then \(\lambda^m\) is an eigenvalue of \(A^m\) (positive integer \(m\)).</li><li>If \(\lambda\) is an eigenvalue of \(A\), then \(a\lambda^2+b\lambda+c\) is an eigenvalue of \(aA^2+bA+cI\).</li><li>An eigenvector \(X\) cannot correspond to more than one distinct eigenvalue of \(A\).</li><li>The sum of eigenvalues is the trace; the product is the determinant (counting multiplicity).</li><li>Eigenvalues of a triangular or diagonal matrix are its diagonal elements.</li><li>If \(A\) and \(P\) are square matrices of the same order and \(P\) is non-singular, then \(A\) and \(P^{-1}AP\) have the same eigenvalues.</li><li>If \(\lambda\) is an eigenvalue of \(A\), then \(\lambda+k\) is an eigenvalue of \(A+kI\).</li><li>If \(\lambda\) is an eigenvalue of \(A\), then \(k\lambda\) is an eigenvalue of \(kA\).</li><li>If \(X\) is an eigenvector of \(A\), then \(kX\) is also an eigenvector for \(k\ne0\).</li><li>If \(\lambda\) is an eigenvalue of a real orthogonal matrix \(A\), then \(1/\lambda\) is also an eigenvalue.</li><li>Eigenvalues of a real orthogonal matrix are of unit modulus.</li><li>Eigenvalues of an involutory matrix (\(A^2=I\)) have unit modulus; specifically they are \(+1\) or \(-1\).</li><li>Eigenvalues of an idempotent matrix (\(A^2=A\)) are \(0\) or \(1\).</li></ol>
+<aside><b>Editorial note:</b> Clarified non-zero scalar and non-singularity conditions in properties 3 and 12; corrected the involutory identity if read as A² = A (idempotent). The marginal properties on page 3 are incorporated in numerical order.</aside>
+<details><summary>View original handwritten page 2</summary><img alt="Original notebook page 2" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-02.jpg"></details>
+<details><summary>View original handwritten page 3</summary><img alt="Original notebook page 3" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-03.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 3 / 26</div>
+<h3>Example 1 — Powers and inverse of a triangular matrix</h3>
+<p>Find the eigenvalues of \(A^{-1}\) and \(A^2\), where</p>
+<div class="formula">\[A=\left[\begin{matrix}1 &amp; 2 &amp; 3\\0 &amp; 2 &amp; -7\\0 &amp; 0 &amp; 3\end{matrix}\right]\]</div>
+<p>Since the matrix is triangular, its eigenvalues are 1, 2, 3.</p>
+<div class="formula">\[A^{-1}:\quad 1,\frac12,\frac13\]</div>
+<div class="formula">\[A^2:\quad 1,4,9\]</div>
+<details><summary>View original handwritten page 3</summary><img alt="Original notebook page 3" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-03.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 4 / 26</div>
+<h3>Example 2 — Using trace</h3>
+<p>Two eigenvalues of the following matrix are 3 and 6. Find the eigenvalues of \(A^T\) and \(A^{-1}\).</p>
+<div class="formula">\[A=\left[\begin{matrix}3 &amp; -1 &amp; 1\\-1 &amp; 5 &amp; -1\\1 &amp; 1 &amp; 3\end{matrix}\right]\]</div>
+<div class="formula">\[\lambda_1+\lambda_2+\lambda_3=\operatorname{tr}(A)=11\]</div>
+<div class="formula">\[3+6+\lambda_3=11\Rightarrow\lambda_3=2\]</div>
+<div class="formula">\[A^T:\quad 2,3,6\]</div>
+<div class="formula">\[A^{-1}:\quad \frac12,\frac13,\frac16\]</div>
+<p>For the matrix actually written, independent determinant calculation gives:</p>
+<div class="formula">\[\det(\lambda I-A)=(\lambda-2)(\lambda-4)(\lambda-5)\]</div>
+<div class="formula">\[A^T:\quad 2,4,5\]</div>
+<div class="formula">\[A^{-1}:\quad \frac12,\frac14,\frac15\]</div>
+<aside><b>Editorial note:</b> The source gives 3 and 6 as premises. The middle-row last entry is read as −1 and the bottom-row middle entry as +1; with that reading the stated eigenvalues do not match the matrix. The trace-based answer is retained as conditional on the stated premises; see original scan. If the bottom-row middle entry were −1 instead, the matrix would have eigenvalues 2, 3, 6. This is a possible typo, not a confirmed correction. Both interpretations are shown.</aside>
+<details><summary>View original handwritten page 4</summary><img alt="Original notebook page 4" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-04.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic3">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 03 / 07</div><h2>Finding Eigenvalues and Eigenvectors — Worked Examples</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 4–7 / 26</div>
+<h3>Example 3 — Three distinct eigenvalues</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}8 &amp; -6 &amp; 2\\-6 &amp; 7 &amp; -4\\2 &amp; -4 &amp; 3\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}8 - \lambda &amp; -6 &amp; 2\\-6 &amp; 7 - \lambda &amp; -4\\2 &amp; -4 &amp; 3 - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} + 18 \lambda^{2} - 45 \lambda=0\]</div>
+<div class="formula">\[\lambda \left(\lambda - 15\right) \left(\lambda - 3\right)=0\]</div>
+<h4>For \(\lambda=0\)</h4>
+<div class="formula">\[(A-(0)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}8 &amp; -6 &amp; 2\\-6 &amp; 7 &amp; -4\\2 &amp; -4 &amp; 3\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; - \frac{1}{2}\\0 &amp; 1 &amp; -1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}1\\2\\2\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=3\)</h4>
+<div class="formula">\[(A-(3)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}5 &amp; -6 &amp; 2\\-6 &amp; 4 &amp; -4\\2 &amp; -4 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; 1\\0 &amp; 1 &amp; \frac{1}{2}\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}-2\\-1\\2\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=15\)</h4>
+<div class="formula">\[(A-(15)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}-7 &amp; -6 &amp; 2\\-6 &amp; -8 &amp; -4\\2 &amp; -4 &amp; -12\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; -2\\0 &amp; 1 &amp; 2\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}2\\-2\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<aside><b>Editorial note:</b> Overwritten elimination reconstructed using reduced row-echelon form. The λ = 3 eigenvector must be proportional to (−2, −1, 2), not (2, 1, 2). All vectors checked using AX = λX.</aside>
+<details><summary>View original handwritten page 4</summary><img alt="Original notebook page 4" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-04.jpg"></details>
+<details><summary>View original handwritten page 5</summary><img alt="Original notebook page 5" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-05.jpg"></details>
+<details><summary>View original handwritten page 6</summary><img alt="Original notebook page 6" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-06.jpg"></details>
+<details><summary>View original handwritten page 7</summary><img alt="Original notebook page 7" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-07.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 8–9 / 26</div>
+<h3>Example 4 — Repeated eigenvalue</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}6 &amp; -2 &amp; 2\\-2 &amp; 3 &amp; -1\\2 &amp; -1 &amp; 3\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}6 - \lambda &amp; -2 &amp; 2\\-2 &amp; 3 - \lambda &amp; -1\\2 &amp; -1 &amp; 3 - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} + 12 \lambda^{2} - 36 \lambda + 32=0\]</div>
+<div class="formula">\[\left(\lambda - 8\right) \left(\lambda - 2\right)^{2}=0\]</div>
+<h4>For \(\lambda=8\)</h4>
+<div class="formula">\[(A-(8)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}-2 &amp; -2 &amp; 2\\-2 &amp; -5 &amp; -1\\2 &amp; -1 &amp; -5\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; -2\\0 &amp; 1 &amp; 1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}2\\-1\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=2\)</h4>
+<div class="formula">\[(A-(2)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}4 &amp; -2 &amp; 2\\-2 &amp; 1 &amp; -1\\2 &amp; -1 &amp; 1\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; - \frac{1}{2} &amp; \frac{1}{2}\\0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k_{1}\left[\begin{matrix}1\\2\\0\end{matrix}\right]+k_{2}\left[\begin{matrix}-1\\0\\2\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 2; geometric multiplicity: 2.</p>
+<aside><b>Editorial note:</b> The polynomial has roots 8, 2, 2, not 8, 6, 2. The unfinished λ = 6 line is not a valid eigenvalue case. The two independent eigenvectors for λ = 2 have been verified.</aside>
+<details><summary>View original handwritten page 8</summary><img alt="Original notebook page 8" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-08.jpg"></details>
+<details><summary>View original handwritten page 9</summary><img alt="Original notebook page 9" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-09.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 10 / 26</div>
+<h3>Example 5 — Complex eigenvalues</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}-2 &amp; 2 &amp; -3\\2 &amp; 1 &amp; -6\\-1 &amp; 2 &amp; 0\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}- \lambda - 2 &amp; 2 &amp; -3\\2 &amp; 1 - \lambda &amp; -6\\-1 &amp; 2 &amp; - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} - \lambda^{2} - 3 \lambda - 27=0\]</div>
+<div class="formula">\[\left(\lambda + 3\right) \left(\lambda^{2} - 2 \lambda + 9\right)=0\]</div>
+<h4>For \(\lambda=-3\)</h4>
+<div class="formula">\[(A-(-3)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 2 &amp; -3\\2 &amp; 4 &amp; -6\\-1 &amp; 2 &amp; 3\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; -3\\0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}3\\0\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=1 - 2 \sqrt{2} i\)</h4>
+<div class="formula">\[(A-(1 - 2 \sqrt{2} i)I)X=0\]</div>
+<p>Solving the homogeneous equations gives \(x_2=2x_1\) and \(3x_1=\lambda x_3\).</p>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}1 - 2 \sqrt{2} i\\2 - 4 \sqrt{2} i\\3\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=1 + 2 \sqrt{2} i\)</h4>
+<div class="formula">\[(A-(1 + 2 \sqrt{2} i)I)X=0\]</div>
+<p>Solving the homogeneous equations gives \(x_2=2x_1\) and \(3x_1=\lambda x_3\).</p>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}1 + 2 \sqrt{2} i\\2 + 4 \sqrt{2} i\\3\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<aside><b>Editorial note:</b> The notebook omitted λ from the first diagonal entry of A − λI and stopped at an incorrect quadratic. Reconstructed the full cubic and completed the solution over the complex numbers, using the matrix as written.</aside>
+<details><summary>View original handwritten page 10</summary><img alt="Original notebook page 10" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-10.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 11–13 / 26</div>
+<h3>Example 6 — Characteristic roots</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}5 &amp; -2 &amp; 0\\-2 &amp; 6 &amp; 2\\0 &amp; 2 &amp; 7\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}5 - \lambda &amp; -2 &amp; 0\\-2 &amp; 6 - \lambda &amp; 2\\0 &amp; 2 &amp; 7 - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} + 18 \lambda^{2} - 99 \lambda + 162=0\]</div>
+<div class="formula">\[\left(\lambda - 9\right) \left(\lambda - 6\right) \left(\lambda - 3\right)=0\]</div>
+<h4>For \(\lambda=3\)</h4>
+<div class="formula">\[(A-(3)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}2 &amp; -2 &amp; 0\\-2 &amp; 3 &amp; 2\\0 &amp; 2 &amp; 4\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; 2\\0 &amp; 1 &amp; 2\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}-2\\-2\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=6\)</h4>
+<div class="formula">\[(A-(6)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}-1 &amp; -2 &amp; 0\\-2 &amp; 0 &amp; 2\\0 &amp; 2 &amp; 1\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; -1\\0 &amp; 1 &amp; \frac{1}{2}\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}2\\-1\\2\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=9\)</h4>
+<div class="formula">\[(A-(9)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}-4 &amp; -2 &amp; 0\\-2 &amp; -3 &amp; 2\\0 &amp; 2 &amp; -2\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; \frac{1}{2}\\0 &amp; 1 &amp; -1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}-1\\2\\2\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<aside><b>Editorial note:</b> Overwritten row operations and parameter values reconstructed via exact row reduction. The eigenvectors are equivalent up to non-zero scalar multiples.</aside>
+<details><summary>View original handwritten page 11</summary><img alt="Original notebook page 11" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-11.jpg"></details>
+<details><summary>View original handwritten page 12</summary><img alt="Original notebook page 12" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-12.jpg"></details>
+<details><summary>View original handwritten page 13</summary><img alt="Original notebook page 13" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-13.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 13–14 / 26</div>
+<h3>Example 7 — Triple eigenvalue</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}-3 &amp; -7 &amp; -5\\2 &amp; 4 &amp; 3\\1 &amp; 2 &amp; 2\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}- \lambda - 3 &amp; -7 &amp; -5\\2 &amp; 4 - \lambda &amp; 3\\1 &amp; 2 &amp; 2 - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} + 3 \lambda^{2} - 3 \lambda + 1=0\]</div>
+<div class="formula">\[\left(\lambda - 1\right)^{3}=0\]</div>
+<h4>For \(\lambda=1\)</h4>
+<div class="formula">\[(A-(1)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}-4 &amp; -7 &amp; -5\\2 &amp; 3 &amp; 3\\1 &amp; 2 &amp; 1\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; 3\\0 &amp; 1 &amp; -1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}-3\\1\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 3; geometric multiplicity: 1.</p>
+<aside><b>Editorial note:</b> Reconstructed determinant expansion and corrected the sign in the final homogeneous equation. The eigenspace is one-dimensional despite the triple root.</aside>
+<details><summary>View original handwritten page 13</summary><img alt="Original notebook page 13" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-13.jpg"></details>
+<details><summary>View original handwritten page 14</summary><img alt="Original notebook page 14" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-14.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic4">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 04 / 07</div><h2>Linear Independence and Multiplicities</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 15 / 26</div>
+<h3>Linearly independent vectors</h3>
+<p>Vectors \(X_1,X_2,\ldots,X_n\) are linearly independent if</p>
+<div class="formula">\[\alpha_1X_1+\alpha_2X_2+\cdots+\alpha_nX_n=0\]</div>
+<p>implies \(\alpha_i=0\) for every \(i\). Otherwise, they are linearly dependent.</p>
+<h4>Example 1</h4>
+<div class="formula">\[X_1=\left[\begin{matrix}1\\2\\3\end{matrix}\right],\quad X_2=\left[\begin{matrix}2\\4\\6\end{matrix}\right]\]</div>
+<div class="formula">\[X_2=2X_1\Rightarrow2X_1-X_2=0\]</div>
+<p>Hence the vectors are linearly dependent.</p>
+<h4>Example 2</h4>
+<div class="formula">\[X_3=\left[\begin{matrix}2\\5\\6\end{matrix}\right],\quad X_4=\left[\begin{matrix}1\\5\\3\end{matrix}\right]\]</div>
+<div class="formula">\[\alpha_1X_3+\alpha_2X_4=0\]</div>
+<div class="formula">\[\begin{aligned}2\alpha_1+\alpha_2&amp;=0\\5\alpha_1+5\alpha_2&amp;=0\\6\alpha_1+3\alpha_2&amp;=0\end{aligned}\]</div>
+<p>Subtracting five times the first equation from the second gives \(-5\alpha_1=0\). Hence both coefficients are zero, and the vectors are linearly independent.</p>
+<details><summary>View original handwritten page 15</summary><img alt="Original notebook page 15" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-15.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 16 / 26</div>
+<h3>Algebraic multiplicity (AM) and geometric multiplicity (GM)</h3>
+<p>Algebraic multiplicity is the number of repetitions of an eigenvalue as a root of the characteristic polynomial.</p>
+<p>Geometric multiplicity is the number of linearly independent eigenvectors corresponding to that eigenvalue (the dimension of its eigenspace).</p>
+<div class="formula">\[A=\left[\begin{matrix}6 &amp; -2 &amp; 2\\-2 &amp; 3 &amp; -1\\2 &amp; -1 &amp; 3\end{matrix}\right]\]</div>
+<div class="formula">\[\lambda=8,2,2\]</div>
+<div class="formula">\[AM(8)=1,\quad AM(2)=2\]</div>
+<div class="formula">\[X_1=\left[\begin{matrix}2\\-1\\1\end{matrix}\right]\]</div>
+<div class="formula">\[X_2=\left[\begin{matrix}-1\\0\\2\end{matrix}\right],\quad X_3=\left[\begin{matrix}1\\2\\0\end{matrix}\right]\]</div>
+<div class="formula">\[GM(8)=1,\quad GM(2)=2\]</div>
+<p>The first vector corresponds to 8; the remaining two independent vectors correspond to 2.</p>
+<details><summary>View original handwritten page 16</summary><img alt="Original notebook page 16" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-16.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic5">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 05 / 07</div><h2>Similarity and Diagonalisation</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 17–18 / 26</div>
+<h3>Similarity of matrices and diagonalisation</h3>
+<p>A matrix \(A\) is similar to another matrix \(B\) if there exists a non-singular matrix \(P\) such that</p>
+<div class="formula">\[P^{-1}AP=B\]</div>
+<p>If \(A\) is similar to a diagonal matrix \(D\), then \(A\) is diagonalisable and \(D\) is its diagonal form.</p>
+<div class="formula">\[P^{-1}AP=D\]</div><ol><li>A matrix is diagonalisable if and only if the AM of each eigenvalue equals its GM (over the field containing all eigenvalues).</li><li>A matrix with distinct eigenvalues is diagonalisable. The converse need not be true.</li><li>An \(n\times n\) matrix is diagonalisable if and only if it has \(n\) linearly independent eigenvectors.</li><li>\(P\) is formed by the eigenvectors of \(A\) and is called the modal matrix. For three independent eigenvectors:</li></ol>
+<div class="formula">\[P=[X_1\;X_2\;X_3]\]</div><ol start="5"><li>The diagonal matrix \(D\) is called the spectral matrix. Its diagonal elements are the eigenvalues in the same order as the columns of \(P\).</li><li>The transformation \(P^{-1}AP=D\) is called a similarity transformation.</li></ol>
+<details><summary>View original handwritten page 17</summary><img alt="Original notebook page 17" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-17.jpg"></details>
+<details><summary>View original handwritten page 18</summary><img alt="Original notebook page 18" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-18.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 18 / 26</div>
+<h3>Example — Upper triangular matrix</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}2 &amp; 3 &amp; 4\\0 &amp; 2 &amp; -1\\0 &amp; 0 &amp; 1\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}2 - \lambda &amp; 3 &amp; 4\\0 &amp; 2 - \lambda &amp; -1\\0 &amp; 0 &amp; 1 - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} + 5 \lambda^{2} - 8 \lambda + 4=0\]</div>
+<div class="formula">\[\left(\lambda - 2\right)^{2} \left(\lambda - 1\right)=0\]</div>
+<h4>For \(\lambda=2\)</h4>
+<div class="formula">\[(A-(2)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}0 &amp; 3 &amp; 4\\0 &amp; 0 &amp; -1\\0 &amp; 0 &amp; -1\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; 1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}1\\0\\0\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 2; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=1\)</h4>
+<div class="formula">\[(A-(1)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 3 &amp; 4\\0 &amp; 1 &amp; -1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; 7\\0 &amp; 1 &amp; -1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}-7\\1\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<p>AM(2) = 2 but GM(2) = 1. Therefore the matrix is not diagonalisable.</p>
+<aside><b>Editorial note:</b> The handwritten line lists 1 three times, but the visible diagonal entries are 2, 2, 1. Corrected the eigenvalues and completed the requested eigenvector calculation.</aside>
+<details><summary>View original handwritten page 18</summary><img alt="Original notebook page 18" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-18.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 19 / 26</div>
+<h3>Example 1 — Show that the matrix is not diagonalisable</h3>
+<div class="formula">\[A=\left[\begin{matrix}0 &amp; 1\\0 &amp; 0\end{matrix}\right]\]</div>
+<div class="formula">\[|A-\lambda I|=\lambda^2=0\]</div>
+<div class="formula">\[\lambda=0,0\]</div>
+<div class="formula">\[\left[\begin{matrix}0 &amp; 1\\0 &amp; 0\end{matrix}\right]\left[\begin{matrix}x_{1}\\x_{2}\end{matrix}\right]=\left[\begin{matrix}0\\0\end{matrix}\right]\]</div>
+<div class="formula">\[x_2=0,\quad x_1=k\]</div>
+<div class="formula">\[X=k\left[\begin{matrix}1\\0\end{matrix}\right]\]</div>
+<p>AM(0) = 2 but GM(0) = 1. There is only one independent eigenvector; hence A is not diagonalisable.</p>
+<details><summary>View original handwritten page 19</summary><img alt="Original notebook page 19" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-19.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 19–22 / 26</div>
+<h3>Example 2 — Diagonalise a matrix</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}5 &amp; -4 &amp; 4\\12 &amp; -11 &amp; 12\\4 &amp; -4 &amp; 5\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}5 - \lambda &amp; -4 &amp; 4\\12 &amp; - \lambda - 11 &amp; 12\\4 &amp; -4 &amp; 5 - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} - \lambda^{2} + 5 \lambda - 3=0\]</div>
+<div class="formula">\[\left(\lambda - 1\right)^{2} \left(\lambda + 3\right)=0\]</div>
+<h4>For \(\lambda=1\)</h4>
+<div class="formula">\[(A-(1)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}4 &amp; -4 &amp; 4\\12 &amp; -12 &amp; 12\\4 &amp; -4 &amp; 4\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; -1 &amp; 1\\0 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k_{1}\left[\begin{matrix}1\\1\\0\end{matrix}\right]+k_{2}\left[\begin{matrix}-1\\0\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 2; geometric multiplicity: 2.</p>
+<h4>For \(\lambda=-3\)</h4>
+<div class="formula">\[(A-(-3)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}8 &amp; -4 &amp; 4\\12 &amp; -8 &amp; 12\\4 &amp; -4 &amp; 8\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; -1\\0 &amp; 1 &amp; -3\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}1\\3\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<p>AM(1) = GM(1) = 2 and AM(−3) = GM(−3) = 1. Therefore A is diagonalisable. Choose the modal matrix in the notebook’s eigenvector order:</p>
+<div class="formula">\[P=\left[\begin{matrix}1 &amp; -1 &amp; 1\\1 &amp; 0 &amp; 3\\0 &amp; 1 &amp; 1\end{matrix}\right]\]</div>
+<div class="formula">\[P^{-1}=\left[\begin{matrix}3 &amp; -2 &amp; 3\\1 &amp; -1 &amp; 2\\-1 &amp; 1 &amp; -1\end{matrix}\right]\]</div>
+<div class="formula">\[P^{-1}AP=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; -3\end{matrix}\right]\]</div>
+<aside><b>Editorial note:</b> Reconstructed the determinant and row reductions. The modal matrix, inverse and diagonalisation were independently checked by exact multiplication.</aside>
+<details><summary>View original handwritten page 19</summary><img alt="Original notebook page 19" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-19.jpg"></details>
+<details><summary>View original handwritten page 20</summary><img alt="Original notebook page 20" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-20.jpg"></details>
+<details><summary>View original handwritten page 21</summary><img alt="Original notebook page 21" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-21.jpg"></details>
+<details><summary>View original handwritten page 22</summary><img alt="Original notebook page 22" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-22.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 22–24 / 26</div>
+<h3>Example 3 — Diagonalise and find A⁴</h3>
+<p>Find the eigenvalues and corresponding eigenvectors of the matrix:</p>
+<div class="formula">\[A=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 3 &amp; -1\\0 &amp; -1 &amp; 3\end{matrix}\right]\]</div>
+<div class="formula">\[\det(A-\lambda I)=0\]</div>
+<div class="formula">\[\det\left[\begin{matrix}1 - \lambda &amp; 0 &amp; 0\\0 &amp; 3 - \lambda &amp; -1\\0 &amp; -1 &amp; 3 - \lambda\end{matrix}\right]=0\]</div>
+<div class="formula">\[- \lambda^{3} + 7 \lambda^{2} - 14 \lambda + 8=0\]</div>
+<div class="formula">\[\left(\lambda - 4\right) \left(\lambda - 2\right) \left(\lambda - 1\right)=0\]</div>
+<h4>For \(\lambda=1\)</h4>
+<div class="formula">\[(A-(1)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}0 &amp; 0 &amp; 0\\0 &amp; 2 &amp; -1\\0 &amp; -1 &amp; 2\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; 1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}1\\0\\0\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=2\)</h4>
+<div class="formula">\[(A-(2)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}-1 &amp; 0 &amp; 0\\0 &amp; 1 &amp; -1\\0 &amp; -1 &amp; 1\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 1 &amp; -1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}0\\1\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<h4>For \(\lambda=4\)</h4>
+<div class="formula">\[(A-(4)I)X=0\]</div>
+<div class="formula">\[\left[\begin{matrix}-3 &amp; 0 &amp; 0\\0 &amp; -1 &amp; -1\\0 &amp; -1 &amp; -1\end{matrix}\right]\,X=0\]</div>
+<p>Reducing by elementary row operations:</p>
+<div class="formula">\[\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 1 &amp; 1\\0 &amp; 0 &amp; 0\end{matrix}\right]\,X=0\]</div>
+<p>The general eigenvector is:</p>
+<div class="formula">\[X=k\left[\begin{matrix}0\\-1\\1\end{matrix}\right]\]</div>
+<p>The free parameters are not all zero. Algebraic multiplicity: 1; geometric multiplicity: 1.</p>
+<p>Choose the eigenvectors in the order 1, 2, 4.</p>
+<div class="formula">\[P=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 1 &amp; -1\\0 &amp; 1 &amp; 1\end{matrix}\right]\]</div>
+<div class="formula">\[P^{-1}=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; \frac{1}{2} &amp; \frac{1}{2}\\0 &amp; - \frac{1}{2} &amp; \frac{1}{2}\end{matrix}\right]\]</div>
+<div class="formula">\[D=P^{-1}AP=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 2 &amp; 0\\0 &amp; 0 &amp; 4\end{matrix}\right]\]</div>
+<div class="formula">\[A^4=PD^4P^{-1}\]</div>
+<div class="formula">\[D^4=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 16 &amp; 0\\0 &amp; 0 &amp; 256\end{matrix}\right]\]</div>
+<div class="formula">\[PD^4=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 16 &amp; -256\\0 &amp; 16 &amp; 256\end{matrix}\right]\]</div>
+<div class="formula">\[\boxed{A^4=\left[\begin{matrix}1 &amp; 0 &amp; 0\\0 &amp; 136 &amp; -120\\0 &amp; -120 &amp; 136\end{matrix}\right]}\]</div>
+<aside><b>Editorial note:</b> The determinant expansion and λ = 1 working were corrected. The notebook stops at P⁻¹; the inverse, diagonal form and A⁴ have been completed and checked by direct fourth power.</aside>
+<details><summary>View original handwritten page 22</summary><img alt="Original notebook page 22" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-22.jpg"></details>
+<details><summary>View original handwritten page 23</summary><img alt="Original notebook page 23" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-23.jpg"></details>
+<details><summary>View original handwritten page 24</summary><img alt="Original notebook page 24" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-24.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic6">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 06 / 07</div><h2>Linear Transformation</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 25 / 26</div>
+<h3>Linear and orthogonal transformations</h3>
+<p>Let \(X\) and \(Y\) be related by \(AX=Y\). The matrix \(A\) represents the linear operator.</p>
+<div class="formula">\[X\xrightarrow{A}Y\]</div>
+<p>The transformation \(Y=AX\) is non-singular if \(A\) is non-singular; otherwise it is singular.</p>
+<p>A transformation is orthogonal if \(A\) is an orthogonal matrix:</p>
+<div class="formula">\[A^{-1}=A^T\]</div>
+<p>Three column vectors are pairwise orthogonal if</p>
+<div class="formula">\[X_1^TX_2=0,\quad X_2^TX_3=0\]</div>
+<div class="formula">\[X_3^TX_1=0\]</div>
+<aside><b>Editorial note:</b> Clarified the incomplete wording of the non-singular transformation definition.</aside>
+<details><summary>View original handwritten page 25</summary><img alt="Original notebook page 25" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-25.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic7">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 07 / 07</div><h2>Quadratic Forms and Canonical Form</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 25–26 / 26</div>
+<h3>Quadratic form (QF)</h3>
+<p>A homogeneous expression of second degree in any number of variables is called a quadratic form. The standard quadratic form in three variables is generally written as:</p>
+<div class="formula">\[q=ax^2+by^2+cz^2+2gxy\]</div>
+<div class="formula">\[\phantom{q=}+2fyz+2hzx\]</div>
+<div class="formula">\[q=X^TAX,\quad X=\left[\begin{matrix}x\\y\\z\end{matrix}\right]\]</div>
+<div class="formula">\[A=\left[\begin{matrix}a &amp; g &amp; h\\g &amp; b &amp; f\\h &amp; f &amp; c\end{matrix}\right]\]</div>
+<p>A is the matrix of the quadratic form.</p><ul><li>The matrix representing the quadratic form is symmetric (use the symmetric part if initially given a non-symmetric matrix).</li><li>The rank of the symmetric matrix \(A\) is the rank of the quadratic form.</li><li>\(|A|\) is called the determinant of the quadratic form.</li><li>If \(A\) is singular, the quadratic form is singular; otherwise it is non-singular.</li></ul>
+<aside><b>Editorial note:</b> The notebook calls A the quadratic form itself; clarified that it is the matrix representing the quadratic form.</aside>
+<details><summary>View original handwritten page 25</summary><img alt="Original notebook page 25" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-25.jpg"></details>
+<details><summary>View original handwritten page 26</summary><img alt="Original notebook page 26" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-26.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 26 / 26</div>
+<h3>Canonical form (CF) and rank</h3>
+<p>A quadratic form containing only square terms is called the canonical form of the quadratic form.</p>
+<p>Let \(q=X^TAX\) be a quadratic form in \(n\) variables. There exists a non-singular matrix \(P\) such that the substitution \(X=PY\) transforms the quadratic form into</p>
+<div class="formula">\[q=Y^TDY\]</div>
+<p>where D is diagonal.</p>
+<div class="formula">\[q=d_1y_1^2+\cdots+d_ny_n^2\]</div>
+<p>For a real symmetric A, the marginal procedure in the notebook is: convert the equation into a symmetric matrix; obtain eigenvalues and eigenvectors; choose mutually orthogonal eigenvectors (dot products zero); normalise each eigenvector and form P.</p>
+<div class="formula">\[U_i=\frac{X_i}{\|X_i\|}\]</div>
+<div class="formula">\[P=[U_1\;U_2\;\cdots\;U_n]\]</div>
+<div class="formula">\[D=P^TAP\]</div>
+<p>Convert the resulting diagonal matrix back into the quadratic expression.</p>
+<h4>Rank of a quadratic form</h4>
+<p>The rank equals the number of non-zero square terms in its canonical form.</p>
+<aside><b>Editorial note:</b> The final rank definition is cut off in the notebook. Completed the sentence using the rank of the diagonal matrix; clarified that repeated eigenvalues may require choosing an orthogonal basis within the eigenspace. No additional syllabus topics or examples have been invented.</aside>
+<details><summary>View original handwritten page 26</summary><img alt="Original notebook page 26" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-2-notebook/page-26.jpg"></details></article></div></section>
