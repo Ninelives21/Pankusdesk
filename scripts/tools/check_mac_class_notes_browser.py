@@ -29,8 +29,8 @@ def check_unit(page, home, number, available):
     assert targets and len(set(targets)) == len(targets), targets
     assert targets == page.locator('.document-body > :is(section, article)').evaluate_all(
         'entries => entries.map(entry => entry.id)'), targets
-    if number in (1, 2, 3, 4):
-        count = {1: 6, 2: 7, 3: 8, 4: 8}[number]
+    if number in (1, 2, 3, 4, 5):
+        count = {1: 6, 2: 7, 3: 8, 4: 8, 5: 8}[number]
         assert targets == [f'topic{i}' for i in range(1, count + 1)], targets
 
     if available:
@@ -64,6 +64,14 @@ def check_unit(page, home, number, available):
             scans = body.locator('details img').evaluate_all('imgs => imgs.map(img => img.src.split("/").pop())')
             assert set(scans) == {f'page-{i:02}.jpg' for i in range(1, 52)}
             expect(body.locator('figure img[src$="/limit-paths.png"]')).to_have_count(1)
+        if number == 5:
+            expect(math).to_have_count(230)
+            expect(body.locator('article.class-notes-page-block')).to_have_count(71)
+            expect(body.locator('aside')).to_have_count(18)
+            scans = body.locator('details img').evaluate_all('imgs => imgs.map(img => img.src.split("/").pop())')
+            assert set(scans) == {f'page-{i:02}.jpg' for i in range(1, 47)}
+            graphs = body.locator('figure img[src$=".png"]').evaluate_all('imgs => imgs.map(img => img.src)')
+            assert len(set(graphs)) == 14
         print(f'Unit {number}: {len(targets)} links, {math.count()} equations, {len(sources)} images')
     else:
         assert targets == ['availability']
@@ -72,8 +80,8 @@ def check_unit(page, home, number, available):
     page.get_by_role('link', name='↑ Back to MAC homepage').click()
     page.wait_for_url(home)
     expect(page.locator('a[href*="unit-2-class-notes.html"]')).to_be_visible()
-    if number == 4:
-        page.locator('a[href*="unit-4-class-notes.html"]').click()
+    if number in (4, 5):
+        page.locator(f'a[href*="unit-{number}-class-notes.html"]').click()
         page.wait_for_url(url)
         expect(links).to_have_count(8)
         for width in (390, 768, 1280):
@@ -113,6 +121,7 @@ def main():
         page.on('pageerror', lambda error: errors.append(str(error)))
         subject = page.request.get(urljoin(home, 'subject.json')).json()
         available = set(subject['classNotes']['availableUnits'])
+        assert 5 in available
         for unit in subject['units']:
             number = unit['number']
             check_unit(page, home, number, number in available or bool(unit.get('classNotesFragment')))
