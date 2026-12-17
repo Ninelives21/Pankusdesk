@@ -3,13 +3,33 @@
 <base id="site-base" href="/"><script>if(location.hostname.endsWith('github.io')) document.getElementById('site-base').href='/Pankusdesk/';</script>
 <title>Class Notes Questions · MAC · Panku's Desk</title>
 <link rel="stylesheet" href="styles/new/variables.css"><link rel="stylesheet" href="styles/new/base.css"><link rel="stylesheet" href="styles/new/layout.css"><link rel="stylesheet" href="styles/new/navbar.css"><link rel="stylesheet" href="styles/new/components.css"><link rel="stylesheet" href="styles/new/study-ui.css"><link rel="stylesheet" href="styles/new/pages/institutional-documents.css"><link rel="stylesheet" href="styles/new/pages/notes-collections.css"><link rel="stylesheet" href="styles/new/pages/source-notes.css"><link rel="stylesheet" href="styles/new/pages/teacher-notes-unit-wise.css">
-<script src="scripts/new/navbar.js" defer></script><script src="scripts/new/study-ui.js" defer></script><script src="scripts/new/institutional-documents.js" defer></script></head>
+<script src="scripts/new/navbar.js" defer></script><script src="scripts/new/study-ui.js" defer></script><script src="scripts/new/institutional-documents.js" defer></script><style>
+#unit-1 .study-example-question { overflow-wrap: anywhere; }
+#unit-1 .operations { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+#unit-1 table { margin: 1rem auto; font-variant-numeric: tabular-nums; }
+#unit-1 :is(td, th) { text-align: right; padding: .25em .5em; border-bottom: 1px solid var(--line); }
+#unit-1 details { scroll-margin-top: 6rem; }
+@media (max-width: 600px) {
+  #unit-1 table, #unit-1 .matrix-step { font-size: .8rem; }
+  #unit-1 :is(td, th) { padding: .25em; }
+}
+</style>
+<script>
+function revealMatrixQuestion() {
+  const question = document.getElementById(location.hash.slice(1));
+  if (!question?.matches('#unit-1 details.collection-question')) return;
+  question.open = true;
+  question.scrollIntoView({ block: 'start' });
+}
+addEventListener('DOMContentLoaded', revealMatrixQuestion);
+addEventListener('hashchange', revealMatrixQuestion);
+</script></head>
 <body><div id="navbar-new"></div><main class="page-shell institutional-document notes-collection teacher-notes-collection" id="document-top">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Panku’s Desk</a> › <a href="college/1-1/matrices-calculus/index.html">MAC</a> › Class Notes Questions</nav>
 <header>
   <h1>Class Notes Questions</h1>
   <p>Questions by unit, including QBank, midterms, End Sem and FAQs.</p>
-  <p class="document-source">No class notes questions have been supplied yet. Each unit links to its class notes.</p>
+  <p class="document-source">Unit 1 includes 45 worksheet questions and 24 exam questions. Select a question to see the working. R22 papers provide supplementary practice.</p>
 </header>
 <div class="document-layout">
 <aside class="document-sidebar" aria-label="Collection navigation">
@@ -60,19 +80,945 @@
 <p class="document-source"><a href="college/1-1/matrices-calculus/unit-1-class-notes.html">Unit 1 class notes</a></p>
 <section class="bank-source-group teacher-note-subsection" id="u1-qbank">
   <h3>QBank</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<h4 class="teacher-notes-group">Worksheet · Section A · Short answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 1 · p.1 Short 1</span>
+<span class="study-example-question"><strong>Define (a) rank of a matrix (b) echelon form of a matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 1</p>
+<p>The rank of \(A\) is the maximum number of linearly independent rows, equivalently the number of pivot columns or the order of the largest nonzero minor. The zero matrix has rank zero. In row echelon form zero rows come last, each leading nonzero entry lies strictly to the right of the preceding pivot and all entries below each pivot vanish.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 2 · p.1 Short 2</span>
+<span class="study-example-question"><strong>Define normal form of a matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 2</p>
+<p>Invertible elementary row and column operations reduce an \(m\times n\) matrix of rank \(r\) to \(\begin{bmatrix}I_r&amp;0\\0&amp;0\end{bmatrix}\), omitting empty blocks. This is its normal form.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 3 · p.1 Short 3</span>
+<span class="study-example-question"><strong>Define inverse of a matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 3</p>
+<p>An inverse of a square matrix \(A\) is a matrix \(B\) satisfying \(AB=BA=I\). It exists exactly when \(\det A\ne0\) and is unique since \(B=B(AC)=(BA)C=C\) for any other inverse \(C\). Write \(B=A^{-1}\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 4 · p.1 Short 4</span>
+<span class="study-example-question"><strong>Discuss the nature of solutions of non-homogeneous linear equations \(AX=B\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 4</p>
+<p>For \(n\) unknowns compare \(r=r(A)\) with \(s=r([A\mid B])\). If \(r&lt;s\), elimination gives a contradiction. If \(r=s=n\), every variable has a pivot and the solution is unique. If \(r=s&lt;n\), there are infinitely many real solutions with \(n-r\) free parameters.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-217">Class Notes · Consistency</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 5 · p.1 Short 5</span>
+<span class="study-example-question"><strong>Discuss the nature of solutions of homogeneous linear equations \(AX=0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 5</p>
+<p>The zero vector always solves the system, so both ranks equal \(r(A)\). With \(n\) unknowns, full column rank gives only zero. Otherwise the null space has dimension \(n-r(A)\), giving infinitely many solutions including nonzero vectors.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-217">Class Notes · Consistency</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 6 · p.1 Short 6</span>
+<span class="study-example-question"><strong>Find k such that rank of \(\left[\begin{array}{cccc}0&amp;1&amp;-3&amp;-1\\1&amp;0&amp;1&amp;1\\3&amp;1&amp;0&amp;2\\1&amp;1&amp;k&amp;0\end{array}\right]\) is 2.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 6</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;-3&amp;-1\\1&amp;0&amp;1&amp;1\\3&amp;1&amp;0&amp;2\\1&amp;1&amp;k&amp;0\end{array}\right]\]</div>
+<p>\(R_3\leftrightarrow R_4\) to put the dependent row last after elimination.</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;-3&amp;-1\\1&amp;0&amp;1&amp;1\\1&amp;1&amp;k&amp;0\\3&amp;1&amp;0&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;1&amp;1\\0&amp;1&amp;-3&amp;-1\\1&amp;1&amp;k&amp;0\\3&amp;1&amp;0&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3-(1)R_1\) \(R_4\gets R_4-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;1&amp;1\\0&amp;1&amp;-3&amp;-1\\0&amp;1&amp;k - 1&amp;-1\\0&amp;1&amp;-3&amp;-1\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3-(1)R_2\) \(R_4\gets R_4-(1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;1&amp;1\\0&amp;1&amp;-3&amp;-1\\0&amp;0&amp;k + 2&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>The first two rows are independent. The last row vanishes exactly for \(k=-2\), giving rank 2. Otherwise the rank is 3.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-61">Class Notes · Normal form · Example 2</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 7 · p.1 Short 7</span>
+<span class="study-example-question"><strong>Find the parameter x such that rank of \(\left[\begin{array}{ccc}3 - x&amp;2&amp;2\\2&amp;4 - x&amp;1\\-2&amp;-4&amp;- x - 1\end{array}\right]\) is 2.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 7</p>
+<p><strong>Editorial note.</strong> The worksheet calls the parameter k. The matrix uses x, which is used throughout this solution.</p><p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{ccc}3 - x&amp;2&amp;2\\2&amp;4 - x&amp;1\\-2&amp;-4&amp;- x - 1\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}2&amp;4 - x&amp;1\\3 - x&amp;2&amp;2\\-2&amp;-4&amp;- x - 1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_2\gets R_2-(3 - x)R_1\) \(R_3\gets R_3-(-2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2 - \dfrac{x}{2}&amp;\dfrac{1}{2}\\0&amp;- \dfrac{x^{2} - 7 x + 8}{2}&amp;\dfrac{x + 1}{2}\\0&amp;- x&amp;- x\end{array}\right]\]</div>
+<p>The lower two rows in columns 2 and 3 have determinant \(x(x-3)^2/2\). Thus rank falls below 3 only at \(x=0,3\). At either value the second row has nonzero last entry, so both give rank 2.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 8 · p.1 Short 8</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{ccc}1&amp;-4&amp;6\\2&amp;3&amp;2\\0&amp;-6&amp;-5\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 8</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;-4&amp;6\\2&amp;3&amp;2\\0&amp;-6&amp;-5\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;-4&amp;6\\0&amp;11&amp;-10\\0&amp;-6&amp;-5\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;-4&amp;6\\0&amp;-6&amp;-5\\0&amp;11&amp;-10\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-6)\) \(R_1\gets R_1-(-4)R_2\) \(R_3\gets R_3-(11)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;\dfrac{28}{3}\\0&amp;1&amp;\dfrac{5}{6}\\0&amp;0&amp;- \dfrac{115}{6}\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(- \dfrac{115}{6})\) \(R_1\gets R_1-(\dfrac{28}{3})R_3\) \(R_2\gets R_2-(\dfrac{5}{6})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 9 · p.1 Short 9</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{ccc}2&amp;3&amp;4\\4&amp;3&amp;1\\1&amp;2&amp;4\end{array}\right]\) by normal form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 9</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{ccc}2&amp;3&amp;4\\4&amp;3&amp;1\\1&amp;2&amp;4\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2&amp;4\\4&amp;3&amp;1\\2&amp;3&amp;4\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2&amp;4\\0&amp;-5&amp;-15\\0&amp;-1&amp;-4\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2&amp;4\\0&amp;-1&amp;-4\\0&amp;-5&amp;-15\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-1)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-5)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;-4\\0&amp;1&amp;4\\0&amp;0&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(5)\) \(R_1\gets R_1-(-4)R_3\) \(R_2\gets R_2-(4)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+<p>This is already in normal form.</p><p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 10 · p.1 Short 10</span>
+<span class="study-example-question"><strong>What is a diagonally dominant system?</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Short 10</p>
+<p>In each row, \(|a_{ii}|\ge\sum_{j\ne i}|a_{ij}|\). Strict diagonal dominance means strict inequality in every row. It guarantees convergence of Gauss–Seidel from any starting vector.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-482">Class Notes · Gauss–Seidel method</a></p>
+</div></details>
+<h4 class="teacher-notes-group">Worksheet · Section B · Long answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 11 · p.1 Echelon 1</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;1\\1&amp;-1&amp;4&amp;-1\\3&amp;1&amp;0&amp;1\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Echelon 1</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;1\\1&amp;-1&amp;4&amp;-1\\3&amp;1&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;1\\0&amp;-2&amp;5&amp;-2\\0&amp;-2&amp;3&amp;-2\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-2)\) \(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(-2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{3}{2}&amp;0\\0&amp;1&amp;- \dfrac{5}{2}&amp;1\\0&amp;0&amp;-2&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-2)\) \(R_1\gets R_1-(\dfrac{3}{2})R_3\) \(R_2\gets R_2-(- \dfrac{5}{2})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;1\\0&amp;0&amp;1&amp;0\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 12 · p.1 Echelon 2</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}0&amp;1&amp;2&amp;2\\1&amp;1&amp;2&amp;3\\2&amp;2&amp;2&amp;3\\2&amp;3&amp;3&amp;3\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Echelon 2</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;2&amp;2\\1&amp;1&amp;2&amp;3\\2&amp;2&amp;2&amp;3\\2&amp;3&amp;3&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;2&amp;3\\0&amp;1&amp;2&amp;2\\2&amp;2&amp;2&amp;3\\2&amp;3&amp;3&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;2&amp;3\\0&amp;1&amp;2&amp;2\\0&amp;0&amp;-2&amp;-3\\0&amp;1&amp;-1&amp;-3\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_2\) \(R_4\gets R_4-(1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;1\\0&amp;1&amp;2&amp;2\\0&amp;0&amp;-2&amp;-3\\0&amp;0&amp;-3&amp;-5\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-2)\) \(R_2\gets R_2-(2)R_3\) \(R_4\gets R_4-(-3)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;1\\0&amp;1&amp;0&amp;-1\\0&amp;0&amp;1&amp;\dfrac{3}{2}\\0&amp;0&amp;0&amp;- \dfrac{1}{2}\end{array}\right]\]</div>
+<p class="operations">\(R_4\gets R_4/(- \dfrac{1}{2})\) \(R_1\gets R_1-(1)R_4\) \(R_2\gets R_2-(-1)R_4\) \(R_3\gets R_3-(\dfrac{3}{2})R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p>There are 4 pivots, so \(\operatorname{rank} A=4\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-155">Class Notes · Gauss–Jordan · Example 3</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 13 · p.1 Echelon 3</span>
+<span class="study-example-question"><strong>For what a,b is rank of \(\left[\begin{array}{cccc}1&amp;-2&amp;3&amp;1\\2&amp;1&amp;-1&amp;2\\6&amp;-2&amp;a&amp;b\end{array}\right]\) (i) 2 (ii) 3?</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Echelon 3</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-2&amp;3&amp;1\\2&amp;1&amp;-1&amp;2\\6&amp;-2&amp;a&amp;b\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(6)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-2&amp;3&amp;1\\0&amp;5&amp;-7&amp;0\\0&amp;10&amp;a - 18&amp;b - 6\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(5)\) \(R_1\gets R_1-(-2)R_2\) \(R_3\gets R_3-(10)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{1}{5}&amp;1\\0&amp;1&amp;- \dfrac{7}{5}&amp;0\\0&amp;0&amp;a - 4&amp;b - 6\end{array}\right]\]</div>
+<p>The first two pivots persist. Rank is 2 exactly for \((a,b)=(4,6)\) and 3 for every other pair.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-14">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 14 · p.1 Echelon 4</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}0&amp;-3&amp;-4&amp;2\\-1&amp;-2&amp;-5&amp;-3\\2&amp;-3&amp;-6&amp;-7\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Echelon 4</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;-3&amp;-4&amp;2\\-1&amp;-2&amp;-5&amp;-3\\2&amp;-3&amp;-6&amp;-7\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}-1&amp;-2&amp;-5&amp;-3\\0&amp;-3&amp;-4&amp;2\\2&amp;-3&amp;-6&amp;-7\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(-1)\) \(R_3\gets R_3-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;5&amp;3\\0&amp;-3&amp;-4&amp;2\\0&amp;-7&amp;-16&amp;-13\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-3)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-7)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{7}{3}&amp;\dfrac{13}{3}\\0&amp;1&amp;\dfrac{4}{3}&amp;- \dfrac{2}{3}\\0&amp;0&amp;- \dfrac{20}{3}&amp;- \dfrac{53}{3}\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(- \dfrac{20}{3})\) \(R_1\gets R_1-(\dfrac{7}{3})R_3\) \(R_2\gets R_2-(\dfrac{4}{3})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;- \dfrac{37}{20}\\0&amp;1&amp;0&amp;- \dfrac{21}{5}\\0&amp;0&amp;1&amp;\dfrac{53}{20}\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-15">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 15 · p.1 Echelon 5</span>
+<span class="study-example-question"><strong>Determine b such that rank of \(\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;0\\4&amp;4&amp;-3&amp;1\\b&amp;2&amp;2&amp;2\\9&amp;9&amp;b&amp;3\end{array}\right]\) is 3.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.1 Echelon 5</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;0\\4&amp;4&amp;-3&amp;1\\b&amp;2&amp;2&amp;2\\9&amp;9&amp;b&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(b)R_1\) \(R_4\gets R_4-(9)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;2 - b&amp;b + 2&amp;2\\0&amp;0&amp;b + 9&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(-1)R_2\) \(R_3\gets R_3-(b + 2)R_2\) \(R_4\gets R_4-(b + 9)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;0&amp;1\\0&amp;0&amp;1&amp;1\\0&amp;2 - b&amp;0&amp;- b\\0&amp;0&amp;0&amp;- b - 6\end{array}\right]\]</div>
+<p>The last two rows contribute one pivot exactly when \(b=2\) or \(b=-6\) since their minor in columns 2 and 4 is \((b-2)(b+6)\) and they never both vanish. Hence rank is 3 at these values and 4 elsewhere.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-16">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 16 · p.2 Normal 1</span>
+<span class="study-example-question"><strong>For values of k find rank of \(\left[\begin{array}{cccc}1&amp;2&amp;-1&amp;3\\4&amp;1&amp;2&amp;1\\3&amp;-1&amp;1&amp;2\\1&amp;2&amp;0&amp;k\end{array}\right]\) by normal form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Normal 1</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;-1&amp;3\\4&amp;1&amp;2&amp;1\\3&amp;-1&amp;1&amp;2\\1&amp;2&amp;0&amp;k\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(3)R_1\) \(R_4\gets R_4-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;-1&amp;3\\0&amp;-7&amp;6&amp;-11\\0&amp;-7&amp;4&amp;-7\\0&amp;0&amp;1&amp;k - 3\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-7)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-7)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{5}{7}&amp;- \dfrac{1}{7}\\0&amp;1&amp;- \dfrac{6}{7}&amp;\dfrac{11}{7}\\0&amp;0&amp;-2&amp;4\\0&amp;0&amp;1&amp;k - 3\end{array}\right]\]</div>
+<p class="operations">\(R_3\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{5}{7}&amp;- \dfrac{1}{7}\\0&amp;1&amp;- \dfrac{6}{7}&amp;\dfrac{11}{7}\\0&amp;0&amp;1&amp;k - 3\\0&amp;0&amp;-2&amp;4\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(\dfrac{5}{7})R_3\) \(R_2\gets R_2-(- \dfrac{6}{7})R_3\) \(R_4\gets R_4-(-2)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;- \dfrac{5 k - 14}{7}\\0&amp;1&amp;0&amp;\dfrac{6 k - 7}{7}\\0&amp;0&amp;1&amp;k - 3\\0&amp;0&amp;0&amp;2 \left(k - 1\right)\end{array}\right]\]</div>
+<p>For \(k\ne1\), divide row 4 by \(2(k-1)\) and subtract the last entry of each upper row times row 4 from that row. This gives rank 4 and normal form</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p>At \(k=1\) the last row vanishes, giving rank 3.</p><p>Clear the remaining columns in the indicated order.</p>\(C_4\gets C_4-(\dfrac{9}{7})C_1\) \(C_4\gets C_4-(- \dfrac{1}{7})C_2\) \(C_4\gets C_4-(-2)C_3\)<div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-17">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 17 · p.2 Normal 2</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}4&amp;4&amp;-3&amp;1\\1&amp;1&amp;-1&amp;0\\-3&amp;2&amp;2&amp;2\\9&amp;9&amp;4&amp;3\end{array}\right]\) by normal form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Normal 2</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}4&amp;4&amp;-3&amp;1\\1&amp;1&amp;-1&amp;0\\-3&amp;2&amp;2&amp;2\\9&amp;9&amp;4&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;0\\4&amp;4&amp;-3&amp;1\\-3&amp;2&amp;2&amp;2\\9&amp;9&amp;4&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(-3)R_1\) \(R_4\gets R_4-(9)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;5&amp;-1&amp;2\\0&amp;0&amp;13&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;0\\0&amp;5&amp;-1&amp;2\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;13&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(5)\) \(R_1\gets R_1-(1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;- \dfrac{4}{5}&amp;- \dfrac{2}{5}\\0&amp;1&amp;- \dfrac{1}{5}&amp;\dfrac{2}{5}\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;13&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(- \dfrac{4}{5})R_3\) \(R_2\gets R_2-(- \dfrac{1}{5})R_3\) \(R_4\gets R_4-(13)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;\dfrac{2}{5}\\0&amp;1&amp;0&amp;\dfrac{3}{5}\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;-10\end{array}\right]\]</div>
+<p class="operations">\(R_4\gets R_4/(-10)\) \(R_1\gets R_1-(\dfrac{2}{5})R_4\) \(R_2\gets R_2-(\dfrac{3}{5})R_4\) \(R_3\gets R_3-(1)R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p>This is already in normal form.</p><p>There are 4 pivots, so \(\operatorname{rank} A=4\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-18">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 18 · p.2 Normal 3</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}1&amp;2&amp;0&amp;-1\\3&amp;4&amp;1&amp;2\\-2&amp;3&amp;2&amp;5\end{array}\right]\) by normal form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Normal 3</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;0&amp;-1\\3&amp;4&amp;1&amp;2\\-2&amp;3&amp;2&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(3)R_1\) \(R_3\gets R_3-(-2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;0&amp;-1\\0&amp;-2&amp;1&amp;5\\0&amp;7&amp;2&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-2)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(7)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;1&amp;4\\0&amp;1&amp;- \dfrac{1}{2}&amp;- \dfrac{5}{2}\\0&amp;0&amp;\dfrac{11}{2}&amp;\dfrac{41}{2}\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(\dfrac{11}{2})\) \(R_1\gets R_1-(1)R_3\) \(R_2\gets R_2-(- \dfrac{1}{2})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;\dfrac{3}{11}\\0&amp;1&amp;0&amp;- \dfrac{7}{11}\\0&amp;0&amp;1&amp;\dfrac{41}{11}\end{array}\right]\]</div>
+<p>Clear the remaining columns in the indicated order.</p>\(C_4\gets C_4-(\dfrac{3}{11})C_1\) \(C_4\gets C_4-(- \dfrac{7}{11})C_2\) \(C_4\gets C_4-(\dfrac{41}{11})C_3\)<div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-19">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 19 · p.2 Normal 4</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}3&amp;2&amp;-1&amp;5\\5&amp;1&amp;4&amp;-2\\1&amp;-4&amp;11&amp;-19\end{array}\right]\) by normal form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Normal 4</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}3&amp;2&amp;-1&amp;5\\5&amp;1&amp;4&amp;-2\\1&amp;-4&amp;11&amp;-19\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-4&amp;11&amp;-19\\5&amp;1&amp;4&amp;-2\\3&amp;2&amp;-1&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(5)R_1\) \(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-4&amp;11&amp;-19\\0&amp;21&amp;-51&amp;93\\0&amp;14&amp;-34&amp;62\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-4&amp;11&amp;-19\\0&amp;14&amp;-34&amp;62\\0&amp;21&amp;-51&amp;93\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(14)\) \(R_1\gets R_1-(-4)R_2\) \(R_3\gets R_3-(21)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{9}{7}&amp;- \dfrac{9}{7}\\0&amp;1&amp;- \dfrac{17}{7}&amp;\dfrac{31}{7}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Clear the remaining columns in the indicated order.</p>\(C_3\gets C_3-(\dfrac{9}{7})C_1\) \(C_3\gets C_3-(- \dfrac{17}{7})C_2\) \(C_4\gets C_4-(- \dfrac{9}{7})C_1\) \(C_4\gets C_4-(\dfrac{31}{7})C_2\)<div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>There are 2 pivots, so \(\operatorname{rank} A=2\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-20">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 20 · p.2 Normal 5</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{ccc}1&amp;2&amp;3\\4&amp;5&amp;2\\3&amp;3&amp;4\end{array}\right]\) by normal form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Normal 5</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2&amp;3\\4&amp;5&amp;2\\3&amp;3&amp;4\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2&amp;3\\0&amp;-3&amp;-10\\0&amp;-3&amp;-5\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-3)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-3)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;- \dfrac{11}{3}\\0&amp;1&amp;\dfrac{10}{3}\\0&amp;0&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(5)\) \(R_1\gets R_1-(- \dfrac{11}{3})R_3\) \(R_2\gets R_2-(\dfrac{10}{3})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+<p>This is already in normal form.</p><p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-21">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 21 · p.2 Inverse 1</span>
+<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{cccc}2&amp;3&amp;-1&amp;-1\\1&amp;-1&amp;-2&amp;-3\\3&amp;1&amp;3&amp;-2\\6&amp;3&amp;0&amp;-7\end{array}\right]\) by elementary row transformations. Verify \(AA^{-1}=I\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Inverse 1</p>
+<p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}2&amp;3&amp;-1&amp;-1&amp;1&amp;0&amp;0&amp;0\\1&amp;-1&amp;-2&amp;-3&amp;0&amp;1&amp;0&amp;0\\3&amp;1&amp;3&amp;-2&amp;0&amp;0&amp;1&amp;0\\6&amp;3&amp;0&amp;-7&amp;0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;-1&amp;-2&amp;-3&amp;0&amp;1&amp;0&amp;0\\2&amp;3&amp;-1&amp;-1&amp;1&amp;0&amp;0&amp;0\\3&amp;1&amp;3&amp;-2&amp;0&amp;0&amp;1&amp;0\\6&amp;3&amp;0&amp;-7&amp;0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(3)R_1\) \(R_4\gets R_4-(6)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;-1&amp;-2&amp;-3&amp;0&amp;1&amp;0&amp;0\\0&amp;5&amp;3&amp;5&amp;1&amp;-2&amp;0&amp;0\\0&amp;4&amp;9&amp;7&amp;0&amp;-3&amp;1&amp;0\\0&amp;9&amp;12&amp;11&amp;0&amp;-6&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;-1&amp;-2&amp;-3&amp;0&amp;1&amp;0&amp;0\\0&amp;4&amp;9&amp;7&amp;0&amp;-3&amp;1&amp;0\\0&amp;5&amp;3&amp;5&amp;1&amp;-2&amp;0&amp;0\\0&amp;9&amp;12&amp;11&amp;0&amp;-6&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(4)\) \(R_1\gets R_1-(-1)R_2\) \(R_3\gets R_3-(5)R_2\) \(R_4\gets R_4-(9)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;\dfrac{1}{4}&amp;- \dfrac{5}{4}&amp;0&amp;\dfrac{1}{4}&amp;\dfrac{1}{4}&amp;0\\0&amp;1&amp;\dfrac{9}{4}&amp;\dfrac{7}{4}&amp;0&amp;- \dfrac{3}{4}&amp;\dfrac{1}{4}&amp;0\\0&amp;0&amp;- \dfrac{33}{4}&amp;- \dfrac{15}{4}&amp;1&amp;\dfrac{7}{4}&amp;- \dfrac{5}{4}&amp;0\\0&amp;0&amp;- \dfrac{33}{4}&amp;- \dfrac{19}{4}&amp;0&amp;\dfrac{3}{4}&amp;- \dfrac{9}{4}&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(- \dfrac{33}{4})\) \(R_1\gets R_1-(\dfrac{1}{4})R_3\) \(R_2\gets R_2-(\dfrac{9}{4})R_3\) \(R_4\gets R_4-(- \dfrac{33}{4})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;- \dfrac{15}{11}&amp;\dfrac{1}{33}&amp;\dfrac{10}{33}&amp;\dfrac{7}{33}&amp;0\\0&amp;1&amp;0&amp;\dfrac{8}{11}&amp;\dfrac{3}{11}&amp;- \dfrac{3}{11}&amp;- \dfrac{1}{11}&amp;0\\0&amp;0&amp;1&amp;\dfrac{5}{11}&amp;- \dfrac{4}{33}&amp;- \dfrac{7}{33}&amp;\dfrac{5}{33}&amp;0\\0&amp;0&amp;0&amp;-1&amp;-1&amp;-1&amp;-1&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_4\gets R_4/(-1)\) \(R_1\gets R_1-(- \dfrac{15}{11})R_4\) \(R_2\gets R_2-(\dfrac{8}{11})R_4\) \(R_3\gets R_3-(\dfrac{5}{11})R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;0&amp;\dfrac{46}{33}&amp;\dfrac{5}{3}&amp;\dfrac{52}{33}&amp;- \dfrac{15}{11}\\0&amp;1&amp;0&amp;0&amp;- \dfrac{5}{11}&amp;-1&amp;- \dfrac{9}{11}&amp;\dfrac{8}{11}\\0&amp;0&amp;1&amp;0&amp;- \dfrac{19}{33}&amp;- \dfrac{2}{3}&amp;- \dfrac{10}{33}&amp;\dfrac{5}{11}\\0&amp;0&amp;0&amp;1&amp;1&amp;1&amp;1&amp;-1\end{array}\right]\]</div>
+<p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{cccc}\dfrac{46}{33}&amp;\dfrac{5}{3}&amp;\dfrac{52}{33}&amp;- \dfrac{15}{11}\\- \dfrac{5}{11}&amp;-1&amp;- \dfrac{9}{11}&amp;\dfrac{8}{11}\\- \dfrac{19}{33}&amp;- \dfrac{2}{3}&amp;- \dfrac{10}{33}&amp;\dfrac{5}{11}\\1&amp;1&amp;1&amp;-1\end{array}\right]\]</div>
+<div class="matrix-step">\[AA^{-1}=\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-22">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 22 · p.2 Inverse 2</span>
+<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{cccc}1&amp;-1&amp;0&amp;2\\0&amp;1&amp;1&amp;-1\\2&amp;1&amp;2&amp;1\\3&amp;-2&amp;1&amp;6\end{array}\right]\) by Gauss–Jordan method. Verify \(AA^{-1}=I\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Inverse 2</p>
+<p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;-1&amp;0&amp;2&amp;1&amp;0&amp;0&amp;0\\0&amp;1&amp;1&amp;-1&amp;0&amp;1&amp;0&amp;0\\2&amp;1&amp;2&amp;1&amp;0&amp;0&amp;1&amp;0\\3&amp;-2&amp;1&amp;6&amp;0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;-1&amp;0&amp;2&amp;1&amp;0&amp;0&amp;0\\0&amp;1&amp;1&amp;-1&amp;0&amp;1&amp;0&amp;0\\0&amp;3&amp;2&amp;-3&amp;-2&amp;0&amp;1&amp;0\\0&amp;1&amp;1&amp;0&amp;-3&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(-1)R_2\) \(R_3\gets R_3-(3)R_2\) \(R_4\gets R_4-(1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;1&amp;1&amp;1&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;-1&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;-1&amp;0&amp;-2&amp;-3&amp;1&amp;0\\0&amp;0&amp;0&amp;1&amp;-3&amp;-1&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-1)\) \(R_1\gets R_1-(1)R_3\) \(R_2\gets R_2-(1)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;1&amp;-1&amp;-2&amp;1&amp;0\\0&amp;1&amp;0&amp;-1&amp;-2&amp;-2&amp;1&amp;0\\0&amp;0&amp;1&amp;0&amp;2&amp;3&amp;-1&amp;0\\0&amp;0&amp;0&amp;1&amp;-3&amp;-1&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_4\) \(R_2\gets R_2-(-1)R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;0&amp;2&amp;-1&amp;1&amp;-1\\0&amp;1&amp;0&amp;0&amp;-5&amp;-3&amp;1&amp;1\\0&amp;0&amp;1&amp;0&amp;2&amp;3&amp;-1&amp;0\\0&amp;0&amp;0&amp;1&amp;-3&amp;-1&amp;0&amp;1\end{array}\right]\]</div>
+<p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{cccc}2&amp;-1&amp;1&amp;-1\\-5&amp;-3&amp;1&amp;1\\2&amp;3&amp;-1&amp;0\\-3&amp;-1&amp;0&amp;1\end{array}\right]\]</div>
+<div class="matrix-step">\[AA^{-1}=\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-23">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 23 · p.2 Inverse 3</span>
+<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{cccc}1&amp;2&amp;3&amp;1\\1&amp;3&amp;3&amp;2\\2&amp;4&amp;3&amp;3\\1&amp;1&amp;1&amp;1\end{array}\right]\) by elementary row transformations. Verify \(AA^{-1}=I\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Inverse 3</p>
+<p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;2&amp;3&amp;1&amp;1&amp;0&amp;0&amp;0\\1&amp;3&amp;3&amp;2&amp;0&amp;1&amp;0&amp;0\\2&amp;4&amp;3&amp;3&amp;0&amp;0&amp;1&amp;0\\1&amp;1&amp;1&amp;1&amp;0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;2&amp;3&amp;1&amp;1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;0&amp;-3&amp;1&amp;-2&amp;0&amp;1&amp;0\\0&amp;-1&amp;-2&amp;0&amp;-1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(2)R_2\) \(R_4\gets R_4-(-1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;3&amp;-1&amp;3&amp;-2&amp;0&amp;0\\0&amp;1&amp;0&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;0&amp;-3&amp;1&amp;-2&amp;0&amp;1&amp;0\\0&amp;0&amp;-2&amp;1&amp;-2&amp;1&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_3\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;3&amp;-1&amp;3&amp;-2&amp;0&amp;0\\0&amp;1&amp;0&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;0&amp;-2&amp;1&amp;-2&amp;1&amp;0&amp;1\\0&amp;0&amp;-3&amp;1&amp;-2&amp;0&amp;1&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-2)\) \(R_1\gets R_1-(3)R_3\) \(R_4\gets R_4-(-3)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;\dfrac{1}{2}&amp;0&amp;- \dfrac{1}{2}&amp;0&amp;\dfrac{3}{2}\\0&amp;1&amp;0&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;- \dfrac{1}{2}&amp;1&amp;- \dfrac{1}{2}&amp;0&amp;- \dfrac{1}{2}\\0&amp;0&amp;0&amp;- \dfrac{1}{2}&amp;1&amp;- \dfrac{3}{2}&amp;1&amp;- \dfrac{3}{2}\end{array}\right]\]</div>
+<p class="operations">\(R_4\gets R_4/(- \dfrac{1}{2})\) \(R_1\gets R_1-(\dfrac{1}{2})R_4\) \(R_2\gets R_2-(1)R_4\) \(R_3\gets R_3-(- \dfrac{1}{2})R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|cccc}1&amp;0&amp;0&amp;0&amp;1&amp;-2&amp;1&amp;0\\0&amp;1&amp;0&amp;0&amp;1&amp;-2&amp;2&amp;-3\\0&amp;0&amp;1&amp;0&amp;0&amp;1&amp;-1&amp;1\\0&amp;0&amp;0&amp;1&amp;-2&amp;3&amp;-2&amp;3\end{array}\right]\]</div>
+<p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{cccc}1&amp;-2&amp;1&amp;0\\1&amp;-2&amp;2&amp;-3\\0&amp;1&amp;-1&amp;1\\-2&amp;3&amp;-2&amp;3\end{array}\right]\]</div>
+<div class="matrix-step">\[AA^{-1}=\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-24">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 24 · p.2 Inverse 4</span>
+<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{ccc}2&amp;3&amp;4\\4&amp;3&amp;1\\1&amp;2&amp;4\end{array}\right]\) by Gauss–Jordan method. Verify \(AA^{-1}=I\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Inverse 4</p>
+<p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}2&amp;3&amp;4&amp;1&amp;0&amp;0\\4&amp;3&amp;1&amp;0&amp;1&amp;0\\1&amp;2&amp;4&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;2&amp;4&amp;0&amp;0&amp;1\\4&amp;3&amp;1&amp;0&amp;1&amp;0\\2&amp;3&amp;4&amp;1&amp;0&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;2&amp;4&amp;0&amp;0&amp;1\\0&amp;-5&amp;-15&amp;0&amp;1&amp;-4\\0&amp;-1&amp;-4&amp;1&amp;0&amp;-2\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;2&amp;4&amp;0&amp;0&amp;1\\0&amp;-1&amp;-4&amp;1&amp;0&amp;-2\\0&amp;-5&amp;-15&amp;0&amp;1&amp;-4\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-1)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-5)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;-4&amp;2&amp;0&amp;-3\\0&amp;1&amp;4&amp;-1&amp;0&amp;2\\0&amp;0&amp;5&amp;-5&amp;1&amp;6\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(5)\) \(R_1\gets R_1-(-4)R_3\) \(R_2\gets R_2-(4)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;-2&amp;\dfrac{4}{5}&amp;\dfrac{9}{5}\\0&amp;1&amp;0&amp;3&amp;- \dfrac{4}{5}&amp;- \dfrac{14}{5}\\0&amp;0&amp;1&amp;-1&amp;\dfrac{1}{5}&amp;\dfrac{6}{5}\end{array}\right]\]</div>
+<p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{ccc}-2&amp;\dfrac{4}{5}&amp;\dfrac{9}{5}\\3&amp;- \dfrac{4}{5}&amp;- \dfrac{14}{5}\\-1&amp;\dfrac{1}{5}&amp;\dfrac{6}{5}\end{array}\right]\]</div>
+<div class="matrix-step">\[AA^{-1}=\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-25">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 25 · p.2 Non-homogeneous 1</span>
+<span class="study-example-question"><strong>For what a,b does \(x+2y+3z=8\); \(2x+y+3z=13\); \(3x+4y-az=b\) have no, unique, or infinitely many solutions?</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Non-homogeneous 1</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;3&amp;8\\2&amp;1&amp;3&amp;13\\3&amp;4&amp;- a&amp;b\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;3&amp;8\\0&amp;-3&amp;-3&amp;-3\\0&amp;-2&amp;- a - 9&amp;b - 24\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;3&amp;8\\0&amp;-2&amp;- a - 9&amp;b - 24\\0&amp;-3&amp;-3&amp;-3\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-2)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-3)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;- a - 6&amp;b - 16\\0&amp;1&amp;\dfrac{a}{2} + \dfrac{9}{2}&amp;12 - \dfrac{b}{2}\\0&amp;0&amp;\dfrac{3 \left(a + 7\right)}{2}&amp;- \dfrac{3 \left(b - 22\right)}{2}\end{array}\right]\]</div>
+<p>The last row gives \((a+7)z=22-b\). For \(a\ne-7\) both ranks are 3 and \(z=(22-b)/(a+7)\) is unique. For \(a=-7,b\ne22\) the ranks are 2 and 3, so no solution exists. For \(a=-7,b=22\) both ranks are 2 and \(z\) is arbitrary. In every consistent case the first two original equations give \(x=6-z\), \(y=1-z\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-26">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 26 · p.2 Non-homogeneous 2</span>
+<span class="study-example-question"><strong>For what λ does \(2x-3y+6z-5t=3\); \(y-4z+t=1\); \(4x-5y+8z-9t=\lambda \) have no or infinitely many solutions? Find a solution when consistent.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Non-homogeneous 2</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{cccc|c}2&amp;-3&amp;6&amp;-5&amp;3\\0&amp;1&amp;-4&amp;1&amp;1\\4&amp;-5&amp;8&amp;-9&amp;\lambda\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_3\gets R_3-(4)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|c}1&amp;- \dfrac{3}{2}&amp;3&amp;- \dfrac{5}{2}&amp;\dfrac{3}{2}\\0&amp;1&amp;-4&amp;1&amp;1\\0&amp;1&amp;-4&amp;1&amp;\lambda - 6\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(- \dfrac{3}{2})R_2\) \(R_3\gets R_3-(1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|c}1&amp;0&amp;-3&amp;-1&amp;3\\0&amp;1&amp;-4&amp;1&amp;1\\0&amp;0&amp;0&amp;0&amp;\lambda - 7\end{array}\right]\]</div>
+<p>The last row requires \(\lambda=7\). Otherwise the ranks are 2 and 3 and there is no solution. At 7 both ranks equal 2. Choose \(z=u,t=v\) freely. Then \(x=3+3u+v\), \(y=1+4u-v\). One solution is \((3,1,0,0)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-27">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 27 · p.2 Non-homogeneous 3</span>
+<span class="study-example-question"><strong>Determine μ for consistency and solve: \(x+2y+z=3\); \(x+y+z=\mu \); \(3x+y+3z=\mu ^2.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Non-homogeneous 3</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;1&amp;3\\1&amp;1&amp;1&amp;\mu\\3&amp;1&amp;3&amp;\mu^{2}\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;1&amp;3\\0&amp;-1&amp;0&amp;\mu - 3\\0&amp;-5&amp;0&amp;\left(\mu - 3\right) \left(\mu + 3\right)\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-1)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-5)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;1&amp;2 \mu - 3\\0&amp;1&amp;0&amp;3 - \mu\\0&amp;0&amp;0&amp;\left(\mu - 3\right) \left(\mu - 2\right)\end{array}\right]\]</div>
+<p>The last row requires \(\mu=2\) or \(3\). Otherwise the ranks are 2 and 3 and the system is inconsistent. For either root both ranks are 2. With arbitrary \(z=s\), the first two rows give \(x=2\mu-3-s\), \(y=3-\mu\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-28">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 28 · p.2 Non-homogeneous 4</span>
+<span class="study-example-question"><strong>Solve \(4x-y+6z=16\); \(x-4y-3z=-16\); \(2x+7y+12z=48\); \(5x-5y+3z=0.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Non-homogeneous 4</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}4&amp;-1&amp;6&amp;16\\1&amp;-4&amp;-3&amp;-16\\2&amp;7&amp;12&amp;48\\5&amp;-5&amp;3&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-4&amp;-3&amp;-16\\4&amp;-1&amp;6&amp;16\\2&amp;7&amp;12&amp;48\\5&amp;-5&amp;3&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(5)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-4&amp;-3&amp;-16\\0&amp;15&amp;18&amp;80\\0&amp;15&amp;18&amp;80\\0&amp;15&amp;18&amp;80\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(15)\) \(R_1\gets R_1-(-4)R_2\) \(R_3\gets R_3-(15)R_2\) \(R_4\gets R_4-(15)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;\dfrac{9}{5}&amp;\dfrac{16}{3}\\0&amp;1&amp;\dfrac{6}{5}&amp;\dfrac{16}{3}\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- \dfrac{27 z - 80}{15},\quad y=- \dfrac{2 \left(9 z - 40\right)}{15}\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-248">Class Notes · Gauss elimination</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-29">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 29 · p.2 Non-homogeneous 5</span>
+<span class="study-example-question"><strong>Solve \(x+2y-z=3\); \(3x-y+2z=1\); \(2x-2y+3z=2\); \(x-y+z=-1.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.2 Non-homogeneous 5</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;3\\3&amp;-1&amp;2&amp;1\\2&amp;-2&amp;3&amp;2\\1&amp;-1&amp;1&amp;-1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(3)R_1\) \(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;3\\0&amp;-7&amp;5&amp;-8\\0&amp;-6&amp;5&amp;-4\\0&amp;-3&amp;2&amp;-4\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;3\\0&amp;-3&amp;2&amp;-4\\0&amp;-6&amp;5&amp;-4\\0&amp;-7&amp;5&amp;-8\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-3)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-6)R_2\) \(R_4\gets R_4-(-7)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;\dfrac{1}{3}&amp;\dfrac{1}{3}\\0&amp;1&amp;- \dfrac{2}{3}&amp;\dfrac{4}{3}\\0&amp;0&amp;1&amp;4\\0&amp;0&amp;\dfrac{1}{3}&amp;\dfrac{4}{3}\end{array}\right]\]</div>
+<p class="operations">\(R_3\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;\dfrac{1}{3}&amp;\dfrac{1}{3}\\0&amp;1&amp;- \dfrac{2}{3}&amp;\dfrac{4}{3}\\0&amp;0&amp;\dfrac{1}{3}&amp;\dfrac{4}{3}\\0&amp;0&amp;1&amp;4\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(\dfrac{1}{3})\) \(R_1\gets R_1-(\dfrac{1}{3})R_3\) \(R_2\gets R_2-(- \dfrac{2}{3})R_3\) \(R_4\gets R_4-(1)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;0&amp;-1\\0&amp;1&amp;0&amp;4\\0&amp;0&amp;1&amp;4\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 3. Each variable has a pivot, so the solution is unique.</p><div class="matrix-step">\[x=-1,\quad y=4,\quad z=4\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-248">Class Notes · Gauss elimination</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-30">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 30 · p.3 Non-homogeneous 6</span>
+<span class="study-example-question"><strong>Solve \(-1/x+3/y+4/z=30\); \(3/x+2/y-1/z=9\); \(2/x-1/y+2/z=10.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Non-homogeneous 6</p>
+<p>Set \(u=1/x,v=1/y,w=1/z\). Reduce in that order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}-1&amp;3&amp;4&amp;30\\3&amp;2&amp;-1&amp;9\\2&amp;-1&amp;2&amp;10\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(-1)\) \(R_2\gets R_2-(3)R_1\) \(R_3\gets R_3-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-3&amp;-4&amp;-30\\0&amp;11&amp;11&amp;99\\0&amp;5&amp;10&amp;70\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-3&amp;-4&amp;-30\\0&amp;5&amp;10&amp;70\\0&amp;11&amp;11&amp;99\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(5)\) \(R_1\gets R_1-(-3)R_2\) \(R_3\gets R_3-(11)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;2&amp;12\\0&amp;1&amp;2&amp;14\\0&amp;0&amp;-11&amp;-55\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-11)\) \(R_1\gets R_1-(2)R_3\) \(R_2\gets R_2-(2)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;0&amp;2\\0&amp;1&amp;0&amp;4\\0&amp;0&amp;1&amp;5\end{array}\right]\]</div>
+<p>Both ranks are 3. Thus \((u,v,w)=(2,4,5)\). Taking reciprocals gives \((x,y,z)=(1/2,1/4,1/5)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-248">Class Notes · Gauss elimination</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-31">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 31 · p.3 Non-homogeneous 7</span>
+<span class="study-example-question"><strong>Find a,b for consistency of \(x+ay+z=3\); \(x+2y+2z=b\); \(x+5y+3z=9.\) When are there infinitely many solutions?</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Non-homogeneous 7</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;a&amp;1&amp;3\\1&amp;2&amp;2&amp;b\\1&amp;5&amp;3&amp;9\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;a&amp;1&amp;3\\0&amp;2 - a&amp;1&amp;b - 3\\0&amp;5 - a&amp;2&amp;6\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2 \left(a - 1\right)&amp;0&amp;6 - b\\0&amp;2 - a&amp;1&amp;b - 3\\0&amp;a + 1&amp;0&amp;- 2 \left(b - 6\right)\end{array}\right]\]</div>
+<p>The last row gives \((a+1)y=12-2b\). For \(a\ne-1\) both ranks are 3 and \(y=(12-2b)/(a+1)\) gives a unique solution. At \(a=-1\) the ranks are 2 and 3 if \(b\ne6\) (inconsistent), and both 2 if \(b=6\) (infinitely many, \(y\) arbitrary). In either consistent case \(x=6-b-2(a-1)y\) and \(z=b-3+(a-2)y\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-32">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 32 · p.3 Non-homogeneous 8</span>
+<span class="study-example-question"><strong>Show \(-2x+y+z=a\); \(x-2y+z=b\); \(x+y-2z=c\) has no solution unless a+b+c=0, when infinitely many solutions exist. Solve for a=1,b=1,c=-2.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Non-homogeneous 8</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}-2&amp;1&amp;1&amp;a\\1&amp;-2&amp;1&amp;b\\1&amp;1&amp;-2&amp;c\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-2&amp;1&amp;b\\-2&amp;1&amp;1&amp;a\\1&amp;1&amp;-2&amp;c\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(-2)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-2&amp;1&amp;b\\0&amp;-3&amp;3&amp;a + 2 b\\0&amp;3&amp;-3&amp;- b + c\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-3)\) \(R_1\gets R_1-(-2)R_2\) \(R_3\gets R_3-(3)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-1&amp;- \dfrac{2 a + b}{3}\\0&amp;1&amp;-1&amp;- \dfrac{a}{3} - \dfrac{2 b}{3}\\0&amp;0&amp;0&amp;a + b + c\end{array}\right]\]</div>
+<p>Unless \(a+b+c=0\), the ranks are 2 and 3 and no solution exists. Otherwise both ranks equal 2. Set \(z=s\) freely. Then \(x=s-(2a+b)/3\), \(y=s-(a+2b)/3\). For \((1,1,-2)\) this gives \((s-1,s-1,s)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-33">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 33 · p.3 Homogeneous 1</span>
+<span class="study-example-question"><strong>Show the only real k for which \(x+2y+3z=kx\); \(3x+y+2z=ky\); \(2x+3y+z=kz\) has a nonzero solution is 6; solve when k=6.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Homogeneous 1</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1 - k&amp;2&amp;3&amp;0\\3&amp;1 - k&amp;2&amp;0\\2&amp;3&amp;1 - k&amp;0\end{array}\right]\]</div>
+<p>A nonzero solution requires a singular coefficient matrix. Expanding along the first row gives</p><div class="matrix-step">\[\det A=- k^{3} + 3 k^{2} + 15 k + 18\]</div>
+<div class="matrix-step">\[=- \left(k - 6\right) \left(k^{2} + 3 k + 3\right)\]</div>
+<p>For every real k except the roots below, both ranks equal 3 and only the zero vector solves the system.</p><p>The quadratic has discriminant \(-3\), so it has no real root.</p><p>For \(k=6\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}-5&amp;2&amp;3&amp;0\\3&amp;-5&amp;2&amp;0\\2&amp;3&amp;-5&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}2&amp;3&amp;-5&amp;0\\3&amp;-5&amp;2&amp;0\\-5&amp;2&amp;3&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_2\gets R_2-(3)R_1\) \(R_3\gets R_3-(-5)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;\dfrac{3}{2}&amp;- \dfrac{5}{2}&amp;0\\0&amp;- \dfrac{19}{2}&amp;\dfrac{19}{2}&amp;0\\0&amp;\dfrac{19}{2}&amp;- \dfrac{19}{2}&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(- \dfrac{19}{2})\) \(R_1\gets R_1-(\dfrac{3}{2})R_2\) \(R_3\gets R_3-(\dfrac{19}{2})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-1&amp;0\\0&amp;1&amp;-1&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=z,\quad y=z\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-400">Class Notes · Non-trivial solutions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-34">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 34 · p.3 Homogeneous 2</span>
+<span class="study-example-question"><strong>Solve \(kx+y+z=0\); \(x+ky+z=0\); \(x+y+kz=0\) for all k.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Homogeneous 2</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}k&amp;1&amp;1&amp;0\\1&amp;k&amp;1&amp;0\\1&amp;1&amp;k&amp;0\end{array}\right]\]</div>
+<p>A nonzero solution requires a singular coefficient matrix. Expanding along the first row gives</p><div class="matrix-step">\[\det A=k^{3} - 3 k + 2\]</div>
+<div class="matrix-step">\[=\left(k - 1\right)^{2} \left(k + 2\right)\]</div>
+<p>For every real k except the roots below, both ranks equal 3 and only the zero vector solves the system.</p><p>For \(k=-2\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}-2&amp;1&amp;1&amp;0\\1&amp;-2&amp;1&amp;0\\1&amp;1&amp;-2&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-2&amp;1&amp;0\\-2&amp;1&amp;1&amp;0\\1&amp;1&amp;-2&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(-2)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-2&amp;1&amp;0\\0&amp;-3&amp;3&amp;0\\0&amp;3&amp;-3&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-3)\) \(R_1\gets R_1-(-2)R_2\) \(R_3\gets R_3-(3)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-1&amp;0\\0&amp;1&amp;-1&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=z,\quad y=z\]</div>
+<p>For \(k=1\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;0\\1&amp;1&amp;1&amp;0\\1&amp;1&amp;1&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 1. There are infinitely many solutions. Choose \(y,z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- y - z\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-400">Class Notes · Non-trivial solutions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-35">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 35 · p.3 Homogeneous 3</span>
+<span class="study-example-question"><strong>Solve \(2x+3ky+(3k+4)z=0\); \(x+(k+4)y+(4k+2)z=0\); \(x+2(k+1)y+(3k+4)z=0\) for all k.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Homogeneous 3</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}2&amp;3 k&amp;3 k + 4&amp;0\\1&amp;k + 4&amp;4 k + 2&amp;0\\1&amp;2 k + 2&amp;3 k + 4&amp;0\end{array}\right]\]</div>
+<p>A nonzero solution requires a singular coefficient matrix. Expanding along the first row gives</p><div class="matrix-step">\[\det A=16 - 4 k^{2}\]</div>
+<div class="matrix-step">\[=- 4 \left(k - 2\right) \left(k + 2\right)\]</div>
+<p>For every real k except the roots below, both ranks equal 3 and only the zero vector solves the system.</p><p>For \(k=-2\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}2&amp;-6&amp;-2&amp;0\\1&amp;2&amp;-6&amp;0\\1&amp;-2&amp;-2&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-6&amp;0\\2&amp;-6&amp;-2&amp;0\\1&amp;-2&amp;-2&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-6&amp;0\\0&amp;-10&amp;10&amp;0\\0&amp;-4&amp;4&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;2&amp;-6&amp;0\\0&amp;-4&amp;4&amp;0\\0&amp;-10&amp;10&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-4)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(-10)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-4&amp;0\\0&amp;1&amp;-1&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=4 z,\quad y=z\]</div>
+<p>For \(k=2\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}2&amp;6&amp;10&amp;0\\1&amp;6&amp;10&amp;0\\1&amp;6&amp;10&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;6&amp;10&amp;0\\2&amp;6&amp;10&amp;0\\1&amp;6&amp;10&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;6&amp;10&amp;0\\0&amp;-6&amp;-10&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-6)\) \(R_1\gets R_1-(6)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;0&amp;0\\0&amp;1&amp;\dfrac{5}{3}&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=0,\quad y=- \dfrac{5 z}{3}\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-400">Class Notes · Non-trivial solutions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-36">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 36 · p.3 Homogeneous 4</span>
+<span class="study-example-question"><strong>Solve \(x+y-3z+2w=0\); \(2x-y-2z-3w=0\); \(3x-5y-w=0\); \(5x-y-7z-4w=0.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Homogeneous 4</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{cccc|c}1&amp;1&amp;-3&amp;2&amp;0\\2&amp;-1&amp;-2&amp;-3&amp;0\\3&amp;-5&amp;0&amp;-1&amp;0\\5&amp;-1&amp;-7&amp;-4&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(3)R_1\) \(R_4\gets R_4-(5)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|c}1&amp;1&amp;-3&amp;2&amp;0\\0&amp;-3&amp;4&amp;-7&amp;0\\0&amp;-8&amp;9&amp;-7&amp;0\\0&amp;-6&amp;8&amp;-14&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-3)\) \(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(-8)R_2\) \(R_4\gets R_4-(-6)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|c}1&amp;0&amp;- \dfrac{5}{3}&amp;- \dfrac{1}{3}&amp;0\\0&amp;1&amp;- \dfrac{4}{3}&amp;\dfrac{7}{3}&amp;0\\0&amp;0&amp;- \dfrac{5}{3}&amp;\dfrac{35}{3}&amp;0\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(- \dfrac{5}{3})\) \(R_1\gets R_1-(- \dfrac{5}{3})R_3\) \(R_2\gets R_2-(- \dfrac{4}{3})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc|c}1&amp;0&amp;0&amp;-12&amp;0\\0&amp;1&amp;0&amp;-7&amp;0\\0&amp;0&amp;1&amp;-7&amp;0\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 3. There are infinitely many solutions. Choose \(w\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=12 w,\quad y=7 w,\quad z=7 w\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-349">Class Notes · Homogeneous systems</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-37">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 37 · p.3 Homogeneous 5</span>
+<span class="study-example-question"><strong>Find real k for which \(3x+y-kz=0\); \(4x+2y-3z=0\); \(2kx+4y-kz=0\) has a nontrivial solution and solve.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Homogeneous 5</p>
+<p><strong>Editorial note.</strong> The second equation has \(+2y\). QBank 45 uses \(-2y\). The notes also differ in the last equation.</p><p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}3&amp;1&amp;- k&amp;0\\4&amp;2&amp;-3&amp;0\\2 k&amp;4&amp;- k&amp;0\end{array}\right]\]</div>
+<p>A nonzero solution requires a singular coefficient matrix. Expanding along the first row gives</p><div class="matrix-step">\[\det A=4 k^{2} - 24 k + 36\]</div>
+<div class="matrix-step">\[=4 \left(k - 3\right)^{2}\]</div>
+<p>For every real k except the roots below, both ranks equal 3 and only the zero vector solves the system.</p><p>For \(k=3\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}3&amp;1&amp;-3&amp;0\\4&amp;2&amp;-3&amp;0\\6&amp;4&amp;-3&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(3)\) \(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(6)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;\dfrac{1}{3}&amp;-1&amp;0\\0&amp;\dfrac{2}{3}&amp;1&amp;0\\0&amp;2&amp;3&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(\dfrac{2}{3})\) \(R_1\gets R_1-(\dfrac{1}{3})R_2\) \(R_3\gets R_3-(2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;- \dfrac{3}{2}&amp;0\\0&amp;1&amp;\dfrac{3}{2}&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=\dfrac{3 z}{2},\quad y=- \dfrac{3 z}{2}\]</div>
+
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-400">Class Notes · Non-trivial solutions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-38">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 38 · p.3 Homogeneous 6</span>
+<span class="study-example-question"><strong>Show \(2x-2y+z=kx\); \(2x-3y+2z=ky\); \(-x+2y=kz\) has nontrivial solutions only for \(k=1,-3\); \(find\) general solutions.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Homogeneous 6</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}2 - k&amp;-2&amp;1&amp;0\\2&amp;- k - 3&amp;2&amp;0\\-1&amp;2&amp;- k&amp;0\end{array}\right]\]</div>
+<p>A nonzero solution requires a singular coefficient matrix. Expanding along the first row gives</p><div class="matrix-step">\[\det A=- k^{3} - k^{2} + 5 k - 3\]</div>
+<div class="matrix-step">\[=- \left(k - 1\right)^{2} \left(k + 3\right)\]</div>
+<p>For every real k except the roots below, both ranks equal 3 and only the zero vector solves the system.</p><p>For \(k=-3\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}5&amp;-2&amp;1&amp;0\\2&amp;0&amp;2&amp;0\\-1&amp;2&amp;3&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}-1&amp;2&amp;3&amp;0\\2&amp;0&amp;2&amp;0\\5&amp;-2&amp;1&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(-1)\) \(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(5)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-2&amp;-3&amp;0\\0&amp;4&amp;8&amp;0\\0&amp;8&amp;16&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(4)\) \(R_1\gets R_1-(-2)R_2\) \(R_3\gets R_3-(8)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;1&amp;0\\0&amp;1&amp;2&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- z,\quad y=- 2 z\]</div>
+<p>For \(k=1\), substitute before reducing.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-2&amp;1&amp;0\\2&amp;-4&amp;2&amp;0\\-1&amp;2&amp;-1&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(-1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-2&amp;1&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 1. There are infinitely many solutions. Choose \(y,z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=2 y - z\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-400">Class Notes · Non-trivial solutions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-39">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 39 · p.3 Gauss–Seidel 1</span>
+<span class="study-example-question"><strong>Explain Gauss–Seidel method.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Gauss–Seidel 1</p>
+<p>In each row, \(|a_{ii}|\ge\sum_{j\ne i}|a_{ij}|\). Strict diagonal dominance means strict inequality in every row. It guarantees convergence of Gauss–Seidel from any starting vector. Reorder the equations for a nonzero, preferably dominant diagonal. Start from an estimate and solve each row for its diagonal unknown using new values immediately. For row \(i\) subtract \(\sum_{j&lt;i}a_{ij}x_j^{(m+1)}\) and \(\sum_{j&gt;i}a_{ij}x_j^{(m)}\) from \(b_i\), then divide by \(a_{ii}\). Repeat complete sweeps until the largest change and residual are below tolerance. Check by substitution.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-482">Class Notes · Gauss–Seidel method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-40">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 40 · p.3 Gauss–Seidel 2</span>
+<span class="study-example-question"><strong>Solve \(5x-y+z=10\); \(2x+4y=12\); \(x+y+5z=-1\) by Gauss–Seidel starting at (1.5,2.5,0).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Gauss–Seidel 2</p>
+<p>Use the augmented matrix in this order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}5&amp;-1&amp;1&amp;10\\2&amp;4&amp;0&amp;12\\1&amp;1&amp;5&amp;-1\end{array}\right]\]</div>
+<p>Strict diagonal dominance holds row by row, \(5&gt;2, 4&gt;2, 5&gt;2\). Update in order, using each new value immediately. Stop when both \(\|X^{(j)}-X^{(j-1)}\|_\infty\) and \(\|AX^{(j)}-B\|_\infty\) are below \(10^{-5}\). Row 0 is the starting estimate. Values shown are rounded.</p><div class="matrix-step">\[x^{(j+1)}=\dfrac{y^{(j)} - z^{(j)} + 10}{5}\]</div>
+<div class="matrix-step">\[y^{(j+1)}=\dfrac{12 - 2 x^{(j+1)}}{4}\]</div>
+<div class="matrix-step">\[z^{(j+1)}=\dfrac{- x^{(j+1)} - y^{(j+1)} - 1}{5}\]</div>
+<table><thead><tr><th>j</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td>0</td><td>1.500000</td><td>2.500000</td><td>0.000000</td></tr><tr><td>1</td><td>2.500000</td><td>1.750000</td><td>-1.050000</td></tr><tr><td>2</td><td>2.560000</td><td>1.720000</td><td>-1.056000</td></tr><tr><td>3</td><td>2.555200</td><td>1.722400</td><td>-1.055520</td></tr><tr><td>4</td><td>2.555584</td><td>1.722208</td><td>-1.055558</td></tr><tr><td>5</td><td>2.555553</td><td>1.722223</td><td>-1.055555</td></tr><tr><td>6</td><td>2.555556</td><td>1.722222</td><td>-1.055556</td></tr></tbody></table><p>At the limit the updates give the exact solution below. Substitution recovers the right-hand side, so both ranks are 3.</p><div class="matrix-step">\[X=\left[\begin{array}{c}\dfrac{23}{9}\\\dfrac{31}{18}\\- \dfrac{19}{18}\end{array}\right]\]</div>
+<div class="matrix-step">\[AX=\left[\begin{array}{c}10\\12\\-1\end{array}\right]=B\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-604">Class Notes · Gauss–Seidel · Example 2</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-41">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 41 · p.3 Gauss–Seidel 3</span>
+<span class="study-example-question"><strong>Solve \(10x+2y+z=9\); \(2x+20y-2z=-44\); \(-2x+3y=10z=22\) by Gauss–Seidel.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Gauss–Seidel 3</p>
+<p><strong>Editorial note.</strong> The notes do not confirm the chained equality. We test it literally first, then assume \(-2x+3y+10z=22\) for the iteration.</p><p>Taken literally, \(10z=22\) forces \(z=11/5\). The first two equations then give \(x=269/245\), \(y=-512/245\), so \(-2x+3y=-2074/245\) instead of 22. The printed system is inconsistent (ranks 3 and 4). The following work uses the stated interpretation.</p><p>Use the augmented matrix in this order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}10&amp;2&amp;1&amp;9\\2&amp;20&amp;-2&amp;-44\\-2&amp;3&amp;10&amp;22\end{array}\right]\]</div>
+<p>Strict diagonal dominance holds row by row, \(10&gt;3, 20&gt;4, 10&gt;5\). Update in order, using each new value immediately. Stop when both \(\|X^{(j)}-X^{(j-1)}\|_\infty\) and \(\|AX^{(j)}-B\|_\infty\) are below \(10^{-5}\). Row 0 is the starting estimate. Values shown are rounded.</p><div class="matrix-step">\[x^{(j+1)}=\dfrac{- 2 y^{(j)} - z^{(j)} + 9}{10}\]</div>
+<div class="matrix-step">\[y^{(j+1)}=\dfrac{- 2 x^{(j+1)} + 2 z^{(j)} - 44}{20}\]</div>
+<div class="matrix-step">\[z^{(j+1)}=\dfrac{2 x^{(j+1)} - 3 y^{(j+1)} + 22}{10}\]</div>
+<table><thead><tr><th>j</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td>0</td><td>0.000000</td><td>0.000000</td><td>0.000000</td></tr><tr><td>1</td><td>0.900000</td><td>-2.290000</td><td>3.067000</td></tr><tr><td>2</td><td>1.051300</td><td>-1.998430</td><td>3.009789</td></tr><tr><td>3</td><td>0.998707</td><td>-1.998892</td><td>2.999409</td></tr><tr><td>4</td><td>0.999837</td><td>-2.000043</td><td>2.999980</td></tr><tr><td>5</td><td>1.000011</td><td>-2.000003</td><td>3.000003</td></tr><tr><td>6</td><td>1.000000</td><td>-2.000000</td><td>3.000000</td></tr><tr><td>7</td><td>1.000000</td><td>-2.000000</td><td>3.000000</td></tr></tbody></table><p>At the limit the updates give the exact solution below. Substitution recovers the right-hand side, so both ranks are 3.</p><div class="matrix-step">\[X=\left[\begin{array}{c}1\\-2\\3\end{array}\right]\]</div>
+<div class="matrix-step">\[AX=\left[\begin{array}{c}9\\-44\\22\end{array}\right]=B\]</div>
+
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-482">Class Notes · Gauss–Seidel method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-42">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 42 · p.3 Gauss–Seidel 4</span>
+<span class="study-example-question"><strong>Solve \(27x+6y-z=85\); \(x+y+54z=110\); \(6x+15y+2z=72\) by Gauss–Seidel.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Gauss–Seidel 4</p>
+<p>Interchange equations 2 and 3.</p><p>Use the augmented matrix in this order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}27&amp;6&amp;-1&amp;85\\6&amp;15&amp;2&amp;72\\1&amp;1&amp;54&amp;110\end{array}\right]\]</div>
+<p>Strict diagonal dominance holds row by row, \(27&gt;7, 15&gt;8, 54&gt;2\). Update in order, using each new value immediately. Stop when both \(\|X^{(j)}-X^{(j-1)}\|_\infty\) and \(\|AX^{(j)}-B\|_\infty\) are below \(10^{-5}\). Row 0 is the starting estimate. Values shown are rounded.</p><div class="matrix-step">\[x^{(j+1)}=\dfrac{- 6 y^{(j)} + z^{(j)} + 85}{27}\]</div>
+<div class="matrix-step">\[y^{(j+1)}=\dfrac{- 6 x^{(j+1)} - 2 z^{(j)} + 72}{15}\]</div>
+<div class="matrix-step">\[z^{(j+1)}=\dfrac{- x^{(j+1)} - y^{(j+1)} + 110}{54}\]</div>
+<table><thead><tr><th>j</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td>0</td><td>0.000000</td><td>0.000000</td><td>0.000000</td></tr><tr><td>1</td><td>3.148148</td><td>3.540741</td><td>1.913169</td></tr><tr><td>2</td><td>2.432175</td><td>3.572041</td><td>1.925848</td></tr><tr><td>3</td><td>2.425689</td><td>3.572945</td><td>1.925951</td></tr><tr><td>4</td><td>2.425492</td><td>3.573010</td><td>1.925954</td></tr><tr><td>5</td><td>2.425478</td><td>3.573015</td><td>1.925954</td></tr><tr><td>6</td><td>2.425476</td><td>3.573016</td><td>1.925954</td></tr></tbody></table><p>At the limit the updates give the exact solution below. Substitution recovers the right-hand side, so both ranks are 3.</p><div class="matrix-step">\[X=\left[\begin{array}{c}\dfrac{48250}{19893}\\\dfrac{71078}{19893}\\\dfrac{12771}{6631}\end{array}\right]\]</div>
+<div class="matrix-step">\[AX=\left[\begin{array}{c}85\\72\\110\end{array}\right]=B\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-482">Class Notes · Gauss–Seidel method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-43">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 43 · p.3 Gauss–Seidel 5</span>
+<span class="study-example-question"><strong>Solve \(20x+y-2z=17\); \(3x+20y-z=-18\); \(2x-3y+20z=25\) by Gauss–Seidel.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Gauss–Seidel 5</p>
+<p>Use the augmented matrix in this order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}20&amp;1&amp;-2&amp;17\\3&amp;20&amp;-1&amp;-18\\2&amp;-3&amp;20&amp;25\end{array}\right]\]</div>
+<p>Strict diagonal dominance holds row by row, \(20&gt;3, 20&gt;4, 20&gt;5\). Update in order, using each new value immediately. Stop when both \(\|X^{(j)}-X^{(j-1)}\|_\infty\) and \(\|AX^{(j)}-B\|_\infty\) are below \(10^{-5}\). Row 0 is the starting estimate. Values shown are rounded.</p><div class="matrix-step">\[x^{(j+1)}=\dfrac{- y^{(j)} + 2 z^{(j)} + 17}{20}\]</div>
+<div class="matrix-step">\[y^{(j+1)}=\dfrac{- 3 x^{(j+1)} + z^{(j)} - 18}{20}\]</div>
+<div class="matrix-step">\[z^{(j+1)}=\dfrac{- 2 x^{(j+1)} + 3 y^{(j+1)} + 25}{20}\]</div>
+<table><thead><tr><th>j</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td>0</td><td>0.000000</td><td>0.000000</td><td>0.000000</td></tr><tr><td>1</td><td>0.850000</td><td>-1.027500</td><td>1.010875</td></tr><tr><td>2</td><td>1.002463</td><td>-0.999826</td><td>0.999780</td></tr><tr><td>3</td><td>0.999969</td><td>-1.000006</td><td>1.000002</td></tr><tr><td>4</td><td>1.000001</td><td>-1.000000</td><td>1.000000</td></tr><tr><td>5</td><td>1.000000</td><td>-1.000000</td><td>1.000000</td></tr></tbody></table><p>At the limit the updates give the exact solution below. Substitution recovers the right-hand side, so both ranks are 3.</p><div class="matrix-step">\[X=\left[\begin{array}{c}1\\-1\\1\end{array}\right]\]</div>
+<div class="matrix-step">\[AX=\left[\begin{array}{c}17\\-18\\25\end{array}\right]=B\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-482">Class Notes · Gauss–Seidel method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-44">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 44 · p.3 Gauss–Seidel 6</span>
+<span class="study-example-question"><strong>Solve \(6x+y+z=20\); \(x+4y-z=6\); \(x-y+5z=7\) by Gauss–Seidel.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf; MAC  WORK SHEET PROBLEMS.pdf (same Module I questions) · p.3 Gauss–Seidel 6</p>
+<p>Use the augmented matrix in this order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}6&amp;1&amp;1&amp;20\\1&amp;4&amp;-1&amp;6\\1&amp;-1&amp;5&amp;7\end{array}\right]\]</div>
+<p>Strict diagonal dominance holds row by row, \(6&gt;2, 4&gt;2, 5&gt;2\). Update in order, using each new value immediately. Stop when both \(\|X^{(j)}-X^{(j-1)}\|_\infty\) and \(\|AX^{(j)}-B\|_\infty\) are below \(10^{-5}\). Row 0 is the starting estimate. Values shown are rounded.</p><div class="matrix-step">\[x^{(j+1)}=\dfrac{- y^{(j)} - z^{(j)} + 20}{6}\]</div>
+<div class="matrix-step">\[y^{(j+1)}=\dfrac{- x^{(j+1)} + z^{(j)} + 6}{4}\]</div>
+<div class="matrix-step">\[z^{(j+1)}=\dfrac{- x^{(j+1)} + y^{(j+1)} + 7}{5}\]</div>
+<table><thead><tr><th>j</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td>0</td><td>0.000000</td><td>0.000000</td><td>0.000000</td></tr><tr><td>1</td><td>3.333333</td><td>0.666667</td><td>0.866667</td></tr><tr><td>2</td><td>3.077778</td><td>0.947222</td><td>0.973889</td></tr><tr><td>3</td><td>3.013148</td><td>0.990185</td><td>0.995407</td></tr><tr><td>4</td><td>3.002401</td><td>0.998252</td><td>0.999170</td></tr><tr><td>5</td><td>3.000430</td><td>0.999685</td><td>0.999851</td></tr><tr><td>6</td><td>3.000077</td><td>0.999943</td><td>0.999973</td></tr><tr><td>7</td><td>3.000014</td><td>0.999990</td><td>0.999995</td></tr><tr><td>8</td><td>3.000002</td><td>0.999998</td><td>0.999999</td></tr><tr><td>9</td><td>3.000000</td><td>1.000000</td><td>1.000000</td></tr></tbody></table><p>At the limit the updates give the exact solution below. Substitution recovers the right-hand side, so both ranks are 3.</p><div class="matrix-step">\[X=\left[\begin{array}{c}3\\1\\1\end{array}\right]\]</div>
+<div class="matrix-step">\[AX=\left[\begin{array}{c}20\\6\\7\end{array}\right]=B\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-482">Class Notes · Gauss–Seidel method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-qbank-45">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 45 · p.2 unnumbered/1 after Q11</span>
+<span class="study-example-question"><strong>Find real k for which \(3x+y-kz=0\); \(4x-2y-3z=0\); \(2kx+4y-kz=0\) has a nontrivial solution and solve.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC MODULE 1.pdf · p.2 unnumbered/1 after Q11</p>
+<p><strong>Editorial note.</strong> The module worksheet uses \(-2y\) where QBank 37 uses \(+2y\). Keep the printed \(-kz\) in the third equation.</p><p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}3&amp;1&amp;- k&amp;0\\4&amp;-2&amp;-3&amp;0\\2 k&amp;4&amp;- k&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(3)\) \(R_2\gets R_2-(4)R_1\) \(R_3\gets R_3-(2 k)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;\dfrac{1}{3}&amp;- \dfrac{k}{3}&amp;0\\0&amp;- \dfrac{10}{3}&amp;\dfrac{4 k - 9}{3}&amp;0\\0&amp;- \dfrac{2 \left(k - 6\right)}{3}&amp;\dfrac{k \left(2 k - 3\right)}{3}&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(- \dfrac{10}{3})\) \(R_1\gets R_1-(\dfrac{1}{3})R_2\) \(R_3\gets R_3-(- \dfrac{2 \left(k - 6\right)}{3})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;- \dfrac{2 k + 3}{10}&amp;0\\0&amp;1&amp;- \dfrac{4 k - 9}{10}&amp;0\\0&amp;0&amp;\dfrac{2 \left(k^{2} + 3 k - 9\right)}{5}&amp;0\end{array}\right]\]</div>
+<p>The last row gives \((k^2+3k-9)z=0\). If the coefficient is nonzero both ranks are 3 and only the zero solution exists. For \(k=(-3\pm3\sqrt{5})/2\) both ranks are 2. Choose any \(z=s\) and read off \(x=(2k+3)s/10\), \(y=(4k-9)s/10\). Take \(s\ne0\) for a nontrivial solution.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-400">Class Notes · Non-trivial solutions</a></p>
+</div></details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u1-mid1">
   <h3>Mid 1</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<h4 class="teacher-notes-group">R25 · Section A · Short answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 1 · 30 Oct 2025 A(a) · R25 · 2 marks</span>
+<span class="study-example-question"><strong>Find k such that rank of \(\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;1\\1&amp;-1&amp;k&amp;-1\\3&amp;1&amp;0&amp;1\end{array}\right]\) is 2.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 A(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;1\\1&amp;-1&amp;k&amp;-1\\3&amp;1&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-1&amp;1\\0&amp;-2&amp;k + 1&amp;-2\\0&amp;-2&amp;3&amp;-2\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-2)\) \(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(-2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{k - 1}{2}&amp;0\\0&amp;1&amp;- \dfrac{k}{2} - \dfrac{1}{2}&amp;1\\0&amp;0&amp;2 - k&amp;0\end{array}\right]\]</div>
+<p>The third pivot disappears exactly at \(k=2\). The first two remain, so rank is 2 there and 3 otherwise.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 2 · 30 Oct 2025 A(b) · R25 · 2 marks</span>
+<span class="study-example-question"><strong>Write the properties of rank of a matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 A(b)</p>
+<p>For an \(m\times n\) matrix, \(0\le r(A)\le\min(m,n)\) and \(r(A^T)=r(A)\) because row and column ranks coincide. Elementary operations preserve rank because each is reversible. A square matrix has full rank exactly when its determinant is nonzero.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<h4 class="teacher-notes-group">R25 · Section B · Long answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 3 · 30 Oct 2025 B1(a) · R25 · 4 marks</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}2&amp;1&amp;3&amp;4\\0&amp;3&amp;4&amp;1\\2&amp;3&amp;7&amp;5\\2&amp;5&amp;11&amp;6\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 B1(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}2&amp;1&amp;3&amp;4\\0&amp;3&amp;4&amp;1\\2&amp;3&amp;7&amp;5\\2&amp;5&amp;11&amp;6\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;\dfrac{1}{2}&amp;\dfrac{3}{2}&amp;2\\0&amp;3&amp;4&amp;1\\0&amp;2&amp;4&amp;1\\0&amp;4&amp;8&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;\dfrac{1}{2}&amp;\dfrac{3}{2}&amp;2\\0&amp;2&amp;4&amp;1\\0&amp;3&amp;4&amp;1\\0&amp;4&amp;8&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(2)\) \(R_1\gets R_1-(\dfrac{1}{2})R_2\) \(R_3\gets R_3-(3)R_2\) \(R_4\gets R_4-(4)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{1}{2}&amp;\dfrac{7}{4}\\0&amp;1&amp;2&amp;\dfrac{1}{2}\\0&amp;0&amp;-2&amp;- \dfrac{1}{2}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-2)\) \(R_1\gets R_1-(\dfrac{1}{2})R_3\) \(R_2\gets R_2-(2)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;\dfrac{13}{8}\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;\dfrac{1}{4}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 4 · 30 Oct 2025 B1(b) · R25 · 4 marks</span>
+<span class="study-example-question"><strong>Solve \(5x+3y+7z=4\); \(3x+26y+2z=9\); \(7x+2y+10z=5.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 B1(b)</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\3&amp;26&amp;2&amp;9\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}3&amp;26&amp;2&amp;9\\5&amp;3&amp;7&amp;4\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(3)\) \(R_2\gets R_2-(5)R_1\) \(R_3\gets R_3-(7)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;\dfrac{26}{3}&amp;\dfrac{2}{3}&amp;3\\0&amp;- \dfrac{121}{3}&amp;\dfrac{11}{3}&amp;-11\\0&amp;- \dfrac{176}{3}&amp;\dfrac{16}{3}&amp;-16\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(- \dfrac{121}{3})\) \(R_1\gets R_1-(\dfrac{26}{3})R_2\) \(R_3\gets R_3-(- \dfrac{176}{3})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;\dfrac{16}{11}&amp;\dfrac{7}{11}\\0&amp;1&amp;- \dfrac{1}{11}&amp;\dfrac{3}{11}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- \dfrac{16 z - 7}{11},\quad y=\dfrac{z + 3}{11}\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-417">Class Notes · Consistency · Example 7</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 5 · 30 Oct 2025 B2 · R25 · 8 marks</span>
+<span class="study-example-question"><strong>Solve \(5x-y=9\); \(-x+5y-z=4\); \(-y+5z=-6\) using Gauss–Seidel iteration.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 B2</p>
+<p>Use the augmented matrix in this order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}5&amp;-1&amp;0&amp;9\\-1&amp;5&amp;-1&amp;4\\0&amp;-1&amp;5&amp;-6\end{array}\right]\]</div>
+<p>Strict diagonal dominance holds row by row, \(5&gt;1, 5&gt;2, 5&gt;1\). Update in order, using each new value immediately. Stop when both \(\|X^{(j)}-X^{(j-1)}\|_\infty\) and \(\|AX^{(j)}-B\|_\infty\) are below \(10^{-5}\). Row 0 is the starting estimate. Values shown are rounded.</p><div class="matrix-step">\[x^{(j+1)}=\dfrac{y^{(j)} + 9}{5}\]</div>
+<div class="matrix-step">\[y^{(j+1)}=\dfrac{x^{(j+1)} + z^{(j)} + 4}{5}\]</div>
+<div class="matrix-step">\[z^{(j+1)}=\dfrac{y^{(j+1)} - 6}{5}\]</div>
+<table><thead><tr><th>j</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td>0</td><td>0.000000</td><td>0.000000</td><td>0.000000</td></tr><tr><td>1</td><td>1.800000</td><td>1.160000</td><td>-0.968000</td></tr><tr><td>2</td><td>2.032000</td><td>1.012800</td><td>-0.997440</td></tr><tr><td>3</td><td>2.002560</td><td>1.001024</td><td>-0.999795</td></tr><tr><td>4</td><td>2.000205</td><td>1.000082</td><td>-0.999984</td></tr><tr><td>5</td><td>2.000016</td><td>1.000007</td><td>-0.999999</td></tr><tr><td>6</td><td>2.000001</td><td>1.000001</td><td>-1.000000</td></tr><tr><td>7</td><td>2.000000</td><td>1.000000</td><td>-1.000000</td></tr></tbody></table><p>At the limit the updates give the exact solution below. Substitution recovers the right-hand side, so both ranks are 3.</p><div class="matrix-step">\[X=\left[\begin{array}{c}2\\1\\-1\end{array}\right]\]</div>
+<div class="matrix-step">\[AX=\left[\begin{array}{c}9\\4\\-6\end{array}\right]=B\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-538">Class Notes · Gauss–Seidel · Example 1</a></p>
+</div></details>
+<h4 class="teacher-notes-group">R22 supplementary · Section A · Short answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 6 · 31 Oct 2023 A(a) · R22 supplementary · 2 marks</span>
+<span class="study-example-question"><strong>Write any two properties of rank of a matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg · 31 Oct 2023 A(a)</p>
+<p>For an \(m\times n\) matrix, \(0\le r(A)\le\min(m,n)\) and \(r(A^T)=r(A)\) because row and column ranks coincide.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 7 · 31 Oct 2023 A(b) · R22 supplementary · 2 marks</span>
+<span class="study-example-question"><strong>For what a,b do \(x+y+z=6\); \(x+2y+3z=10\); \(x+2y+az=b\) have a unique solution?</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg · 31 Oct 2023 A(b)</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\1&amp;2&amp;3&amp;10\\1&amp;2&amp;a&amp;b\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;1&amp;2&amp;4\\0&amp;1&amp;a - 1&amp;b - 6\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-1&amp;2\\0&amp;1&amp;2&amp;4\\0&amp;0&amp;a - 3&amp;b - 10\end{array}\right]\]</div>
+<p>The last row is \((a-3)z=b-10\). For \(a\ne3\) and any \(b\) both ranks are 3 and \(z=(b-10)/(a-3)\) is unique. At \(a=3,b=10\) both ranks are 2 with arbitrary \(z\). At \(a=3,b\ne10\) the ranks are 2 and 3 and no solution exists. In both consistent cases \(x=2+z\), \(y=4-2z\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 10 · 10 Jan 2023 FN A(a) · R22 supplementary · 2 marks</span>
+<span class="study-example-question"><strong>What do you mean by consistency in systems of linear equations?</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg · 10 Jan 2023 FN A(a)</p>
+<p>A system is consistent if at least one vector satisfies every equation simultaneously. Equivalently \(r(A)=r([A\mid B])\) since elimination then produces no row \([0\ \cdots\ 0\mid d]\) with \(d\ne0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-217">Class Notes · Consistency</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 11 · 10 Jan 2023 FN A(b) · R22 supplementary · 2 marks</span>
+<span class="study-example-question"><strong>How many linearly independent solutions exist in \(AX=0\) where A=\(\left[\begin{array}{ccc}1&amp;-1&amp;2\\2&amp;1&amp;1\\5&amp;1&amp;4\end{array}\right]\) and O is a 3×1 null matrix?</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg · 10 Jan 2023 FN A(b)</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-1&amp;2&amp;0\\2&amp;1&amp;1&amp;0\\5&amp;1&amp;4&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(5)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;-1&amp;2&amp;0\\0&amp;3&amp;-3&amp;0\\0&amp;6&amp;-6&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(3)\) \(R_1\gets R_1-(-1)R_2\) \(R_3\gets R_3-(6)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;1&amp;0\\0&amp;1&amp;-1&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- z,\quad y=z\]</div>
+<p>Nullity is \(3-2=1\). One independent solution is \((-1,1,1)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-349">Class Notes · Homogeneous systems</a></p>
+</div></details>
+<h4 class="teacher-notes-group">R22 supplementary · Section B · Long answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 8 · 31 Oct 2023 B1(a) · R22 supplementary · 4 marks</span>
+<span class="study-example-question"><strong>Reduce \(\left[\begin{array}{cccc}0&amp;1&amp;3&amp;-2\\0&amp;4&amp;-1&amp;3\\0&amp;0&amp;2&amp;1\\0&amp;5&amp;-3&amp;4\end{array}\right]\) to normal form and hence find rank.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg · 31 Oct 2023 B1(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;3&amp;-2\\0&amp;4&amp;-1&amp;3\\0&amp;0&amp;2&amp;1\\0&amp;5&amp;-3&amp;4\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(4)R_1\) \(R_4\gets R_4-(5)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;3&amp;-2\\0&amp;0&amp;-13&amp;11\\0&amp;0&amp;2&amp;1\\0&amp;0&amp;-18&amp;14\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;3&amp;-2\\0&amp;0&amp;2&amp;1\\0&amp;0&amp;-13&amp;11\\0&amp;0&amp;-18&amp;14\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(2)\) \(R_1\gets R_1-(3)R_2\) \(R_3\gets R_3-(-13)R_2\) \(R_4\gets R_4-(-18)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;0&amp;- \dfrac{7}{2}\\0&amp;0&amp;1&amp;\dfrac{1}{2}\\0&amp;0&amp;0&amp;\dfrac{35}{2}\\0&amp;0&amp;0&amp;23\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(\dfrac{35}{2})\) \(R_1\gets R_1-(- \dfrac{7}{2})R_3\) \(R_2\gets R_2-(\dfrac{1}{2})R_3\) \(R_4\gets R_4-(23)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Clear the remaining columns in the indicated order.</p>\(C_1\leftrightarrow C_2\) \(C_2\leftrightarrow C_3\) \(C_3\leftrightarrow C_4\)<div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 9 · 31 Oct 2023 B1(b) · R22 supplementary · 4 marks</span>
+<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{ccc}3&amp;-3&amp;4\\2&amp;-3&amp;4\\0&amp;-1&amp;1\end{array}\right]\) by Gauss–Jordan.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg · 31 Oct 2023 B1(b)</p>
+<p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}3&amp;-3&amp;4&amp;1&amp;0&amp;0\\2&amp;-3&amp;4&amp;0&amp;1&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}2&amp;-3&amp;4&amp;0&amp;1&amp;0\\3&amp;-3&amp;4&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_2\gets R_2-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;- \dfrac{3}{2}&amp;2&amp;0&amp;\dfrac{1}{2}&amp;0\\0&amp;\dfrac{3}{2}&amp;-2&amp;1&amp;- \dfrac{3}{2}&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;- \dfrac{3}{2}&amp;2&amp;0&amp;\dfrac{1}{2}&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\\0&amp;\dfrac{3}{2}&amp;-2&amp;1&amp;- \dfrac{3}{2}&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-1)\) \(R_1\gets R_1-(- \dfrac{3}{2})R_2\) \(R_3\gets R_3-(\dfrac{3}{2})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;\dfrac{1}{2}&amp;0&amp;\dfrac{1}{2}&amp;- \dfrac{3}{2}\\0&amp;1&amp;-1&amp;0&amp;0&amp;-1\\0&amp;0&amp;- \dfrac{1}{2}&amp;1&amp;- \dfrac{3}{2}&amp;\dfrac{3}{2}\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(- \dfrac{1}{2})\) \(R_1\gets R_1-(\dfrac{1}{2})R_3\) \(R_2\gets R_2-(-1)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;1&amp;-1&amp;0\\0&amp;1&amp;0&amp;-2&amp;3&amp;-4\\0&amp;0&amp;1&amp;-2&amp;3&amp;-3\end{array}\right]\]</div>
+<p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{ccc}1&amp;-1&amp;0\\-2&amp;3&amp;-4\\-2&amp;3&amp;-3\end{array}\right]\]</div>
+<div class="matrix-step">\[AA^{-1}=\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 12 · 10 Jan 2023 FN B1(a) · R22 supplementary · 4 marks</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}0&amp;1&amp;-3&amp;-1\\0&amp;0&amp;1&amp;1\\3&amp;1&amp;0&amp;2\\1&amp;1&amp;-2&amp;0\end{array}\right]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg · 10 Jan 2023 FN B1(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}0&amp;1&amp;-3&amp;-1\\0&amp;0&amp;1&amp;1\\3&amp;1&amp;0&amp;2\\1&amp;1&amp;-2&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-2&amp;0\\0&amp;0&amp;1&amp;1\\3&amp;1&amp;0&amp;2\\0&amp;1&amp;-3&amp;-1\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-2&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;-2&amp;6&amp;2\\0&amp;1&amp;-3&amp;-1\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;1&amp;-2&amp;0\\0&amp;1&amp;-3&amp;-1\\0&amp;-2&amp;6&amp;2\\0&amp;0&amp;1&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(-2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;1&amp;1\\0&amp;1&amp;-3&amp;-1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_3\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;1&amp;1\\0&amp;1&amp;-3&amp;-1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_3\) \(R_2\gets R_2-(-3)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;2\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-mid-1-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 1 13 · 10 Jan 2023 FN B1(b) · R22 supplementary · 4 marks</span>
+<span class="study-example-question"><strong>Find a,b for which \(x+y+z=6\); \(x+2y+3z=10\); \(x+2y+az=b\) has (i) unique (ii) infinitely many (iii) no solutions.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg · 10 Jan 2023 FN B1(b)</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\1&amp;2&amp;3&amp;10\\1&amp;2&amp;a&amp;b\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;1&amp;2&amp;4\\0&amp;1&amp;a - 1&amp;b - 6\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(1)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-1&amp;2\\0&amp;1&amp;2&amp;4\\0&amp;0&amp;a - 3&amp;b - 10\end{array}\right]\]</div>
+<p>The last row is \((a-3)z=b-10\). For \(a\ne3\) and any \(b\) both ranks are 3 and \(z=(b-10)/(a-3)\) is unique. At \(a=3,b=10\) both ranks are 2 with arbitrary \(z\). At \(a=3,b\ne10\) the ranks are 2 and 3 and no solution exists. In both consistent cases \(x=2+z\), \(y=4-2z\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u1-endsem">
   <h3>End Sem</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<h4 class="teacher-notes-group">R25 · Section A · Short answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 1 · Jan 2026 A(a) · R25 · 2 marks</span>
+<span class="study-example-question"><strong>Define rank of a matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · Jan 2026 A(a)</p>
+<p>The rank of \(A\) is the maximum number of linearly independent rows, equivalently the number of pivot columns or the order of the largest nonzero minor. The zero matrix has rank zero.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<h4 class="teacher-notes-group">R25 · Section B · Long answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 2 · Jan 2026 B1(a) · R25 · 5 marks</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}1&amp;2&amp;3&amp;-1\\2&amp;1&amp;-3&amp;1\\1&amp;2&amp;1&amp;1\\1&amp;1&amp;1&amp;1\end{array}\right]\) by reducing to echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · Jan 2026 B1(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;3&amp;-1\\2&amp;1&amp;-3&amp;1\\1&amp;2&amp;1&amp;1\\1&amp;1&amp;1&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(1)R_1\) \(R_4\gets R_4-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;3&amp;-1\\0&amp;-3&amp;-9&amp;3\\0&amp;0&amp;-2&amp;2\\0&amp;-1&amp;-2&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;2&amp;3&amp;-1\\0&amp;-1&amp;-2&amp;2\\0&amp;0&amp;-2&amp;2\\0&amp;-3&amp;-9&amp;3\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-1)\) \(R_1\gets R_1-(2)R_2\) \(R_4\gets R_4-(-3)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;-1&amp;3\\0&amp;1&amp;2&amp;-2\\0&amp;0&amp;-2&amp;2\\0&amp;0&amp;-3&amp;-3\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-2)\) \(R_1\gets R_1-(-1)R_3\) \(R_2\gets R_2-(2)R_3\) \(R_4\gets R_4-(-3)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;2\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;-1\\0&amp;0&amp;0&amp;-6\end{array}\right]\]</div>
+<p class="operations">\(R_4\gets R_4/(-6)\) \(R_1\gets R_1-(2)R_4\) \(R_3\gets R_3-(-1)R_4\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p>There are 4 pivots, so \(\operatorname{rank} A=4\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 3 · Jan 2026 B1(b) · R25 · 5 marks</span>
+<span class="study-example-question"><strong>Test consistency and solve \(x+y+z=6\); \(x+2y+3z=14\); \(2x+4y+7z=30.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · Jan 2026 B1(b)</p>
+<p><strong>Editorial note.</strong> The exam uses \(2x\) in the last equation. Example 2 uses \(x\), so its numerical answer does not apply.</p><p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\1&amp;2&amp;3&amp;14\\2&amp;4&amp;7&amp;30\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;1&amp;2&amp;8\\0&amp;2&amp;5&amp;18\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-1&amp;-2\\0&amp;1&amp;2&amp;8\\0&amp;0&amp;1&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(-1)R_3\) \(R_2\gets R_2-(2)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;4\\0&amp;0&amp;1&amp;2\end{array}\right]\]</div>
+<p>Both ranks equal 3. Each variable has a pivot, so the solution is unique.</p><div class="matrix-step">\[x=0,\quad y=4,\quad z=2\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-248">Class Notes · Gauss elimination</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 4 · Jan 2026 B2 · R25 · 10 marks</span>
+<span class="study-example-question"><strong>Discuss values of λ for which \(x+y+z=1\); \(x+2y+4z=\lambda \); \(x+4y+10z=\lambda ^2\) have solutions; solve completely in each case.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · Jan 2026 B2</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;1\\1&amp;2&amp;4&amp;\lambda\\1&amp;4&amp;10&amp;\lambda^{2}\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(1)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;1\\0&amp;1&amp;3&amp;\lambda - 1\\0&amp;3&amp;9&amp;\left(\lambda - 1\right) \left(\lambda + 1\right)\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(3)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;-2&amp;2 - \lambda\\0&amp;1&amp;3&amp;\lambda - 1\\0&amp;0&amp;0&amp;\left(\lambda - 2\right) \left(\lambda - 1\right)\end{array}\right]\]</div>
+<p>The final row requires \(\lambda=1\) or \(2\). Otherwise the ranks are 2 and 3 and there is no solution. At either root both ranks equal 2. Choose \(z=s\) freely. For 1 obtain \((1+2s,-3s,s)\) and for 2 obtain \((2s,1-3s,s)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
+<h4 class="teacher-notes-group">R22 supplementary · Section A · Short answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 5 · Jan 2024 A(a) · R22 supplementary · 2 marks</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{ccc}1&amp;2&amp;3\\1&amp;4&amp;2\\2&amp;6&amp;5\end{array}\right]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · Jan 2024 A(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2&amp;3\\1&amp;4&amp;2\\2&amp;6&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(1)R_1\) \(R_3\gets R_3-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;2&amp;3\\0&amp;2&amp;-1\\0&amp;2&amp;-1\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(2)\) \(R_1\gets R_1-(2)R_2\) \(R_3\gets R_3-(2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;4\\0&amp;1&amp;- \dfrac{1}{2}\\0&amp;0&amp;0\end{array}\right]\]</div>
+<p>There are 2 pivots, so \(\operatorname{rank} A=2\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 8 · Mar 2023 A(a) · R22 supplementary · 2 marks</span>
+<span class="study-example-question"><strong>Define minor of a matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · Mar 2023 A(a)</p>
+<p>A minor of order \(r\) is the determinant of a square submatrix selected by choosing \(r\) rows and \(r\) columns. For a square matrix, the minor \(M_{ij}\) of an entry is obtained by deleting row \(i\) and column \(j\) and taking the remaining determinant.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<h4 class="teacher-notes-group">R22 supplementary · Section B · Long answers</h4>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 6 · Jan 2024 B1(a) · R22 supplementary · 5 marks</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}2&amp;3&amp;-1&amp;-1\\1&amp;-1&amp;-2&amp;-4\\3&amp;1&amp;3&amp;-2\\6&amp;3&amp;0&amp;-7\end{array}\right]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · Jan 2024 B1(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}2&amp;3&amp;-1&amp;-1\\1&amp;-1&amp;-2&amp;-4\\3&amp;1&amp;3&amp;-2\\6&amp;3&amp;0&amp;-7\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-1&amp;-2&amp;-4\\2&amp;3&amp;-1&amp;-1\\3&amp;1&amp;3&amp;-2\\6&amp;3&amp;0&amp;-7\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(3)R_1\) \(R_4\gets R_4-(6)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-1&amp;-2&amp;-4\\0&amp;5&amp;3&amp;7\\0&amp;4&amp;9&amp;10\\0&amp;9&amp;12&amp;17\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;-1&amp;-2&amp;-4\\0&amp;4&amp;9&amp;10\\0&amp;5&amp;3&amp;7\\0&amp;9&amp;12&amp;17\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(4)\) \(R_1\gets R_1-(-1)R_2\) \(R_3\gets R_3-(5)R_2\) \(R_4\gets R_4-(9)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{1}{4}&amp;- \dfrac{3}{2}\\0&amp;1&amp;\dfrac{9}{4}&amp;\dfrac{5}{2}\\0&amp;0&amp;- \dfrac{33}{4}&amp;- \dfrac{11}{2}\\0&amp;0&amp;- \dfrac{33}{4}&amp;- \dfrac{11}{2}\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(- \dfrac{33}{4})\) \(R_1\gets R_1-(\dfrac{1}{4})R_3\) \(R_2\gets R_2-(\dfrac{9}{4})R_3\) \(R_4\gets R_4-(- \dfrac{33}{4})R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;- \dfrac{5}{3}\\0&amp;1&amp;0&amp;1\\0&amp;0&amp;1&amp;\dfrac{2}{3}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 7 · Jan 2024 B1(b) · R22 supplementary · 5 marks</span>
+<span class="study-example-question"><strong>Solve \(5x+3y+7z=4\); \(3x+26y+2z=9\); \(7x+2y+10z=5.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · Jan 2024 B1(b)</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\3&amp;26&amp;2&amp;9\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}3&amp;26&amp;2&amp;9\\5&amp;3&amp;7&amp;4\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(3)\) \(R_2\gets R_2-(5)R_1\) \(R_3\gets R_3-(7)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;\dfrac{26}{3}&amp;\dfrac{2}{3}&amp;3\\0&amp;- \dfrac{121}{3}&amp;\dfrac{11}{3}&amp;-11\\0&amp;- \dfrac{176}{3}&amp;\dfrac{16}{3}&amp;-16\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(- \dfrac{121}{3})\) \(R_1\gets R_1-(\dfrac{26}{3})R_2\) \(R_3\gets R_3-(- \dfrac{176}{3})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;\dfrac{16}{11}&amp;\dfrac{7}{11}\\0&amp;1&amp;- \dfrac{1}{11}&amp;\dfrac{3}{11}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- \dfrac{16 z - 7}{11},\quad y=\dfrac{z + 3}{11}\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-417">Class Notes · Consistency · Example 7</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 9 · Mar 2023 B1(a) · R22 supplementary · 5 marks</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{ccc}1&amp;4&amp;5\\2&amp;6&amp;8\\3&amp;7&amp;22\end{array}\right]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · Mar 2023 B1(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;4&amp;5\\2&amp;6&amp;8\\3&amp;7&amp;22\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;4&amp;5\\0&amp;-2&amp;-2\\0&amp;-5&amp;7\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-2)\) \(R_1\gets R_1-(4)R_2\) \(R_3\gets R_3-(-5)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;1\\0&amp;1&amp;1\\0&amp;0&amp;12\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(12)\) \(R_1\gets R_1-(1)R_3\) \(R_2\gets R_2-(1)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 10 · Mar 2023 B1(b) · R22 supplementary · 5 marks</span>
+<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{ccc}2&amp;1&amp;-1\\0&amp;2&amp;1\\5&amp;2&amp;-3\end{array}\right]\) using Gauss–Jordan.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · Mar 2023 B1(b)</p>
+<p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}2&amp;1&amp;-1&amp;1&amp;0&amp;0\\0&amp;2&amp;1&amp;0&amp;1&amp;0\\5&amp;2&amp;-3&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_3\gets R_3-(5)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;\dfrac{1}{2}&amp;- \dfrac{1}{2}&amp;\dfrac{1}{2}&amp;0&amp;0\\0&amp;2&amp;1&amp;0&amp;1&amp;0\\0&amp;- \dfrac{1}{2}&amp;- \dfrac{1}{2}&amp;- \dfrac{5}{2}&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;\dfrac{1}{2}&amp;- \dfrac{1}{2}&amp;\dfrac{1}{2}&amp;0&amp;0\\0&amp;- \dfrac{1}{2}&amp;- \dfrac{1}{2}&amp;- \dfrac{5}{2}&amp;0&amp;1\\0&amp;2&amp;1&amp;0&amp;1&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(- \dfrac{1}{2})\) \(R_1\gets R_1-(\dfrac{1}{2})R_2\) \(R_3\gets R_3-(2)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;-1&amp;-2&amp;0&amp;1\\0&amp;1&amp;1&amp;5&amp;0&amp;-2\\0&amp;0&amp;-1&amp;-10&amp;1&amp;4\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-1)\) \(R_1\gets R_1-(-1)R_3\) \(R_2\gets R_2-(1)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;8&amp;-1&amp;-3\\0&amp;1&amp;0&amp;-5&amp;1&amp;2\\0&amp;0&amp;1&amp;10&amp;-1&amp;-4\end{array}\right]\]</div>
+<p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{ccc}8&amp;-1&amp;-3\\-5&amp;1&amp;2\\10&amp;-1&amp;-4\end{array}\right]\]</div>
+<div class="matrix-step">\[AA^{-1}=\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+</div></details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-end-sem-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">End Sem 11 · Mar 2023 B2 · R22 supplementary · 10 marks</span>
+<span class="study-example-question"><strong>For what K do \(x+y+z=1\); \(2x+y+4z=K\); \(4x+y+10z=K^2\) have solutions? Solve completely in each case.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · Mar 2023 B2</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;1\\2&amp;1&amp;4&amp;K\\4&amp;1&amp;10&amp;K^{2}\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2-(2)R_1\) \(R_3\gets R_3-(4)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;1\\0&amp;-1&amp;2&amp;K - 2\\0&amp;-3&amp;6&amp;\left(K - 2\right) \left(K + 2\right)\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-1)\) \(R_1\gets R_1-(1)R_2\) \(R_3\gets R_3-(-3)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;3&amp;K - 1\\0&amp;1&amp;-2&amp;2 - K\\0&amp;0&amp;0&amp;\left(K - 2\right) \left(K - 1\right)\end{array}\right]\]</div>
+<p>The final row requires \(K=1\) or \(2\). Otherwise the ranks are 2 and 3 and there is no solution. At either root both ranks equal 2. Choose \(z=s\) freely. For 1 obtain \((-3s,1+2s,s)\) and for 2 obtain \((1-3s,2s,s)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-367">Class Notes · Parameter conditions</a></p>
+</div></details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u1-faqs">
   <h3>FAQs</h3>
-  <p class="collection-status">No FAQs supplied yet.</p>
+<p>Counts refer to distinct exam papers for each topic. Each paper counts once per topic, even if several questions qualify. Worksheet copies are excluded.</p>
+<h4 class="teacher-notes-group">Rank and echelon form · 6 papers</h4>
+<p>Mid 1 in October 2025 and October 2023 asks for rank properties with different wording. Numerical rank questions use different matrices.</p>
+<p class="document-source"><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-01">Mid 1 30 Oct 2025 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-02">Mid 1 30 Oct 2025 A(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-03">Mid 1 30 Oct 2025 B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-01">End Sem Jan 2026 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-02">End Sem Jan 2026 B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-06">Mid 1 31 Oct 2023 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-12">Mid 1 10 Jan 2023 FN B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-05">End Sem Jan 2024 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-06">End Sem Jan 2024 B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-08">End Sem Mar 2023 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-09">End Sem Mar 2023 B1(a)</a></p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">FAQ 1 · 30 Oct 2025 B1(a) · R25 · 4 marks</span>
+<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}2&amp;1&amp;3&amp;4\\0&amp;3&amp;4&amp;1\\2&amp;3&amp;7&amp;5\\2&amp;5&amp;11&amp;6\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 B1(a)</p>
+<p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}2&amp;1&amp;3&amp;4\\0&amp;3&amp;4&amp;1\\2&amp;3&amp;7&amp;5\\2&amp;5&amp;11&amp;6\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;\dfrac{1}{2}&amp;\dfrac{3}{2}&amp;2\\0&amp;3&amp;4&amp;1\\0&amp;2&amp;4&amp;1\\0&amp;4&amp;8&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;\dfrac{1}{2}&amp;\dfrac{3}{2}&amp;2\\0&amp;2&amp;4&amp;1\\0&amp;3&amp;4&amp;1\\0&amp;4&amp;8&amp;2\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(2)\) \(R_1\gets R_1-(\dfrac{1}{2})R_2\) \(R_3\gets R_3-(3)R_2\) \(R_4\gets R_4-(4)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{1}{2}&amp;\dfrac{7}{4}\\0&amp;1&amp;2&amp;\dfrac{1}{2}\\0&amp;0&amp;-2&amp;- \dfrac{1}{2}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(-2)\) \(R_1\gets R_1-(\dfrac{1}{2})R_3\) \(R_2\gets R_2-(2)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;\dfrac{13}{8}\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;\dfrac{1}{4}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-8">Class Notes · Rank and normal form</a></p>
+</div></details>
+<h4 class="teacher-notes-group">Non-homogeneous systems · 6 papers</h4>
+<p>The October 2025 Mid 1 and January 2024 End Sem B1(b) systems match exactly. The January 2026 and March 2023 parameter problems are equivalent after exchanging x and y and renaming the parameter.</p>
+<p class="document-source"><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-04">Mid 1 30 Oct 2025 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-03">End Sem Jan 2026 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-04">End Sem Jan 2026 B2</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-07">Mid 1 31 Oct 2023 A(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-10">Mid 1 10 Jan 2023 FN A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-13">Mid 1 10 Jan 2023 FN B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-07">End Sem Jan 2024 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-11">End Sem Mar 2023 B2</a></p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">FAQ 2 · 30 Oct 2025 B1(b) · R25 · 4 marks</span>
+<span class="study-example-question"><strong>Solve \(5x+3y+7z=4\); \(3x+26y+2z=9\); \(7x+2y+10z=5.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 B1(b)</p>
+<p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\3&amp;26&amp;2&amp;9\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}3&amp;26&amp;2&amp;9\\5&amp;3&amp;7&amp;4\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(3)\) \(R_2\gets R_2-(5)R_1\) \(R_3\gets R_3-(7)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;\dfrac{26}{3}&amp;\dfrac{2}{3}&amp;3\\0&amp;- \dfrac{121}{3}&amp;\dfrac{11}{3}&amp;-11\\0&amp;- \dfrac{176}{3}&amp;\dfrac{16}{3}&amp;-16\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(- \dfrac{121}{3})\) \(R_1\gets R_1-(\dfrac{26}{3})R_2\) \(R_3\gets R_3-(- \dfrac{176}{3})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;\dfrac{16}{11}&amp;\dfrac{7}{11}\\0&amp;1&amp;- \dfrac{1}{11}&amp;\dfrac{3}{11}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
+<p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- \dfrac{16 z - 7}{11},\quad y=\dfrac{z + 3}{11}\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-417">Class Notes · Consistency · Example 7</a></p>
+</div></details>
+<h4 class="teacher-notes-group">Gauss–Jordan inverse · 2 papers</h4>
+<p>The October 2023 Mid 1 and March 2023 End Sem require the same method on different matrices. Both are R22.</p>
+<p class="document-source"><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-09">Mid 1 31 Oct 2023 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-10">End Sem Mar 2023 B1(b)</a></p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">FAQ 3 · 31 Oct 2023 B1(b) · R22 supplementary · 4 marks</span>
+<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{ccc}3&amp;-3&amp;4\\2&amp;-3&amp;4\\0&amp;-1&amp;1\end{array}\right]\) by Gauss–Jordan.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg · 31 Oct 2023 B1(b)</p>
+<p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}3&amp;-3&amp;4&amp;1&amp;0&amp;0\\2&amp;-3&amp;4&amp;0&amp;1&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}2&amp;-3&amp;4&amp;0&amp;1&amp;0\\3&amp;-3&amp;4&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_1\gets R_1/(2)\) \(R_2\gets R_2-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;- \dfrac{3}{2}&amp;2&amp;0&amp;\dfrac{1}{2}&amp;0\\0&amp;\dfrac{3}{2}&amp;-2&amp;1&amp;- \dfrac{3}{2}&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
+<p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;- \dfrac{3}{2}&amp;2&amp;0&amp;\dfrac{1}{2}&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\\0&amp;\dfrac{3}{2}&amp;-2&amp;1&amp;- \dfrac{3}{2}&amp;0\end{array}\right]\]</div>
+<p class="operations">\(R_2\gets R_2/(-1)\) \(R_1\gets R_1-(- \dfrac{3}{2})R_2\) \(R_3\gets R_3-(\dfrac{3}{2})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;\dfrac{1}{2}&amp;0&amp;\dfrac{1}{2}&amp;- \dfrac{3}{2}\\0&amp;1&amp;-1&amp;0&amp;0&amp;-1\\0&amp;0&amp;- \dfrac{1}{2}&amp;1&amp;- \dfrac{3}{2}&amp;\dfrac{3}{2}\end{array}\right]\]</div>
+<p class="operations">\(R_3\gets R_3/(- \dfrac{1}{2})\) \(R_1\gets R_1-(\dfrac{1}{2})R_3\) \(R_2\gets R_2-(-1)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;1&amp;-1&amp;0\\0&amp;1&amp;0&amp;-2&amp;3&amp;-4\\0&amp;0&amp;1&amp;-2&amp;3&amp;-3\end{array}\right]\]</div>
+<p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{ccc}1&amp;-1&amp;0\\-2&amp;3&amp;-4\\-2&amp;3&amp;-3\end{array}\right]\]</div>
+<div class="matrix-step">\[AA^{-1}=\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
+
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+</div></details>
 </section>
 </section>
 <section class="document-page teacher-notes-unit" id="unit-2">
