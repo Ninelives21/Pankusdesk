@@ -65,7 +65,8 @@ def check_unit(page, home, number, available):
             assert set(scans) == {f'page-{i:02}.jpg' for i in range(1, 52)}
             expect(body.locator('figure img[src$="/limit-paths.png"]')).to_have_count(1)
         if number == 5:
-            expect(math).to_have_count(230)
+            # Preserve the original academic equation count independently of added question links.
+            expect(body.locator('mjx-container mjx-math:not(.related-questions mjx-math)')).to_have_count(230)
             expect(body.locator('article.class-notes-page-block')).to_have_count(71)
             expect(body.locator('aside')).to_have_count(18)
             scans = body.locator('details img').evaluate_all('imgs => imgs.map(img => img.src.split("/").pop())')
