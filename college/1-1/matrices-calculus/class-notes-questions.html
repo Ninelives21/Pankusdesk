@@ -14,11 +14,17 @@
   #unit-1 table, #unit-1 .matrix-step { font-size: .8rem; }
   #unit-1 :is(td, th) { padding: .25em; }
 }
+#unit-2 details { scroll-margin-top: 6rem; }
+#unit-2 .study-example-question, #unit-2 .document-source { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #unit-2 .study-example-question mjx-container { font-size: 95% !important; }
+  #unit-2 .matrix-step { margin-inline: -10px; font-size: .8rem; }
+}
 </style>
 <script>
 function revealMatrixQuestion() {
   const question = document.getElementById(location.hash.slice(1));
-  if (!question?.matches('#unit-1 details.collection-question')) return;
+  if (!question?.matches(':is(#unit-1, #unit-2) details.collection-question')) return;
   question.open = true;
   question.scrollIntoView({ block: 'start' });
 }
@@ -1024,19 +1030,1989 @@ addEventListener('hashchange', revealMatrixQuestion);
 <p class="document-source"><a href="college/1-1/matrices-calculus/unit-2-class-notes.html">Unit 2 class notes</a></p>
 <section class="bank-source-group teacher-note-subsection" id="u2-qbank">
   <h3>QBank</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 1 · Worksheet · Short 1</span>
+<span class="study-example-question"><strong>Define eigenvalue and eigenvector.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 1</p>
+<p>For a square matrix \(A\), a scalar \(\lambda\) is an eigenvalue if some nonzero column \(X\) satisfies \(AX=\lambda X\). Such an \(X\) is an eigenvector. A nonzero solution requires \(\det(\lambda I-A)=0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 2 · Worksheet · Short 2</span>
+<span class="study-example-question"><strong>State Cayley–Hamilton theorem.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 2</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 3 · Worksheet · Short 3</span>
+<span class="study-example-question"><strong>Define modal matrix, spectral matrix, algebraic multiplicity and geometric multiplicity.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 3</p>
+<p>A modal matrix \(P\) has a basis of eigenvectors as columns. The spectral matrix \(D=P^{-1}AP\) lists the corresponding eigenvalues on its diagonal. Algebraic multiplicity is the root multiplicity in \(\det(tI-A)\), while geometric multiplicity is \(\dim\ker(A-\lambda I)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic4">Class Notes · Multiplicities</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 4 · Worksheet · Short 4</span>
+<span class="study-example-question"><strong>Define a quadratic form and give an example.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 4</p>
+<p>A real quadratic form is a homogeneous polynomial of degree two, \(Q=X^TAX\) with \(A\) symmetric. For example, \(x^2+4xy+3y^2\) has diagonal entries 1 and 3 and both off-diagonal entries 2.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 5 · Worksheet · Short 5</span>
+<span class="study-example-question"><strong>Define nature, index, signature and rank of a quadratic form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 5</p>
+<p>In diagonal form let \(p,n\) count positive and negative coefficients. Rank is \(p+n\), positive index is \(p\) and signature is \(p-n\). Both signs mean indefinite. One sign alone gives the corresponding definite form if all coefficients are nonzero, otherwise semidefinite. The zero form is both positive and negative semidefinite.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 6 · Worksheet · Short 6</span>
+<span class="study-example-question"><strong>Find nature, index, signature and rank of 2xy+2yz+2zx.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 6</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}0&amp;1&amp;1\\1&amp;0&amp;1\\1&amp;1&amp;0\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=0\]</div>
+<div class="matrix-step">\[S=(-1)+(-1)+(-1)=-3\]</div>
+<div class="matrix-step">\[-\det A=-2\]</div>
+<div class="matrix-step">\[t^{3} - 3 t - 2=0\]</div>
+<div class="matrix-step">\[\left(t - 2\right) \left(t + 1\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-1\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;1\\1&amp;1&amp;1\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>For the repeated root, start with the following basis and subtract the projection of the second vector onto the first.</p>
+<div class="matrix-step">\[\begin{bmatrix}-1\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[w_2=v_2-\dfrac{v_1^Tv_2}{v_1^Tv_1}v_1\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}1\\-1\\0\end{bmatrix}=\lambda v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\-1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}1\\1\\-2\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;1&amp;1\\1&amp;-2&amp;1\\1&amp;1&amp;-2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;-1\\0&amp;-3&amp;3\\0&amp;3&amp;-3\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{3}{2})\) · \(R_1\gets R_1-(- \dfrac{1}{2})R_2\) · \(R_3\gets R_3-(\dfrac{3}{2})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}2\\2\\2\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}-1&amp;-1&amp;1\\1&amp;-1&amp;1\\0&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{6}}{6},\dfrac{\sqrt{3}}{3}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}-1&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=- u^{2} - v^{2} + 2 w^{2}\]</div>
+<p>1 positive and 2 negative squares give rank 3, index 1 and signature -1. The form is indefinite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 7 · Worksheet · Short 7</span>
+<span class="study-example-question"><strong>Find vector X orthogonal to [1,0,-1]ᵀ and [1,2,1]ᵀ.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 7</p>
+<p>Write \(X=(x,y,z)^T\). Zero dot products give \(x-z=0\) and \(x+2y+z=0\). Thus \(z=x\) and \(y=-x\). Taking \(x=1\) gives \((1,-1,1)^T\), with dot products \(1-1=0\) and \(1-2+1=0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic6">Class Notes · Orthogonal transformations</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 8 · Worksheet · Short 8</span>
+<span class="study-example-question"><strong>If A=\(\begin{bmatrix}1&amp;2&amp;-2\\1&amp;1&amp;1\\1&amp;3&amp;-1\end{bmatrix}\), find eigenvalues of A², A⁻¹, adj A, A−3I and A²+3A+I. Also find trace and determinant of A²+3A+I. The Module 2 variant additionally asks for eigenvectors of the five matrices.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 8</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-1\]</div>
+<div class="matrix-step">\[S=(-1)+(1)+(-4)=-4\]</div>
+<div class="matrix-step">\[-\det A=4\]</div>
+<div class="matrix-step">\[t^{3} - t^{2} - 4 t + 4=0\]</div>
+<div class="matrix-step">\[\left(t - 2\right) \left(t - 1\right) \left(t + 2\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}3&amp;2&amp;-2\\1&amp;3&amp;1\\1&amp;3&amp;1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(3)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;2&amp;-2\\0&amp;7&amp;5\\0&amp;7&amp;5\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{7}{3})\) · \(R_1\gets R_1-(\dfrac{2}{3})R_2\) · \(R_3\gets R_3-(\dfrac{7}{3})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;0&amp;-8\\0&amp;7&amp;5\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}8\\-5\\7\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-16\\10\\-14\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;2&amp;-2\\1&amp;0&amp;1\\1&amp;3&amp;-2\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;2&amp;-2\\0&amp;3&amp;-3\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(2)\) · \(R_3\gets R_3-(3)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-1\\1\\1\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;2&amp;-2\\1&amp;-1&amp;1\\1&amp;3&amp;-3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-2&amp;2\\0&amp;1&amp;-1\\0&amp;5&amp;-5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1-(-2)R_2\) · \(R_3\gets R_3-(5)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}0\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}0\\2\\2\end{bmatrix}=\lambda v_3\]</div>
+<p>In column order \(-2,1,2\), apply each scalar function to the roots. Indeed \(f(A)v_j=f(\lambda_j)v_j\) by repeated multiplication and linearity. For the inverse use \(A^{-1}v_j=v_j/\lambda_j\) and for the adjugate use \(\det A=-4\).</p>
+<div class="matrix-step">\[A^2:\ (4,1,4)\]</div>
+<div class="matrix-step">\[A^{-1}:\ (-1/2,1,1/2)\]</div>
+<div class="matrix-step">\[\operatorname{adj} A:\ (2,-4,-2)\]</div>
+<div class="matrix-step">\[A-3I:\ (-5,-2,-1)\]</div>
+<div class="matrix-step">\[A^2+3A+I:\ (-1,5,11)\]</div>
+<p>In each row the respective eigenvectors are \(v_1,v_2,v_3\) above. For \(A^2\), every nonzero combination of \(v_1,v_3\) belongs to root 4. For the last matrix the trace is \(-1+5+11=15\) and determinant is \((-1)(5)(11)=-55\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 9 · Worksheet · Short 9</span>
+<span class="study-example-question"><strong>If A=\(\begin{bmatrix}1&amp;2\\-1&amp;3\end{bmatrix}\), use Cayley–Hamilton theorem to find A³.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 9</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 1\right)-(-2)\]</div>
+<div class="matrix-step">\[t^{2} - 4 t + 5=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}-1&amp;8\\-4&amp;7\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{2} - 4 A + 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^3=4 A^{2} - 5 A\]</div>
+<div class="matrix-step">\[=11 A - 20I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-9&amp;22\\-11&amp;13\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 10 · Worksheet · Short 10</span>
+<span class="study-example-question"><strong>If A=\(\begin{bmatrix}1&amp;2\\2&amp;-1\end{bmatrix}\), use Cayley–Hamilton theorem to find A⁻¹.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Short 10</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[\left(t - 1\right) \left(t + 1\right)-(4)\]</div>
+<div class="matrix-step">\[t^{2} - 5=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}5&amp;0\\0&amp;5\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{2} - 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=\dfrac{A}{5}\]</div>
+<div class="matrix-step">\[=\dfrac1{5}\begin{bmatrix}1&amp;2\\2&amp;-1\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 11 · Worksheet · Long 1</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}-1&amp;2&amp;-2\\1&amp;2&amp;1\\-1&amp;-1&amp;0\end{bmatrix}\). (i) Diagonalise A and hence find A⁴. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸−A⁷−5A⁶+5A⁵+A⁴−5A³+8A²−2A+I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Long 1</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-1\]</div>
+<div class="matrix-step">\[S=(-4)+(-2)+(1)=-5\]</div>
+<div class="matrix-step">\[-\det A=5\]</div>
+<div class="matrix-step">\[t^{3} - t^{2} - 5 t + 5=0\]</div>
+<div class="matrix-step">\[\left(t - 1\right) \left(t^{2} - 5\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;2&amp;-2\\1&amp;1&amp;1\\-1&amp;-1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1&amp;1\\0&amp;2&amp;0\\0&amp;-2&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(2)\) · \(R_1\gets R_1-(-1)R_2\) · \(R_3\gets R_3-(-2)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=- \sqrt{5}\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1 + \sqrt{5}&amp;2&amp;-2\\1&amp;2 + \sqrt{5}&amp;1\\-1&amp;-1&amp;\sqrt{5}\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1 + \sqrt{5})\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;1 + \sqrt{5}&amp;- \sqrt{5} - 1\\0&amp;\sqrt{5} + 3&amp;\sqrt{5} + 3\\0&amp;-1 + \sqrt{5}&amp;-1 + \sqrt{5}\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{\sqrt{5}}{2} + \dfrac{3}{2})\) · \(R_1\gets R_1-(\dfrac{1 + \sqrt{5}}{2})R_2\) · \(R_3\gets R_3-(- \dfrac{1}{2} + \dfrac{\sqrt{5}}{2})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;- \sqrt{5} - 1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1 + \sqrt{5}\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-5 - \sqrt{5}\\\sqrt{5}\\- \sqrt{5}\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=\sqrt{5}\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}- \sqrt{5} - 1&amp;2&amp;-2\\1&amp;2 - \sqrt{5}&amp;1\\-1&amp;-1&amp;- \sqrt{5}\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(- \sqrt{5} - 1)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;1 - \sqrt{5}&amp;-1 + \sqrt{5}\\0&amp;3 - \sqrt{5}&amp;3 - \sqrt{5}\\0&amp;- \sqrt{5} - 1&amp;- \sqrt{5} - 1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{3}{2} - \dfrac{\sqrt{5}}{2})\) · \(R_1\gets R_1-(\dfrac{1 - \sqrt{5}}{2})R_2\) · \(R_3\gets R_3-(- \dfrac{\sqrt{5}}{2} - \dfrac{1}{2})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1 + \sqrt{5}\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1 - \sqrt{5}\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}-5 + \sqrt{5}\\- \sqrt{5}\\\sqrt{5}\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}-1&amp;1 + \sqrt{5}&amp;1 - \sqrt{5}\\0&amp;-1&amp;-1\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=- 2 \sqrt{5}\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;- \sqrt{5}&amp;0\\0&amp;0&amp;\sqrt{5}\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{10}\begin{bmatrix}0&amp;10&amp;10\\\sqrt{5}&amp;-5 + 2 \sqrt{5}&amp;\sqrt{5}\\- \sqrt{5}&amp;-5 - 2 \sqrt{5}&amp;- \sqrt{5}\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;25&amp;0\\0&amp;0&amp;25\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}-1&amp;25 + 25 \sqrt{5}&amp;25 - 25 \sqrt{5}\\0&amp;-25&amp;-25\\1&amp;25&amp;25\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}25&amp;24&amp;24\\0&amp;25&amp;0\\0&amp;-24&amp;1\end{bmatrix}\]</div>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}5&amp;4&amp;4\\0&amp;5&amp;0\\0&amp;-4&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}-5&amp;14&amp;-6\\5&amp;10&amp;5\\-5&amp;-9&amp;-4\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - A^{2} - 5 A + 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=- \dfrac{A^{2}}{5} + \dfrac{A}{5} + I\]</div>
+<div class="matrix-step">\[=\dfrac1{5}\begin{bmatrix}-1&amp;-2&amp;-6\\1&amp;2&amp;1\\-1&amp;3&amp;4\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=A^{3} + 5 A^{2} - 5 A\]</div>
+<div class="matrix-step">\[=6 A^{2} - 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}25&amp;24&amp;24\\0&amp;25&amp;0\\0&amp;-24&amp;1\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + t - 4\]</div>
+<div class="matrix-step">\[r(t)=9 t^{2} - 27 t + 21\]</div>
+<div class="matrix-step">\[F(A)=9 A^{2} - 27 A + 21I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}93&amp;-18&amp;90\\-27&amp;12&amp;-27\\27&amp;-9&amp;30\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 12 · Worksheet · Long 2</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}3&amp;1&amp;-1\\-2&amp;1&amp;2\\0&amp;1&amp;2\end{bmatrix}\). (i) Diagonalise A and hence find A⁴. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸−6A⁷+11A⁶−6A⁵+A⁴−5A³+2A²−2A−I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Long 2</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-6\]</div>
+<div class="matrix-step">\[S=(5)+(6)+(0)=11\]</div>
+<div class="matrix-step">\[-\det A=-6\]</div>
+<div class="matrix-step">\[t^{3} - 6 t^{2} + 11 t - 6=0\]</div>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 2\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}2&amp;1&amp;-1\\-2&amp;0&amp;2\\0&amp;1&amp;1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(2)\) · \(R_2\gets R_2-(-2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;1&amp;-1\\0&amp;2&amp;2\\0&amp;2&amp;2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1-(\dfrac{1}{2})R_2\) · \(R_3\gets R_3-(1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}1\\-1\\1\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;-1\\-2&amp;-1&amp;2\\0&amp;1&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(-2)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;-1\\0&amp;1&amp;0\\0&amp;1&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1-(1)R_2\) · \(R_3\gets R_3-(1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}2\\0\\2\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;1&amp;-1\\-2&amp;-2&amp;2\\0&amp;1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_1\gets R_1/(-2)\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;-1\\0&amp;1&amp;-1\\0&amp;1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1-(1)R_2\) · \(R_3\gets R_3-(1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}0\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}0\\3\\3\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}1&amp;1&amp;0\\-1&amp;0&amp;1\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=1\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\begin{bmatrix}-1&amp;-1&amp;1\\2&amp;1&amp;-1\\-1&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;16&amp;0\\0&amp;0&amp;81\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}1&amp;16&amp;0\\-1&amp;0&amp;81\\1&amp;16&amp;81\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}31&amp;15&amp;-15\\-80&amp;1&amp;80\\-50&amp;15&amp;66\end{bmatrix}\]</div>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}7&amp;3&amp;-3\\-8&amp;1&amp;8\\-2&amp;3&amp;6\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}15&amp;7&amp;-7\\-26&amp;1&amp;26\\-12&amp;7&amp;20\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 6 A^{2} + 11 A - 6I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=\dfrac{A^{2}}{6} - A + \dfrac{11}{6}I\]</div>
+<div class="matrix-step">\[=\dfrac1{6}\begin{bmatrix}0&amp;-3&amp;3\\4&amp;6&amp;-4\\-2&amp;-3&amp;5\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=6 A^{3} - 11 A^{2} + 6 A\]</div>
+<div class="matrix-step">\[=25 A^{2} - 60 A + 36I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}31&amp;15&amp;-15\\-80&amp;1&amp;80\\-50&amp;15&amp;66\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + t + 1\]</div>
+<div class="matrix-step">\[r(t)=- 3 t^{2} - 7 t + 5\]</div>
+<div class="matrix-step">\[F(A)=- 3 A^{2} - 7 A + 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-37&amp;-16&amp;16\\38&amp;-5&amp;-38\\6&amp;-16&amp;-27\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 13 · Worksheet · Long 3</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}5&amp;-6&amp;-6\\-1&amp;4&amp;2\\3&amp;-6&amp;-4\end{bmatrix}\). (i) Diagonalise A and hence find A⁴. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸−5A⁷+8A⁶−4A⁵+2A⁴−8A³−8A²−3A+2I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Long 3</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-5\]</div>
+<div class="matrix-step">\[S=(14)+(-2)+(-4)=8\]</div>
+<div class="matrix-step">\[-\det A=-4\]</div>
+<div class="matrix-step">\[t^{3} - 5 t^{2} + 8 t - 4=0\]</div>
+<div class="matrix-step">\[\left(t - 2\right)^{2} \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}4&amp;-6&amp;-6\\-1&amp;3&amp;2\\3&amp;-6&amp;-5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(4)\) · \(R_2\gets R_2-(-1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-3&amp;-3\\0&amp;3&amp;1\\0&amp;-3&amp;-1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{3}{2})\) · \(R_1\gets R_1-(- \dfrac{3}{2})R_2\) · \(R_3\gets R_3-(- \dfrac{3}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;0&amp;-3\\0&amp;3&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}3\\-1\\3\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}3\\-1\\3\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}3&amp;-6&amp;-6\\-1&amp;2&amp;2\\3&amp;-6&amp;-6\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(3)\) · \(R_2\gets R_2-(-1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-2&amp;-2\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}2\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}4\\2\\0\end{bmatrix}=\lambda v_2\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}2\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}4\\0\\2\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}3&amp;2&amp;2\\-1&amp;1&amp;0\\3&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=-1\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\begin{bmatrix}-1&amp;2&amp;2\\-1&amp;3&amp;2\\3&amp;-6&amp;-5\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;16&amp;0\\0&amp;0&amp;16\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}3&amp;32&amp;32\\-1&amp;16&amp;0\\3&amp;0&amp;16\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}61&amp;-90&amp;-90\\-15&amp;46&amp;30\\45&amp;-90&amp;-74\end{bmatrix}\]</div>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}13&amp;-18&amp;-18\\-3&amp;10&amp;6\\9&amp;-18&amp;-14\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}29&amp;-42&amp;-42\\-7&amp;22&amp;14\\21&amp;-42&amp;-34\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 5 A^{2} + 8 A - 4I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=\dfrac{A^{2}}{4} - \dfrac{5 A}{4} + 2I\]</div>
+<div class="matrix-step">\[=\dfrac1{2}\begin{bmatrix}-2&amp;6&amp;6\\1&amp;-1&amp;-2\\-3&amp;6&amp;7\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=5 A^{3} - 8 A^{2} + 4 A\]</div>
+<div class="matrix-step">\[=17 A^{2} - 36 A + 20I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}61&amp;-90&amp;-90\\-15&amp;46&amp;30\\45&amp;-90&amp;-74\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + 2 t + 2\]</div>
+<div class="matrix-step">\[r(t)=- 14 t^{2} - 11 t + 29\]</div>
+<div class="matrix-step">\[F(A)=- 14 A^{2} - 11 A + 29I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-208&amp;318&amp;318\\53&amp;-155&amp;-106\\-159&amp;318&amp;269\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-14">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 14 · Worksheet · Long 4</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}1&amp;3&amp;3\\1&amp;4&amp;3\\-1&amp;3&amp;4\end{bmatrix}\). (i) Diagonalise A if possible. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸−9A⁷+15A⁶−7A⁵+A⁴−8A³−8A²−2A+I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p4; MAC  WORK SHEET PROBLEMS.pdf p4; MAC MODULE 2.pdf p1 · Worksheet · Long 4</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-9\]</div>
+<div class="matrix-step">\[S=(1)+(7)+(7)=15\]</div>
+<div class="matrix-step">\[-\det A=-7\]</div>
+<div class="matrix-step">\[t^{3} - 9 t^{2} + 15 t - 7=0\]</div>
+<div class="matrix-step">\[\left(t - 7\right) \left(t - 1\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;3&amp;3\\1&amp;3&amp;3\\-1&amp;3&amp;3\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;3&amp;3\\0&amp;3&amp;3\\0&amp;6&amp;6\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(3)\) · \(R_1\gets R_1-(3)R_2\) · \(R_3\gets R_3-(6)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}0\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}0\\-1\\1\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=7\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-6&amp;3&amp;3\\1&amp;-3&amp;3\\-1&amp;3&amp;-3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-6)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;-1\\0&amp;-5&amp;7\\0&amp;5&amp;-7\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{5}{2})\) · \(R_1\gets R_1-(- \dfrac{1}{2})R_2\) · \(R_3\gets R_3-(\dfrac{5}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;0&amp;-6\\0&amp;5&amp;-7\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}6\\7\\5\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}42\\49\\35\end{bmatrix}=\lambda v_2\]</div>
+<p>The eigenspaces together have dimension 2, less than the matrix order 3. No invertible modal matrix exists, so diagonalisation is impossible.</p>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}1&amp;24&amp;24\\2&amp;28&amp;27\\-2&amp;21&amp;22\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}1&amp;171&amp;171\\3&amp;199&amp;198\\-3&amp;144&amp;145\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 9 A^{2} + 15 A - 7I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=\dfrac{A^{2}}{7} - \dfrac{9 A}{7} + \dfrac{15}{7}I\]</div>
+<div class="matrix-step">\[=\dfrac1{7}\begin{bmatrix}7&amp;-3&amp;-3\\-7&amp;7&amp;0\\7&amp;-6&amp;1\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=9 A^{3} - 15 A^{2} + 7 A\]</div>
+<div class="matrix-step">\[=66 A^{2} - 128 A + 63I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}1&amp;1200&amp;1200\\4&amp;1399&amp;1398\\-4&amp;1002&amp;1003\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + t + 1\]</div>
+<div class="matrix-step">\[r(t)=- 14 t^{2} - 10 t + 8\]</div>
+<div class="matrix-step">\[F(A)=- 14 A^{2} - 10 A + 8I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-16&amp;-366&amp;-366\\-38&amp;-424&amp;-408\\38&amp;-324&amp;-340\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-15">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 15 · Worksheet · Long 5</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}-3&amp;-2&amp;1\\-2&amp;0&amp;4\\-6&amp;-3&amp;5\end{bmatrix}\). (i) Diagonalise A and hence find A⁴. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸−2A⁷−A⁶+2A⁵+A⁴+A³−2A²+3A+I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p5; MAC  WORK SHEET PROBLEMS.pdf p5; MAC MODULE 2.pdf p2 · Worksheet · Long 5</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-2\]</div>
+<div class="matrix-step">\[S=(-4)+(-9)+(12)=-1\]</div>
+<div class="matrix-step">\[-\det A=2\]</div>
+<div class="matrix-step">\[t^{3} - 2 t^{2} - t + 2=0\]</div>
+<div class="matrix-step">\[\left(t - 2\right) \left(t - 1\right) \left(t + 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;-2&amp;1\\-2&amp;1&amp;4\\-6&amp;-3&amp;6\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-6)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;2&amp;-1\\0&amp;6&amp;6\\0&amp;6&amp;6\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(3)\) · \(R_1\gets R_1-(1)R_2\) · \(R_3\gets R_3-(3)R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;-3\\0&amp;2&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}3\\-2\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-3\\2\\-2\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-4&amp;-2&amp;1\\-2&amp;-1&amp;4\\-6&amp;-3&amp;4\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-4)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-6)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;2&amp;-1\\0&amp;0&amp;14\\0&amp;0&amp;10\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{7}{2})\) · \(R_1\gets R_1-(- \dfrac{1}{4})R_2\) · \(R_3\gets R_3-(\dfrac{5}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\2\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-1\\2\\0\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-5&amp;-2&amp;1\\-2&amp;-2&amp;4\\-6&amp;-3&amp;3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-5)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-6)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;2&amp;-1\\0&amp;-6&amp;18\\0&amp;-3&amp;9\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{6}{5})\) · \(R_1\gets R_1-(\dfrac{2}{5})R_2\) · \(R_3\gets R_3-(- \dfrac{3}{5})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;-3\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}-1\\3\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}-2\\6\\2\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}3&amp;-1&amp;-1\\-2&amp;2&amp;3\\2&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=2\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}-1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{2}\begin{bmatrix}2&amp;1&amp;-1\\8&amp;5&amp;-7\\-4&amp;-2&amp;4\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;16\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}3&amp;-1&amp;-16\\-2&amp;2&amp;48\\2&amp;0&amp;16\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}31&amp;15&amp;-30\\-90&amp;-44&amp;90\\-30&amp;-15&amp;31\end{bmatrix}\]</div>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}7&amp;3&amp;-6\\-18&amp;-8&amp;18\\-6&amp;-3&amp;7\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}9&amp;4&amp;-11\\-38&amp;-18&amp;40\\-18&amp;-9&amp;17\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 2 A^{2} - A + 2I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=- \dfrac{A^{2}}{2} + A + \dfrac{1}{2}I\]</div>
+<div class="matrix-step">\[=\dfrac1{2}\begin{bmatrix}-12&amp;-7&amp;8\\14&amp;9&amp;-10\\-6&amp;-3&amp;4\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=2 A^{3} + A^{2} - 2 A\]</div>
+<div class="matrix-step">\[=5 A^{2} - 4I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}31&amp;15&amp;-30\\-90&amp;-44&amp;90\\-30&amp;-15&amp;31\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + t + 3\]</div>
+<div class="matrix-step">\[r(t)=5 t^{2} + 4 t - 5\]</div>
+<div class="matrix-step">\[F(A)=5 A^{2} + 4 A - 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}18&amp;7&amp;-26\\-98&amp;-45&amp;106\\-54&amp;-27&amp;50\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-16">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 16 · Worksheet · Long 6</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}2&amp;2&amp;1\\1&amp;3&amp;1\\1&amp;2&amp;2\end{bmatrix}\). (i) Diagonalise A and hence find A⁴. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸−7A⁷+11A⁶−5A⁵+A⁴−6A³−8A²−3A+I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p5; MAC  WORK SHEET PROBLEMS.pdf p5; MAC MODULE 2.pdf p2 · Worksheet · Long 6</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-7\]</div>
+<div class="matrix-step">\[S=(4)+(3)+(4)=11\]</div>
+<div class="matrix-step">\[-\det A=-5\]</div>
+<div class="matrix-step">\[t^{3} - 7 t^{2} + 11 t - 5=0\]</div>
+<div class="matrix-step">\[\left(t - 5\right) \left(t - 1\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;1\\1&amp;2&amp;1\\1&amp;2&amp;1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-2\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-2\\1\\0\end{bmatrix}=\lambda v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-1\\0\\1\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=5\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-3&amp;2&amp;1\\1&amp;-2&amp;1\\1&amp;2&amp;-3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-3)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;-2&amp;-1\\0&amp;-4&amp;4\\0&amp;8&amp;-8\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{4}{3})\) · \(R_1\gets R_1-(- \dfrac{2}{3})R_2\) · \(R_3\gets R_3-(\dfrac{8}{3})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}5\\5\\5\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}-2&amp;-1&amp;1\\1&amp;0&amp;1\\0&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=4\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;5\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{4}\begin{bmatrix}-1&amp;2&amp;-1\\-1&amp;-2&amp;3\\1&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;625\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}-2&amp;-1&amp;625\\1&amp;0&amp;625\\0&amp;1&amp;625\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}157&amp;312&amp;156\\156&amp;313&amp;156\\156&amp;312&amp;157\end{bmatrix}\]</div>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}7&amp;12&amp;6\\6&amp;13&amp;6\\6&amp;12&amp;7\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}32&amp;62&amp;31\\31&amp;63&amp;31\\31&amp;62&amp;32\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 7 A^{2} + 11 A - 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=\dfrac{A^{2}}{5} - \dfrac{7 A}{5} + \dfrac{11}{5}I\]</div>
+<div class="matrix-step">\[=\dfrac1{5}\begin{bmatrix}4&amp;-2&amp;-1\\-1&amp;3&amp;-1\\-1&amp;-2&amp;4\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=7 A^{3} - 11 A^{2} + 5 A\]</div>
+<div class="matrix-step">\[=38 A^{2} - 72 A + 35I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}157&amp;312&amp;156\\156&amp;313&amp;156\\156&amp;312&amp;157\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + t + 1\]</div>
+<div class="matrix-step">\[r(t)=- 12 t^{2} - 9 t + 6\]</div>
+<div class="matrix-step">\[F(A)=- 12 A^{2} - 9 A + 6I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-96&amp;-162&amp;-81\\-81&amp;-177&amp;-81\\-81&amp;-162&amp;-96\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-17">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 17 · Worksheet · Long 7</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}2&amp;1&amp;1\\0&amp;1&amp;0\\1&amp;1&amp;2\end{bmatrix}\). (i) Diagonalise A and hence find A⁴. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸−5A⁷+7A⁶−3A⁵+A⁴−5A³+8A²−2A+I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p5; MAC  WORK SHEET PROBLEMS.pdf p5; MAC MODULE 2.pdf p2 · Worksheet · Long 7</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-5\]</div>
+<div class="matrix-step">\[S=(2)+(3)+(2)=7\]</div>
+<div class="matrix-step">\[-\det A=-3\]</div>
+<div class="matrix-step">\[t^{3} - 5 t^{2} + 7 t - 3=0\]</div>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 1\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;1\\0&amp;0&amp;0\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<p>\(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-1\\1\\0\end{bmatrix}=\lambda v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-1\\0\\1\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;1&amp;1\\0&amp;-2&amp;0\\1&amp;1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1&amp;-1\\0&amp;-2&amp;0\\0&amp;2&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-2)\) · \(R_1\gets R_1-(-1)R_2\) · \(R_3\gets R_3-(2)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}3\\0\\3\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}-1&amp;-1&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=2\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{2}\begin{bmatrix}0&amp;2&amp;0\\-1&amp;-1&amp;1\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;81\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}-1&amp;-1&amp;81\\1&amp;0&amp;0\\0&amp;1&amp;81\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}41&amp;40&amp;40\\0&amp;1&amp;0\\40&amp;40&amp;41\end{bmatrix}\]</div>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}5&amp;4&amp;4\\0&amp;1&amp;0\\4&amp;4&amp;5\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}14&amp;13&amp;13\\0&amp;1&amp;0\\13&amp;13&amp;14\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 5 A^{2} + 7 A - 3I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=\dfrac{A^{2}}{3} - \dfrac{5 A}{3} + \dfrac{7}{3}I\]</div>
+<div class="matrix-step">\[=\dfrac1{3}\begin{bmatrix}2&amp;-1&amp;-1\\0&amp;3&amp;0\\-1&amp;-1&amp;2\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=5 A^{3} - 7 A^{2} + 3 A\]</div>
+<div class="matrix-step">\[=18 A^{2} - 32 A + 15I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}41&amp;40&amp;40\\0&amp;1&amp;0\\40&amp;40&amp;41\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + t\]</div>
+<div class="matrix-step">\[r(t)=t^{2} + t + 1\]</div>
+<div class="matrix-step">\[F(A)=A^{2} + A + I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}8&amp;5&amp;5\\0&amp;3&amp;0\\5&amp;5&amp;8\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-18">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 18 · Worksheet · Long 8</span>
+<span class="study-example-question"><strong>Given A=\(\begin{bmatrix}-2&amp;2&amp;-3\\2&amp;1&amp;-6\\-1&amp;-2&amp;0\end{bmatrix}\). (i) Diagonalise A and hence find A⁴. (ii) Verify Cayley–Hamilton theorem and hence find A⁻¹ and A⁴. (iii) Express A⁸+A⁷−21A⁶−45A⁵+A⁴−2A³−A²+2A+I as a quadratic polynomial in A using Cayley–Hamilton theorem, and find the matrix.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p5; MAC  WORK SHEET PROBLEMS.pdf p5; MAC MODULE 2.pdf p2 · Worksheet · Long 8</p>
+<p><strong>(i) Diagonalisation</strong></p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=1\]</div>
+<div class="matrix-step">\[S=(-6)+(-3)+(-12)=-21\]</div>
+<div class="matrix-step">\[-\det A=-45\]</div>
+<div class="matrix-step">\[t^{3} + t^{2} - 21 t - 45=0\]</div>
+<div class="matrix-step">\[\left(t - 5\right) \left(t + 3\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-3\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;-3\\2&amp;4&amp;-6\\-1&amp;-2&amp;3\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(2)R_1\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;-3\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-2\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}6\\-3\\0\end{bmatrix}=\lambda v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}3\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-9\\0\\-3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=5\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-7&amp;2&amp;-3\\2&amp;-4&amp;-6\\-1&amp;-2&amp;-5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-7)\) · \(R_2\gets R_2-(2)R_1\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;-2&amp;3\\0&amp;-24&amp;-48\\0&amp;-16&amp;-32\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{24}{7})\) · \(R_1\gets R_1-(- \dfrac{2}{7})R_2\) · \(R_3\gets R_3-(- \dfrac{16}{7})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}-1\\-2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}-5\\-10\\5\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}-2&amp;3&amp;-1\\1&amp;0&amp;-2\\0&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=-8\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}-3&amp;0&amp;0\\0&amp;-3&amp;0\\0&amp;0&amp;5\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{8}\begin{bmatrix}-2&amp;4&amp;6\\1&amp;2&amp;5\\-1&amp;-2&amp;3\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}81&amp;0&amp;0\\0&amp;81&amp;0\\0&amp;0&amp;625\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}-162&amp;243&amp;-625\\81&amp;0&amp;-1250\\0&amp;81&amp;625\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}149&amp;136&amp;-204\\136&amp;353&amp;-408\\-68&amp;-136&amp;285\end{bmatrix}\]</div>
+<p><strong>(ii) Cayley–Hamilton verification</strong></p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}11&amp;4&amp;-6\\4&amp;17&amp;-12\\-2&amp;-4&amp;15\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}-8&amp;38&amp;-57\\38&amp;49&amp;-114\\-19&amp;-38&amp;30\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} + A^{2} - 21 A - 45I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=\dfrac{A^{2}}{45} + \dfrac{A}{45} - \dfrac{7}{15}I\]</div>
+<div class="matrix-step">\[=\dfrac1{15}\begin{bmatrix}-4&amp;2&amp;-3\\2&amp;-1&amp;-6\\-1&amp;-2&amp;-2\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=- A^{3} + 21 A^{2} + 45 A\]</div>
+<div class="matrix-step">\[=22 A^{2} + 24 A - 45I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}149&amp;136&amp;-204\\136&amp;353&amp;-408\\-68&amp;-136&amp;285\end{bmatrix}\]</div>
+<p><strong>(iii)</strong> Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{5} + t - 3\]</div>
+<div class="matrix-step">\[r(t)=23 t^{2} - 16 t - 134\]</div>
+<div class="matrix-step">\[F(A)=23 A^{2} - 16 A - 134I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}151&amp;60&amp;-90\\60&amp;241&amp;-180\\-30&amp;-60&amp;211\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-19">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 19 · Worksheet · Long 9</span>
+<span class="study-example-question"><strong>If λ is an eigenvalue of nonsingular A with eigenvector X, prove (a) λ⁻¹ is an eigenvalue of A⁻¹ with X; (b) kλ is an eigenvalue of kA with X; (c) λ+k is an eigenvalue of A+kI with X (nonsingularity not needed for c).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p5; MAC  WORK SHEET PROBLEMS.pdf p5; MAC MODULE 2.pdf p2 · Worksheet · Long 9</p>
+<p>Let \(AX=\lambda X\), \(X\ne0\). (a) Invertibility excludes \(\lambda=0\). Left multiplication by \(A^{-1}\) gives \(X=\lambda A^{-1}X\), so \(A^{-1}X=\lambda^{-1}X\). (b) Scaling gives \((kA)X=k(AX)=k\lambda X\). (c) Adding \(kX\) gives \((A+kI)X=(\lambda+k)X\). Only (a) requires invertibility.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-20">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 20 · Worksheet · Long 10</span>
+<span class="study-example-question"><strong>If λ is an eigenvalue of A with eigenvector X, prove (a) λⁿ is an eigenvalue of Aⁿ with X; (b) for nonsingular A, det(A)/λ is an eigenvalue of adj A with X; (c) sum of eigenvalues equals trace.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p5; MAC  WORK SHEET PROBLEMS.pdf p5; MAC MODULE 2.pdf p2 · Worksheet · Long 10</p>
+<p>(a) Starting with \(AX=\lambda X\), induction gives \(A^{m+1}X=A(\lambda^mX)=\lambda^{m+1}X\). (b) For invertible \(A\), \(A^{-1}X=X/\lambda\). Multiply by \(\det A\) and use \(\operatorname{adj} A=(\det A)A^{-1}\). Thus the eigenvalue is \(\det(A)/\lambda\). (c) In \(\det(tI-A)\) only diagonal products contribute to \(t^{n-1}\), with coefficient \(-\sum a_{ii}\). In \(\prod_i(t-\lambda_i)\) this coefficient is \(-\sum_i\lambda_i\). Equating gives the trace identity, counting multiplicities.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-21">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 21 · Worksheet · Long 11</span>
+<span class="study-example-question"><strong>Reduce 6x²+3y²+3z²−2yz+4xz−4xy to canonical form by orthogonal transformation; find signature, nature, rank and index. Write the linear transformation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p5; MAC  WORK SHEET PROBLEMS.pdf p5; MAC MODULE 2.pdf p2 · Worksheet · Long 11</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}6&amp;-2&amp;2\\-2&amp;3&amp;-1\\2&amp;-1&amp;3\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-12\]</div>
+<div class="matrix-step">\[S=(14)+(14)+(8)=36\]</div>
+<div class="matrix-step">\[-\det A=-32\]</div>
+<div class="matrix-step">\[t^{3} - 12 t^{2} + 36 t - 32=0\]</div>
+<div class="matrix-step">\[\left(t - 8\right) \left(t - 2\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}4&amp;-2&amp;2\\-2&amp;1&amp;-1\\2&amp;-1&amp;1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(4)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>For the repeated root, start with the following basis and subtract the projection of the second vector onto the first.</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}1\\2\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}-1\\0\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[w_2=v_2-\dfrac{v_1^Tv_2}{v_1^Tv_1}v_1\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\2\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}2\\4\\0\end{bmatrix}=\lambda v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-2\\1\\5\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-4\\2\\10\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=8\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;-2&amp;2\\-2&amp;-5&amp;-1\\2&amp;-1&amp;-5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;-1\\0&amp;-3&amp;-3\\0&amp;-3&amp;-3\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-3)\) · \(R_1\gets R_1-(1)R_2\) · \(R_3\gets R_3-(-3)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-2\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}2\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}16\\-8\\8\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}1&amp;-2&amp;2\\2&amp;1&amp;-1\\0&amp;5&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{5}}{5},\dfrac{\sqrt{30}}{30},\dfrac{\sqrt{6}}{6}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;8\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=2 u^{2} + 2 v^{2} + 8 w^{2}\]</div>
+<p>3 positive and 0 negative squares give rank 3, index 3 and signature 3. The form is positive definite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-22">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 22 · Worksheet · Long 12</span>
+<span class="study-example-question"><strong>Reduce x²+3y²+3z²−2yz to canonical form by orthogonal transformation; find signature, nature, rank and index. Write the linear transformation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p6; MAC  WORK SHEET PROBLEMS.pdf p6; MAC MODULE 2.pdf p3 · Worksheet · Long 12</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}1&amp;0&amp;0\\0&amp;3&amp;-1\\0&amp;-1&amp;3\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-7\]</div>
+<div class="matrix-step">\[S=(3)+(3)+(8)=14\]</div>
+<div class="matrix-step">\[-\det A=-8\]</div>
+<div class="matrix-step">\[t^{3} - 7 t^{2} + 14 t - 8=0\]</div>
+<div class="matrix-step">\[\left(t - 4\right) \left(t - 2\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;0&amp;0\\0&amp;2&amp;-1\\0&amp;-1&amp;2\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_1\gets R_1/(2)\) · \(R_3\gets R_3-(-1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}0&amp;2&amp;-1\\0&amp;0&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
+<p>\(R_2\leftrightarrow R_3\) · \(R_2\gets R_2/(\dfrac{3}{2})\) · \(R_1\gets R_1-(- \dfrac{1}{2})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\0\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}1\\0\\0\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;0&amp;0\\0&amp;1&amp;-1\\0&amp;-1&amp;1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;-1\\0&amp;-1&amp;1\end{bmatrix}\]</div>
+<p>\(R_3\gets R_3-(-1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}0\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}0\\2\\2\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=4\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-3&amp;0&amp;0\\0&amp;-1&amp;-1\\0&amp;-1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-3)\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;-1&amp;-1\\0&amp;-1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\) · \(R_3\gets R_3-(-1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}0\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}0\\-4\\4\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;-1\\0&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(1,\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{2}}{2}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;4\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=u^{2} + 2 v^{2} + 4 w^{2}\]</div>
+<p>3 positive and 0 negative squares give rank 3, index 3 and signature 3. The form is positive definite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-23">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 23 · Worksheet · Long 13</span>
+<span class="study-example-question"><strong>Reduce 8x²+7y²+3z²−12xy−8yz+4zx to canonical form by orthogonal transformation; find signature, nature, rank and index. Write the linear transformation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p6; MAC  WORK SHEET PROBLEMS.pdf p6; MAC MODULE 2.pdf p3 · Worksheet · Long 13</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}8&amp;-6&amp;2\\-6&amp;7&amp;-4\\2&amp;-4&amp;3\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-18\]</div>
+<div class="matrix-step">\[S=(20)+(20)+(5)=45\]</div>
+<div class="matrix-step">\[-\det A=0\]</div>
+<div class="matrix-step">\[t^{3} - 18 t^{2} + 45 t=0\]</div>
+<div class="matrix-step">\[t \left(t - 15\right) \left(t - 3\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=0\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}8&amp;-6&amp;2\\-6&amp;7&amp;-4\\2&amp;-4&amp;3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(8)\) · \(R_2\gets R_2-(-6)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;-3&amp;1\\0&amp;10&amp;-10\\0&amp;-10&amp;10\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{5}{2})\) · \(R_1\gets R_1-(- \dfrac{3}{4})R_2\) · \(R_3\gets R_3-(- \dfrac{5}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;-1\\0&amp;2&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\2\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}0\\0\\0\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}5&amp;-6&amp;2\\-6&amp;4&amp;-4\\2&amp;-4&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(5)\) · \(R_2\gets R_2-(-6)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;-6&amp;2\\0&amp;-16&amp;-8\\0&amp;-8&amp;-4\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{16}{5})\) · \(R_1\gets R_1-(- \dfrac{6}{5})R_2\) · \(R_3\gets R_3-(- \dfrac{8}{5})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;2\\0&amp;2&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-2\\-1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-6\\-3\\6\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=15\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-7&amp;-6&amp;2\\-6&amp;-8&amp;-4\\2&amp;-4&amp;-12\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-7)\) · \(R_2\gets R_2-(-6)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;6&amp;-2\\0&amp;-20&amp;-40\\0&amp;-40&amp;-80\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{20}{7})\) · \(R_1\gets R_1-(\dfrac{6}{7})R_2\) · \(R_3\gets R_3-(- \dfrac{40}{7})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-2\\0&amp;1&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}2\\-2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}30\\-30\\15\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}1&amp;-2&amp;2\\2&amp;-1&amp;-2\\2&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}0&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;15\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=3 v^{2} + 15 w^{2}\]</div>
+<p>2 positive and 0 negative squares give rank 2, index 2 and signature 2. The form is positive semidefinite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-24">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 24 · Worksheet · Long 14</span>
+<span class="study-example-question"><strong>Reduce 2xy+2xz−2yz to canonical form by orthogonal transformation; find signature, nature, rank and index. Write the linear transformation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p6; MAC  WORK SHEET PROBLEMS.pdf p6; MAC MODULE 2.pdf p3 · Worksheet · Long 14</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}0&amp;1&amp;1\\1&amp;0&amp;-1\\1&amp;-1&amp;0\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=0\]</div>
+<div class="matrix-step">\[S=(-1)+(-1)+(-1)=-3\]</div>
+<div class="matrix-step">\[-\det A=2\]</div>
+<div class="matrix-step">\[t^{3} - 3 t + 2=0\]</div>
+<div class="matrix-step">\[\left(t - 1\right)^{2} \left(t + 2\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;-1\\1&amp;-1&amp;2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(2)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;1&amp;1\\0&amp;3&amp;-3\\0&amp;-3&amp;3\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{3}{2})\) · \(R_1\gets R_1-(\dfrac{1}{2})R_2\) · \(R_3\gets R_3-(- \dfrac{3}{2})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}2\\-2\\-2\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;1&amp;1\\1&amp;-1&amp;-1\\1&amp;-1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1&amp;-1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>For the repeated root, start with the following basis and subtract the projection of the second vector onto the first.</p>
+<div class="matrix-step">\[\begin{bmatrix}1\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[\begin{bmatrix}1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[w_2=v_2-\dfrac{v_1^Tv_2}{v_1^Tv_1}v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}1\\1\\0\end{bmatrix}=\lambda v_2\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\-1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}1\\-1\\2\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}-1&amp;1&amp;1\\1&amp;1&amp;-1\\1&amp;0&amp;2\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{3}}{3},\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{6}}{6}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}-2&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=- 2 u^{2} + v^{2} + w^{2}\]</div>
+<p>2 positive and 1 negative squares give rank 3, index 2 and signature 1. The form is indefinite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-25">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 25 · Supplementary R22 · Mid 2 · 2024-01-03 · A(a) · 2 marks</span>
+<span class="study-example-question"><strong>If canonical form is y₁²−y₂²+y₃², find index and signature.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">05_Mid 2, Jan 2024.jpg · R22 · Mid 2 · 2024-01-03 · A(a) · 2 marks</p>
+<p>The form is already diagonal. The first and third squares are positive and the second is negative. Thus index \(=2\) and signature \(=2-1=1\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-26">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 26 · Supplementary R22 · Mid 2 · 2024-01-03 · B1 · 4 marks</span>
+<span class="study-example-question"><strong>Write steps for reducing a quadratic form to canonical form using orthogonal transformation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">05_Mid 2, Jan 2024.jpg · R22 · Mid 2 · 2024-01-03 · B1 · 4 marks</p>
+<p>Write \(Q=X^TAX\) with symmetric \(A\), halving mixed coefficients. Solve \(\det(tI-A)=0\) and find a basis of each kernel of \(A-\lambda I\). Apply Gram–Schmidt within repeated eigenspaces and normalise all columns. Distinct eigenspaces are orthogonal because \(A\) is symmetric. Assemble the columns in \(P\) and set \(X=PY\). Then \(P^TP=I\) and \(Q=Y^TP^TAPY=\sum_i\lambda_i y_i^2\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-27">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 27 · Supplementary R22 · Mid 2 · 2024-01-03 · B2 · 4 marks</span>
+<span class="study-example-question"><strong>Reduce 2x²+y²−3z²−8yz−4zx+12xy to canonical form using linear transformation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">05_Mid 2, Jan 2024.jpg · R22 · Mid 2 · 2024-01-03 · B2 · 4 marks</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}2&amp;6&amp;-2\\6&amp;1&amp;-4\\-2&amp;-4&amp;-3\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=0\]</div>
+<div class="matrix-step">\[S=(-34)+(-10)+(-19)=-63\]</div>
+<div class="matrix-step">\[-\det A=-162\]</div>
+<div class="matrix-step">\[t^{3} - 63 t - 162=0\]</div>
+<div class="matrix-step">\[\left(t - 9\right) \left(t + 3\right) \left(t + 6\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}8&amp;6&amp;-2\\6&amp;7&amp;-4\\-2&amp;-4&amp;3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(8)\) · \(R_2\gets R_2-(6)R_1\) · \(R_3\gets R_3-(-2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;3&amp;-1\\0&amp;10&amp;-10\\0&amp;-10&amp;10\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{5}{2})\) · \(R_1\gets R_1-(\dfrac{3}{4})R_2\) · \(R_3\gets R_3-(- \dfrac{5}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;1\\0&amp;2&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\2\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}6\\-12\\-12\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=-3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}5&amp;6&amp;-2\\6&amp;4&amp;-4\\-2&amp;-4&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(5)\) · \(R_2\gets R_2-(6)R_1\) · \(R_3\gets R_3-(-2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;6&amp;-2\\0&amp;-16&amp;-8\\0&amp;-8&amp;-4\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{16}{5})\) · \(R_1\gets R_1-(\dfrac{6}{5})R_2\) · \(R_3\gets R_3-(- \dfrac{8}{5})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;-2\\0&amp;2&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}2\\-1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-6\\3\\-6\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=9\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-7&amp;6&amp;-2\\6&amp;-8&amp;-4\\-2&amp;-4&amp;-12\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-7)\) · \(R_2\gets R_2-(6)R_1\) · \(R_3\gets R_3-(-2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;-6&amp;2\\0&amp;-20&amp;-40\\0&amp;-40&amp;-80\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{20}{7})\) · \(R_1\gets R_1-(- \dfrac{6}{7})R_2\) · \(R_3\gets R_3-(- \dfrac{40}{7})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;2\\0&amp;1&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}-2\\-2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}-18\\-18\\9\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}-1&amp;2&amp;-2\\2&amp;-1&amp;-2\\2&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}-6&amp;0&amp;0\\0&amp;-3&amp;0\\0&amp;0&amp;9\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=- 6 u^{2} - 3 v^{2} + 9 w^{2}\]</div>
+<p>1 positive and 2 negative squares give rank 3, index 1 and signature -1. The form is indefinite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-28">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 28 · Supplementary R22 · Mid 2 · 2023-03-04 · A(a) · 2 marks</span>
+<span class="study-example-question"><strong>Write quadratic form associated with A=\(\begin{bmatrix}1&amp;\dfrac{1}{2}&amp;1\\\dfrac{1}{2}&amp;3&amp;0\\1&amp;0&amp;0\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 2023-03-04 · A(a) · 2 marks</p>
+<p>Expand \(X^TAX\) with \(X=(x,y,z)^T\). The diagonal gives \(x^2+3y^2\). Symmetric pairs give \(2(1/2)xy+2xz+0yz\). Hence \(Q=x^2+xy+2xz+3y^2\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-29">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 29 · Supplementary R22 · Mid 2 · 2023-03-04 · B1 · 4 marks</span>
+<span class="study-example-question"><strong>Reduce 3x²+2y²+3z²−2xy−2yz to canonical form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 2023-03-04 · B1 · 4 marks</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}3&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;3\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-8\]</div>
+<div class="matrix-step">\[S=(5)+(9)+(5)=19\]</div>
+<div class="matrix-step">\[-\det A=-12\]</div>
+<div class="matrix-step">\[t^{3} - 8 t^{2} + 19 t - 12=0\]</div>
+<div class="matrix-step">\[\left(t - 4\right) \left(t - 3\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}2&amp;-1&amp;0\\-1&amp;1&amp;-1\\0&amp;-1&amp;2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(2)\) · \(R_2\gets R_2-(-1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;0\\0&amp;1&amp;-2\\0&amp;-2&amp;4\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{1}{2})\) · \(R_1\gets R_1-(- \dfrac{1}{2})R_2\) · \(R_3\gets R_3-(-1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}1\\2\\1\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;-1&amp;0\\-1&amp;-1&amp;-1\\0&amp;-1&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_1\gets R_1/(-1)\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;1\\0&amp;-1&amp;0\\0&amp;-1&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\) · \(R_1\gets R_1-(1)R_2\) · \(R_3\gets R_3-(-1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-3\\0\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=4\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;-1&amp;0\\-1&amp;-2&amp;-1\\0&amp;-1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_2\gets R_2-(-1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;0\\0&amp;-1&amp;-1\\0&amp;-1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\) · \(R_1\gets R_1-(1)R_2\) · \(R_3\gets R_3-(-1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}4\\-4\\4\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}1&amp;-1&amp;1\\2&amp;0&amp;-1\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{6}}{6},\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{3}}{3}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}1&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;4\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=u^{2} + 3 v^{2} + 4 w^{2}\]</div>
+<p>3 positive and 0 negative squares give rank 3, index 3 and signature 3. The form is positive definite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-qbank-30">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 30 · Supplementary R22 · Mid 2 · 2023-03-04 · B2 · 4 marks</span>
+<span class="study-example-question"><strong>Find rank, index and signature of quadratic form associated with A=\(\begin{bmatrix}2&amp;2&amp;0\\2&amp;5&amp;0\\0&amp;0&amp;3\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 2023-03-04 · B2 · 4 marks</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}2&amp;2&amp;0\\2&amp;5&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-10\]</div>
+<div class="matrix-step">\[S=(6)+(6)+(15)=27\]</div>
+<div class="matrix-step">\[-\det A=-18\]</div>
+<div class="matrix-step">\[t^{3} - 10 t^{2} + 27 t - 18=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t - 3\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;0\\2&amp;4&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(2)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;2\end{bmatrix}\]</div>
+<p>\(R_2\leftrightarrow R_3\) · \(R_2\gets R_2/(2)\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-2\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-2\\1\\0\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;2&amp;0\\2&amp;2&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_2\gets R_2-(2)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-2&amp;0\\0&amp;6&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(6)\) · \(R_1\gets R_1-(-2)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}0\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}0\\0\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-4&amp;2&amp;0\\2&amp;-1&amp;0\\0&amp;0&amp;-3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-4)\) · \(R_2\gets R_2-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;-6\end{bmatrix}\]</div>
+<p>\(R_2\leftrightarrow R_3\) · \(R_2\gets R_2/(-3)\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\2\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}6\\12\\0\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}-2&amp;0&amp;1\\1&amp;0&amp;2\\0&amp;1&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{5}}{5},1,\dfrac{\sqrt{5}}{5}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}1&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;6\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=u^{2} + 3 v^{2} + 6 w^{2}\]</div>
+<p>3 positive and 0 negative squares give rank 3, index 3 and signature 3. The form is positive definite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u2-mid1">
   <h3>Mid 1</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · R25 · Mid 1 · 2025-10-30 · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>Find eigenvalues of A=\(\begin{bmatrix}1&amp;-2\\-5&amp;4\end{bmatrix}\). Hence form a matrix whose eigenvalues are 1/6 and −1.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · A(c) · 2 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[\left(t - 4\right) \left(t - 1\right)-(10)\]</div>
+<div class="matrix-step">\[t^{2} - 5 t - 6=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t + 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}2&amp;-2\\-5&amp;5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(2)\) · \(R_2\gets R_2-(-5)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1\\0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-1\\-1\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-5&amp;-2\\-5&amp;-2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-5)\) · \(R_2\gets R_2-(-5)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;2\\0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-2\\5\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-12\\30\end{bmatrix}=\lambda v_2\]</div>
+<p>The reciprocals of \(6,-1\) are the required values. Divide the adjugate by the determinant \(-6\).</p>
+<div class="matrix-step">\[A^{-1}=\dfrac1{6}\begin{bmatrix}-4&amp;-2\\-5&amp;-1\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · R25 · Mid 1 · 2025-10-30 · A(d) · 2 marks</span>
+<span class="study-example-question"><strong>List applications of Cayley–Hamilton theorem.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · A(d) · 2 marks</p>
+<p>For a matrix of order \(n\), \(p(A)=0\) expresses \(A^n\) in lower powers. This reduces higher powers and polynomial expressions to degree below \(n\). If \(\det A\ne0\), multiplying by \(A^{-1}\) also yields the inverse.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · R25 · Mid 1 · 2025-10-30 · B3 · 8 marks</span>
+<span class="study-example-question"><strong>Find eigenvalues and corresponding eigenvectors of \(\begin{bmatrix}1&amp;1&amp;3\\1&amp;5&amp;1\\3&amp;1&amp;1\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B3 · 8 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-7\]</div>
+<div class="matrix-step">\[S=(4)+(-8)+(4)=0\]</div>
+<div class="matrix-step">\[-\det A=36\]</div>
+<div class="matrix-step">\[t^{3} - 7 t^{2} + 36=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t - 3\right) \left(t + 2\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}3&amp;1&amp;3\\1&amp;7&amp;1\\3&amp;1&amp;3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(3)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;1&amp;3\\0&amp;20&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{20}{3})\) · \(R_1\gets R_1-(\dfrac{1}{3})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}2\\0\\-2\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;1&amp;3\\1&amp;2&amp;1\\3&amp;1&amp;-2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;-3\\0&amp;5&amp;5\\0&amp;5&amp;5\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{5}{2})\) · \(R_1\gets R_1-(- \dfrac{1}{2})R_2\) · \(R_3\gets R_3-(\dfrac{5}{2})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}3\\-3\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-5&amp;1&amp;3\\1&amp;-1&amp;1\\3&amp;1&amp;-5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-5)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;-1&amp;-3\\0&amp;-4&amp;8\\0&amp;8&amp;-16\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{4}{5})\) · \(R_1\gets R_1-(- \dfrac{1}{5})R_2\) · \(R_3\gets R_3-(\dfrac{8}{5})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}6\\12\\6\end{bmatrix}=\lambda v_3\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic3">Class Notes · Worked eigenvalue problems</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · R25 · Mid 1 · 2025-10-30 · B4(a) · 4 marks</span>
+<span class="study-example-question"><strong>Using Cayley–Hamilton theorem express A⁵−4A⁴−7A³+11A²−A−10I as a linear polynomial in A, where A=\(\begin{bmatrix}1&amp;4\\2&amp;3\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B4(a) · 4 marks</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 1\right)-(8)\]</div>
+<div class="matrix-step">\[t^{2} - 4 t - 5=0\]</div>
+<div class="matrix-step">\[\left(t - 5\right) \left(t + 1\right)=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}9&amp;16\\8&amp;17\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{2} - 4 A - 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}\]</div>
+<p>Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{3} - 2 t + 3\]</div>
+<div class="matrix-step">\[r(t)=t - 86\]</div>
+<div class="matrix-step">\[F(A)=A - 86I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-85&amp;4\\2&amp;-83\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q5 · R25 · Mid 1 · 2025-10-30 · B4(b) · 4 marks</span>
+<span class="study-example-question"><strong>Show that \(\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\) is not diagonalizable.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B4(b) · 4 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[t\cdot t-0\]</div>
+<div class="matrix-step">\[t^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=0\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}0\\0\end{bmatrix}=\lambda v_1\]</div>
+<p>The eigenspaces together have dimension 1, less than the matrix order 2. No invertible modal matrix exists, so diagonalisation is impossible.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q6 · R22 · Mid 1 · 2023-10-31 · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>If A=\(\begin{bmatrix}2022&amp;-1&amp;2\\0&amp;2023&amp;3\\0&amp;0&amp;2024\end{bmatrix}\), write eigenvalues of Aᵀ and A⁻¹.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg; 04_02_Mid 1, Nov 2023.jpg · R22 · Mid 1 · 2023-10-31 · A(c) · 2 marks</p>
+<p>Transposition preserves the determinant. For a triangular matrix the characteristic polynomial is the product of \(t-a_{jj}\) over the diagonal entries. Thus \(A^T\) has roots \(2022,2023,2024\). Since \(AX=\lambda X\) implies \(A^{-1}X=X/\lambda\), the inverse has roots \(1/2022,1/2023,1/2024\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q7 · R22 · Mid 1 · 2023-10-31 · A(d) · 2 marks</span>
+<span class="study-example-question"><strong>Form the matrix whose eigenvalues are 3α−1, 3β−1, 3γ−1 where α,β,γ are eigenvalues of A=\(\begin{bmatrix}-1&amp;-2&amp;-3\\4&amp;5&amp;-6\\7&amp;-8&amp;9\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg; 04_02_Mid 1, Nov 2023.jpg · R22 · Mid 1 · 2023-10-31 · A(d) · 2 marks</p>
+<p>For each eigenpair, \((3A-I)X=(3\lambda-1)X\). Triple every entry and subtract one from each diagonal entry.</p>
+<div class="matrix-step">\[3A-I=\begin{bmatrix}-4&amp;-6&amp;-9\\12&amp;14&amp;-18\\21&amp;-24&amp;26\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q8 · R22 · Mid 1 · 2023-10-31 · B3 · 8 marks</span>
+<span class="study-example-question"><strong>State Cayley–Hamilton theorem, verify it on A=\(\begin{bmatrix}1&amp;-2&amp;2\\1&amp;-2&amp;3\\0&amp;-1&amp;2\end{bmatrix}\) and hence find its inverse.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg; 04_02_Mid 1, Nov 2023.jpg · R22 · Mid 1 · 2023-10-31 · B3 · 8 marks</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-1\]</div>
+<div class="matrix-step">\[S=(0)+(2)+(-1)=1\]</div>
+<div class="matrix-step">\[-\det A=-1\]</div>
+<div class="matrix-step">\[t^{3} - t^{2} + t - 1=0\]</div>
+<div class="matrix-step">\[\left(t - 1\right) \left(t^{2} + 1\right)=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;-1&amp;2\\-1&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}-1&amp;2&amp;-2\\-2&amp;2&amp;-1\\-1&amp;1&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - A^{2} + A - I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=A^{2} - A + I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-1&amp;2&amp;-2\\-2&amp;2&amp;-1\\-1&amp;1&amp;0\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q9 · R22 · Mid 1 · 2023-10-31 · B4 · 8 marks</span>
+<span class="study-example-question"><strong>Diagonalize A=\(\begin{bmatrix}3&amp;-1&amp;1\\-1&amp;5&amp;-1\\1&amp;-1&amp;3\end{bmatrix}\) and hence find A⁻¹ and A⁴.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg; 04_02_Mid 1, Nov 2023.jpg · R22 · Mid 1 · 2023-10-31 · B4 · 8 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-11\]</div>
+<div class="matrix-step">\[S=(14)+(8)+(14)=36\]</div>
+<div class="matrix-step">\[-\det A=-36\]</div>
+<div class="matrix-step">\[t^{3} - 11 t^{2} + 36 t - 36=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t - 3\right) \left(t - 2\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1&amp;1\\-1&amp;3&amp;-1\\1&amp;-1&amp;1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(-1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1&amp;1\\0&amp;2&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(2)\) · \(R_1\gets R_1-(-1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-2\\0\\2\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;-1&amp;1\\-1&amp;2&amp;-1\\1&amp;-1&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_1\gets R_1/(-1)\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-2&amp;1\\0&amp;-1&amp;1\\0&amp;1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\) · \(R_1\gets R_1-(-2)R_2\) · \(R_3\gets R_3-(1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}3\\3\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-3&amp;-1&amp;1\\-1&amp;-1&amp;-1\\1&amp;-1&amp;-3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-3)\) · \(R_2\gets R_2-(-1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;1&amp;-1\\0&amp;-2&amp;-4\\0&amp;-4&amp;-8\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{2}{3})\) · \(R_1\gets R_1-(\dfrac{1}{3})R_2\) · \(R_3\gets R_3-(- \dfrac{4}{3})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\-2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}6\\-12\\6\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}-1&amp;1&amp;1\\0&amp;1&amp;-2\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=-6\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}2&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;6\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{6}\begin{bmatrix}-3&amp;0&amp;3\\2&amp;2&amp;2\\1&amp;-2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{-1}=\dfrac1{6}\begin{bmatrix}3&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{-1}=\dfrac1{6}\begin{bmatrix}-3&amp;2&amp;1\\0&amp;2&amp;-2\\3&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{-1}=PD^{-1}P^{-1}\]</div>
+<div class="matrix-step">\[=\dfrac1{18}\begin{bmatrix}7&amp;1&amp;-2\\1&amp;4&amp;1\\-2&amp;1&amp;7\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}16&amp;0&amp;0\\0&amp;81&amp;0\\0&amp;0&amp;1296\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}-16&amp;81&amp;1296\\0&amp;81&amp;-2592\\16&amp;81&amp;1296\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}251&amp;-405&amp;235\\-405&amp;891&amp;-405\\235&amp;-405&amp;251\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q10 · R22 · Mid 1 · 2023-10-31 · B5 · 4 marks</span>
+<span class="study-example-question"><strong>Find eigenvalues of A=\(\begin{bmatrix}i&amp;0&amp;0\\0&amp;0&amp;i\\0&amp;i&amp;0\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">04_01_Mid 1, Nov 2023.jpg; 04_02_Mid 1, Nov 2023.jpg · R22 · Mid 1 · 2023-10-31 · B5 · 4 marks</p>
+<p>Expand down the first column, using \(i^2=-1\).</p>
+<div class="matrix-step">\[p(t)=(t-i)(t^2+1)\]</div>
+<div class="matrix-step">\[=(t-i)^2(t+i)\]</div>
+<p>Thus \(i\) has multiplicity two and \(-i\) has multiplicity one.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic3">Class Notes · Worked eigenvalue problems</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q11 · R22 · Mid 1 · 2023-01-10 FN · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>Let A=\(\begin{bmatrix}1&amp;-1&amp;2\\0&amp;2&amp;1\\0&amp;0&amp;4\end{bmatrix}\). Find eigenvalues of B=A²−2A+3I.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg; 07_02_Mid 1, Jan 2023.jpg · R22 · Mid 1 · 2023-01-10 FN · A(c) · 2 marks</p>
+<p>The triangular diagonal gives roots \(1,2,4\). On each eigenvector \(BX=(\lambda^2-2\lambda+3)X\). Substitution gives \(1-2+3=2\), \(4-4+3=3\) and \(16-8+3=11\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q12 · R22 · Mid 1 · 2023-01-10 FN · A(d) · 2 marks</span>
+<span class="study-example-question"><strong>Let D=\(\begin{bmatrix}1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{bmatrix}\) be spectral matrix and P=\(\begin{bmatrix}1&amp;1&amp;1\\2&amp;1&amp;1\\-2&amp;0&amp;1\end{bmatrix}\) be modal matrix of A. Find A.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg; 07_02_Mid 1, Jan 2023.jpg · R22 · Mid 1 · 2023-01-10 FN · A(d) · 2 marks</p>
+<p>From \(AP=PD\), scale the columns by \(1,2,3\) and multiply on the right by the inverse. Transpose the cofactor matrix and divide by \(\det P=-1\).</p>
+<div class="matrix-step">\[PD=\begin{bmatrix}1&amp;2&amp;3\\2&amp;2&amp;3\\-2&amp;0&amp;3\end{bmatrix}\]</div>
+<div class="matrix-step">\[P^{-1}=\begin{bmatrix}-1&amp;1&amp;0\\4&amp;-3&amp;-1\\-2&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[A=PDP^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}1&amp;1&amp;1\\0&amp;2&amp;1\\-4&amp;4&amp;3\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q13 · R22 · Mid 1 · 2023-01-10 FN · B3 · 8 marks</span>
+<span class="study-example-question"><strong>Find eigenvalues and eigenvectors of A=\(\begin{bmatrix}6&amp;-2&amp;2\\-2&amp;3&amp;-1\\2&amp;-1&amp;3\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg; 07_02_Mid 1, Jan 2023.jpg · R22 · Mid 1 · 2023-01-10 FN · B3 · 8 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-12\]</div>
+<div class="matrix-step">\[S=(14)+(14)+(8)=36\]</div>
+<div class="matrix-step">\[-\det A=-32\]</div>
+<div class="matrix-step">\[t^{3} - 12 t^{2} + 36 t - 32=0\]</div>
+<div class="matrix-step">\[\left(t - 8\right) \left(t - 2\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}4&amp;-2&amp;2\\-2&amp;1&amp;-1\\2&amp;-1&amp;1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(4)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\2\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}2\\4\\0\end{bmatrix}=\lambda v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\0\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-2\\0\\4\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=8\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;-2&amp;2\\-2&amp;-5&amp;-1\\2&amp;-1&amp;-5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;-1\\0&amp;-3&amp;-3\\0&amp;-3&amp;-3\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-3)\) · \(R_1\gets R_1-(1)R_2\) · \(R_3\gets R_3-(-3)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-2\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}2\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}16\\-8\\8\end{bmatrix}=\lambda v_3\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic3">Class Notes · Worked eigenvalue problems</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-mid-1-14">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q14 · R22 · Mid 1 · 2023-01-10 FN · B4 · 8 marks</span>
+<span class="study-example-question"><strong>Verify Cayley–Hamilton theorem for A=\(\begin{bmatrix}4&amp;6&amp;6\\1&amp;3&amp;2\\-1&amp;-4&amp;-3\end{bmatrix}\) and hence find A⁻².</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">07_01_Mid 1, Jan 2023.jpg; 07_02_Mid 1, Jan 2023.jpg · R22 · Mid 1 · 2023-01-10 FN · B4 · 8 marks</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-4\]</div>
+<div class="matrix-step">\[S=(6)+(-6)+(-1)=-1\]</div>
+<div class="matrix-step">\[-\det A=4\]</div>
+<div class="matrix-step">\[t^{3} - 4 t^{2} - t + 4=0\]</div>
+<div class="matrix-step">\[\left(t - 4\right) \left(t - 1\right) \left(t + 1\right)=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}16&amp;18&amp;18\\5&amp;7&amp;6\\-5&amp;-6&amp;-5\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}64&amp;78&amp;78\\21&amp;27&amp;26\\-21&amp;-28&amp;-27\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 4 A^{2} - A + 4I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=- \dfrac{A^{2}}{4} + A + \dfrac{1}{4}I\]</div>
+<div class="matrix-step">\[=\dfrac1{4}\begin{bmatrix}1&amp;6&amp;6\\-1&amp;6&amp;2\\1&amp;-10&amp;-6\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{-2}=(A^{-1})^2\]</div>
+<div class="matrix-step">\[=\dfrac1{16}\begin{bmatrix}1&amp;-18&amp;-18\\-5&amp;10&amp;-6\\5&amp;6&amp;22\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u2-endsem">
   <h3>End Sem</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · R25 · End Sem · 2026-01 · A(b) · 2 marks</span>
+<span class="study-example-question"><strong>Find characteristic equation of A=\(\begin{bmatrix}2&amp;4\\3&amp;3\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · 2026-01 · A(b) · 2 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 2\right)-(12)\]</div>
+<div class="matrix-step">\[t^{2} - 5 t - 6=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t + 1\right)=0\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · R25 · End Sem · 2026-01 · B3(a) · 5 marks</span>
+<span class="study-example-question"><strong>Determine eigenvalues and corresponding eigenvectors of A=\(\begin{bmatrix}2&amp;2&amp;1\\1&amp;3&amp;1\\1&amp;2&amp;2\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · 2026-01 · B3(a) · 5 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-7\]</div>
+<div class="matrix-step">\[S=(4)+(3)+(4)=11\]</div>
+<div class="matrix-step">\[-\det A=-5\]</div>
+<div class="matrix-step">\[t^{3} - 7 t^{2} + 11 t - 5=0\]</div>
+<div class="matrix-step">\[\left(t - 5\right) \left(t - 1\right)^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;1\\1&amp;2&amp;1\\1&amp;2&amp;1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;2&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-2\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-2\\1\\0\end{bmatrix}=\lambda v_1\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-1\\0\\1\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=5\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-3&amp;2&amp;1\\1&amp;-2&amp;1\\1&amp;2&amp;-3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-3)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;-2&amp;-1\\0&amp;-4&amp;4\\0&amp;8&amp;-8\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{4}{3})\) · \(R_1\gets R_1-(- \dfrac{2}{3})R_2\) · \(R_3\gets R_3-(\dfrac{8}{3})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}5\\5\\5\end{bmatrix}=\lambda v_3\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic3">Class Notes · Worked eigenvalue problems</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · R25 · End Sem · 2026-01 · B3(b) · 5 marks</span>
+<span class="study-example-question"><strong>Verify Cayley–Hamilton theorem for A=\(\begin{bmatrix}1&amp;0&amp;3\\2&amp;1&amp;-1\\1&amp;-1&amp;1\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · 2026-01 · B3(b) · 5 marks</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-3\]</div>
+<div class="matrix-step">\[S=(1)+(-2)+(0)=-1\]</div>
+<div class="matrix-step">\[-\det A=9\]</div>
+<div class="matrix-step">\[t^{3} - 3 t^{2} - t + 9=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}4&amp;-3&amp;6\\3&amp;2&amp;4\\0&amp;-2&amp;5\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}4&amp;-9&amp;21\\11&amp;-2&amp;11\\1&amp;-7&amp;7\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - 3 A^{2} - A + 9I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · R25 · End Sem · 2026-01 · B4 · 10 marks</span>
+<span class="study-example-question"><strong>Diagonalize A=\(\begin{bmatrix}8&amp;-6&amp;2\\-6&amp;7&amp;-4\\2&amp;-4&amp;3\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · 2026-01 · B4 · 10 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-18\]</div>
+<div class="matrix-step">\[S=(20)+(20)+(5)=45\]</div>
+<div class="matrix-step">\[-\det A=0\]</div>
+<div class="matrix-step">\[t^{3} - 18 t^{2} + 45 t=0\]</div>
+<div class="matrix-step">\[t \left(t - 15\right) \left(t - 3\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=0\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}8&amp;-6&amp;2\\-6&amp;7&amp;-4\\2&amp;-4&amp;3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(8)\) · \(R_2\gets R_2-(-6)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;-3&amp;1\\0&amp;10&amp;-10\\0&amp;-10&amp;10\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{5}{2})\) · \(R_1\gets R_1-(- \dfrac{3}{4})R_2\) · \(R_3\gets R_3-(- \dfrac{5}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;-1\\0&amp;2&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\2\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}0\\0\\0\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}5&amp;-6&amp;2\\-6&amp;4&amp;-4\\2&amp;-4&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(5)\) · \(R_2\gets R_2-(-6)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;-6&amp;2\\0&amp;-16&amp;-8\\0&amp;-8&amp;-4\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{16}{5})\) · \(R_1\gets R_1-(- \dfrac{6}{5})R_2\) · \(R_3\gets R_3-(- \dfrac{8}{5})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;2\\0&amp;2&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-2\\-1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-6\\-3\\6\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=15\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-7&amp;-6&amp;2\\-6&amp;-8&amp;-4\\2&amp;-4&amp;-12\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-7)\) · \(R_2\gets R_2-(-6)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;6&amp;-2\\0&amp;-20&amp;-40\\0&amp;-40&amp;-80\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{20}{7})\) · \(R_1\gets R_1-(\dfrac{6}{7})R_2\) · \(R_3\gets R_3-(- \dfrac{40}{7})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-2\\0&amp;1&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}2\\-2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}30\\-30\\15\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}1&amp;-2&amp;2\\2&amp;-1&amp;-2\\2&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=27\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}0&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;15\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{9}\begin{bmatrix}1&amp;2&amp;2\\-2&amp;-1&amp;2\\2&amp;-2&amp;1\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q5 · R22 · End Sem · 2024-01 · A(b) · 2 marks</span>
+<span class="study-example-question"><strong>Find eigenvalues of A=\(\begin{bmatrix}5&amp;4\\1&amp;2\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · 2024-01 · A(b) · 2 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[\left(t - 5\right) \left(t - 2\right)-(4)\]</div>
+<div class="matrix-step">\[t^{2} - 7 t + 6=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}4&amp;4\\1&amp;1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(4)\) · \(R_2\gets R_2-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1\\0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-1\\1\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;4\\1&amp;-4\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_2\gets R_2-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-4\\0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}4\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}24\\6\end{bmatrix}=\lambda v_2\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic3">Class Notes · Worked eigenvalue problems</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q6 · R22 · End Sem · 2024-01 · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>Find index and signature of x₁²−2x₂²+3x₃².</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · 2024-01 · A(c) · 2 marks</p>
+<p>The diagonal coefficients are \(1,-2,3\). Two positive squares and one negative square give index \(2\) and signature \(2-1=1\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q7 · R22 · End Sem · 2024-01 · B3 · 10 marks</span>
+<span class="study-example-question"><strong>Diagonalize A=\(\begin{bmatrix}1&amp;0&amp;-1\\1&amp;2&amp;1\\2&amp;2&amp;3\end{bmatrix}\) and hence find A⁴.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · 2024-01 · B3 · 10 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-6\]</div>
+<div class="matrix-step">\[S=(2)+(5)+(4)=11\]</div>
+<div class="matrix-step">\[-\det A=-6\]</div>
+<div class="matrix-step">\[t^{3} - 6 t^{2} + 11 t - 6=0\]</div>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 2\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;0&amp;-1\\1&amp;1&amp;1\\2&amp;2&amp;2\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;1\\0&amp;0&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\) · \(R_1\gets R_1-(1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-1\\1\\0\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;0&amp;-1\\1&amp;0&amp;1\\2&amp;2&amp;1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;0&amp;0\\0&amp;2&amp;-1\end{bmatrix}\]</div>
+<p>\(R_2\leftrightarrow R_3\) · \(R_2\gets R_2/(2)\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;2\\0&amp;2&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}-2\\1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}-4\\2\\4\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;0&amp;-1\\1&amp;-1&amp;1\\2&amp;2&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(2)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;1\\0&amp;-2&amp;1\\0&amp;4&amp;-2\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\) · \(R_3\gets R_3-(2)R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;1\\0&amp;2&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}-1\\1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}-3\\3\\6\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}-1&amp;-2&amp;-1\\1&amp;1&amp;1\\0&amp;2&amp;2\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=2\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\dfrac1{2}\begin{bmatrix}0&amp;2&amp;-1\\-2&amp;-2&amp;0\\2&amp;2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;16&amp;0\\0&amp;0&amp;81\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}-1&amp;-32&amp;-81\\1&amp;16&amp;81\\0&amp;32&amp;162\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-49&amp;-50&amp;-40\\65&amp;66&amp;40\\130&amp;130&amp;81\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q8 · R22 · End Sem · 2024-01 · B4 · 10 marks</span>
+<span class="study-example-question"><strong>Show A=\(\begin{bmatrix}1&amp;-2&amp;2\\1&amp;-2&amp;3\\0&amp;-1&amp;2\end{bmatrix}\) satisfies its characteristic equation. Hence find (i) A⁻¹ (ii) A⁴.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · 2024-01 · B4 · 10 marks</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-1\]</div>
+<div class="matrix-step">\[S=(0)+(2)+(-1)=1\]</div>
+<div class="matrix-step">\[-\det A=-1\]</div>
+<div class="matrix-step">\[t^{3} - t^{2} + t - 1=0\]</div>
+<div class="matrix-step">\[\left(t - 1\right) \left(t^{2} + 1\right)=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}-1&amp;0&amp;0\\-1&amp;-1&amp;2\\-1&amp;0&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^3=\begin{bmatrix}-1&amp;2&amp;-2\\-2&amp;2&amp;-1\\-1&amp;1&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{3} - A^{2} + A - I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>Since \(\det A\ne0\), multiply by \(A^{-1}\) and isolate the inverse.</p>
+<div class="matrix-step">\[A^{-1}=A^{2} - A + I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-1&amp;2&amp;-2\\-2&amp;2&amp;-1\\-1&amp;1&amp;0\end{bmatrix}\]</div>
+<p>Multiply the characteristic identity by \(A\) and substitute for the highest power on the right.</p>
+<div class="matrix-step">\[A^4=A^{3} - A^{2} + A\]</div>
+<div class="matrix-step">\[=1I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q9 · R22 · End Sem · 2024-01 · B6 · 10 marks</span>
+<span class="study-example-question"><strong>Reduce 10x₁²+2x₂²+5x₃²−4x₁x₂−10x₁x₃+6x₂x₃ to canonical form and find nature, index and signature.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · 2024-01 · B6 · 10 marks</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}10&amp;-2&amp;-5\\-2&amp;2&amp;3\\-5&amp;3&amp;5\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-17\]</div>
+<div class="matrix-step">\[S=(16)+(25)+(1)=42\]</div>
+<div class="matrix-step">\[-\det A=0\]</div>
+<div class="matrix-step">\[t^{3} - 17 t^{2} + 42 t=0\]</div>
+<div class="matrix-step">\[t \left(t - 14\right) \left(t - 3\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=0\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}10&amp;-2&amp;-5\\-2&amp;2&amp;3\\-5&amp;3&amp;5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(10)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-5)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{10}\begin{bmatrix}10&amp;-2&amp;-5\\0&amp;16&amp;20\\0&amp;20&amp;25\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{8}{5})\) · \(R_1\gets R_1-(- \dfrac{1}{5})R_2\) · \(R_3\gets R_3-(2)R_2\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;0&amp;-1\\0&amp;4&amp;5\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\-5\\4\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}0\\0\\0\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}7&amp;-2&amp;-5\\-2&amp;-1&amp;3\\-5&amp;3&amp;2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(7)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-5)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;-2&amp;-5\\0&amp;-11&amp;11\\0&amp;11&amp;-11\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{11}{7})\) · \(R_1\gets R_1-(- \dfrac{2}{7})R_2\) · \(R_3\gets R_3-(\dfrac{11}{7})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}3\\3\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=14\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-4&amp;-2&amp;-5\\-2&amp;-12&amp;3\\-5&amp;3&amp;-9\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-4)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-5)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;2&amp;5\\0&amp;-44&amp;22\\0&amp;22&amp;-11\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-11)\) · \(R_1\gets R_1-(\dfrac{1}{2})R_2\) · \(R_3\gets R_3-(\dfrac{11}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;3\\0&amp;2&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}-3\\1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}-42\\14\\28\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}1&amp;1&amp;-3\\-5&amp;1&amp;1\\4&amp;1&amp;2\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{42}}{42},\dfrac{\sqrt{3}}{3},\dfrac{\sqrt{14}}{14}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}0&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;14\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=3 v^{2} + 14 w^{2}\]</div>
+<p>2 positive and 0 negative squares give rank 2, index 2 and signature 2. The form is positive semidefinite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q10 · R22 · End Sem · 2023-03 · A(b) · 2 marks</span>
+<span class="study-example-question"><strong>If A=\(\begin{bmatrix}3&amp;0&amp;2\\2&amp;0&amp;-2\\0&amp;1&amp;1\end{bmatrix}\), find eigenvalues of A².</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · 2023-03 · A(b) · 2 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-4\]</div>
+<div class="matrix-step">\[S=(0)+(3)+(2)=5\]</div>
+<div class="matrix-step">\[-\det A=-10\]</div>
+<div class="matrix-step">\[t^{3} - 4 t^{2} + 5 t - 10=0\]</div>
+<p>The supplied matrix gives a cubic without a rational root. Set \(t=x+4/3\) and multiply by 27. Then \(27x^3-9x-218=0\). Put \(3x=u+u^{-1}\), so \(u^3+u^{-3}=218\). Solving the quadratic in \(u^3\) gives the following choice and its three rotations.</p>
+<div class="matrix-step">\[c=\sqrt[3]{109+\sqrt{11880}}\]</div>
+<div class="matrix-step">\[u_k=c e^{2\pi ik/3},\quad k=0,1,2\]</div>
+<p>Since \(A^2X=t^2X\), the three exact eigenvalues are</p>
+<div class="matrix-step">\[\left(\dfrac{4+u_k+u_k^{-1}}{3}\right)^2\]</div>
+<p>Numerically these are \(11.525065\) and \(-2.762533\pm1.022327i\). Their sum is \(6=\mathrm{tr}(A^2)\) to rounding.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic2">Class Notes · Eigenvalue properties</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q11 · R22 · End Sem · 2023-03 · B3 · 10 marks</span>
+<span class="study-example-question"><strong>Diagonalize A=\(\begin{bmatrix}8&amp;-8&amp;-2\\4&amp;-3&amp;-2\\3&amp;-4&amp;1\end{bmatrix}\) and hence find A⁴.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · 2023-03 · B3 · 10 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-6\]</div>
+<div class="matrix-step">\[S=(8)+(14)+(-11)=11\]</div>
+<div class="matrix-step">\[-\det A=-6\]</div>
+<div class="matrix-step">\[t^{3} - 6 t^{2} + 11 t - 6=0\]</div>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 2\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}7&amp;-8&amp;-2\\4&amp;-4&amp;-2\\3&amp;-4&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(7)\) · \(R_2\gets R_2-(4)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;-8&amp;-2\\0&amp;4&amp;-6\\0&amp;-4&amp;6\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{4}{7})\) · \(R_1\gets R_1-(- \dfrac{8}{7})R_2\) · \(R_3\gets R_3-(- \dfrac{4}{7})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;-4\\0&amp;2&amp;-3\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}4\\3\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}4\\3\\2\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}6&amp;-8&amp;-2\\4&amp;-5&amp;-2\\3&amp;-4&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(6)\) · \(R_2\gets R_2-(4)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;-4&amp;-1\\0&amp;1&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{1}{3})\) · \(R_1\gets R_1-(- \dfrac{4}{3})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-3\\0&amp;1&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}3\\2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}6\\4\\2\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}5&amp;-8&amp;-2\\4&amp;-6&amp;-2\\3&amp;-4&amp;-2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(5)\) · \(R_2\gets R_2-(4)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;-8&amp;-2\\0&amp;2&amp;-2\\0&amp;4&amp;-4\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{2}{5})\) · \(R_1\gets R_1-(- \dfrac{8}{5})R_2\) · \(R_3\gets R_3-(\dfrac{4}{5})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-2\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}2\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}6\\3\\3\end{bmatrix}=\lambda v_3\]</div>
+<p>Put the columns in root order. The checks above give \(AP=PD\).</p>
+<div class="matrix-step">\[P=\begin{bmatrix}4&amp;3&amp;2\\3&amp;2&amp;1\\2&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[\det P=-1\ne0\]</div>
+<div class="matrix-step">\[D=\begin{bmatrix}1&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{bmatrix}\]</div>
+<p>Use \(P^{-1}=\operatorname{adj}(P)/\det P\), transposing the cofactor matrix. Thus \(P^{-1}AP=D\).</p>
+<div class="matrix-step">\[P^{-1}=\begin{bmatrix}-1&amp;1&amp;1\\1&amp;0&amp;-2\\1&amp;-2&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[D^{4}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;16&amp;0\\0&amp;0&amp;81\end{bmatrix}\]</div>
+<div class="matrix-step">\[PD^{4}=\begin{bmatrix}4&amp;48&amp;162\\3&amp;32&amp;81\\2&amp;16&amp;81\end{bmatrix}\]</div>
+<div class="matrix-step">\[A^{4}=PD^{4}P^{-1}\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}206&amp;-320&amp;70\\110&amp;-159&amp;20\\95&amp;-160&amp;51\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q12 · R22 · End Sem · 2023-03 · B4 · 10 marks</span>
+<span class="study-example-question"><strong>Find eigenvalues and eigenvectors of A=\(\begin{bmatrix}2&amp;0&amp;1\\0&amp;2&amp;0\\1&amp;0&amp;2\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · 2023-03 · B4 · 10 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-6\]</div>
+<div class="matrix-step">\[S=(4)+(3)+(4)=11\]</div>
+<div class="matrix-step">\[-\det A=-6\]</div>
+<div class="matrix-step">\[t^{3} - 6 t^{2} + 11 t - 6=0\]</div>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 2\right) \left(t - 1\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=1\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;1\end{bmatrix}\]</div>
+<p>\(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_3\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{bmatrix}\]</div>
+<p>\(R_2\leftrightarrow R_3\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}0\\1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}0\\2\\0\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-1&amp;0&amp;1\\0&amp;-1&amp;0\\1&amp;0&amp;-1\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-1)\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;-1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}3\\0\\3\end{bmatrix}=\lambda v_3\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic3">Class Notes · Worked eigenvalue problems</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-end-sem-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q13 · R22 · End Sem · 2023-03 · B6 · 10 marks</span>
+<span class="study-example-question"><strong>Reduce 3x²+5y²+3z²−2yz+2zx−2xy to canonical form using diagonalization and find nature, index and signature.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · 2023-03 · B6 · 10 marks</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}3&amp;-1&amp;1\\-1&amp;5&amp;-1\\1&amp;-1&amp;3\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-11\]</div>
+<div class="matrix-step">\[S=(14)+(8)+(14)=36\]</div>
+<div class="matrix-step">\[-\det A=-36\]</div>
+<div class="matrix-step">\[t^{3} - 11 t^{2} + 36 t - 36=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t - 3\right) \left(t - 2\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1&amp;1\\-1&amp;3&amp;-1\\1&amp;-1&amp;1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2-(-1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-1&amp;1\\0&amp;2&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(2)\) · \(R_1\gets R_1-(-1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}-2\\0\\2\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;-1&amp;1\\-1&amp;2&amp;-1\\1&amp;-1&amp;0\end{bmatrix}\]</div>
+<p>\(R_1\leftrightarrow R_2\) · \(R_1\gets R_1/(-1)\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;-2&amp;1\\0&amp;-1&amp;1\\0&amp;1&amp;-1\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-1)\) · \(R_1\gets R_1-(-2)R_2\) · \(R_3\gets R_3-(1)R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}3\\3\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-3&amp;-1&amp;1\\-1&amp;-1&amp;-1\\1&amp;-1&amp;-3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-3)\) · \(R_2\gets R_2-(-1)R_1\) · \(R_3\gets R_3-(1)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;1&amp;-1\\0&amp;-2&amp;-4\\0&amp;-4&amp;-8\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{2}{3})\) · \(R_1\gets R_1-(\dfrac{1}{3})R_2\) · \(R_3\gets R_3-(- \dfrac{4}{3})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\-2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}6\\-12\\6\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}-1&amp;1&amp;1\\0&amp;1&amp;-2\\1&amp;1&amp;1\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{3}}{3},\dfrac{\sqrt{6}}{6}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}2&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;6\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=2 u^{2} + 3 v^{2} + 6 w^{2}\]</div>
+<p>3 positive and 0 negative squares give rank 3, index 3 and signature 3. The form is positive definite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u2-faqs">
   <h3>FAQs</h3>
-  <p class="collection-status">No FAQs supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-faq-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · 6 out of 6 papers</span>
+<span class="study-example-question"><strong>Find eigenvalues and corresponding eigenvectors of \(\begin{bmatrix}1&amp;1&amp;3\\1&amp;5&amp;1\\3&amp;1&amp;1\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B3 · 8 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-7\]</div>
+<div class="matrix-step">\[S=(4)+(-8)+(4)=0\]</div>
+<div class="matrix-step">\[-\det A=36\]</div>
+<div class="matrix-step">\[t^{3} - 7 t^{2} + 36=0\]</div>
+<div class="matrix-step">\[\left(t - 6\right) \left(t - 3\right) \left(t + 2\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=-2\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}3&amp;1&amp;3\\1&amp;7&amp;1\\3&amp;1&amp;3\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(3)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{3}\begin{bmatrix}3&amp;1&amp;3\\0&amp;20&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{20}{3})\) · \(R_1\gets R_1-(\dfrac{1}{3})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}-1\\0\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}2\\0\\-2\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-2&amp;1&amp;3\\1&amp;2&amp;1\\3&amp;1&amp;-2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-2)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;-1&amp;-3\\0&amp;5&amp;5\\0&amp;5&amp;5\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{5}{2})\) · \(R_1\gets R_1-(- \dfrac{1}{2})R_2\) · \(R_3\gets R_3-(\dfrac{5}{2})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\-1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}3\\-3\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=6\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-5&amp;1&amp;3\\1&amp;-1&amp;1\\3&amp;1&amp;-5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-5)\) · \(R_2\gets R_2-(1)R_1\) · \(R_3\gets R_3-(3)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{5}\begin{bmatrix}5&amp;-1&amp;-3\\0&amp;-4&amp;8\\0&amp;8&amp;-16\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{4}{5})\) · \(R_1\gets R_1-(- \dfrac{1}{5})R_2\) · \(R_3\gets R_3-(\dfrac{8}{5})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-2\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}1\\2\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}6\\12\\6\end{bmatrix}=\lambda v_3\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic3">Class Notes · Worked eigenvalue problems</a></p>
+<p>The count measures recurrence of the topic (Eigenvalues and eigenvectors) across six Mid 1 and End Sem papers. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-01">R25 · Mid 1 · 2025-10-30 · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-03">R25 · Mid 1 · 2025-10-30 · B3 · 8 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-06">R22 · Mid 1 · 2023-10-31 · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-07">R22 · Mid 1 · 2023-10-31 · A(d) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-10">R22 · Mid 1 · 2023-10-31 · B5 · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-11">R22 · Mid 1 · 2023-01-10 FN · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-13">R22 · Mid 1 · 2023-01-10 FN · B3 · 8 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-01">R25 · End Sem · 2026-01 · A(b) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-02">R25 · End Sem · 2026-01 · B3(a) · 5 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-05">R22 · End Sem · 2024-01 · A(b) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-10">R22 · End Sem · 2023-03 · A(b) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-12">R22 · End Sem · 2023-03 · B4 · 10 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-faq-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · 5 out of 6 papers</span>
+<span class="study-example-question"><strong>Using Cayley–Hamilton theorem express A⁵−4A⁴−7A³+11A²−A−10I as a linear polynomial in A, where A=\(\begin{bmatrix}1&amp;4\\2&amp;3\end{bmatrix}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B4(a) · 4 marks</p>
+<p>If \(p(t)=\det(tI-A)\) for a square matrix, then \(p(A)=0\), with the constant term multiplied by \(I\).</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[\left(t - 3\right) \left(t - 1\right)-(8)\]</div>
+<div class="matrix-step">\[t^{2} - 4 t - 5=0\]</div>
+<div class="matrix-step">\[\left(t - 5\right) \left(t + 1\right)=0\]</div>
+<p>Multiply successive powers and substitute entry by entry.</p>
+<div class="matrix-step">\[A^2=\begin{bmatrix}9&amp;16\\8&amp;17\end{bmatrix}\]</div>
+<div class="matrix-step">\[p(A)=A^{2} - 4 A - 5I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}\]</div>
+<p>Let \(F(t)\) be the given polynomial. Divide by \(p(t)\), cancelling the leading term at each step. Since \(p(A)=0\), only the remainder survives.</p>
+<div class="matrix-step">\[F(t)=p(t)q(t)+r(t)\]</div>
+<div class="matrix-step">\[q(t)=t^{3} - 2 t + 3\]</div>
+<div class="matrix-step">\[r(t)=t - 86\]</div>
+<div class="matrix-step">\[F(A)=A - 86I\]</div>
+<div class="matrix-step">\[=\begin{bmatrix}-85&amp;4\\2&amp;-83\end{bmatrix}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic1">Class Notes · Characteristic equation</a></p>
+<p>The count measures recurrence of the topic (Cayley–Hamilton) across six Mid 1 and End Sem papers. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-02">R25 · Mid 1 · 2025-10-30 · A(d) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-04">R25 · Mid 1 · 2025-10-30 · B4(a) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-08">R22 · Mid 1 · 2023-10-31 · B3 · 8 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-14">R22 · Mid 1 · 2023-01-10 FN · B4 · 8 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-03">R25 · End Sem · 2026-01 · B3(b) · 5 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-08">R22 · End Sem · 2024-01 · B4 · 10 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-faq-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · 6 out of 6 papers</span>
+<span class="study-example-question"><strong>Show that \(\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\) is not diagonalizable.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B4(b) · 4 marks</p>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<div class="matrix-step">\[t\cdot t-0\]</div>
+<div class="matrix-step">\[t^{2}=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=0\)</strong> (multiplicity 2)</p>
+<div class="matrix-step">\[\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\0\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}0\\0\end{bmatrix}=\lambda v_1\]</div>
+<p>The eigenspaces together have dimension 1, less than the matrix order 2. No invertible modal matrix exists, so diagonalisation is impossible.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic5">Class Notes · Diagonalisation</a></p>
+<p>The count measures recurrence of the topic (Diagonalisation) across six Mid 1 and End Sem papers. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-05">R25 · Mid 1 · 2025-10-30 · B4(b) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-09">R22 · Mid 1 · 2023-10-31 · B4 · 8 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-mid-1-12">R22 · Mid 1 · 2023-01-10 FN · A(d) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-04">R25 · End Sem · 2026-01 · B4 · 10 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-07">R22 · End Sem · 2024-01 · B3 · 10 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-11">R22 · End Sem · 2023-03 · B3 · 10 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u2-faq-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · 2 out of 6 papers</span>
+<span class="study-example-question"><strong>Reduce 10x₁²+2x₂²+5x₃²−4x₁x₂−10x₁x₃+6x₂x₃ to canonical form and find nature, index and signature.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · 2024-01 · B6 · 10 marks</p>
+<p>In \(Q=X^TAX\), each mixed coefficient is \(2a_{ij}\). Keep the square coefficients on the diagonal.</p>
+<div class="matrix-step">\[A=\begin{bmatrix}10&amp;-2&amp;-5\\-2&amp;2&amp;3\\-5&amp;3&amp;5\end{bmatrix}\]</div>
+<p>Expand \(p(t)=\det(tI-A)\).</p>
+<p>The coefficients of \(t^2,t,1\) are respectively the negative trace, the sum of the three principal minors of order two and the negative determinant.</p>
+<div class="matrix-step">\[-\mathrm{tr}(A)=-17\]</div>
+<div class="matrix-step">\[S=(16)+(25)+(1)=42\]</div>
+<div class="matrix-step">\[-\det A=0\]</div>
+<div class="matrix-step">\[t^{3} - 17 t^{2} + 42 t=0\]</div>
+<div class="matrix-step">\[t \left(t - 14\right) \left(t - 3\right)=0\]</div>
+<p>Row-reduce \((A-\lambda I)X=0\) for each root. Choose free coordinates to give independent columns.</p>
+<p><strong>\(\lambda=0\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}10&amp;-2&amp;-5\\-2&amp;2&amp;3\\-5&amp;3&amp;5\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(10)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-5)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{10}\begin{bmatrix}10&amp;-2&amp;-5\\0&amp;16&amp;20\\0&amp;20&amp;25\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(\dfrac{8}{5})\) · \(R_1\gets R_1-(- \dfrac{1}{5})R_2\) · \(R_3\gets R_3-(2)R_2\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;0&amp;-1\\0&amp;4&amp;5\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_1=\begin{bmatrix}1\\-5\\4\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_1=\begin{bmatrix}0\\0\\0\end{bmatrix}=\lambda v_1\]</div>
+<p><strong>\(\lambda=3\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}7&amp;-2&amp;-5\\-2&amp;-1&amp;3\\-5&amp;3&amp;2\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(7)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-5)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{7}\begin{bmatrix}7&amp;-2&amp;-5\\0&amp;-11&amp;11\\0&amp;11&amp;-11\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(- \dfrac{11}{7})\) · \(R_1\gets R_1-(- \dfrac{2}{7})R_2\) · \(R_3\gets R_3-(\dfrac{11}{7})R_2\)</p>
+<div class="matrix-step">\[\begin{bmatrix}1&amp;0&amp;-1\\0&amp;1&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_2=\begin{bmatrix}1\\1\\1\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_2=\begin{bmatrix}3\\3\\3\end{bmatrix}=\lambda v_2\]</div>
+<p><strong>\(\lambda=14\)</strong> (multiplicity 1)</p>
+<div class="matrix-step">\[\begin{bmatrix}-4&amp;-2&amp;-5\\-2&amp;-12&amp;3\\-5&amp;3&amp;-9\end{bmatrix}\]</div>
+<p>\(R_1\gets R_1/(-4)\) · \(R_2\gets R_2-(-2)R_1\) · \(R_3\gets R_3-(-5)R_1\)</p>
+<div class="matrix-step">\[\dfrac1{4}\begin{bmatrix}4&amp;2&amp;5\\0&amp;-44&amp;22\\0&amp;22&amp;-11\end{bmatrix}\]</div>
+<p>\(R_2\gets R_2/(-11)\) · \(R_1\gets R_1-(\dfrac{1}{2})R_2\) · \(R_3\gets R_3-(\dfrac{11}{2})R_2\)</p>
+<div class="matrix-step">\[\dfrac1{2}\begin{bmatrix}2&amp;0&amp;3\\0&amp;2&amp;-1\\0&amp;0&amp;0\end{bmatrix}\]</div>
+<div class="matrix-step">\[v_3=\begin{bmatrix}-3\\1\\2\end{bmatrix}\]</div>
+<div class="matrix-step">\[Av_3=\begin{bmatrix}-42\\14\\28\end{bmatrix}=\lambda v_3\]</div>
+<p>Normalise the three mutually perpendicular columns. With \(Y=(u,v,w)^T\), the required transformation is \(X=PY\), in the original variable order.</p>
+<div class="matrix-step">\[V=\begin{bmatrix}1&amp;1&amp;-3\\-5&amp;1&amp;1\\4&amp;1&amp;2\end{bmatrix}\]</div>
+<div class="matrix-step">\[P=V\operatorname{diag}\left(\dfrac{\sqrt{42}}{42},\dfrac{\sqrt{3}}{3},\dfrac{\sqrt{14}}{14}\right)\]</div>
+<div class="matrix-step">\[P^TP=I,\quad P^TAP=\begin{bmatrix}0&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;14\end{bmatrix}\]</div>
+<div class="matrix-step">\[Q=3 v^{2} + 14 w^{2}\]</div>
+<p>2 positive and 0 negative squares give rank 2, index 2 and signature 2. The form is positive semidefinite.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-2-class-notes.html#topic7">Class Notes · Quadratic forms</a></p>
+<p>The count measures recurrence of the topic (Quadratic forms) across six Mid 1 and End Sem papers. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-06">R22 · End Sem · 2024-01 · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-09">R22 · End Sem · 2024-01 · B6 · 10 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u2-end-sem-13">R22 · End Sem · 2023-03 · B6 · 10 marks</a></li>
+</ul>
+</div>
+</details>
 </section>
 </section>
 <section class="document-page teacher-notes-unit" id="unit-3">
