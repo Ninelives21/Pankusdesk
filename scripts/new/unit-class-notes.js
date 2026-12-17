@@ -93,7 +93,8 @@ async function renderClassDocument(page, subject, subjectUrl, unit) {
 		if (!response.ok) throw new Error('Could not load topic notes.');
 		page.classList.add('topic-notes');
 		body.innerHTML = await response.text();
-		page.querySelector('header').append(body.querySelector('.class-notes-policy'));
+		const policy = body.querySelector(':scope > .class-notes-policy');
+		if (policy) page.querySelector('header').append(policy);
 	} else if (subject.classNotes.availableUnits.includes(unit.number)) {
 		const entries = await loadEntries(subject, subjectUrl, unit.number);
 		body.innerHTML = entries.map(({entry}) => renderEntry(entry)).join('');
@@ -112,18 +113,33 @@ async function renderClassDocument(page, subject, subjectUrl, unit) {
 	}
 
 	const nav = page.querySelector('[data-topic-nav]');
-	for (const section of body.children) {
-		const heading = section.querySelector('h2');
-		const header = section.querySelector('.class-notes-entry-header');
+	// Fragments may include non-topic siblings. Legacy lessons use articles.
+	const sections = body.querySelectorAll(':scope > section, :scope > article.class-notes-entry');
+	for (const section of sections) {
+		const header = section.querySelector(':scope > .class-notes-entry-header');
+		const heading = (header || section).querySelector(':scope > h2');
+		const title = heading?.textContent.trim();
+		const id = section.id;
+		if (!title || !id.trim() || document.getElementById(id) !== section) {
+			// Keep the original content visible even when it cannot be indexed.
+			console.warn('Class notes entry needs a heading and a unique anchor', section);
+			continue;
+		}
 		if (header) {
 			header.before(heading);
 			header.replaceWith(...header.children);
 		}
 		section.className = 'document-page';
 		const link = document.createElement('a');
-		link.href = location.pathname + location.search + '#' + section.id;
-		link.textContent = heading.textContent;
+		link.href = location.pathname + location.search + '#' + encodeURIComponent(id);
+		link.textContent = title;
 		nav.append(link);
+	}
+	if (!sections.length || nav.childElementCount !== sections.length) {
+		const warning = document.createElement('p');
+		warning.className = 'class-notes-error';
+		warning.textContent = 'The contents list is incomplete. Please scroll through the notes below.';
+		nav.before(warning);
 	}
 }
 
