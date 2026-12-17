@@ -107,8 +107,8 @@ def build():
         shutil.copyfile(source, target)
     # Preserve every file byte-for-byte, including the external legacy landing link.
     files = [p for p in OUT.rglob('*') if p.is_file()]
-    if inventory(files)['bytes'] > 356 * 1024 * 1024:
-        raise RuntimeError('College output exceeds the 356 MiB deployment budget')
+    if inventory(files)['bytes'] > 380 * 1024 * 1024:
+        raise RuntimeError('College output exceeds the 380 MiB deployment budget')
     sources = source_files()
     eligible = [p for p in sources if p.relative_to(ROOT).parts[0] not in LEGACY]
     report = {
