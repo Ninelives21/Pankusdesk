@@ -29,11 +29,17 @@
   #unit-3 mjx-container:not([display]) { font-size: 95% !important; }
   #unit-3 .matrix-step { margin-inline: -10px; font-size: .8rem; }
 }
+#unit-4 details { scroll-margin-top: 6rem; }
+#unit-4 .study-example-question, #unit-4 .document-source { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #unit-4 mjx-container:not([display]) { font-size: 94% !important; }
+  #unit-4 .matrix-step { margin-inline: -10px; font-size: .8rem; }
+}
 </style>
 <script>
 function revealMatrixQuestion() {
   const question = document.getElementById(location.hash.slice(1));
-  if (!question?.matches(':is(#unit-1, #unit-2, #unit-3) details.collection-question')) return;
+  if (!question?.matches(':is(#unit-1, #unit-2, #unit-3, #unit-4) details.collection-question')) return;
   question.open = true;
   question.scrollIntoView({ block: 'start' });
 }
@@ -3901,19 +3907,1404 @@ addEventListener('hashchange', revealMatrixQuestion);
 <p class="document-source"><a href="college/1-1/matrices-calculus/unit-4-class-notes.html">Unit 4 class notes</a></p>
 <section class="bank-source-group teacher-note-subsection" id="u4-qbank">
   <h3>QBank</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 1 · Worksheet · Short 1</span>
+<span class="study-example-question"><strong>Define (a) Jacobian (b) functional dependence.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 1</p>
+<p>(a) For differentiable outputs \(u,v\) of inputs \(x,y\), the Jacobian is the determinant of the derivative matrix. Rows correspond to outputs, columns to inputs.</p>
+<div class="matrix-step">\[J=\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}u_x&amp;u_y\\v_x&amp;v_y\end{vmatrix}\]</div>
+<div class="matrix-step">\[=u_xv_y-u_yv_x.\]</div>
+<p>(b) Functional dependence means a nontrivial relation \(F(u,v)=0\) holds throughout the domain. For example \(v=u^2\) gives \(v-u^2=0\). At regular points of the relation the chain rule forces \(J=0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 2 · Worksheet · Short 2</span>
+<span class="study-example-question"><strong>If \(u=\tan^{-1}(y/x)\), find \(u_x\) at \((0,-1)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 2</p>
+<p><strong>Editorial note.</strong> The printed quotient requires \(x\ne0\), so \(u_x(0,-1)\) does not exist for this function.</p>
+<p>For \(x\ne0\), the chain rule gives \(u_x=(-y/x^2)/(1+y^2/x^2)\) \(=-y/(x^2+y^2)\). At fixed \(y=-1\) the two angle limits are opposite halves of \(\pi\). A smooth local angle for \(y&lt;0\) is \(-\pi/2-\arctan(x/y)\). Its derivative at the point is 1, but this requires a branch change.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 3 · Worksheet · Short 3</span>
+<span class="study-example-question"><strong>If \(u=x(1-y),\) \(v=xy\), find the Jacobian J.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 3</p>
+<p>In the forward direction \((x,y)\to(u,v)\), hold the other input fixed in each column.</p>
+<div class="matrix-step">\[J=\begin{vmatrix}1-y&amp;-x\\y&amp;x\end{vmatrix}\]</div>
+<div class="matrix-step">\[=x(1-y)+xy=x.\]</div>
+<p>A differentiable local inverse requires \(x\ne0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 4 · Worksheet · Short 4</span>
+<span class="study-example-question"><strong>If \(u=x^2-y^2,\) \(v=2xy\), find \(\partial(x,y)/\partial(u,v)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 4</p>
+<p>For \((x,y)\to(u,v)\) take the derivatives in order \(x,y\).</p>
+<div class="matrix-step">\[\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}2x&amp;-2y\\2y&amp;2x\end{vmatrix}\]</div>
+<div class="matrix-step">\[=4x^2+4y^2.\]</div>
+<p>The question asks for the reverse direction. Where \(x^2+y^2&gt;0\), the inverse function theorem gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y)}{\partial(u,v)}=\dfrac1{4(x^2+y^2)}.\]</div>
+<p>At the origin the forward matrix is singular.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 5 · Worksheet · Short 5</span>
+<span class="study-example-question"><strong>Find the Jacobian of the transformation \(x=r\cos\theta,\) \(y=r\sin\theta,\) \(z=z\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 5</p>
+<p><strong>Editorial note.</strong> The equations map cylindrical to Cartesian coordinates. The opposite direction has the reciprocal determinant.</p>
+<p>Write \(C=\cos\theta\), \(S=\sin\theta\). Differentiating in order \(r,\theta,z\) gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y,z)}{\partial(r,\theta,z)}\]</div>
+<div class="matrix-step">\[=\begin{vmatrix}C&amp;-rS&amp;0\\S&amp;rC&amp;0\\0&amp;0&amp;1\end{vmatrix}\]</div>
+<div class="matrix-step">\[=r(C^2+S^2)=r.\]</div>
+<p>For \(r&gt;0\) the reverse Jacobian is \(1/r\) locally. On the axis the angle is undefined.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 6 · Worksheet · Short 6</span>
+<span class="study-example-question"><strong>If \(x=u^2/v,\) \(y=v^2/u\), find \(\partial(u,v)/\partial(x,y)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 6</p>
+<p>Take \(uv\ne0\). First differentiate the given map \((u,v)\to(x,y)\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}2u/v&amp;-u^2/v^2\\-v^2/u^2&amp;2v/u\end{vmatrix}\]</div>
+<div class="matrix-step">\[=4-1=3.\]</div>
+<p>Since \(J\ne0\), the requested reverse determinant is \(1/J=1/3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 7 · Worksheet · Short 7</span>
+<span class="study-example-question"><strong>(a) When does \(f(x,y)\) have a maximum, minimum, or an inconclusive second derivative test? (b) Explain the procedure for finding maxima and minima.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 7</p>
+<p>At an interior stationary point of a twice continuously differentiable function, \(f_x=f_y=0\). Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>If \(D&gt;0\), the point is a strict local maximum for \(r&lt;0\) and a strict local minimum for \(r&gt;0\). If \(D&lt;0\) it is a saddle. For \(D=0\) inspect the sign of the change in \(f\) directly. For example \(x^4+y^4\) and \(x^4-y^4\) both have zero Hessian at zero, yet one has a minimum and the other a saddle.</p>
+<p>To find extrema, solve both first derivative equations simultaneously, classify each candidate, then evaluate \(f\) there. Inspect nonsmooth points, boundaries and limiting behaviour separately before claiming global extrema.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 8 · Worksheet · Short 8</span>
+<span class="study-example-question"><strong>Examine continuity at origin of \(f(x,y)=\) \(x^2/\sqrt{x^2+y^2}\) for \(x\ne 0\),\(y\ne 0\); redefine to make continuous.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 8</p>
+<p><strong>Editorial note.</strong> The formula omits both axes, including the origin. Continuity there requires a specified value equal to the limit.</p>
+<p>A limit \(L\) means that for every \(\varepsilon&gt;0\) some \(\delta&gt;0\) makes \(\vert f-L\vert&lt;\varepsilon\) whenever \(0&lt;r&lt;\delta\) in the domain, where \(r=\sqrt{x^2+y^2}\). On \(y=mx\), \(m\ne0\), one gets \(\vert x\vert/\sqrt{1+m^2}\to0\). Different path limits would disprove existence, but agreement alone is insufficient.</p>
+<p>For every approach, \(0\le x^2/r\le r\). Take \(\delta=\varepsilon\) to prove the limit is zero. Use the same formula off the origin, giving \(f(x,0)=\vert x\vert\) and \(f(0,y)=0\) on the axes, and set \(f(0,0)=0\). This extension is continuous.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic1">Class Notes · Limits and continuity</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 9 · Worksheet · Short 9</span>
+<span class="study-example-question"><strong>Define (a) saddle point (b) stationary point.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 9</p>
+<p>A stationary point of a differentiable function has \(f_x=f_y=0\). A saddle has both higher and lower nearby values in every neighbourhood. For example \(x^2-y^2\) has zero gradient at the origin, yet is positive on the punctured horizontal axis and negative on the punctured vertical axis.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 10 · Worksheet · Short 10</span>
+<span class="study-example-question"><strong>State Euler’s theorem.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Short 10</p>
+<p>Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Indeed differentiate \(f(tx,ty)=t^nf(x,y)\) with respect to \(t\) at 1. Applying \(E\) once more gives \(E^2f=n^2f\). The product rule therefore gives</p>
+<div class="matrix-step">\[x^2f_{xx}+2xyf_{xy}+y^2f_{yy}\]</div>
+<div class="matrix-step">\[=n(n-1)f.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 11 · Worksheet · Partial differentiation 1</span>
+<span class="study-example-question"><strong>Check whether \(f_{xy}=f_{yx}\) for \(f=\tan^{-1}(x/y)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 1</p>
+<p>For \(y\ne0\) set \(D=x^2+y^2\). Apply the derivative \(1/(1+t^2)\) to \(t=x/y\). This gives \(f_x=y/D\) and \(f_y=-x/D\). The quotient rule yields</p>
+<div class="matrix-step">\[f_{xy}=(D-2y^2)/D^2,\]</div>
+<div class="matrix-step">\[f_{yx}=(-D+2x^2)/D^2.\]</div>
+<p>Both equal \((x^2-y^2)/D^2\), as expected on this smooth domain.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 12 · Worksheet · Partial differentiation 2</span>
+<span class="study-example-question"><strong>If \(f=\) \(\log(x^2+y^2)+\tan^{-1}(y/x)\), prove \(f_{xx}+f_{yy}=0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 2</p>
+<p>Put \(D=x^2+y^2\) and require \(x\ne0\). The logarithm contributes \((2x,2y)/D\), the angle \((-y,x)/D\). Thus \(f_x=(2x-y)/D\) and \(f_y=(2y+x)/D\). Differentiating again,</p>
+<div class="matrix-step">\[D^2 f_{xx}=2D-2x(2x-y),\]</div>
+<div class="matrix-step">\[D^2 f_{yy}=2D-2y(2y+x).\]</div>
+<p>Adding gives \(4D-4x^2-4y^2=0\), hence the required sum is zero.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 13 · Worksheet · Partial differentiation 3</span>
+<span class="study-example-question"><strong>If \(x^x y^y z^z=e\), show that at \(x=y=z\), \(z_{xy}=\) \(-(x\log(ex))^{-1}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 3</p>
+<p>For positive variables take logarithms, treating \(z\) as a function of independent \(x,y\). With \(h(t)=t\log t\), the equation becomes \(h(x)+h(y)+h(z)=1\). Put \(L(t)=h&#x27;(t)=\log(et)\). Where \(L(z)\ne0\), implicit differentiation gives</p>
+<div class="matrix-step">\[z_x=-L(x)/L(z),\quad z_y=-L(y)/L(z).\]</div>
+<p>Differentiate \(L(x)+L(z)z_x=0\) in \(y\). Since \(L&#x27;(z)=1/z\),</p>
+<div class="matrix-step">\[L(z)z_{xy}+z_xz_y/z=0.\]</div>
+<p>At equality \(3x\log x=1\) implies \(x&gt;1\), so \(L(x)\ne0\) and \(z_x=z_y=-1\). Thus \(z_{xy}=-1/[x\log(ex)]\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-14">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 14 · Worksheet · Partial differentiation 4</span>
+<span class="study-example-question"><strong>If \(u=f(r),\) \(x=r\cos\theta,\) \(y=r\sin\theta\), prove \(u_{xx}\) \(+u_{yy}=f&#x27;&#x27;(r)+f&#x27;(r)/r\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 4</p>
+<p>Assume \(f\) is twice differentiable and \(r=\sqrt{x^2+y^2}&gt;0\). Then \(r_x=x/r\), \(r_y=y/r\). From \(u_x=f&#x27;(r)x/r\) and \(u_y=f&#x27;(r)y/r\), the product rule gives</p>
+<div class="matrix-step">\[u_{xx}=f&#x27;&#x27;(r)x^2/r^2+f&#x27;(r)y^2/r^3,\]</div>
+<div class="matrix-step">\[u_{yy}=f&#x27;&#x27;(r)y^2/r^2+f&#x27;(r)x^2/r^3.\]</div>
+<p>Add and use \(x^2+y^2=r^2\) to get \(f&#x27;&#x27;(r)+f&#x27;(r)/r\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-15">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 15 · Worksheet · Partial differentiation 5</span>
+<span class="study-example-question"><strong>If \(u=f(2x-3y,\) \(3y-4z,\) \(4z-2x)\), prove \(u_x/2+u_y/3+u_z/4=0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 5</p>
+<p>Denote the partial derivatives of differentiable \(f\) in its three slots by \(f_1,f_2,f_3\). The input derivatives in \(x\) are \((2,0,-2)\), in \(y\) are \((-3,3,0)\) and in \(z\) are \((0,-4,4)\). The chain rule yields</p>
+<div class="matrix-step">\[u_x/2=f_1-f_3,\]</div>
+<div class="matrix-step">\[u_y/3=f_2-f_1,\quad u_z/4=f_3-f_2.\]</div>
+<p>Adding cancels every term, giving zero.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-16">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 16 · Worksheet · Partial differentiation 6</span>
+<span class="study-example-question"><strong>If \(u=\) \(\tan^{-1}(2xy/(x^2-y^2))\), prove \(u_{xx}+u_{yy}=0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 6</p>
+<p>Write \(B=x^2-y^2\ne0\), \(D=x^2+y^2\) and \(v=2xy/B\). Then \(v_x=-2yD/B^2\), \(v_y=2xD/B^2\). Since \(1+v^2=D^2/B^2\), differentiation of \(\arctan v\) gives</p>
+<div class="matrix-step">\[u_x=-2y/D,\quad u_y=2x/D.\]</div>
+<p>Thus \(u_{xx}=4xy/D^2\) and \(u_{yy}=-4xy/D^2\). Their sum is zero without any global angle-branch assumption.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-17">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 17 · Worksheet · Partial differentiation 7</span>
+<span class="study-example-question"><strong>If \(z(x+y)=x^2+y^2\), show \((z_x-z_y)^2=\) \(4(1-z_x-z_y)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 7</p>
+<p>Put \(S=x+y\ne0\). Differentiating \(Sz=x^2+y^2\) gives \(Sz_x=2x-z\), \(Sz_y=2y-z\). Subtract and add to obtain</p>
+<div class="matrix-step">\[z_x-z_y=2(x-y)/S,\]</div>
+<div class="matrix-step">\[1-z_x-z_y=2z/S-1.\]</div>
+<p>The latter equals \([2(x^2+y^2)-S^2]/S^2\) \(=(x-y)^2/S^2\). Multiplication by 4 gives the square of the difference.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-18">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 18 · Worksheet · Partial differentiation 8</span>
+<span class="study-example-question"><strong>If \(U=\) \(\log(x^3+y^3+z^3-3xyz)\), prove \((\partial_x+\partial_y+\partial_z)^2U=\) \(-9/(x+y+z)^2\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 8</p>
+<p>Write \(S=x+y+z\), \(Q=x^2+y^2+z^2-xy-yz-zx\). The log argument factors as \(SQ\). On its positive domain \(Q&gt;0\) and \(S&gt;0\). For \(D=\partial_x+\partial_y+\partial_z\), \(DS=3\) while \(DQ\) is the sum of \(2x-y-z\), \(2y-z-x\) and \(2z-x-y\), hence zero.</p>
+<div class="matrix-step">\[DU=DS/S+DQ/Q=3/S,\]</div>
+<div class="matrix-step">\[D^2U=-3(DS)/S^2=-9/S^2.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-19">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 19 · Worksheet · Partial differentiation 9</span>
+<span class="study-example-question"><strong>If \(z=\log(e^x+e^y)\), show \(rt-s^2=0\), where \(r=z_{xx}\),\(s=z_{xy}\),\(t=z_{yy}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 9</p>
+<p>Set \(A=e^x\), \(B=e^y\), \(S=A+B&gt;0\). Then \(z_x=A/S\), \(z_y=B/S\). Applying the quotient rule,</p>
+<div class="matrix-step">\[r=(AS-A^2)/S^2=AB/S^2,\]</div>
+<div class="matrix-step">\[s=-AB/S^2,\quad t=(BS-B^2)/S^2.\]</div>
+<p>Since \(t=AB/S^2\) too, \(rt=s^2=(AB/S^2)^2\) and thus \(rt-s^2=0\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-20">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 20 · Worksheet · Partial differentiation 10</span>
+<span class="study-example-question"><strong>If \(r^2=x^2+y^2+z^2,\) \(u=r^n\), prove \(u_{xx}\) \(+u_{yy}\) \(+u_{zz}=n(n+1)r^{n-2}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 10</p>
+<p>For \(r&gt;0\) and each coordinate \(q=x,y,z\), differentiate \(r^2\) to get \(r_q=q/r\). Therefore</p>
+<div class="matrix-step">\[u_q=nqr^{n-2},\]</div>
+<div class="matrix-step">\[u_{qq}=nr^{n-2}+n(n-2)q^2r^{n-4}.\]</div>
+<p>Adding over the three coordinates gives \(3nr^{n-2}+n(n-2)r^{n-2}\) \(=n(n+1)r^{n-2}\). At the origin differentiability must be checked separately for the chosen exponent.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-21">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 21 · Worksheet · Partial differentiation 11</span>
+<span class="study-example-question"><strong>If \(u=\) \(\sin^{-1}(x/y)+\tan^{-1}(y/x)\), show \(xu_x+yu_y=0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 11</p>
+<p>Take \(xy\ne0\), \(\vert x/y\vert&lt;1\). Both ratios are unchanged by simultaneous positive scaling, so \(u\) has degree zero. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>For a direct check put \(A=\sqrt{1-(x/y)^2}\) and \(D=x^2+y^2\). Then</p>
+<div class="matrix-step">\[u_x=1/(yA)-y/D,\]</div>
+<div class="matrix-step">\[u_y=-x/(y^2A)+x/D.\]</div>
+<p>Multiply by \(x,y\) respectively and add. The two pairs cancel, giving \(Eu=0\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-22">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 22 · Worksheet · Partial differentiation 12</span>
+<span class="study-example-question"><strong>If \(z=f(x,y),\) \(x=r\cos\theta,\) \(y=r\sin\theta\), prove \(z_{xx}\) \(+z_{yy}=\) \(z_{rr}\) \(+z_{\theta\theta}/r^2+z_r/r\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p9 · Worksheet · Partial differentiation 12</p>
+<p>Assume \(r&gt;0\) and \(f\) has continuous second partials. Write \(C=\cos\theta\), \(S=\sin\theta\). The chain rule gives \(z_r=Cz_x+Sz_y\) and \(z_\theta=r(-Sz_x+Cz_y)\). Differentiate at fixed angle and fixed radius respectively.</p>
+<div class="matrix-step">\[z_{rr}=C^2z_{xx}+2CSz_{xy}+S^2z_{yy},\]</div>
+<div class="matrix-step">\[z_{\theta\theta}/r^2=S^2z_{xx}-2CSz_{xy}\]</div>
+<div class="matrix-step">\[\qquad+C^2z_{yy}-z_r/r.\]</div>
+<p>The last term comes from differentiating the sine and cosine coefficients. Addition cancels mixed terms. Use \(C^2+S^2=1\) and move \(-z_r/r\) to the other side.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-23">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 23 · Worksheet · Jacobian 1</span>
+<span class="study-example-question"><strong>If \(x+y+z=u\), \(y+z=uv\), \(z=uvw\), evaluate \(\partial(x,y,z)/\partial(u,v,w)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 1</p>
+<p>Set \((P,Q,R)=(x+y+z,y+z,z)\). The derivative with respect to \((x,y,z)\) has rows \((1,1,1),(0,1,1),(0,0,1)\), so its determinant is 1. With \((P,Q,R)=(u,uv,uvw)\) the chain rule therefore gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\]</div>
+<div class="matrix-step">\[=\begin{vmatrix}1&amp;0&amp;0\\v&amp;u&amp;0\\vw&amp;uw&amp;uv\end{vmatrix}=u^2v.\]</div>
+<p>The triangular product is nonzero exactly when \(uv\ne0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-24">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 24 · Worksheet · Jacobian 2</span>
+<span class="study-example-question"><strong>If \(u=x+3y^2-z^3,\) \(v=4x^2yz,\) \(w=2z^2-xy\), evaluate \(\partial(u,v,w)/\partial(x,y,z)\) at \((1,-1,0)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 2</p>
+<p>Differentiate in input order \(x,y,z\). The three rows are \((1,6y,-3z^2)\), \((8xyz,4x^2z,4x^2y)\) and \((-y,-x,4z)\). At \((1,-1,0)\) expand along row two.</p>
+<div class="matrix-step">\[J=\begin{vmatrix}1&amp;-6&amp;0\\0&amp;0&amp;-4\\1&amp;-1&amp;0\end{vmatrix}\]</div>
+<div class="matrix-step">\[=4(-1+6)=20.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-25">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 25 · Worksheet · Jacobian 3</span>
+<span class="study-example-question"><strong>If \(u=x^2-y^2,\) \(v=2xy,\) \(x=r\cos\theta,\) \(y=r\sin\theta\), find \(\partial(u,v)/\partial(r,\theta)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 3</p>
+<p>For \((x,y)\to(u,v)\) take the derivatives in order \(x,y\).</p>
+<div class="matrix-step">\[\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}2x&amp;-2y\\2y&amp;2x\end{vmatrix}\]</div>
+<div class="matrix-step">\[=4x^2+4y^2.\]</div>
+<p>For \((r,\theta)\to(x,y)\) write \(C=\cos\theta\), \(S=\sin\theta\). Differentiating with respect to each input gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y)}{\partial(r,\theta)}=\begin{vmatrix}C&amp;-rS\\S&amp;rC\end{vmatrix}\]</div>
+<div class="matrix-step">\[=r(C^2+S^2)=r.\]</div>
+<p>By the chain rule the requested determinant is their product \(4(x^2+y^2)r=4r^3\). The polar transformation is locally invertible for \(r&gt;0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-26">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 26 · Worksheet · Jacobian 4</span>
+<span class="study-example-question"><strong>If \(ux=yz\), \(vy=zx\), \(wz=xy\), find \(\partial(u,v,w)/\partial(x,y,z)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 4</p>
+<p>Read \(ux,vy,wz\) as products. For \(xyz\ne0\), \(u=yz/x\), \(v=zx/y\), \(w=xy/z\). Differentiating gives</p>
+<div class="matrix-step">\[J=\begin{vmatrix}-u/x&amp;u/y&amp;u/z\\v/x&amp;-v/y&amp;v/z\\w/x&amp;w/y&amp;-w/z\end{vmatrix}.\]</div>
+<p>Factor \(u,v,w\) from rows and \(1/x,1/y,1/z\) from columns. The factor \(uvw/(xyz)=1\). The remaining matrix has diagonal \(-1\) and off-diagonal 1. First-row expansion gives \(0+2+2=4\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-27">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 27 · Worksheet · Jacobian 5</span>
+<span class="study-example-question"><strong>If \(x=e^r\sec\theta,\) \(y=e^r\tan\theta\), prove \(JJ&#x27;=1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 5</p>
+<p><strong>Editorial note.</strong> Use the supplied reading \(\sec\theta\) and require \(\cos\theta\ne0\).</p>
+<p>Write \(S=\sec\theta\), \(T=\tan\theta\). For \((r,\theta)\to(x,y)\),</p>
+<div class="matrix-step">\[J=e^{2r}\begin{vmatrix}S&amp;ST\\T&amp;S^2\end{vmatrix}\]</div>
+<div class="matrix-step">\[=e^{2r}S(S^2-T^2)=e^{2r}S.\]</div>
+<p>This is nonzero. Locally \(r=\dfrac12\log(x^2-y^2)\) and \(T=ye^{-r}\). Implicit differentiation gives inverse rows \((x,-y)e^{-2r}\) and \((-y/x,1)e^{-r}\). Their determinant is \(e^{-r}/x=e^{-2r}/S\), so \(JJ&#x27;=1\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-28">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 28 · Worksheet · Jacobian 6</span>
+<span class="study-example-question"><strong>If \(u=(x+y)/(x-y),\) \(v=xy/(x-y)^2\), verify functional dependence and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 6</p>
+<p>Put \(d=x-y\ne0\). Apply the quotient rule in \(x,y\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}-2y/d^2&amp;2x/d^2\\-y(x+y)/d^3&amp;x(x+y)/d^3\end{vmatrix}.\]</div>
+<p>Row two is row one times \((x+y)/(2d)\), so \(J=0\). Independently, \((x+y)^2-d^2=4xy\). Divide by \(d^2\) to verify the dependence \(u^2-1=4v\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-29">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 29 · Worksheet · Jacobian 7</span>
+<span class="study-example-question"><strong>If \(u=(x+y)/(1-xy),\) \(v=\tan^{-1}x+\tan^{-1}y\), verify functional dependence and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 7</p>
+<p>Put \(d=1-xy\ne0\). In input order \(x,y\) the derivative rows are</p>
+<div class="matrix-step">\[\nabla u=(1+y^2,1+x^2)/d^2,\]</div>
+<div class="matrix-step">\[\nabla v=(1/(1+x^2),1/(1+y^2)).\]</div>
+<p>Thus \(J=u_xv_y-u_yv_x\) \(=1/d^2-1/d^2=0\). The tangent addition formula verifies \(u=\tan v\), since the two individual tangents are \(x,y\). The reverse angle equality would be modulo \(\pi\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-30">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 30 · Worksheet · Jacobian 8</span>
+<span class="study-example-question"><strong>If \(u=xy+yz+zx,\) \(v=x^2+y^2+z^2,\) \(w=x+y+z\), find Jacobian, verify dependence and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 8</p>
+<p>Compute the forward determinant with rows</p>
+<div class="matrix-step">\[\nabla u=(y+z,z+x,x+y),\]</div>
+<div class="matrix-step">\[\nabla v=2(x,y,z),\quad\nabla w=(1,1,1).\]</div>
+<p>Since \(2\nabla u+\nabla v=2w\nabla w\), the rows are dependent and \(J=0\). Expanding \((x+y+z)^2\) independently gives \(w^2=v+2u\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-31">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 31 · Worksheet · Jacobian 9</span>
+<span class="study-example-question"><strong>Prove \(u=(x^2-y^2)/(x^2+y^2),\) \(v=2xy/(x^2+y^2)\) are functionally dependent and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 9</p>
+<p>Let \(D=x^2+y^2&gt;0\). The quotient rule gives the forward determinant</p>
+<div class="matrix-step">\[J=\dfrac{2}{D^4}\begin{vmatrix}4xy^2&amp;-4x^2y\\y(y^2-x^2)&amp;x(x^2-y^2)\end{vmatrix}.\]</div>
+<p>The two products agree, so \(J=0\). Squaring the numerators gives \((x^2-y^2)^2+4x^2y^2=D^2\). Thus \(u^2+v^2=1\), establishing dependence.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-32">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 32 · Worksheet · Jacobian 10</span>
+<span class="study-example-question"><strong>Prove \(u=\sin^{-1}x+\sin^{-1}y,\) \(v=x\sqrt{1-y^2}\) \(+y\sqrt{1-x^2}\) are functionally dependent and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 10</p>
+<p>For \(\vert x\vert,\vert y\vert&lt;1\) put \(A=\sqrt{1-x^2}\), \(B=\sqrt{1-y^2}\). Differentiate in \(x,y\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}1/A&amp;1/B\\B-xy/A&amp;A-xy/B\end{vmatrix}.\]</div>
+<p>The diagonal products both equal \(1-xy/(AB)\), hence \(J=0\). By the sine addition law, \(\sin u=xB+yA=v\), using nonnegative cosines of principal inverse sines. The relation extends continuously to the closed square.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-33">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 33 · Worksheet · Jacobian 11</span>
+<span class="study-example-question"><strong>If \(u=x+y+z,\) \(v=x^2+y^2+z^2\) \(-2xy-2yz-2xz,\) \(w=x^3+y^3+z^3-3xyz\), verify dependence and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 11</p>
+<p>Write \(S=x+y+z\), \(P=xy+yz+zx\), \(Q=x^2+y^2+z^2\). Then \(u=S\), \(v=Q-2P\), \(w=S(Q-P)\). For each cyclic order \((i,j,k)\) of \((x,y,z)\) the derivative column is</p>
+<div class="matrix-step">\[(1,4i-2S,3i^2-3jk)^T.\]</div>
+<p>In the forward determinant, \(4R_3=(3v+3u^2)R_1+3uR_2\) by substitution. Thus \(J=0\). Since \(S^2=Q+2P\), we get \(u^2+3v=4(Q-P)\). This verifies \(4w=u(u^2+3v)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-34">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 34 · Worksheet · Jacobian 12</span>
+<span class="study-example-question"><strong>Examine whether \(u=(x-y)/(x+y),\) \(v=(x+y)/x\) are functionally dependent and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 12</p>
+<p>Let \(S=x+y\) with \(xS\ne0\). For the forward map</p>
+<div class="matrix-step">\[J=\begin{vmatrix}2y/S^2&amp;-2x/S^2\\-y/x^2&amp;1/x\end{vmatrix}=0,\]</div>
+<p>since both products are \(2y/(xS^2)\). Now \(1+u=2x/S\), which multiplied by \(v=S/x\) verifies \((1+u)v=2\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-35">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 35 · Worksheet · Jacobian 13</span>
+<span class="study-example-question"><strong>If \(u=x+2y-z\),\(v=2x-y+z\),\(w=x-y-z\), find Jacobian.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 13</p>
+<p><strong>Editorial note.</strong> The missing equality is read as \(u=x+2y-z\).</p>
+<p>The coefficients give the derivative rows in \(x,y,z\) order. Expanding along the first row,</p>
+<div class="matrix-step">\[J=\begin{vmatrix}1&amp;2&amp;-1\\2&amp;-1&amp;1\\1&amp;-1&amp;-1\end{vmatrix}\]</div>
+<div class="matrix-step">\[=2-2(-3)-(-1)=9.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-36">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 36 · Worksheet · Jacobian 14</span>
+<span class="study-example-question"><strong>If \(u=x+y+z,\) \(v=x^2+y^2+z^2,\) \(w=x^3+y^3+z^3-3xyz\), find Jacobian.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 14</p>
+<p>The derivative rows in \(x,y,z\) order are \((1,1,1)\), \(2(x,y,z)\) and \(3(x^2-yz,y^2-zx,z^2-xy)\). Put \(P=xy+yz+zx\). Since \(x^2-yz=ux-P\) and likewise cyclically,</p>
+<div class="matrix-step">\[R_3=(3u/2)R_2-3P R_1.\]</div>
+<p>Hence the determinant vanishes identically. Also \(2P=u^2-v\) and \(w=u(v-P)\), verifying \(2w=u(3v-u^2)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-37">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 37 · Worksheet · Jacobian 15</span>
+<span class="study-example-question"><strong>If \(u=x+y\),\(v=x-y\), prove \(JJ&#x27;=1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 15</p>
+<p>The forward derivative matrix has rows \((1,1),(1,-1)\), with \(J=-1-1=-2\). Invert by adding and subtracting: \(x=(u+v)/2\), \(y=(u-v)/2\). Hence</p>
+<div class="matrix-step">\[J&#x27;=\begin{vmatrix}1/2&amp;1/2\\1/2&amp;-1/2\end{vmatrix}=-1/2.\]</div>
+<p>The map is nonsingular everywhere and \(JJ&#x27;=1\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-38">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 38 · Worksheet · Jacobian 16</span>
+<span class="study-example-question"><strong>If \(x=r\sin\theta\cos\phi,\) \(y=r\sin\theta\sin\phi,\) \(z=r\cos\theta\), find Jacobian.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 16</p>
+<p>Write \(S=\sin\theta\), \(C=\cos\theta\), \(s=\sin\phi\), \(c=\cos\phi\). In input order \(r,\theta,\phi\) factor \(r\) and \(rS\) from columns two and three.</p>
+<div class="matrix-step">\[J=r^2S\begin{vmatrix}Sc&amp;Cc&amp;-s\\Ss&amp;Cs&amp;c\\C&amp;-S&amp;0\end{vmatrix}.\]</div>
+<p>Expansion down the last column gives \((s^2+c^2)(S^2+C^2)=1\). Thus \(J=r^2\sin\theta\), nonzero off the polar axis for \(r&gt;0\) and \(0&lt;\theta&lt;\pi\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-39">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 39 · Worksheet · Jacobian 17</span>
+<span class="study-example-question"><strong>If \(u=(x^2+y^2)/x^2,\) \(v=2xy/(x^2+y^2)\), find Jacobian.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 17</p>
+<p>For \(x\ne0\), let \(t=y/x\). Then \(u=1+t^2\), \(v=2t/(1+t^2)\). Because \(\nabla t=(-y/x^2,1/x)\), the forward derivative rows are</p>
+<div class="matrix-step">\[2t\nabla t,\quad\dfrac{2(1-t^2)}{(1+t^2)^2}\nabla t.\]</div>
+<p>Their determinant is zero. Indeed \(u^2v^2=4t^2=4(u-1)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-40">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 40 · Worksheet · Jacobian 18</span>
+<span class="study-example-question"><strong>If \(u=x+y+z\),\(v=x-y+z\),\(w=x+y-z\), verify \(JJ&#x27;=1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10 · Worksheet · Jacobian 18</p>
+<p>The forward derivative rows are \((1,1,1),(1,-1,1),(1,1,-1)\). Subtract row one from rows two and three. The diagonal product gives \(J=1(-2)(-2)=4\). Inverting yields \(x=(v+w)/2\), \(y=(u-v)/2\), \(z=(u-w)/2\). Thus</p>
+<div class="matrix-step">\[J&#x27;=\dfrac18\begin{vmatrix}0&amp;1&amp;1\\1&amp;-1&amp;0\\1&amp;0&amp;-1\end{vmatrix}=2/8.\]</div>
+<p>The map is nonsingular and \(JJ&#x27;=4/4=1\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-41">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 41 · Worksheet · Maxima and minima 1</span>
+<span class="study-example-question"><strong>Find extremum values of \(f=x^3+y^3-63(x+y)+12xy\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 1</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>The gradient divided by 3 is \((x^2+4y-21,y^2+4x-21)\). Subtraction gives \((x-y)(x+y-4)=0\). If \(x=y\), solve \((x-3)(x+7)=0\). If \(y=4-x\), solve \((x-5)(x+1)=0\).</p>
+<p>Here \(r=6x\), \(s=12\), \(t=6y\), so \(D=36xy-144\). Substituting into \(D\) and \(f\) gives the following.</p>
+<p>At \((3,3)\), \(D=180\), \(r=18\), local minimum \(-216\). At \((-7,-7)\), \(D=1620\), \(r=-42\), local maximum \(784\). At \((5,-1)\) and \((-1,5)\), \(D=-324\) and \(f=-188\), both saddles. On \(y=0\) the cubic is unbounded both ways, so neither extremum is global.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-42">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 42 · Worksheet · Maxima and minima 2</span>
+<span class="study-example-question"><strong>Find maximum and minimum values of \(x^3+3xy^2-3x^2-3y^2+4\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 2</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>The equations are \(3(x^2+y^2-2x)=0\) and \(6y(x-1)=0\). If \(y=0\), then \(x=0,2\). If \(x=1\), then \(y=\pm1\). Now \(r=t=6(x-1)\), \(s=6y\), so \(D=36[(x-1)^2-y^2]\).</p>
+<p>At \((0,0)\), \(D=36\), \(r=-6\), local maximum 4. At \((2,0)\), \(D=36\), \(r=6\), local minimum 0. At \((1,\pm1)\), \(D=-36\), both saddles with value 2. The restriction \(y=0\) is cubic, so there are no global extrema.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-43">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 43 · Worksheet · Maxima and minima 3</span>
+<span class="study-example-question"><strong>Find extremum values of \(f=x^2y^2-5x^2-8xy-5y^2\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 3</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>Set \(f_x=2xy^2-10x-8y=0\) and \(f_y=2yx^2-10y-8x=0\). Subtracting \(yf_y\) from \(xf_x\) gives \(10(y^2-x^2)=0\). For \(y=x\) solve \(2x(x^2-9)=0\). For \(y=-x\) solve \(2x(x^2-1)=0\).</p>
+<p>Here \(r=2y^2-10\), \(s=4xy-8\), \(t=2x^2-10\). At zero \(D=100-64=36\), \(r=-10\), so 0 is a local maximum value. At \((3,3),(-3,-3)\), \(D=64-784=-720\) and \(f=-81\). At \((1,-1),(-1,1)\), \(D=64-144=-80\) and \(f=-1\). These four are saddles. Along \(y=x\) the quartic tends to positive infinity, whereas \(y=0\) gives \(-5x^2\). There is no global extremum.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-44">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 44 · Worksheet · Maxima and minima 4</span>
+<span class="study-example-question"><strong>Find extremum values of \(f=x^4+y^4-2x^2+4xy-2y^2\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 4</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>Set \(f_x=4(x^3-x+y)=0\) and \(f_y=4(y^3-y+x)=0\). Addition gives \(x^3+y^3=0\), so \(y=-x\) and \(x(x^2-2)=0\). Now \(r=12x^2-4\), \(s=4\), \(t=12y^2-4\).</p>
+<p>At zero \(D=0\). Along \(y=x\), \(f=2x^4&gt;0\) off zero. Along \(y=-x\), \(f=2x^4-8x^2&lt;0\) near zero. Hence the origin is a saddle with value 0.</p>
+<p>At \((\pm\sqrt2,\mp\sqrt2)\), \(r=t=20\) and \(D=384\), giving minima of \(-8\). Indeed with \(q=x^2+y^2\), \(x^4+y^4\ge q^2/2\) and \((x-y)^2\le2q\), so \(f\ge(q-4)^2/2-8\). Both minima are global and there is no maximum.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-45">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 45 · Worksheet · Maxima and minima 5</span>
+<span class="study-example-question"><strong>Find points on \(z^2=xy+1\) nearest to origin.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 5</p>
+<p>Minimise \(F=x^2+y^2+z^2\) with \(L=F-\lambda(z^2-xy-1)\). Set the three partials to zero.</p>
+<div class="matrix-step">\[2x+\lambda y=2y+\lambda x=0,\]</div>
+<div class="matrix-step">\[2z(1-\lambda)=0.\]</div>
+<p>If \(z\ne0\), then \(\lambda=1\), forcing \(x=y=0\), \(z=\pm1\). If \(z=0\), \(xy=-1\) and the first equations give \(x^2=y^2\), hence \((\pm1,\mp1,0)\) with \(F=2\). The constraint is regular. Substitution gives \(F=1+(x+y/2)^2+3y^2/4\). Thus only \((0,0,\pm1)\) attain the global minimum distance 1.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-46">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 46 · Worksheet · Maxima and minima 6</span>
+<span class="study-example-question"><strong>Find points on \(xyz^2=2\) nearest to origin.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 6</p>
+<p>Minimise \(F=x^2+y^2+z^2\) using \(L=F-\lambda(xyz^2-2)\). No variable vanishes and \(xy&gt;0\). The partial equations are</p>
+<div class="matrix-step">\[2x=\lambda yz^2,\quad 2y=\lambda xz^2,\]</div>
+<div class="matrix-step">\[2z=2\lambda xyz.\]</div>
+<p>Multiply by \(x,y,z\) respectively and use the constraint. Then \(x^2=y^2=\lambda\), \(z^2=2\lambda\) and \(2\lambda^2=2\). Hence \(\lambda=1\). The four nearest points have \(x=y=\pm1\), \(z=\pm\sqrt2\) independently. Indeed for \(t=xy&gt;0\), \(F\ge2t+2/t\ge4\) with equality there. Minimum distance is 2.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-47">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 47 · Worksheet · Maxima and minima 7</span>
+<span class="study-example-question"><strong>Find stationary points and extrema of \(f=\sin x\sin y\sin(x+y)\), \(0&lt;x&lt;\pi\),\(0&lt;y&lt;\pi\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 7</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>The product rule gives \(f_x=\sin y\sin(2x+y)\) and \(f_y=\sin x\sin(x+2y)\). The individual sines are positive, so \(2x+y\) and \(x+2y\) are multiples of \(\pi\). Subtracting gives \(x-y\) a multiple of \(\pi\), forcing \(x=y\). Hence \(x=y=\pi/3\) or \(2\pi/3\).</p>
+<p>Here \(r=2\sin y\cos(2x+y)\), \(t=2\sin x\cos(x+2y)\) and \(s=\sin(2x+2y)\). At \(\pi/3\) on the diagonal \(r=t=-\sqrt3\), \(s=-\sqrt3/2\), \(D=9/4\). At \(2\pi/3\) all three signs reverse and \(D=9/4\). The respective values are \(3\sqrt3/8\) and \(-3\sqrt3/8\). Since the continuous extension is zero on the boundary of the closed square, these are the global maximum and minimum.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-48">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 48 · Worksheet · Maxima and minima 8</span>
+<span class="study-example-question"><strong>Examine minimum and maximum values of \(f=\) \(\sin x+\sin y+\sin(x+y)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 8</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>Work modulo \(2\pi\) in each coordinate. Setting both partials to zero gives \(\cos x=\cos y=-\cos(x+y)\). Thus \(y=\pm x\) modulo \(2\pi\). For \(y=-x\) we get \(\cos x=-1\). For \(y=x\) solve \((2\cos x-1)(\cos x+1)=0\).</p>
+<p>With \(S=\sin(x+y)\), \(r=-\sin x-S\), \(s=-S\), \(t=-\sin y-S\). At \((\pi/3,\pi/3)\) these are \(-\sqrt3,-\sqrt3/2,-\sqrt3\), giving \(D=9/4\) and maximum \(3\sqrt3/2\). At \((-\pi/3,-\pi/3)\) the signs reverse, \(D=9/4\) and the minimum is \(-3\sqrt3/2\). Periodicity and compactness of one closed period make both global.</p>
+<p>At \((\pi,\pi)\) all entries vanish, \(D=0\) and \(f=0\). Along \(x=y=\pi+h\) we get \(2\sin h(\cos h-1)\), which changes sign. This point is a saddle.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-49">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 49 · Worksheet · Maxima and minima 9</span>
+<span class="study-example-question"><strong>Divide 24 into three parts such that the product of the first, square of the second and cube of the third is maximum.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 9</p>
+<p><strong>Editorial note.</strong> Take nonnegative parts. With unrestricted signs, \(x=z=t\), \(y=24-2t\) gives arbitrarily large products.</p>
+<p>For \(F=x^my^nz^p\) with positive powers and \(Ax+By+Cz=S\) with positive weights and total, the nonnegative feasible triangle is compact. The boundary gives zero and the interior gives positive values. There maximise \(\log F\) with</p>
+<div class="matrix-step">\[L=m\log x+n\log y+p\log z\]</div>
+<div class="matrix-step">\[\qquad-\lambda(Ax+By+Cz-S).\]</div>
+<p>The three partial equations give \(m/x=\lambda A\), \(n/y=\lambda B\), \(p/z=\lambda C\). Multiplying by the variables and adding gives \(\lambda=(m+n+p)/S\). Thus the unique interior candidate is the global maximum.</p>
+<p>Take \((m,n,p)=(1,2,3)\), weights \((1,1,1)\) and \(S=24\). Then \(\lambda=6/24=1/4\). The parts are \(4,8,12\) and the maximum is \(4\cdot8^2\cdot12^3=442368\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-50">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 50 · Worksheet · Maxima and minima 10</span>
+<span class="study-example-question"><strong>The sum of three numbers is constant. Prove their product is maximum when equal.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 10</p>
+<p><strong>Editorial note.</strong> Assume a positive sum \(S\) and nonnegative parts. For unrestricted reals \((-t,-t,S+2t)\) has unbounded product.</p>
+<p>For \(F=x^my^nz^p\) with positive powers and \(Ax+By+Cz=S\) with positive weights and total, the nonnegative feasible triangle is compact. The boundary gives zero and the interior gives positive values. There maximise \(\log F\) with</p>
+<div class="matrix-step">\[L=m\log x+n\log y+p\log z\]</div>
+<div class="matrix-step">\[\qquad-\lambda(Ax+By+Cz-S).\]</div>
+<p>The three partial equations give \(m/x=\lambda A\), \(n/y=\lambda B\), \(p/z=\lambda C\). Multiplying by the variables and adding gives \(\lambda=(m+n+p)/S\). Thus the unique interior candidate is the global maximum.</p>
+<p>With all powers and weights 1, \(\lambda=3/S\) gives \(x=y=z=S/3\). The global maximum is \(S^3/27\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-51">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 51 · Worksheet · Maxima and minima 11</span>
+<span class="study-example-question"><strong>An open-top rectangular box has volume 32 cubic ft. Find dimensions requiring least material.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 11</p>
+<p>Let \(x,y\) be positive base lengths and \(z\) the height. Minimise \(A=xy+2xz+2yz\) with \(L=A-\lambda(xyz-32)\). The equations are</p>
+<div class="matrix-step">\[y+2z=\lambda yz,\quad x+2z=\lambda xz,\]</div>
+<div class="matrix-step">\[2x+2y=\lambda xy.\]</div>
+<p>Multiply by \(x,y,z\) respectively. The first two imply \(xz=yz\), so \(x=y\). Comparing to the third gives \(x=2z\). Then \(x^3/2=32\) yields \(x=y=4\), \(z=2\). AM–GM gives \(A\ge3[4(xyz)^2]^{1/3}=48\), with equality there. Zero dimensions are infeasible.</p>
+<p>The dimensions are \(4\) ft by \(4\) ft by \(2\) ft high. The minimum material area is \(16+16+16=48\) square feet.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-52">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 52 · Worksheet · Maxima and minima 12</span>
+<span class="study-example-question"><strong>Show the rectangular solid of maximum volume inscribed in \(x^2+y^2+z^2=a^2\) is a cube.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 12</p>
+<p>Let \(a&gt;0\). The perpendicular bisectors of the edges meet at the sphere centre. For positive half-lengths \(x,y,z\), \(V=8xyz\) and \(x^2+y^2+z^2=a^2\). Form \(L=8xyz-\lambda(x^2+y^2+z^2-a^2)\). The partials give</p>
+<div class="matrix-step">\[8yz=2\lambda x,\quad8xz=2\lambda y,\]</div>
+<div class="matrix-step">\[8xy=2\lambda z.\]</div>
+<p>Multiplying by \(x,y,z\) shows \(x^2=y^2=z^2=a^2/3\). The boundary has zero volume. AM–GM on the squares gives \(xyz\le(a^2/3)^{3/2}\), so the cube of edge \(2a/\sqrt3\) attains the global maximum \(8a^3/(3\sqrt3)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-53">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 53 · Worksheet · Maxima and minima 13</span>
+<span class="study-example-question"><strong>Find volume of greatest rectangular parallelepiped inscribed in \(x^2/a^2+y^2/b^2\) \(+z^2/c^2=1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 13</p>
+<p>Let \(a,b,c&gt;0\) and take positive half-lengths \(x,y,z\) along the principal axes, with volume \(V=8xyz\). Write \(g=x^2/a^2+y^2/b^2+z^2/c^2-1\). Use \(L=\log V-\lambda g\). Its partial equations give</p>
+<div class="matrix-step">\[1/x=2\lambda x/a^2,\quad 1/y=2\lambda y/b^2,\]</div>
+<div class="matrix-step">\[1/z=2\lambda z/c^2.\]</div>
+<p>Thus the three squared ratios equal \(1/(2\lambda)\) and sum to 1. Hence \(\lambda=3/2\) and the dimensions are \((2a,2b,2c)/\sqrt3\). AM–GM on the squared ratios bounds their product by \(1/27\) and the boundary gives zero volume. The greatest volume is \(8abc/(3\sqrt3)\).</p>
+<p>Even for rotated boxes, scaling the ellipsoid to the unit ball divides volume by \(abc\). The scaled half-edge vectors have squared lengths summing to 1 by averaging over the eight vertices. Their absolute determinant is at most the product of their lengths, giving the same bound.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-54">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 54 · Worksheet · Maxima and minima 14</span>
+<span class="study-example-question"><strong>Divide 120 into three parts so sum of pairwise products is maximum.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 14</p>
+<p>Write \(P=xy+yz+zx\) and \(L=P-\lambda(x+y+z-120)\). Setting partials to zero gives \(y+z=x+z=x+y=\lambda\). Thus \(x=y=z=40\), \(\lambda=80\).</p>
+<p>Since \(2P=120^2-(x^2+y^2+z^2)\) and the sum of squares is at least \(120^2/3\), the global maximum is \(4800\). Equality requires all three parts equal. This also excludes a larger boundary value.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-55">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 55 · Worksheet · Maxima and minima 15</span>
+<span class="study-example-question"><strong>If \(T=400xyz^2\), find highest temperature on unit sphere.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p10–11 · Worksheet · Maxima and minima 15</p>
+<p>Use \(L=400xyz^2\) \(-\lambda(x^2+y^2+z^2-1)\). The equations are</p>
+<div class="matrix-step">\[400yz^2=2\lambda x,\quad400xz^2=2\lambda y,\]</div>
+<div class="matrix-step">\[800xyz=2\lambda z.\]</div>
+<p>For \(z=0\) the whole equator is stationary at zero temperature. If \(z\ne0\) and either \(x\) or \(y\) vanishes, both vanish, giving the poles at zero. Otherwise multiplying by each variable yields \(x^2=y^2=z^2/2\). Thus \(x^2=y^2=1/4\), \(z^2=1/2\).</p>
+<p>With \(t=z^2\), \(T\le200t(1-t)\le50\) since \(2xy\le x^2+y^2\). The highest temperature 50 occurs at \(x=y=\pm1/2\), \(z=\pm1/\sqrt2\) independently. Opposite signs of \(x,y\) give \(-50\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-56">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 56 · Worksheet · Lagrange 1</span>
+<span class="study-example-question"><strong>Find point on plane \(3x+2y+z-12=0\) nearest origin.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 1</p>
+<p>For a point \(P\) and plane \(N\cdot Q=d\) with \(N\ne0\), minimise squared distance using</p>
+<div class="matrix-step">\[L=\Vert Q-P\Vert^2-\lambda(N\cdot Q-d).\]</div>
+<p>For each coordinate \(i\), \(2(Q_i-P_i)=\lambda N_i\). Substitution into the plane gives</p>
+<div class="matrix-step">\[Q=P+\dfrac{d-N\cdot P}{N\cdot N}N.\]</div>
+<p>Any other point differs from \(Q\) by a vector perpendicular to \(Q-P\), increasing squared distance by its squared length. This proves global minimality.</p>
+<p>Take \(P=0\), \(N=(3,2,1)\), \(d=12\). Since \(N\cdot N=14\), \(Q=(6/7)N=(18/7,12/7,6/7)\). The minimum distance is \(12/\sqrt{14}\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-57">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 57 · Worksheet · Lagrange 2</span>
+<span class="study-example-question"><strong>Find point on plane \(x+2y+3z=4\) nearest origin.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 2</p>
+<p>For a point \(P\) and plane \(N\cdot Q=d\) with \(N\ne0\), minimise squared distance using</p>
+<div class="matrix-step">\[L=\Vert Q-P\Vert^2-\lambda(N\cdot Q-d).\]</div>
+<p>For each coordinate \(i\), \(2(Q_i-P_i)=\lambda N_i\). Substitution into the plane gives</p>
+<div class="matrix-step">\[Q=P+\dfrac{d-N\cdot P}{N\cdot N}N.\]</div>
+<p>Any other point differs from \(Q\) by a vector perpendicular to \(Q-P\), increasing squared distance by its squared length. This proves global minimality.</p>
+<p>Here \(P=0\), \(N=(1,2,3)\), \(d=4\) and \(N\cdot N=14\). Hence \(Q=(2/7,4/7,6/7)\) with distance \(4/\sqrt{14}\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-58">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 58 · Worksheet · Lagrange 3</span>
+<span class="study-example-question"><strong>Find minimum of \(x^2+y^2+z^2\) given \(x+y+z=3a\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 3</p>
+<p>For a point \(P\) and plane \(N\cdot Q=d\) with \(N\ne0\), minimise squared distance using</p>
+<div class="matrix-step">\[L=\Vert Q-P\Vert^2-\lambda(N\cdot Q-d).\]</div>
+<p>For each coordinate \(i\), \(2(Q_i-P_i)=\lambda N_i\). Substitution into the plane gives</p>
+<div class="matrix-step">\[Q=P+\dfrac{d-N\cdot P}{N\cdot N}N.\]</div>
+<p>Any other point differs from \(Q\) by a vector perpendicular to \(Q-P\), increasing squared distance by its squared length. This proves global minimality.</p>
+<p>For \(P=0\), \(N=(1,1,1)\) and \(d=3a\), the factor is \(3a/3=a\). Thus \((a,a,a)\) gives the global minimum sum of squares \(3a^2\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-59">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 59 · Worksheet · Lagrange 4</span>
+<span class="study-example-question"><strong>Find maximum of \(x^2y^3z^4\) if \(2x+3y+4z=a\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 4</p>
+<p><strong>Editorial note.</strong> Assume \(a&gt;0\) and nonnegative variables. Otherwise \(x=z=-t\), \(y=(a+6t)/3\) shows unbounded growth as \(t\to\infty\).</p>
+<p>For \(F=x^my^nz^p\) with positive powers and \(Ax+By+Cz=S\) with positive weights and total, the nonnegative feasible triangle is compact. The boundary gives zero and the interior gives positive values. There maximise \(\log F\) with</p>
+<div class="matrix-step">\[L=m\log x+n\log y+p\log z\]</div>
+<div class="matrix-step">\[\qquad-\lambda(Ax+By+Cz-S).\]</div>
+<p>The three partial equations give \(m/x=\lambda A\), \(n/y=\lambda B\), \(p/z=\lambda C\). Multiplying by the variables and adding gives \(\lambda=(m+n+p)/S\). Thus the unique interior candidate is the global maximum.</p>
+<p>With powers and weights both \((2,3,4)\) and \(S=a\), \(\lambda=9/a\) gives \(x=y=z=a/9\). The maximum is \((a/9)^9\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-60">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 60 · Worksheet · Lagrange 5</span>
+<span class="study-example-question"><strong>Find maximum of \(x^2y^3z^4\) subject to \(x+y+z=5\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 5</p>
+<p><strong>Editorial note.</strong> Assume nonnegative parts. Otherwise \(x=z=-t\), \(y=5+2t\) gives no finite maximum.</p>
+<p>For \(F=x^my^nz^p\) with positive powers and \(Ax+By+Cz=S\) with positive weights and total, the nonnegative feasible triangle is compact. The boundary gives zero and the interior gives positive values. There maximise \(\log F\) with</p>
+<div class="matrix-step">\[L=m\log x+n\log y+p\log z\]</div>
+<div class="matrix-step">\[\qquad-\lambda(Ax+By+Cz-S).\]</div>
+<p>The three partial equations give \(m/x=\lambda A\), \(n/y=\lambda B\), \(p/z=\lambda C\). Multiplying by the variables and adding gives \(\lambda=(m+n+p)/S\). Thus the unique interior candidate is the global maximum.</p>
+<p>Use powers \((2,3,4)\), unit weights and \(S=5\). Thus \(\lambda=9/5\), and \((x,y,z)=(10,15,20)/9\). The maximum is \((10/9)^2(15/9)^3(20/9)^4\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-61">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 61 · Worksheet · Lagrange 6</span>
+<span class="study-example-question"><strong>Find minimum values of \(x^2yz^3\) subject to \(2x+y+3z=a\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 6</p>
+<p><strong>Editorial note.</strong> The question asks for a minimum. Take \(a&gt;0\) and distinguish the domains.</p>
+<p>For nonnegative variables \(F=x^2yz^3\ge0\), and any feasible point with a zero coordinate gives the minimum 0, for example \((0,a,0)\). For strictly positive variables zero is only an infimum, approached with \(x=z=t\), \(y=a-5t\) as \(t\downarrow0\).</p>
+<p>For \(F=x^my^nz^p\) with positive powers and \(Ax+By+Cz=S\) with positive weights and total, the nonnegative feasible triangle is compact. The boundary gives zero and the interior gives positive values. There maximise \(\log F\) with</p>
+<div class="matrix-step">\[L=m\log x+n\log y+p\log z\]</div>
+<div class="matrix-step">\[\qquad-\lambda(Ax+By+Cz-S).\]</div>
+<p>The three partial equations give \(m/x=\lambda A\), \(n/y=\lambda B\), \(p/z=\lambda C\). Multiplying by the variables and adding gives \(\lambda=(m+n+p)/S\). Thus the unique interior candidate is the global maximum.</p>
+<p>With powers and weights \((2,1,3)\), \(S=a\), the only interior stationary point is \(x=y=z=a/6\). It gives the maximum \((a/6)^6\). Over all reals the same path \(x=z=t\), \(y=a-5t\) gives \(t^5(a-5t)\to-\infty\) as \(t\to\infty\), so no minimum exists.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-62">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 62 · Worksheet · Lagrange 7</span>
+<span class="study-example-question"><strong>Find minimum of \(x^2+y^2+z^2\) when \(ax+by+cz=p\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 7</p>
+<p>For a point \(P\) and plane \(N\cdot Q=d\) with \(N\ne0\), minimise squared distance using</p>
+<div class="matrix-step">\[L=\Vert Q-P\Vert^2-\lambda(N\cdot Q-d).\]</div>
+<p>For each coordinate \(i\), \(2(Q_i-P_i)=\lambda N_i\). Substitution into the plane gives</p>
+<div class="matrix-step">\[Q=P+\dfrac{d-N\cdot P}{N\cdot N}N.\]</div>
+<p>Any other point differs from \(Q\) by a vector perpendicular to \(Q-P\), increasing squared distance by its squared length. This proves global minimality.</p>
+<p>Set \(P=0\), \(N=(a,b,c)\), \(d=p\), \(B=a^2+b^2+c^2\). For \(B&gt;0\) the minimiser is \((ap,bp,cp)/B\) and the minimum is \(p^2/B\). If \(B=0\), the feasible set is empty for \(p\ne0\) and all space for \(p=0\), when the origin gives minimum zero.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-63">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 63 · Worksheet · Lagrange 8</span>
+<span class="study-example-question"><strong>Given \(x+y+z=a\), find maximum of \(x^my^nz^p\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 8</p>
+<p><strong>Editorial note.</strong> Assume \(a&gt;0\), \(m,n,p&gt;0\) and nonnegative parts so all powers are real and continuous on the closed simplex.</p>
+<p>For \(F=x^my^nz^p\) with positive powers and \(Ax+By+Cz=S\) with positive weights and total, the nonnegative feasible triangle is compact. The boundary gives zero and the interior gives positive values. There maximise \(\log F\) with</p>
+<div class="matrix-step">\[L=m\log x+n\log y+p\log z\]</div>
+<div class="matrix-step">\[\qquad-\lambda(Ax+By+Cz-S).\]</div>
+<p>The three partial equations give \(m/x=\lambda A\), \(n/y=\lambda B\), \(p/z=\lambda C\). Multiplying by the variables and adding gives \(\lambda=(m+n+p)/S\). Thus the unique interior candidate is the global maximum.</p>
+<p>Set \(S=a\) and all weights to 1. With \(k=m+n+p\), the parts are \((am,an,ap)/k\), giving maximum \((a/k)^k m^mn^np^p\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-64">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 64 · Worksheet · Lagrange 9</span>
+<span class="study-example-question"><strong>Find extrema of \(x+y+z\) subject to \(1/x+1/y+1/z=1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 9</p>
+<p>Let \(F=x+y+z\) and \(g=1/x+1/y+1/z-1\) for nonzero variables. With \(L=F+\lambda g\) the equations are \(1-\lambda/x^2=0\) and the analogous two for \(y,z\). Thus all magnitudes equal \(\sqrt\lambda\). The constraint forces this magnitude to equal the number of plus signs minus the number of minus signs. Hence the candidates are \((3,3,3)\) and permutations of \((1,1,-1)\).</p>
+<p>For positive variables Cauchy gives \(F(1/x+1/y+1/z)\ge9\). The minimum is 9 at equality. Taking \(x=y=t&gt;2\), \(z=t/(t-2)\) gives no maximum.</p>
+<p><strong>Editorial note.</strong> For arbitrary nonzero reals, \(x=y=-t\), \(z=t/(t+2)\) makes \(F\) unbounded below as well. The positive candidate remains a local minimum. Near \((1,1,-1)\) set \(z=1/(1-1/x-1/y)\). Taking \(x=y=1+h\) gives \(F-1=-2h^2/(1-h)\), while \(x=1+h,y=1-h\) gives \(F-1=2h^2/(1+h^2)\). Thus the mixed-sign candidates are saddles.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-65">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 65 · Worksheet · Lagrange 10</span>
+<span class="study-example-question"><strong>Show triangle of fixed perimeter has maximum area when equilateral.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 10</p>
+<p>Let the perimeter be \(2s&gt;0\) and sides \(a,b,c\). Put \(x=s-a\), \(y=s-b\), \(z=s-c\). The triangle inequalities give positive parts summing to \(s\). Heron’s formula gives \(A^2=sxyz\).</p>
+<p>Use \(L=\log(sxyz)-\lambda(x+y+z-s)\). Setting partials to zero gives \(1/x=1/y=1/z=\lambda\), hence \(x=y=z=s/3\). The boundary is degenerate with area zero, and AM–GM gives \(xyz\le(s/3)^3\). Thus each side is \(2s/3\) and the greatest area is \(s^2/(3\sqrt3)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-66">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 66 · Worksheet · Lagrange 11</span>
+<span class="study-example-question"><strong>Show maximum of cos A cos B cos C for triangle ABC occurs when equilateral.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 11</p>
+<p>On a right or obtuse triangle the product is nonpositive. In the acute region maximise its logarithm using \(L=\sum\log\cos A\) \(-\lambda(A+B+C-\pi)\), summing over all three angles. The partials give \(-\tan A=-\tan B=-\tan C=\lambda\). Strict increase of tangent forces \(A=B=C=\pi/3\).</p>
+<p>Each second derivative of \(\log\cos A\) is \(-\sec^2 A&lt;0\), so the sum is strictly concave here. At an acute-region boundary at least one cosine vanishes. The global maximum is therefore \((1/2)^3=1/8\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-67">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 67 · Worksheet · Lagrange 12</span>
+<span class="study-example-question"><strong>Wire of length b cut into two parts bent into square and circle. Find least sum of areas.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 12</p>
+<p>Let \(x,y\) be the square and circle perimeters with \(x+y=b&gt;0\). Side and radius are \(x/4\) and \(y/(2\pi)\). Thus \(L=x^2/16+y^2/(4\pi)\) \(-\lambda(x+y-b)\). The partials give \(x/8=y/(2\pi)=\lambda\). Solving,</p>
+<div class="matrix-step">\[x=\dfrac{4b}{4+\pi},\quad y=\dfrac{\pi b}{4+\pi}.\]</div>
+<p>After replacing \(y\) by \(b-x\) the second derivative is \(1/8+1/(2\pi)&gt;0\). The interior point beats both endpoints. Minimum total area is \(b^2/[4(4+\pi)]\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-68">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 68 · Worksheet · Lagrange 13</span>
+<span class="study-example-question"><strong>Find shortest distance from \((1,0)\) to parabola \(y^2=4x\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Lagrange 13</p>
+<p>Minimise \(F=(x-1)^2+y^2\) with \(L=F-\lambda(y^2-4x)\). The partials give \(2(x-1)+4\lambda=0\) and \(2y(1-\lambda)=0\). If \(y=0\), \(x=0\) and \(\lambda=1/2\). Otherwise \(\lambda=1\) would give \(x=-1\), impossible on the real parabola. Substitution yields \(F=(x+1)^2\) for \(x\ge0\). The nearest point is \((0,0)\) and the shortest distance is 1.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-69">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 69 · Worksheet · Euler 1</span>
+<span class="study-example-question"><strong>Verify Euler’s theorem for \(u=x^2\tan^{-1}(y/x)\) \(+y^2\tan^{-1}(x/y)\) and prove \(u_{xy}=\) \((x^2-y^2)/(x^2+y^2)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Euler 1</p>
+<p>Assume \(xy\ne0\). Put \(A=\arctan(y/x)\), \(B=\arctan(x/y)\) and \(D=x^2+y^2\). The angles have degree zero and \(u\) has degree two. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>The angle gradients are \((-y,x)/D\) and its negative. The product rule gives</p>
+<div class="matrix-step">\[u_x=2xA+y(y^2-x^2)/D,\]</div>
+<div class="matrix-step">\[u_y=2yB+x(x^2-y^2)/D.\]</div>
+<p>Multiply by \(x,y\) and add. The rational terms cancel, leaving \(2u\) as required. Differentiating \(u_x\) in \(y\) gives</p>
+<div class="matrix-step">\[u_{xy}=\dfrac{2x^2+y^2-x^2}{D}+\dfrac{4x^2y^2}{D^2}\]</div>
+<div class="matrix-step">\[=1+\dfrac{4x^2y^2}{D^2}.\]</div>
+<p><strong>Editorial note.</strong> The second printed identity is false. The same expression follows by differentiating \(u_y\) in \(x\). At \((1,1)\) it gives 2 while the proposed right side is 0.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-70">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 70 · Worksheet · Euler 2</span>
+<span class="study-example-question"><strong>If \(u=\log((x^4+y^4)/(x+y))\), show \(xu_x+yu_y=3\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Euler 2</p>
+<p>Write \(A=x^4+y^4\), \(B=x+y&gt;0\). Then \(A/B\) has degree three. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Since \(u=\log A-\log B\), \(u_x=4x^3/A-1/B\) and \(u_y=4y^3/A-1/B\). Hence \(Eu=4A/A-B/B=3\), agreeing with \(E\log(A/B)=E(A/B)/(A/B)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-71">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 71 · Worksheet · Euler 3</span>
+<span class="study-example-question"><strong>If \(u=\) \(\sin^{-1}((x^2+y^2)/(x+y)),\) \(x+y\ne0\), prove \(xu_x+yu_y=\tan u\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Euler 3</p>
+<p>Set \(v=(x^2+y^2)/(x+y)\), of degree one. Require \(x+y\ne0\) and \(\vert v\vert&lt;1\). Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>With \(S=x+y\), the quotient rule gives \(v_x=(2x-v)/S\) and \(v_y=(2y-v)/S\), so \(Ev=v\). From \(\sin u=v\), \(u_i=v_i/\cos u\) for \(i=x,y\). Therefore \(Eu=v/\cos u=\tan u\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-72">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 72 · Worksheet · Euler 4</span>
+<span class="study-example-question"><strong>Find \(x^2u_{xx}\) \(+2xyu_{yx}\) \(+y^2u_{yy}\) if \(u=\) \(\tan^{-1}((x^3+y^3)/(x-y))\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Euler 4</p>
+<p>Let \(v=(x^3+y^3)/(x-y)\), \(x\ne y\). This has degree two. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Writing \(d=x-y\), \(v_x=(3x^2-v)/d\), \(v_y=(3y^2+v)/d\). Thus \(Ev=2v\) and \(Eu=2v/(1+v^2)\). Differentiating once more gives</p>
+<div class="matrix-step">\[E^2u=\dfrac{4v(1-v^2)}{(1+v^2)^2}.\]</div>
+<p>By the product rule the requested sum is \(E^2u-Eu\), hence</p>
+<div class="matrix-step">\[\dfrac{2v(1-3v^2)}{(1+v^2)^2}.\]</div>
+<p>Independently, along \((tx,ty)\) differentiate \(\arctan(t^2v)\) twice at \(t=1\). Its first derivative is \(2tv/(1+t^4v^2)\), giving the same result.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-73">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 73 · Worksheet · Euler 5</span>
+<span class="study-example-question"><strong>If \(u=x^3y^3z^3\) \(/(x^3+y^3+z^3)\) \(+\log((xy+yz+zx)\) \(/(x^2+y^2+z^2))\), find \(xu_x+yu_y+zu_z\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Euler 5</p>
+<p>Put \(A=x^3y^3z^3\), \(B=x^3+y^3+z^3\), \(P=xy+yz+zx\), \(Q=x^2+y^2+z^2\). Require \(B\ne0\) and \(P&gt;0\). For \(E=x\partial_x+y\partial_y+z\partial_z\), Euler’s theorem gives \(EH=nH\) on degree \(n\) functions. Here \(EA=9A\), \(EB=3B\), \(EP=2P\), \(EQ=2Q\) by scaling.</p>
+<div class="matrix-step">\[Eu=\dfrac{B(9A)-A(3B)}{B^2}+\dfrac{2P}P-\dfrac{2Q}Q\]</div>
+<div class="matrix-step">\[=\dfrac{6x^3y^3z^3}{x^3+y^3+z^3}.\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-74">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 74 · Worksheet · Euler 6</span>
+<span class="study-example-question"><strong>If \(u=\) \(\sin^{-1}((x+y)/(\sqrt x+\sqrt y))\), prove \(xu_x+yu_y=\) \(\tfrac12\tan u\) and \(x^2u_{xx}\) \(+2xyu_{xy}\) \(+y^2u_{yy}=-\sin u\cos(2u)/(4\cos^3u)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Euler 6</p>
+<p>Take \(x,y&gt;0\), \(S=\sqrt x+\sqrt y\), \(v=(x+y)/S\). Scaling shows degree \(1/2\). Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>The quotient rule gives \(v_x=(1-v/(2\sqrt x))/S\) and \(v_y=(1-v/(2\sqrt y))/S\). Thus \(Ev=(x+y-vS/2)/S=v/2\).</p>
+<p>Require \(v&lt;1\). Since \(\sin u=v\), \(\cos u\,Eu=v/2\) and \(Eu=\tan u/2\). Applying \(E\) again gives \(E^2u=\sec^2u\tan u/4\). Expand \(E^2u\) by the product rule. The requested second-order expression is</p>
+<div class="matrix-step">\[E^2u-Eu=\dfrac{\tan u}{4}(\sec^2u-2)\]</div>
+<div class="matrix-step">\[=-\,\dfrac{\sin u\cos(2u)}{4\cos^3u}.\]</div>
+<p>Check along the ray \(g(t)=\arcsin(\sqrt t\,v)\). Then \(g&#x27;(t)=v/[2\sqrt{t-t^2v^2}]\) and \(g&#x27;&#x27;(1)=-\dfrac{v(1-2v^2)}{4(1-v^2)^{3/2}}\), the same result.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-qbank-75">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 75 · Worksheet · Euler 7</span>
+<span class="study-example-question"><strong>If \(u=\) \(\cot^{-1}((x+y)/(\sqrt x+\sqrt y))\), show \(xu_x+yu_y+\tfrac14\sin 2u=\) \(0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p11 · Worksheet · Euler 7</p>
+<p>Take \(x,y&gt;0\), \(S=\sqrt x+\sqrt y\), \(v=(x+y)/S\). Scaling shows degree \(1/2\). Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>The quotient rule gives \(v_x=(1-v/(2\sqrt x))/S\) and \(v_y=(1-v/(2\sqrt y))/S\). Thus \(Ev=(x+y-vS/2)/S=v/2\).</p>
+<p>Since \(\cot u=v\), \(-\csc^2u\,Eu=v/2\). Multiply by \(-\sin^2u\) to obtain \(Eu=-\sin u\cos u/2\) \(=-\sin(2u)/4\). Moving the last term to the left proves the identity.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u4-mid2">
   <h3>Mid 2</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · R25 · Mid 2 · 31 Dec 2025 FN · A(b) · 2 marks</span>
+<span class="study-example-question"><strong>Given \(u=x^2-y^2,\) \(v=2xy\), calculate \(\partial(u,v)/\partial(x,y)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · A(b) · 2 marks</p>
+<p>For \((x,y)\to(u,v)\) take the derivatives in order \(x,y\).</p>
+<div class="matrix-step">\[\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}2x&amp;-2y\\2y&amp;2x\end{vmatrix}\]</div>
+<div class="matrix-step">\[=4x^2+4y^2.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · R25 · Mid 2 · 31 Dec 2025 FN · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>If \(f=ax^2+2hxy+by^2\), find \(xf_x+yf_y\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · A(c) · 2 marks</p>
+<p>The polynomial has degree two. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Directly \(f_x=2ax+2hy\) and \(f_y=2hx+2by\). Hence \(xf_x+yf_y\) \(=2ax^2+4hxy+2by^2=2f\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · R25 · Mid 2 · 31 Dec 2025 FN · B3(a) · 4 marks</span>
+<span class="study-example-question"><strong>Determine dependence and relation of \(u=\sin^{-1}x+\sin^{-1}y,\) \(v=x\sqrt{1-y^2}\) \(+y\sqrt{1-x^2}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · B3(a) · 4 marks</p>
+<p>For \(\vert x\vert,\vert y\vert&lt;1\) put \(A=\sqrt{1-x^2}\), \(B=\sqrt{1-y^2}\). Differentiate in \(x,y\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}1/A&amp;1/B\\B-xy/A&amp;A-xy/B\end{vmatrix}.\]</div>
+<p>The diagonal products both equal \(1-xy/(AB)\), hence \(J=0\). By the sine addition law, \(\sin u=xB+yA=v\), using nonnegative cosines of principal inverse sines. The relation extends continuously to the closed square.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · R25 · Mid 2 · 31 Dec 2025 FN · B3(b) · 4 marks</span>
+<span class="study-example-question"><strong>Divide 120 into three parts so that the sum of pairwise products is maximum.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · B3(b) · 4 marks</p>
+<p>Write \(P=xy+yz+zx\) and \(L=P-\lambda(x+y+z-120)\). Setting partials to zero gives \(y+z=x+z=x+y=\lambda\). Thus \(x=y=z=40\), \(\lambda=80\).</p>
+<p>Since \(2P=120^2-(x^2+y^2+z^2)\) and the sum of squares is at least \(120^2/3\), the global maximum is \(4800\). Equality requires all three parts equal. This also excludes a larger boundary value.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q5 · R25 · Mid 2 · 31 Dec 2025 FN · B4(a) · 4 marks</span>
+<span class="study-example-question"><strong>Find points on \(x^2+y^2+z^2=4\) closest and farthest from \((3,1,-1)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · B4(a) · 4 marks</p>
+<p>For \(P=(3,1,-1)\), take \(Q=(x,y,z)\) on the sphere and \(L=\Vert Q-P\Vert^2-\lambda(Q\cdot Q-4)\). The partials give \((1-\lambda)x=3\), \((1-\lambda)y=1\) and \((1-\lambda)z=-1\). Taking norms yields \(\vert1-\lambda\vert=\sqrt{11}/2\). Thus \(Q=\pm2P/\sqrt{11}\).</p>
+<p>The sphere is compact and regular. Squared distance is \(15-2P\cdot Q\), with \(\vert P\cdot Q\vert\le2\sqrt{11}\). The plus point is closest at distance \(\sqrt{11}-2\), the minus point farthest at \(\sqrt{11}+2\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q6 · R25 · Mid 2 · 31 Dec 2025 FN · B4(b) · 4 marks</span>
+<span class="study-example-question"><strong>If \(x^xy^yz^z=e\), show at \(x=y=z\) that \(z_{xy}=\) \(-(x\log(ex))^{-1}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · B4(b) · 4 marks</p>
+<p>For positive variables take logarithms, treating \(z\) as a function of independent \(x,y\). With \(h(t)=t\log t\), the equation becomes \(h(x)+h(y)+h(z)=1\). Put \(L(t)=h&#x27;(t)=\log(et)\). Where \(L(z)\ne0\), implicit differentiation gives</p>
+<div class="matrix-step">\[z_x=-L(x)/L(z),\quad z_y=-L(y)/L(z).\]</div>
+<p>Differentiate \(L(x)+L(z)z_x=0\) in \(y\). Since \(L&#x27;(z)=1/z\),</p>
+<div class="matrix-step">\[L(z)z_{xy}+z_xz_y/z=0.\]</div>
+<p>At equality \(3x\log x=1\) implies \(x&gt;1\), so \(L(x)\ne0\) and \(z_x=z_y=-1\). Thus \(z_{xy}=-1/[x\log(ex)]\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q7 · R25 · Mid 2 · 31 Dec 2025 (second paper) · A(b) · 2 marks</span>
+<span class="study-example-question"><strong>With usual partial derivative notation, discuss when \(f(x,y)\) has a maximum, minimum or cannot be decided.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 (second paper) · A(b) · 2 marks</p>
+<p>At an interior stationary point of a twice continuously differentiable function, \(f_x=f_y=0\). Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>If \(D&gt;0\), the point is a strict local maximum for \(r&lt;0\) and a strict local minimum for \(r&gt;0\). If \(D&lt;0\) it is a saddle. For \(D=0\) inspect the sign of the change in \(f\) directly. For example \(x^4+y^4\) and \(x^4-y^4\) both have zero Hessian at zero, yet one has a minimum and the other a saddle.</p>
+<p>To find extrema, solve both first derivative equations simultaneously, classify each candidate, then evaluate \(f\) there. Inspect nonsmooth points, boundaries and limiting behaviour separately before claiming global extrema.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q8 · R25 · Mid 2 · 31 Dec 2025 (second paper) · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>If \(u=\log((x^4+y^4)/(x+y))\), show \(xu_x+yu_y=3\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 (second paper) · A(c) · 2 marks</p>
+<p>Write \(A=x^4+y^4\), \(B=x+y&gt;0\). Then \(A/B\) has degree three. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Since \(u=\log A-\log B\), \(u_x=4x^3/A-1/B\) and \(u_y=4y^3/A-1/B\). Hence \(Eu=4A/A-B/B=3\), agreeing with \(E\log(A/B)=E(A/B)/(A/B)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q9 · R25 · Mid 2 · 31 Dec 2025 (second paper) · B3(a) · 4 marks</span>
+<span class="study-example-question"><strong>If \(x^xy^yz^z=e\), show at \(x=y=z\) that \(z_{xy}=\) \(-(x\log(ex))^{-1}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 (second paper) · B3(a) · 4 marks</p>
+<p>For positive variables take logarithms, treating \(z\) as a function of independent \(x,y\). With \(h(t)=t\log t\), the equation becomes \(h(x)+h(y)+h(z)=1\). Put \(L(t)=h&#x27;(t)=\log(et)\). Where \(L(z)\ne0\), implicit differentiation gives</p>
+<div class="matrix-step">\[z_x=-L(x)/L(z),\quad z_y=-L(y)/L(z).\]</div>
+<p>Differentiate \(L(x)+L(z)z_x=0\) in \(y\). Since \(L&#x27;(z)=1/z\),</p>
+<div class="matrix-step">\[L(z)z_{xy}+z_xz_y/z=0.\]</div>
+<p>At equality \(3x\log x=1\) implies \(x&gt;1\), so \(L(x)\ne0\) and \(z_x=z_y=-1\). Thus \(z_{xy}=-1/[x\log(ex)]\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q10 · R25 · Mid 2 · 31 Dec 2025 (second paper) · B3(b) · 4 marks</span>
+<span class="study-example-question"><strong>If \(u=(x+y)/(x-y),\) \(v=xy/(x-y)^2\), verify dependence and find relation.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 (second paper) · B3(b) · 4 marks</p>
+<p>Put \(d=x-y\ne0\). Apply the quotient rule in \(x,y\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}-2y/d^2&amp;2x/d^2\\-y(x+y)/d^3&amp;x(x+y)/d^3\end{vmatrix}.\]</div>
+<p>Row two is row one times \((x+y)/(2d)\), so \(J=0\). Independently, \((x+y)^2-d^2=4xy\). Divide by \(d^2\) to verify the dependence \(u^2-1=4v\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q11 · R25 · Mid 2 · 31 Dec 2025 (second paper) · B4(a) · 4 marks</span>
+<span class="study-example-question"><strong>Show rectangular solid of maximum volume inscribed in \(x^2+y^2+z^2=a^2\) is a cube.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 (second paper) · B4(a) · 4 marks</p>
+<p>Let \(a&gt;0\). The perpendicular bisectors of the edges meet at the sphere centre. For positive half-lengths \(x,y,z\), \(V=8xyz\) and \(x^2+y^2+z^2=a^2\). Form \(L=8xyz-\lambda(x^2+y^2+z^2-a^2)\). The partials give</p>
+<div class="matrix-step">\[8yz=2\lambda x,\quad8xz=2\lambda y,\]</div>
+<div class="matrix-step">\[8xy=2\lambda z.\]</div>
+<p>Multiplying by \(x,y,z\) shows \(x^2=y^2=z^2=a^2/3\). The boundary has zero volume. AM–GM on the squares gives \(xyz\le(a^2/3)^{3/2}\), so the cube of edge \(2a/\sqrt3\) attains the global maximum \(8a^3/(3\sqrt3)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q12 · R25 · Mid 2 · 31 Dec 2025 (second paper) · B4(b) · 4 marks</span>
+<span class="study-example-question"><strong>If \(z(x+y)=x^2+y^2\), show \((z_x-z_y)^2=\) \(4(1-z_x-z_y)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 (second paper) · B4(b) · 4 marks</p>
+<p>Put \(S=x+y\ne0\). Differentiating \(Sz=x^2+y^2\) gives \(Sz_x=2x-z\), \(Sz_y=2y-z\). Subtract and add to obtain</p>
+<div class="matrix-step">\[z_x-z_y=2(x-y)/S,\]</div>
+<div class="matrix-step">\[1-z_x-z_y=2z/S-1.\]</div>
+<p>The latter equals \([2(x^2+y^2)-S^2]/S^2\) \(=(x-y)^2/S^2\). Multiplication by 4 gives the square of the difference.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q13 · Supplementary R22 · Mid 2 · 3 Jan 2024 · A(b) · 2 marks</span>
+<span class="study-example-question"><strong>Obtain possible stationary points of \(x^3y^2(1-x-y)\), \(x&gt;0\),\(y&gt;0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">05_Mid 2, Jan 2024.jpg · R22 · Mid 2 · 3 Jan 2024 · A(b) · 2 marks</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>The product rule gives \(f_x=x^2y^2(3-4x-3y)\) and \(f_y=x^3y(2-2x-3y)\). Positivity leaves \(4x+3y=3\) and \(2x+3y=2\), hence \((1/2,1/3)\).</p>
+<p>At the root both bracketed factors vanish. Differentiating the brackets gives \(r=-4x^2y^2=-1/9\), \(s=-3x^2y^2=-1/12\), \(t=-3x^3y=-1/8\). Thus \(D=1/144&gt;0\) and \(f=1/432\) is a strict maximum. It is global since outside \(x+y&lt;1\) the function is nonpositive and on the closed triangle the boundary gives zero. Along \(x=y\to\infty\) it is unbounded below.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-14">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q14 · Supplementary R22 · Mid 2 · 3 Jan 2024 · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>Find first order partial derivatives of \(\sin(x/(1+y))\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">05_Mid 2, Jan 2024.jpg · R22 · Mid 2 · 3 Jan 2024 · A(c) · 2 marks</p>
+<p>Let \(t=x/(1+y)\), \(y\ne-1\). Holding \(y\) fixed gives \(t_x=1/(1+y)\). Holding \(x\) fixed gives \(t_y=-x/(1+y)^2\). Multiply each by the outer derivative \(\cos t\) to get</p>
+<div class="matrix-step">\[f_x=\dfrac{\cos t}{1+y},\quad f_y=-\dfrac{x\cos t}{(1+y)^2}.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-15">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q15 · Supplementary R22 · Mid 2 · 3 Jan 2024 · B3(b) · 4 marks</span>
+<span class="study-example-question"><strong>Show \(u=(x+y)/(x-y),\) \(v=xy/(x-y)^2\) are functionally dependent.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">05_Mid 2, Jan 2024.jpg · R22 · Mid 2 · 3 Jan 2024 · B3(b) · 4 marks</p>
+<p>Put \(d=x-y\ne0\). Apply the quotient rule in \(x,y\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}-2y/d^2&amp;2x/d^2\\-y(x+y)/d^3&amp;x(x+y)/d^3\end{vmatrix}.\]</div>
+<p>Row two is row one times \((x+y)/(2d)\), so \(J=0\). Independently, \((x+y)^2-d^2=4xy\). Divide by \(d^2\) to verify the dependence \(u^2-1=4v\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-16">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q16 · Supplementary R22 · Mid 2 · 3 Jan 2024 · B4 · 8 marks</span>
+<span class="study-example-question"><strong>Apply Lagrange multipliers to find shortest distance from \((1,0,-2)\) to plane \(x+2y+z=4\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">05_Mid 2, Jan 2024.jpg · R22 · Mid 2 · 3 Jan 2024 · B4 · 8 marks</p>
+<p>For a point \(P\) and plane \(N\cdot Q=d\) with \(N\ne0\), minimise squared distance using</p>
+<div class="matrix-step">\[L=\Vert Q-P\Vert^2-\lambda(N\cdot Q-d).\]</div>
+<p>For each coordinate \(i\), \(2(Q_i-P_i)=\lambda N_i\). Substitution into the plane gives</p>
+<div class="matrix-step">\[Q=P+\dfrac{d-N\cdot P}{N\cdot N}N.\]</div>
+<p>Any other point differs from \(Q\) by a vector perpendicular to \(Q-P\), increasing squared distance by its squared length. This proves global minimality.</p>
+<p>Here \(P=(1,0,-2)\), \(N=(1,2,1)\), \(d=4\). Then \(N\cdot P=-1\) and \(N\cdot N=6\). Thus \(Q=P+5N/6\) \(=(11/6,5/3,-7/6)\) and the shortest distance is \(5/\sqrt6\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-17">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q17 · Supplementary R22 · Mid 2 · 4 Mar 2023 · A(b) · 2 marks</span>
+<span class="study-example-question"><strong>If \(x=r\cos\theta,\) \(y=r\sin\theta\), find \(J((x,y)/(r,\theta))\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 4 Mar 2023 · A(b) · 2 marks</p>
+<p>For \((r,\theta)\to(x,y)\) write \(C=\cos\theta\), \(S=\sin\theta\). Differentiating with respect to each input gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y)}{\partial(r,\theta)}=\begin{vmatrix}C&amp;-rS\\S&amp;rC\end{vmatrix}\]</div>
+<div class="matrix-step">\[=r(C^2+S^2)=r.\]</div>
+<p>At \(r=0\) the derivative matrix is singular.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-18">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q18 · Supplementary R22 · Mid 2 · 4 Mar 2023 · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>If \(f(x,y)=\log y-\log x\), find \(xu_x+yu_y\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 4 Mar 2023 · A(c) · 2 marks</p>
+<p><strong>Editorial note.</strong> The question switches from \(f\) to \(u\). Take \(u=f\) on \(x,y&gt;0\).</p>
+<p>The log difference is unchanged under positive scaling and has degree zero. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Directly \(u_x=-1/x\), \(u_y=1/y\). Thus \(Eu=-1+1=0\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-19">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q19 · Supplementary R22 · Mid 2 · 4 Mar 2023 · B3 · 8 marks</span>
+<span class="study-example-question"><strong>Discuss maxima and minima of \(x^2+y^2+2/x+2/y\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 4 Mar 2023 · B3 · 8 marks</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>Require \(xy\ne0\). The partials are \(2x-2/x^2\) and \(2y-2/y^2\), so \(x^3=y^3=1\). At \((1,1)\), \(r=2+4/x^3=6\), \(s=0\), \(t=2+4/y^3=6\). Thus \(D=36\) and the local minimum is \(1+1+2+2=6\).</p>
+<p>On the positive quadrant this is global since \(q^2+1/q+1/q\ge3\) for \(q&gt;0\). On the full domain, fixing \(y=1\) and letting \(x\to0^-\) or \(x\to+\infty\) shows unboundedness in both directions. There is no local maximum.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-20">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q20 · Supplementary R22 · Mid 2 · 4 Mar 2023 · B4(a) · 4 marks</span>
+<span class="study-example-question"><strong>Check dependence and find relation of \(u=x+y+z,\) \(v=x^2+y^2+z^2,\) \(w=xy+yz+zx\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 4 Mar 2023 · B4(a) · 4 marks</p>
+<p>In order \(x,y,z\) the forward determinant has rows \((1,1,1)\), \(2(x,y,z)\) and \((y+z,z+x,x+y)\). Since \(R_2+2R_3=2uR_1\), it is zero. Squaring the sum independently gives \(u^2=v+2w\), the explicit dependence.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-mid-2-21">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q21 · Supplementary R22 · Mid 2 · 4 Mar 2023 · B4(b) · 4 marks</span>
+<span class="study-example-question"><strong>Open-top rectangular box has volume 32 cm³. Find dimensions for minimum surface area.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">08_Mid 2, Mar 2023.jpg · R22 · Mid 2 · 4 Mar 2023 · B4(b) · 4 marks</p>
+<p>Let \(x,y\) be positive base lengths and \(z\) the height. Minimise \(A=xy+2xz+2yz\) with \(L=A-\lambda(xyz-32)\). The equations are</p>
+<div class="matrix-step">\[y+2z=\lambda yz,\quad x+2z=\lambda xz,\]</div>
+<div class="matrix-step">\[2x+2y=\lambda xy.\]</div>
+<p>Multiply by \(x,y,z\) respectively. The first two imply \(xz=yz\), so \(x=y\). Comparing to the third gives \(x=2z\). Then \(x^3/2=32\) yields \(x=y=4\), \(z=2\). AM–GM gives \(A\ge3[4(xyz)^2]^{1/3}=48\), with equality there. Zero dimensions are infeasible.</p>
+<p>The square base measures \(4\) cm by \(4\) cm and the height is \(2\) cm. The minimum area is \(48\) square centimetres.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u4-endsem">
   <h3>End Sem</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · R25 · End Sem · Jan 2026 · A(d) · 2 marks</span>
+<span class="study-example-question"><strong>Identify stationary point of \(f(x,y)=x^2+y^2+6x+12\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · Jan 2026 · A(d) · 2 marks</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>Solving \(2x+6=0\) and \(2y=0\) gives \((-3,0)\). Since \(r=t=2\), \(s=0\), \(D=4\), this is a minimum. In fact \(f=(x+3)^2+y^2+3\), so the value 3 is globally least and there is no maximum.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · R25 · End Sem · Jan 2026 · B7(a) · 5 marks</span>
+<span class="study-example-question"><strong>Evaluate \(\partial(x,y,z)/\partial(u,v,w)\) if \(x+y+z=u\),\(y+z=uv\),\(z=uvw\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · Jan 2026 · B7(a) · 5 marks</p>
+<p>Set \((P,Q,R)=(x+y+z,y+z,z)\). The derivative with respect to \((x,y,z)\) has rows \((1,1,1),(0,1,1),(0,0,1)\), so its determinant is 1. With \((P,Q,R)=(u,uv,uvw)\) the chain rule therefore gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\]</div>
+<div class="matrix-step">\[=\begin{vmatrix}1&amp;0&amp;0\\v&amp;u&amp;0\\vw&amp;uw&amp;uv\end{vmatrix}=u^2v.\]</div>
+<p>The triangular product is nonzero exactly when \(uv\ne0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · R25 · End Sem · Jan 2026 · B7(b) · 5 marks</span>
+<span class="study-example-question"><strong>If \(x=r\cos\theta,\) \(y=r\sin\theta\), show \(\partial r/\partial x=\) \(\partial x/\partial r\) and \(r\partial\theta/\partial x=\) \((1/r)\partial x/\partial\theta\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · Jan 2026 · B7(b) · 5 marks</p>
+<p>For \((r,\theta)\to(x,y)\) write \(C=\cos\theta\), \(S=\sin\theta\). Differentiating with respect to each input gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y)}{\partial(r,\theta)}=\begin{vmatrix}C&amp;-rS\\S&amp;rC\end{vmatrix}\]</div>
+<div class="matrix-step">\[=r(C^2+S^2)=r.\]</div>
+<p>Use \(r&gt;0\) and a local angle branch. At fixed \(y\), invert the derivative matrix to get the first column \((r_x,\theta_x)=(C,-S/r)\). At fixed \(\theta\), \(x_r=C\), while at fixed \(r\), \(x_\theta=-rS\). Thus \(r_x=x_r\) and \(r\theta_x=-S=x_\theta/r\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · R25 · End Sem · Jan 2026 · B8 · 10 marks</span>
+<span class="study-example-question"><strong>Using Lagrange multipliers find minimum of \(x^2+y^2+z^2\) subject to \(xyz=a^3\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · Jan 2026 · B8 · 10 marks</p>
+<p>Let \(F=x^2+y^2+z^2\) and \(L=F-\lambda(xyz-a^3)\). For \(a\ne0\) set \(2x=\lambda yz\), \(2y=\lambda xz\), \(2z=\lambda xy\). Multiplying respectively by \(x,y,z\) gives \(2x^2=2y^2=2z^2=\lambda a^3\). Thus all magnitudes equal \(\vert a\vert\) with sign product matching \(a^3\).</p>
+<p>AM–GM gives \(F\ge3(x^2y^2z^2)^{1/3}=3a^2\), with equality precisely at those four points. If \(a=0\), the origin gives the global minimum zero directly.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q5 · Supplementary R22 · End Sem · Jan 2024 · A(d) · 2 marks</span>
+<span class="study-example-question"><strong>If \(x=u^2/v,\) \(y=v^2/u\), find \(\partial(u,v)/\partial(x,y)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · Jan 2024 · A(d) · 2 marks</p>
+<p>Take \(uv\ne0\). First differentiate the given map \((u,v)\to(x,y)\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}2u/v&amp;-u^2/v^2\\-v^2/u^2&amp;2v/u\end{vmatrix}\]</div>
+<div class="matrix-step">\[=4-1=3.\]</div>
+<p>Since \(J\ne0\), the requested reverse determinant is \(1/J=1/3\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q6 · Supplementary R22 · End Sem · Jan 2024 · B7(a) · 5 marks</span>
+<span class="study-example-question"><strong>If \(\log u=\) \((x^3+y^3)/(3x+4y)\), find \(xu_x+yu_y\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · Jan 2024 · B7(a) · 5 marks</p>
+<p>Let \(v=\log u\), \(S=3x+4y\ne0\). The quotient has degree two. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>The quotient rule gives \(v_x=(3x^2-3v)/S\) and \(v_y=(3y^2-4v)/S\), hence \(Ev=2v\). Since \(u=e^v&gt;0\), \(Eu=uEv=2u\log u\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q7 · Supplementary R22 · End Sem · Jan 2024 · B7(b) · 5 marks</span>
+<span class="study-example-question"><strong>If \(u=x^2-2y,\) \(v=x+y+z,\) \(w=x-2y+3z\), evaluate \(\partial(u,v,w)/\partial(x,y,z)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · Jan 2024 · B7(b) · 5 marks</p>
+<p>The derivative rows in \(x,y,z\) order give</p>
+<div class="matrix-step">\[J=\begin{vmatrix}2x&amp;-2&amp;0\\1&amp;1&amp;1\\1&amp;-2&amp;3\end{vmatrix}\]</div>
+<div class="matrix-step">\[=2x(3+2)+2(3-1)=10x+4.\]</div>
+<p>The transformation is locally invertible where \(x\ne-2/5\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q8 · Supplementary R22 · End Sem · Jan 2024 · B8 · 10 marks</span>
+<span class="study-example-question"><strong>Investigate maxima and minima of \(f=x^3+3xy^2-15x+y^3-15y\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · End Sem · Jan 2024 · B8 · 10 marks</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>The equations \(f_x=3(x^2+y^2-5)=0\) and \(f_y=3(2xy+y^2-5)=0\) imply \(x(x-2y)=0\). Taking \(x=0\) gives \(y=\pm\sqrt5\). Taking \(x=2y\) gives \((2,1),(-2,-1)\).</p>
+<p>Here \(r=6x\), \(s=6y\), \(t=6(x+y)\). At \((2,1)\), \(D=12(18)-36=180\), \(r&gt;0\), local minimum \(-30\). At \((-2,-1)\), \(D=180\), \(r&lt;0\), local maximum \(30\). At \((0,\pm\sqrt5)\), \(D=-180\), so both are saddles with values \(\mp10\sqrt5\). Along \(y=0\) the cubic is unbounded both ways. Neither extremum is global.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q9 · Supplementary R22 · End Sem · Mar 2023 · A(d) · 2 marks</span>
+<span class="study-example-question"><strong>If \(u=x/y+y/x\), find \(u_x,u_y\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · Mar 2023 · A(d) · 2 marks</p>
+<p>Assume \(xy\ne0\). For fixed \(y\), differentiate \(x/y+yx^{-1}\) to get \(u_x=1/y-y/x^2\). For fixed \(x\), differentiate \(xy^{-1}+y/x\) to get \(u_y=-x/y^2+1/x\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic2">Class Notes · Partial derivatives</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q10 · Supplementary R22 · End Sem · Mar 2023 · B7 · 10 marks</span>
+<span class="study-example-question"><strong>Examine extreme values of \(f=x^4+y^4-2x^2+4xy-2y^2\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · Mar 2023 · B7 · 10 marks</p>
+<p>Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>Set \(f_x=4(x^3-x+y)=0\) and \(f_y=4(y^3-y+x)=0\). Addition gives \(x^3+y^3=0\), so \(y=-x\) and \(x(x^2-2)=0\). Now \(r=12x^2-4\), \(s=4\), \(t=12y^2-4\).</p>
+<p>At zero \(D=0\). Along \(y=x\), \(f=2x^4&gt;0\) off zero. Along \(y=-x\), \(f=2x^4-8x^2&lt;0\) near zero. Hence the origin is a saddle with value 0.</p>
+<p>At \((\pm\sqrt2,\mp\sqrt2)\), \(r=t=20\) and \(D=384\), giving minima of \(-8\). Indeed with \(q=x^2+y^2\), \(x^4+y^4\ge q^2/2\) and \((x-y)^2\le2q\), so \(f\ge(q-4)^2/2-8\). Both minima are global and there is no maximum.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q11 · Supplementary R22 · End Sem · Mar 2023 · B8(a) · 3 marks</span>
+<span class="study-example-question"><strong>If \(z=x^3+y^3\), prove \(xz_x+yz_y=3z\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · Mar 2023 · B8(a) · 3 marks</p>
+<p>The function has degree three. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Holding the other variable fixed gives \(z_x=3x^2\) and \(z_y=3y^2\). Thus \(xz_x+yz_y=3x^3+3y^3=3z\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-end-sem-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q12 · Supplementary R22 · End Sem · Mar 2023 · B8(b) · 7 marks</span>
+<span class="study-example-question"><strong>Find volume of rectangular parallelepiped inscribed in sphere \(x^2+y^2+z^2=a^2\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · End Sem · Mar 2023 · B8(b) · 7 marks</p>
+<p><strong>Editorial note.</strong> The sphere alone does not fix the volume. For positive half-lengths \(x,y,z\) the volume is \(8xyz\). Interpret the intended request as its greatest value.</p>
+<p>Let \(a&gt;0\). The perpendicular bisectors of the edges meet at the sphere centre. For positive half-lengths \(x,y,z\), \(V=8xyz\) and \(x^2+y^2+z^2=a^2\). Form \(L=8xyz-\lambda(x^2+y^2+z^2-a^2)\). The partials give</p>
+<div class="matrix-step">\[8yz=2\lambda x,\quad8xz=2\lambda y,\]</div>
+<div class="matrix-step">\[8xy=2\lambda z.\]</div>
+<p>Multiplying by \(x,y,z\) shows \(x^2=y^2=z^2=a^2/3\). The boundary has zero volume. AM–GM on the squares gives \(xyz\le(a^2/3)^{3/2}\), so the cube of edge \(2a/\sqrt3\) attains the global maximum \(8a^3/(3\sqrt3)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u4-faqs">
   <h3>FAQs</h3>
-  <p class="collection-status">No FAQs supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-faq-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · 6 out of 7 papers</span>
+<span class="study-example-question"><strong>With usual partial derivative notation, discuss when \(f(x,y)\) has a maximum, minimum or cannot be decided.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 (second paper) · A(b) · 2 marks</p>
+<p>At an interior stationary point of a twice continuously differentiable function, \(f_x=f_y=0\). Use \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) and \(D=rt-s^2\).</p>
+<p>If \(D&gt;0\), the point is a strict local maximum for \(r&lt;0\) and a strict local minimum for \(r&gt;0\). If \(D&lt;0\) it is a saddle. For \(D=0\) inspect the sign of the change in \(f\) directly. For example \(x^4+y^4\) and \(x^4-y^4\) both have zero Hessian at zero, yet one has a minimum and the other a saddle.</p>
+<p>To find extrema, solve both first derivative equations simultaneously, classify each candidate, then evaluate \(f\) there. Inspect nonsmooth points, boundaries and limiting behaviour separately before claiming global extrema.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic7">Class Notes · Maxima and minima</a></p>
+<p>The count measures recurrence of the topic (Maxima and minima) across seven eligible Mid 2 and End Sem papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-07">R25 · Mid 2 · 31 Dec 2025 (second paper) · A(b) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-13">R22 · Mid 2 · 3 Jan 2024 · A(b) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-19">R22 · Mid 2 · 4 Mar 2023 · B3 · 8 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-01">R25 · End Sem · Jan 2026 · A(d) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-08">R22 · End Sem · Jan 2024 · B8 · 10 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-10">R22 · End Sem · Mar 2023 · B7 · 10 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-faq-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · 6 out of 7 papers</span>
+<span class="study-example-question"><strong>Divide 120 into three parts so that the sum of pairwise products is maximum.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · B3(b) · 4 marks</p>
+<p>Write \(P=xy+yz+zx\) and \(L=P-\lambda(x+y+z-120)\). Setting partials to zero gives \(y+z=x+z=x+y=\lambda\). Thus \(x=y=z=40\), \(\lambda=80\).</p>
+<p>Since \(2P=120^2-(x^2+y^2+z^2)\) and the sum of squares is at least \(120^2/3\), the global maximum is \(4800\). Equality requires all three parts equal. This also excludes a larger boundary value.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic8">Class Notes · Lagrange multipliers</a></p>
+<p>The count measures recurrence of the topic (Lagrange multipliers) across seven eligible Mid 2 and End Sem papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-04">R25 · Mid 2 · 31 Dec 2025 FN · B3(b) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-05">R25 · Mid 2 · 31 Dec 2025 FN · B4(a) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-11">R25 · Mid 2 · 31 Dec 2025 (second paper) · B4(a) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-16">R22 · Mid 2 · 3 Jan 2024 · B4 · 8 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-21">R22 · Mid 2 · 4 Mar 2023 · B4(b) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-04">R25 · End Sem · Jan 2026 · B8 · 10 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-12">R22 · End Sem · Mar 2023 · B8(b) · 7 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-faq-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · 5 out of 7 papers</span>
+<span class="study-example-question"><strong>If \(x^xy^yz^z=e\), show at \(x=y=z\) that \(z_{xy}=\) \(-(x\log(ex))^{-1}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · B4(b) · 4 marks</p>
+<p>For positive variables take logarithms, treating \(z\) as a function of independent \(x,y\). With \(h(t)=t\log t\), the equation becomes \(h(x)+h(y)+h(z)=1\). Put \(L(t)=h&#x27;(t)=\log(et)\). Where \(L(z)\ne0\), implicit differentiation gives</p>
+<div class="matrix-step">\[z_x=-L(x)/L(z),\quad z_y=-L(y)/L(z).\]</div>
+<p>Differentiate \(L(x)+L(z)z_x=0\) in \(y\). Since \(L&#x27;(z)=1/z\),</p>
+<div class="matrix-step">\[L(z)z_{xy}+z_xz_y/z=0.\]</div>
+<p>At equality \(3x\log x=1\) implies \(x&gt;1\), so \(L(x)\ne0\) and \(z_x=z_y=-1\). Thus \(z_{xy}=-1/[x\log(ex)]\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic3">Class Notes · Chain rule</a></p>
+<p>The count measures recurrence of the topic (Partial differentiation) across seven eligible Mid 2 and End Sem papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-06">R25 · Mid 2 · 31 Dec 2025 FN · B4(b) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-09">R25 · Mid 2 · 31 Dec 2025 (second paper) · B3(a) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-12">R25 · Mid 2 · 31 Dec 2025 (second paper) · B4(b) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-14">R22 · Mid 2 · 3 Jan 2024 · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-03">R25 · End Sem · Jan 2026 · B7(b) · 5 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-09">R22 · End Sem · Mar 2023 · A(d) · 2 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-faq-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · 5 out of 7 papers</span>
+<span class="study-example-question"><strong>If \(f=ax^2+2hxy+by^2\), find \(xf_x+yf_y\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · A(c) · 2 marks</p>
+<p>The polynomial has degree two. Euler’s theorem for a differentiable homogeneous function \(f\) of degree \(n\) states \(Ef=nf\), where \(E=x\partial_x+y\partial_y\).</p>
+<p>Directly \(f_x=2ax+2hy\) and \(f_y=2hx+2by\). Hence \(xf_x+yf_y\) \(=2ax^2+4hxy+2by^2=2f\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic4">Class Notes · Euler’s theorem</a></p>
+<p>The count measures recurrence of the topic (Euler’s theorem) across seven eligible Mid 2 and End Sem papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-02">R25 · Mid 2 · 31 Dec 2025 FN · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-08">R25 · Mid 2 · 31 Dec 2025 (second paper) · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-18">R22 · Mid 2 · 4 Mar 2023 · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-06">R22 · End Sem · Jan 2024 · B7(a) · 5 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-11">R22 · End Sem · Mar 2023 · B8(a) · 3 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-faq-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q5 · 4 out of 7 papers</span>
+<span class="study-example-question"><strong>Evaluate \(\partial(x,y,z)/\partial(u,v,w)\) if \(x+y+z=u\),\(y+z=uv\),\(z=uvw\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · End Sem · Jan 2026 · B7(a) · 5 marks</p>
+<p>Set \((P,Q,R)=(x+y+z,y+z,z)\). The derivative with respect to \((x,y,z)\) has rows \((1,1,1),(0,1,1),(0,0,1)\), so its determinant is 1. With \((P,Q,R)=(u,uv,uvw)\) the chain rule therefore gives</p>
+<div class="matrix-step">\[\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\]</div>
+<div class="matrix-step">\[=\begin{vmatrix}1&amp;0&amp;0\\v&amp;u&amp;0\\vw&amp;uw&amp;uv\end{vmatrix}=u^2v.\]</div>
+<p>The triangular product is nonzero exactly when \(uv\ne0\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic5">Class Notes · Jacobians</a></p>
+<p>The count measures recurrence of the topic (Jacobian) across seven eligible Mid 2 and End Sem papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-01">R25 · Mid 2 · 31 Dec 2025 FN · A(b) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-17">R22 · Mid 2 · 4 Mar 2023 · A(b) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-02">R25 · End Sem · Jan 2026 · B7(a) · 5 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-05">R22 · End Sem · Jan 2024 · A(d) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-end-sem-07">R22 · End Sem · Jan 2024 · B7(b) · 5 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u4-faq-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q6 · 4 out of 7 papers</span>
+<span class="study-example-question"><strong>Determine dependence and relation of \(u=\sin^{-1}x+\sin^{-1}y,\) \(v=x\sqrt{1-y^2}\) \(+y\sqrt{1-x^2}\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 31 Dec 2025 FN · B3(a) · 4 marks</p>
+<p>For \(\vert x\vert,\vert y\vert&lt;1\) put \(A=\sqrt{1-x^2}\), \(B=\sqrt{1-y^2}\). Differentiate in \(x,y\).</p>
+<div class="matrix-step">\[J=\begin{vmatrix}1/A&amp;1/B\\B-xy/A&amp;A-xy/B\end{vmatrix}.\]</div>
+<p>The diagonal products both equal \(1-xy/(AB)\), hence \(J=0\). By the sine addition law, \(\sin u=xB+yA=v\), using nonnegative cosines of principal inverse sines. The relation extends continuously to the closed square.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-4-class-notes.html#topic6">Class Notes · Functional dependence</a></p>
+<p>The count measures recurrence of the topic (Functional dependence) across seven eligible Mid 2 and End Sem papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-03">R25 · Mid 2 · 31 Dec 2025 FN · B3(a) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-10">R25 · Mid 2 · 31 Dec 2025 (second paper) · B3(b) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-15">R22 · Mid 2 · 3 Jan 2024 · B3(b) · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u4-mid-2-20">R22 · Mid 2 · 4 Mar 2023 · B4(a) · 4 marks</a></li>
+</ul>
+</div>
+</details>
 </section>
 </section>
 <section class="document-page teacher-notes-unit" id="unit-5">
