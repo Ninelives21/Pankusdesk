@@ -31,6 +31,12 @@ The current repository and explicit instructions for the task take precedence ov
 - Use the shared study UI, renderers, CSS, MathJax conventions, and schema-based data contracts. Extend shared components rather than introducing subject-specific forks. Follow the project's `\dfrac` convention for authored mathematical fractions.
 - For PYQ work, distinguish authentic historical questions from generated practice. Predictions are evidence-based *revision priorities*, never claims to know future exam questions. Preserve uncertainty and cite the actual papers/source records used.
 
+### MAC Class Notes Questions · FAQs for Units 1–5
+
+- For every populated FAQ section in `college/1-1/matrices-calculus/class-notes-questions.html`, follow Chemistry’s `college/1-1/chemistry-engineers/teacher-notes-unit-wise.html#u1-faqs` and the MAC Unit 1 cards. Place collapsed `details.study-accordion-item.study-accordion-item--example.collection-question` cards directly after the FAQs heading. Reuse the shared summary, toggle and solution markup and CSS.
+- Show the question number, concise frequency and full question with MathJax in the summary. Keep the complete worked solution, compact exam citations and specific Class Notes link inside the card. Use `p.collection-status > small` for citations and links. Preserve stable IDs and reciprocal links from the Class Notes Related Questions panels. Test direct links with the answer revealed.
+- Label topic frequency separately from exact repeats. Count distinct exam papers only, excluding duplicate files and worksheets. Record the topic and supporting question IDs in `data-topic` and `data-topic-sources`. Link the actual problem’s exam appearances in the card. Keep analysis, frequency headings and long evidence lists out of the study interface.
+
 ## 4. Figure and NRS asset freeze (until explicitly lifted)
 
 **The user is currently producing/redrawing technical figures separately. Do not generate, bulk-generate, trace, reinterpret, repair, replace, optimize, recolor, or overwrite drawings on your own.** Do not call image-generation services or create substitute diagrams to fill gaps. This temporary production restriction does not supersede `NOTEBOOK_REDRAW_STYLE.md` if a later explicit task authorizes drawing work.

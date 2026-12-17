@@ -968,47 +968,36 @@ addEventListener('hashchange', revealMatrixQuestion);
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u1-faqs">
   <h3>FAQs</h3>
-<p>Counts refer to distinct exam papers for each topic. Each paper counts once per topic, even if several questions qualify. Worksheet copies are excluded.</p>
-<h4 class="teacher-notes-group">Rank and echelon form · 6 papers</h4>
-<p>Mid 1 in October 2025 and October 2023 asks for rank properties with different wording. Numerical rank questions use different matrices.</p>
-<p class="document-source"><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-01">Mid 1 30 Oct 2025 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-02">Mid 1 30 Oct 2025 A(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-03">Mid 1 30 Oct 2025 B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-01">End Sem Jan 2026 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-02">End Sem Jan 2026 B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-06">Mid 1 31 Oct 2023 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-12">Mid 1 10 Jan 2023 FN B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-05">End Sem Jan 2024 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-06">End Sem Jan 2024 B1(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-08">End Sem Mar 2023 A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-09">End Sem Mar 2023 B1(a)</a></p>
-<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-01">
-<summary><span class="study-example-summary-copy"><span class="study-example-title">FAQ 1 · 30 Oct 2025 B1(a) · R25 · 4 marks</span>
-<span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}2&amp;1&amp;3&amp;4\\0&amp;3&amp;4&amp;1\\2&amp;3&amp;7&amp;5\\2&amp;5&amp;11&amp;6\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-01"
+  data-topic="Rank and echelon form" data-topic-sources="u1-mid-1-01 u1-mid-1-02 u1-mid-1-03 u1-end-sem-01 u1-end-sem-02 u1-mid-1-06 u1-mid-1-12 u1-end-sem-05 u1-end-sem-06 u1-end-sem-08 u1-end-sem-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · Topic in 6 of 6 papers</span><span class="study-example-question"><strong>Find rank of \(\left[\begin{array}{cccc}2&amp;1&amp;3&amp;4\\0&amp;3&amp;4&amp;1\\2&amp;3&amp;7&amp;5\\2&amp;5&amp;11&amp;6\end{array}\right]\) by echelon form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
 <div class="study-accordion-content study-example-solution">
-<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 B1(a)</p>
 <p>Reduce by rows. Count independent pivots.</p><div class="matrix-step">\[\left[\begin{array}{cccc}2&amp;1&amp;3&amp;4\\0&amp;3&amp;4&amp;1\\2&amp;3&amp;7&amp;5\\2&amp;5&amp;11&amp;6\end{array}\right]\]</div>
 <p class="operations">\(R_1\gets R_1/(2)\) \(R_3\gets R_3-(2)R_1\) \(R_4\gets R_4-(2)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;\dfrac{1}{2}&amp;\dfrac{3}{2}&amp;2\\0&amp;3&amp;4&amp;1\\0&amp;2&amp;4&amp;1\\0&amp;4&amp;8&amp;2\end{array}\right]\]</div>
 <p class="operations">\(R_2\leftrightarrow R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;\dfrac{1}{2}&amp;\dfrac{3}{2}&amp;2\\0&amp;2&amp;4&amp;1\\0&amp;3&amp;4&amp;1\\0&amp;4&amp;8&amp;2\end{array}\right]\]</div>
 <p class="operations">\(R_2\gets R_2/(2)\) \(R_1\gets R_1-(\dfrac{1}{2})R_2\) \(R_3\gets R_3-(3)R_2\) \(R_4\gets R_4-(4)R_2\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;\dfrac{1}{2}&amp;\dfrac{7}{4}\\0&amp;1&amp;2&amp;\dfrac{1}{2}\\0&amp;0&amp;-2&amp;- \dfrac{1}{2}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
 <p class="operations">\(R_3\gets R_3/(-2)\) \(R_1\gets R_1-(\dfrac{1}{2})R_3\) \(R_2\gets R_2-(2)R_3\)</p><div class="matrix-step">\[\left[\begin{array}{cccc}1&amp;0&amp;0&amp;\dfrac{13}{8}\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;\dfrac{1}{4}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
 <p>There are 3 pivots, so \(\operatorname{rank} A=3\).</p>
-<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-248">Class Notes · Gauss elimination · Row-rank method</a></p>
+<p class="collection-status"><small><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-03">Mid 1 · 30 Oct 2025 B1(a) · R25 · 4 marks</a></small></p>
+<p class="collection-status"><small>PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-248">Class Notes · Gauss elimination · Row-rank method</a></small></p>
 </div></details>
-<h4 class="teacher-notes-group">Non-homogeneous systems · 6 papers</h4>
-<p>The October 2025 Mid 1 and January 2024 End Sem B1(b) systems match exactly. The January 2026 and March 2023 parameter problems are equivalent after exchanging x and y and renaming the parameter.</p>
-<p class="document-source"><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-04">Mid 1 30 Oct 2025 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-03">End Sem Jan 2026 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-04">End Sem Jan 2026 B2</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-07">Mid 1 31 Oct 2023 A(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-10">Mid 1 10 Jan 2023 FN A(a)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-13">Mid 1 10 Jan 2023 FN B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-07">End Sem Jan 2024 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-11">End Sem Mar 2023 B2</a></p>
-<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-02">
-<summary><span class="study-example-summary-copy"><span class="study-example-title">FAQ 2 · 30 Oct 2025 B1(b) · R25 · 4 marks</span>
-<span class="study-example-question"><strong>Solve \(5x+3y+7z=4\); \(3x+26y+2z=9\); \(7x+2y+10z=5.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-02"
+  data-topic="Non-homogeneous systems" data-topic-sources="u1-mid-1-04 u1-end-sem-03 u1-end-sem-04 u1-mid-1-07 u1-mid-1-10 u1-mid-1-13 u1-end-sem-07 u1-end-sem-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · Topic in 6 of 6 papers</span><span class="study-example-question"><strong>Solve \(5x+3y+7z=4\); \(3x+26y+2z=9\); \(7x+2y+10z=5.\)</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
 <div class="study-accordion-content study-example-solution">
-<p class="document-source">01_Mid 1, Oct 2025.jpeg · 30 Oct 2025 B1(b)</p>
 <p>Collect the unknowns on the left and reduce \([A\mid B]\) in the printed variable order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}5&amp;3&amp;7&amp;4\\3&amp;26&amp;2&amp;9\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
 <p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}3&amp;26&amp;2&amp;9\\5&amp;3&amp;7&amp;4\\7&amp;2&amp;10&amp;5\end{array}\right]\]</div>
 <p class="operations">\(R_1\gets R_1/(3)\) \(R_2\gets R_2-(5)R_1\) \(R_3\gets R_3-(7)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;\dfrac{26}{3}&amp;\dfrac{2}{3}&amp;3\\0&amp;- \dfrac{121}{3}&amp;\dfrac{11}{3}&amp;-11\\0&amp;- \dfrac{176}{3}&amp;\dfrac{16}{3}&amp;-16\end{array}\right]\]</div>
 <p class="operations">\(R_2\gets R_2/(- \dfrac{121}{3})\) \(R_1\gets R_1-(\dfrac{26}{3})R_2\) \(R_3\gets R_3-(- \dfrac{176}{3})R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|c}1&amp;0&amp;\dfrac{16}{11}&amp;\dfrac{7}{11}\\0&amp;1&amp;- \dfrac{1}{11}&amp;\dfrac{3}{11}\\0&amp;0&amp;0&amp;0\end{array}\right]\]</div>
 <p>Both ranks equal 2. There are infinitely many solutions. Choose \(z\) freely and read off the pivot variables.</p><div class="matrix-step">\[x=- \dfrac{16 z - 7}{11},\quad y=\dfrac{z + 3}{11}\]</div>
 
-<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-417">Class Notes · Consistency · Example 7</a></p>
+<p class="collection-status"><small><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-04">Mid 1 · 30 Oct 2025 B1(b) · R25 · 4 marks</a><br><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-07">End Sem · Jan 2024 B1(b) · R22 supplementary · 5 marks</a></small></p>
+<p class="collection-status"><small>PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-417">Class Notes · Consistency · Example 7</a></small></p>
 </div></details>
-<h4 class="teacher-notes-group">Gauss–Jordan inverse · 2 papers</h4>
-<p>The October 2023 Mid 1 and March 2023 End Sem require the same method on different matrices. Both are R22.</p>
-<p class="document-source"><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-09">Mid 1 31 Oct 2023 B1(b)</a> · <a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-end-sem-10">End Sem Mar 2023 B1(b)</a></p>
-<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-03">
-<summary><span class="study-example-summary-copy"><span class="study-example-title">FAQ 3 · 31 Oct 2023 B1(b) · R22 supplementary · 4 marks</span>
-<span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{ccc}3&amp;-3&amp;4\\2&amp;-3&amp;4\\0&amp;-1&amp;1\end{array}\right]\) by Gauss–Jordan.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u1-faq-03"
+  data-topic="Gauss–Jordan inverse" data-topic-sources="u1-mid-1-09 u1-end-sem-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · Topic in 2 of 6 papers</span><span class="study-example-question"><strong>Find inverse of \(\left[\begin{array}{ccc}3&amp;-3&amp;4\\2&amp;-3&amp;4\\0&amp;-1&amp;1\end{array}\right]\) by Gauss–Jordan.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
 <div class="study-accordion-content study-example-solution">
-<p class="document-source">04_01_Mid 1, Nov 2023.jpg · 31 Oct 2023 B1(b)</p>
 <p>Reduce \([A\mid I]\) by rows. Apply each group of operations in order.</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}3&amp;-3&amp;4&amp;1&amp;0&amp;0\\2&amp;-3&amp;4&amp;0&amp;1&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
 <p class="operations">\(R_1\leftrightarrow R_2\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}2&amp;-3&amp;4&amp;0&amp;1&amp;0\\3&amp;-3&amp;4&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
 <p class="operations">\(R_1\gets R_1/(2)\) \(R_2\gets R_2-(3)R_1\)</p><div class="matrix-step">\[\left[\begin{array}{ccc|ccc}1&amp;- \dfrac{3}{2}&amp;2&amp;0&amp;\dfrac{1}{2}&amp;0\\0&amp;\dfrac{3}{2}&amp;-2&amp;1&amp;- \dfrac{3}{2}&amp;0\\0&amp;-1&amp;1&amp;0&amp;0&amp;1\end{array}\right]\]</div>
@@ -1018,7 +1007,8 @@ addEventListener('hashchange', revealMatrixQuestion);
 <p>Read the inverse from the right block. Multiplying the original matrix by this block verifies the result.</p><div class="matrix-step">\[A^{-1}=\left[\begin{array}{ccc}1&amp;-1&amp;0\\-2&amp;3&amp;-4\\-2&amp;3&amp;-3\end{array}\right]\]</div>
 <div class="matrix-step">\[AA^{-1}=\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{array}\right]\]</div>
 
-<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></p>
+<p class="collection-status"><small><a href="college/1-1/matrices-calculus/class-notes-questions.html#u1-mid-1-09">Mid 1 · 31 Oct 2023 B1(b) · R22 supplementary · 4 marks</a></small></p>
+<p class="collection-status"><small>PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-1-class-notes.html#mac-method-89">Class Notes · Gauss–Jordan method</a></small></p>
 </div></details>
 </section>
 </section>
