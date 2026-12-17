@@ -5338,8 +5338,119 @@ addEventListener('hashchange', revealMatrixQuestion);
 <details class="study-accordion-item study-accordion-item--example collection-question" id="u5-mid-2-20"><summary><span class="study-example-summary-copy"><span class="study-example-title">Mid 2 · R22 · 4 Mar 2023 · B6(b) · 4 marks</span><span class="study-example-question"><strong>Find volume bounded by coordinate planes and \(x+y+z=1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary><div class="study-accordion-content study-example-solution"><p class="document-source">R22 · 4 Mar 2023 · B6(b) · 4 marks</p><p>The first-octant tetrahedron has z-height \(1-x-y\) over \(0\le x\le1,0\le y\le1-x\). Integrate z, then y, then x.</p><div class="matrix-step">\[V=\int_0^1\int_0^{1-x}\int_0^{1-x-y}dz\,dy\,dx=\frac12\int_0^1(1-x)^2dx=\boxed{1/6}\]</div><p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t8-e4">Class Notes · Related method</a></p></div></details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u5-endsem">
-  <h3>End Sem</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<h3>End Sem</h3>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R25 · Jan 2026 · A(e) · 2 marks</span><span class="study-example-question"><strong>Translate \(\int_0^a\int_0^{\sqrt{a^2-y^2}}(x^2+y^2)\,dy\,dx\) into polar form.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · Jan 2026 · A(e) · 2 marks</p>
+<p><strong>Editorial note.</strong> As printed, the inner limit depends on its own integration variable y. The intended quarter-disk integral is obtained by reading the differentials as dx dy (or changing the inner bound to \(\sqrt{a^2-x^2}\) with the printed differentials). For \(a>0\), the first-quadrant region is \(x^2+y^2\le a^2\).</p><p>Put \(x=r\cos\theta,\ y=r\sin\theta\). Then \(x^2+y^2=r^2\) and \(dx\,dy=r\,dr\,d\theta\). The limits are \(0\le r\le a,\ 0\le\theta\le\pi/2\).</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-5-notebook/quarter-disk.png" alt="Quarter disk; the radial bound is a."><figcaption>Quarter disk; the radial bound is a.</figcaption></figure>
+<div class="matrix-step">\[\boxed{\int_0^{\pi/2}\int_0^a r^3\,dr\,d\theta}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t5-e3">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R25 · Jan 2026 · B9(a) · 5 marks</span><span class="study-example-question"><strong>Evaluate ∬ y dxdy over region bounded by y²=4x and x²=4y.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · Jan 2026 · B9(a) · 5 marks</p>
+<p>The curves intersect at \((0,0)\) and \((4,4)\): substituting \(x=y^2/4\) into \(x^2=4y\) gives \(y(y^3-64)=0\). For horizontal strips, \(0\le y\le4\) and \(y^2/4\le x\le2\sqrt y\).</p><div class="matrix-step">\[I=\int_0^4\int_{y^2/4}^{2\sqrt y}y\,dx\,dy\]</div><div class="matrix-step">\[=\int_0^4(2y^{3/2}-y^3/4)\,dy\]</div>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-5-notebook/parabolas.png" alt="Region bounded by the two parabolas."><figcaption>Region bounded by the two parabolas.</figcaption></figure>
+<div class="matrix-step">\[I=\left[\frac45 y^{5/2}-\frac{y^4}{16}\right]_0^4=\frac{128}{5}-16=\boxed{\frac{48}{5}}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t2-e1">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R25 · Jan 2026 · B9(b) · 5 marks</span><span class="study-example-question"><strong>Evaluate \(\int_0^a\int_0^{\sqrt{a^2-x^2}}y\sqrt{x^2+y^2}\,dy\,dx\) using polar coordinates.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · Jan 2026 · B9(b) · 5 marks</p>
+<p>The region is the first-quadrant disk of radius \(a>0\). Set \(x=r\cos\theta,\ y=r\sin\theta\); the Jacobian is r. Thus \(y\sqrt{x^2+y^2}\,dx\,dy=r^3\sin\theta\,dr\,d\theta\).</p><div class="matrix-step">\[I=\int_0^{\pi/2}\int_0^a r^3\sin\theta\,dr\,d\theta\]</div><div class="matrix-step">\[=\frac{a^4}{4}\int_0^{\pi/2}\sin\theta\,d\theta\]</div>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-5-notebook/quarter-disk.png" alt="Quarter disk in the first quadrant."><figcaption>Quarter disk in the first quadrant.</figcaption></figure>
+<div class="matrix-step">\[I=\frac{a^4}{4}[-\cos\theta]_0^{\pi/2}=\boxed{\frac{a^4}{4}}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t5-e3">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R25 · Jan 2026 · B10 · 10 marks</span><span class="study-example-question"><strong>Change order and evaluate \(\int_0^1\int_{x^2}^{2-x}xy\,dy\,dx\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf · R25 · Jan 2026 · B10 · 10 marks</p>
+<p>The original vertical strips extend from \(y=x^2\) to \(y=2-x\), with \(0\le x\le1\). The two curves meet at \((1,1)\) in the region; the other algebraic intersection \((-2,4)\) is outside the stated x limits. Along the y-axis the region runs from 0 to 2. Horizontal strips must be split at \(y=1\): from 0 to \(\sqrt y\) for \(0\le y\le1\), and from 0 to \(2-y\) for \(1\le y\le2\).</p><div class="matrix-step">\[I=\int_0^1\int_0^{\sqrt y}xy\,dx\,dy+\int_1^2\int_0^{2-y}xy\,dx\,dy\]</div><div class="matrix-step">\[=\frac12\int_0^1 y^2dy+\frac12\int_1^2y(2-y)^2dy\]</div><p>For the second integral, expand the polynomial: \(y(2-y)^2=4y-4y^2+y^3\).</p><div class="matrix-step">\[I=\frac16+\frac12\left[2y^2-\frac43y^3+\frac14y^4\right]_1^2\]</div>
+<div class="matrix-step">\[I=\frac16+\frac5{24}=\boxed{\frac38}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t3-e5">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Jan 2024 · A(e) · 2 marks</span><span class="study-example-question"><strong>Evaluate \(\int_1^2\int_y^{y^2}dx\,dy\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · Jan 2024 · A(e) · 2 marks</p>
+<p>Integrate with respect to x first. Since \(1\le y\le2\), the inner interval has nonnegative length \(y^2-y\).</p><div class="matrix-step">\[I=\int_1^2[x]_y^{y^2}dy=\int_1^2(y^2-y)dy\]</div>
+<div class="matrix-step">\[I=\left[\frac{y^3}{3}-\frac{y^2}{2}\right]_1^2=\frac23+\frac16=\boxed{\frac56}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#topic2">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Jan 2024 · B9(a) · 5 marks</span><span class="study-example-question"><strong>Evaluate \(\int_0^1\int_0^x e^{-x/y}\,dy\,dx\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · Jan 2024 · B9(a) · 5 marks</p>
+<p>The negative sign is preserved from the January 2024 question. This is an improper integral at \(y=0\), but the integrand is bounded between 0 and 1 in the region. For fixed \(x>0\), let \(t=x/y\). Then \(y=x/t\) and \(dy=-x\,dt/t^2\); as y goes from 0 to x, t goes from infinity to 1.</p><div class="matrix-step">\[I=\int_0^1x\,dx\int_1^\infty\frac{e^{-t}}{t^2}dt=\frac12\int_1^\infty\frac{e^{-t}}{t^2}dt\]</div><p>Integration by parts, or differentiating \(e^{-t}/t\), gives \(\frac{d}{dt}(e^{-t}/t)=-e^{-t}/t-e^{-t}/t^2\).</p><div class="matrix-step">\[\int_1^\infty\frac{e^{-t}}{t^2}dt=e^{-1}-\int_1^\infty\frac{e^{-t}}{t}dt\]</div><p>The remaining integral is the exponential integral \(E_1(1)\), not an elementary antiderivative. No elementary numerical expression should be manufactured from the printed question.</p>
+<div class="matrix-step">\[\boxed{I=\tfrac12(e^{-1}-E_1(1))\approx0.0742477534}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t3-e2">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Jan 2024 · B9(b) · 5 marks</span><span class="study-example-question"><strong>Change order and evaluate \(\int_0^1\int_{x^2}^{2-x}xy\,dy\,dx\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · Jan 2024 · B9(b) · 5 marks</p>
+<p>The curves \(y=x^2\) and \(y=2-x\) intersect at \((1,1)\) within \(0\le x\le1\). The y-axis forms the left boundary, so horizontal strips have x limits \(0,\sqrt y\) below \(y=1\) and \(0,2-y\) above it.</p><div class="matrix-step">\[I=\int_0^1\int_0^{\sqrt y}xy\,dx\,dy+\int_1^2\int_0^{2-y}xy\,dx\,dy\]</div><div class="matrix-step">\[=\frac12\int_0^1y^2dy+\frac12\int_1^2(4y-4y^2+y^3)dy\]</div><div class="matrix-step">\[=\frac16+\frac12[2y^2-\tfrac43y^3+\tfrac14y^4]_1^2\]</div>
+<div class="matrix-step">\[I=\frac16+\frac5{24}=\boxed{\frac38}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t3-e5">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Jan 2024 · B10 · 10 marks</span><span class="study-example-question"><strong>Find volume of ellipsoid x²/a²+y²/b²+z²/c²=1.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2024_MATRICES AND CALCULUS.pdf · R22 · Jan 2024 · B10 · 10 marks</p>
+<p>Let the semiaxes \(a,b,c\) be positive. Put \(x=a\rho\sin\phi\cos\theta,\ y=b\rho\sin\phi\sin\theta,\ z=c\rho\cos\phi\). The ellipsoid maps to the unit ball and the Jacobian is \(abc\rho^2\sin\phi\).</p><p>The limits are \(0\le\rho\le1,\ 0\le\phi\le\pi,\ 0\le\theta\le2\pi\).</p><div class="matrix-step">\[V=abc\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\]</div><div class="matrix-step">\[=abc\left[\frac{\rho^3}{3}\right]_0^1[-\cos\phi]_0^\pi[\theta]_0^{2\pi}\]</div>
+<div class="matrix-step">\[V=abc\cdot\frac13\cdot2\cdot2\pi=\boxed{\frac{4\pi abc}{3}}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t7-e3">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Mar 2023 · A(e) · 2 marks</span><span class="study-example-question"><strong>Evaluate \(\int_0^1\int_0^x e^{x/y}\,dy\,dx\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · Mar 2023 · A(e) · 2 marks</p>
+<p><strong>Editorial note.</strong> The March 2023 source prints a positive exponent, unlike the January 2024 variant. For every fixed \(x>0\), substitute \(t=x/y\), so \(dy=-x\,dt/t^2\).</p><div class="matrix-step">\[\int_0^x e^{x/y}dy=x\int_1^\infty\frac{e^t}{t^2}dt\]</div><p>As \(t\to\infty\), \(e^t/t^2\to\infty\). In particular, it exceeds 1 for all sufficiently large t, so the integral on the infinite interval diverges. Because the original integrand is nonnegative, the double integral also diverges.</p>
+<div class="matrix-step">\[\boxed{I=+\infty\quad\text{(divergent)}}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t3-e2">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Mar 2023 · B9 · 10 marks</span><span class="study-example-question"><strong>Evaluate area between y²=4ax and x²=4ay.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · Mar 2023 · B9 · 10 marks</p>
+<p>Assume \(a>0\). Substituting \(y=x^2/(4a)\) in \(y^2=4ax\) gives \(x(x^3-64a^3)=0\). The intersection points are \((0,0)\) and \((4a,4a)\). For vertical strips the lower curve is \(y=x^2/(4a)\), and the upper curve is \(y=2\sqrt{ax}\).</p><div class="matrix-step">\[A=\int_0^{4a}\int_{x^2/(4a)}^{2\sqrt{ax}}dy\,dx\]</div><div class="matrix-step">\[=\int_0^{4a}\left(2\sqrt{ax}-\frac{x^2}{4a}\right)dx\]</div><div class="matrix-step">\[=\left[\frac43\sqrt a\,x^{3/2}-\frac{x^3}{12a}\right]_0^{4a}\]</div>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-5-notebook/parabolas.png" alt="Same region shape illustrated for a=1; scale both axes by a."><figcaption>Same region shape illustrated for a=1; scale both axes by a.</figcaption></figure>
+<div class="matrix-step">\[A=\frac{32a^2}{3}-\frac{16a^2}{3}=\boxed{\frac{16a^2}{3}}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t2-e1">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Mar 2023 · B10(a) · 5 marks</span><span class="study-example-question"><strong>Find volume of ellipsoid x²/a²+y²/b²+z²/c²=1.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · Mar 2023 · B10(a) · 5 marks</p>
+<p>For positive semiaxes, use \(x=a\rho\sin\phi\cos\theta,\ y=b\rho\sin\phi\sin\theta,\ z=c\rho\cos\phi\). The Jacobian is \(abc\rho^2\sin\phi\). The radial, polar and azimuthal limits are 0 to 1, 0 to π, and 0 to 2π, respectively.</p><div class="matrix-step">\[V=abc\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\]</div><div class="matrix-step">\[=\frac{abc}{3}\int_0^{2\pi}\int_0^\pi\sin\phi\,d\phi\,d\theta=\frac{2abc}{3}\int_0^{2\pi}d\theta\]</div>
+<div class="matrix-step">\[V=\boxed{\frac{4\pi abc}{3}}\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t7-e3">Class Notes · Related method</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u5-end-sem-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">R22 · Mar 2023 · B10(b) · 5 marks</span><span class="study-example-question"><strong>Evaluate \(\int_0^\infty\int_x^\infty\frac{e^{-y}}y\,dy\,dx\) by changing order.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">09_Semester end, Mar 2023.pdf · R22 · Mar 2023 · B10(b) · 5 marks</p>
+<p>The region is the unbounded part of the first quadrant above \(y=x\). Originally \(x\ge0,\ y\ge x\); on a horizontal strip, \(y\ge0,\ 0\le x\le y\). Since the integrand is nonnegative, changing order is justified for this improper integral.</p><div class="matrix-step">\[I=\int_0^\infty\int_0^y\frac{e^{-y}}y\,dx\,dy\]</div><div class="matrix-step">\[=\int_0^\infty\frac{e^{-y}}y[x]_0^y\,dy=\int_0^\infty e^{-y}dy\]</div>
+<div class="matrix-step">\[I=[-e^{-y}]_0^\infty=\boxed{1}\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-5-class-notes.html#u5-t3-e2">Class Notes · Related method</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u5-faqs">
   <h3>FAQs</h3>
