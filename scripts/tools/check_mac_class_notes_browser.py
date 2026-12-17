@@ -29,8 +29,8 @@ def check_unit(page, home, number, available):
     assert targets and len(set(targets)) == len(targets), targets
     assert targets == page.locator('.document-body > :is(section, article)').evaluate_all(
         'entries => entries.map(entry => entry.id)'), targets
-    if number in (1, 2, 3):
-        count = {1: 6, 2: 7, 3: 8}[number]
+    if number in (1, 2, 3, 4):
+        count = {1: 6, 2: 7, 3: 8, 4: 8}[number]
         assert targets == [f'topic{i}' for i in range(1, count + 1)], targets
 
     if available:
@@ -58,6 +58,12 @@ def check_unit(page, home, number, available):
             graphs = body.locator('figure img').evaluate_all('imgs => imgs.map(img => img.src)')
             assert len(set(scans)) == 36 and len(set(graphs)) == 12
             expect(body.locator('aside')).to_have_count(18)
+        if number == 4:
+            expect(body.locator('article.class-notes-page-block')).to_have_count(46)
+            expect(body.locator('aside')).to_have_count(30)
+            scans = body.locator('details img').evaluate_all('imgs => imgs.map(img => img.src.split("/").pop())')
+            assert set(scans) == {f'page-{i:02}.jpg' for i in range(1, 52)}
+            expect(body.locator('figure img[src$="/limit-paths.png"]')).to_have_count(1)
         print(f'Unit {number}: {len(targets)} links, {math.count()} equations, {len(sources)} images')
     else:
         assert targets == ['availability']
@@ -66,6 +72,18 @@ def check_unit(page, home, number, available):
     page.get_by_role('link', name='↑ Back to MAC homepage').click()
     page.wait_for_url(home)
     expect(page.locator('a[href*="unit-2-class-notes.html"]')).to_be_visible()
+    if number == 4:
+        page.locator('a[href*="unit-4-class-notes.html"]').click()
+        page.wait_for_url(url)
+        expect(links).to_have_count(8)
+        for width in (390, 768, 1280):
+            page.set_viewport_size({'width': width, 'height': 800})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+            assert body.locator('mjx-container').evaluate_all(
+                'nodes => nodes.every(node => !node.clientWidth || node.scrollWidth <= node.clientWidth + 2)'
+            ), width
+        links.last.click()
+        expect(links.last).to_have_attribute('aria-current', 'location')
 
 
 def check_extra_siblings(page, home):
