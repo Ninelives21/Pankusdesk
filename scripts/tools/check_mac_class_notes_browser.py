@@ -29,8 +29,8 @@ def check_unit(page, home, number, available):
     assert targets and len(set(targets)) == len(targets), targets
     assert targets == page.locator('.document-body > :is(section, article)').evaluate_all(
         'entries => entries.map(entry => entry.id)'), targets
-    if number in (1, 2):
-        count = {1: 6, 2: 7}[number]
+    if number in (1, 2, 3):
+        count = {1: 6, 2: 7, 3: 8}[number]
         assert targets == [f'topic{i}' for i in range(1, count + 1)], targets
 
     if available:
@@ -53,6 +53,11 @@ def check_unit(page, home, number, available):
             assert sources, f'Unit {number} has no scans'
         if number in (1, 2):
             assert len(set(sources)) == {1: 31, 2: 26}[number]
+        if number == 3:
+            scans = body.locator('details img').evaluate_all('imgs => imgs.map(img => img.src)')
+            graphs = body.locator('figure img').evaluate_all('imgs => imgs.map(img => img.src)')
+            assert len(set(scans)) == 36 and len(set(graphs)) == 12
+            expect(body.locator('aside')).to_have_count(18)
         print(f'Unit {number}: {len(targets)} links, {math.count()} equations, {len(sources)} images')
     else:
         assert targets == ['availability']

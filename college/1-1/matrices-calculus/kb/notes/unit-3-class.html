@@ -1,0 +1,426 @@
+<!-- MAC_Unit3_Revised_Preview.html · SHA-256 1f28bc84fa64ee26045423f844567fdb69457810968a260b7c481f6b8fb33c8f -->
+<p class="class-notes-policy">Topic-wise notes from all 36 notebook pages. Original scans are retained. Editorial notes distinguish corrections, reconstructed working and additions. Graphs are redrawn from the equations (a=1 where applicable). MathJax requires internet access.</p>
+<section class="class-notes-entry" id="topic1">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 01 / 08</div><h2>Rolle’s Mean Value Theorem</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 1, 2 / 36</div>
+<h3>Statement and geometrical interpretation</h3>
+<p>Let \(f(x)\) be a function such that:</p><ol>
+<li>It is continuous in \([a,b]\).</li>
+<li>It is differentiable in \((a,b)\).</li>
+<li>\(f(a)=f(b)\).</li></ol>
+<p>Then there exists at least one point \(c\in(a,b)\) such that</p>
+<div class="formula">\[f&#39;(c)=0.\]</div>
+<p>The curve has no breaks on the closed interval and has a tangent at every interior point. Its endpoint values are equal. At least one interior tangent is parallel to the x-axis.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-01.png" alt="Geometrical interpretation of Rolle’s theorem (redrawn)."><figcaption>Geometrical interpretation of Rolle’s theorem (redrawn).</figcaption></figure>
+<h4>Notes on continuity</h4><ul>
+<li>Every polynomial is continuous everywhere.</li>
+<li>\(\sin x,\cos x\) are continuous everywhere; \(\tan x\) is not continuous at \(x=(2k+1)\pi/2\).</li>
+<li>\(e^x,e^{-x}\) are continuous everywhere.</li>
+<li>\(\log x\) is continuous for \(x>0\).</li></ul>
+<details><summary>View original handwritten page 1</summary><img alt="Original notebook page 1" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-01.jpg"></details>
+<details><summary>View original handwritten page 2</summary><img alt="Original notebook page 2" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-02.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 2 / 36</div>
+<h3>Example 1 — Verify Rolle’s theorem</h3>
+<div class="formula">\[f(x)=(x+2)^2(x-3)^4,\quad [-2,3].\]</div>
+<p>Being a polynomial, it is continuous on the closed interval and differentiable in the open interval.</p>
+<div class="formula">\[\begin{aligned}f&#39;(x)&amp;=4(x+2)^2(x-3)^3\\&amp;\quad+2(x+2)(x-3)^4\\&amp;=2(x+2)(x-3)^3(3x+1).\end{aligned}\]</div>
+<p>Also \(f(-2)=f(3)=0\). Thus all conditions hold. Setting \(f&#39;(c)=0\), the interior root is \(c=-1/3\), which belongs to \((-2,3)\). Rolle’s theorem is verified.</p>
+<details><summary>View original handwritten page 2</summary><img alt="Original notebook page 2" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-02.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 3 / 36</div>
+<h3>Example 2 — Logarithmic function</h3>
+<div class="formula">\[f(x)=\ln\frac{x^2+ab}{x(a+b)},\quad 0&lt;a&lt;b.\]</div>
+<p>On \([a,b]\) the logarithm has positive argument; the function is continuous and differentiable in the interior.</p>
+<div class="formula">\[\begin{aligned}f&#39;(x)&amp;=\frac{2x}{x^2+ab}-\frac1x\\&amp;=\frac{x^2-ab}{x(x^2+ab)}.\end{aligned}\]</div>
+<div class="formula">\[f(a)=\ln1=0,\quad f(b)=\ln1=0.\]</div>
+<p>From \(f&#39;(c)=0\), \(c^2=ab\). Since \(a&lt;c&lt;b\), \(c=\sqrt{ab}\). Rolle’s theorem is verified.</p>
+<details><summary>View original handwritten page 3</summary><img alt="Original notebook page 3" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-03.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 4 / 36</div>
+<h3>Example 3 — Exponential and trigonometric function</h3>
+<div class="formula">\[f(x)=e^x(\sin x-\cos x),\quad [\pi/4,5\pi/4].\]</div>
+<p>Both factors are continuous and differentiable. At both endpoints sine equals cosine, so \(f(\pi/4)=f(5\pi/4)=0\).</p>
+<div class="formula">\[\begin{aligned}f&#39;(x)&amp;=e^x(\sin x-\cos x)\\&amp;\quad+e^x(\cos x+\sin x)\\&amp;=2e^x\sin x.\end{aligned}\]</div>
+<p>Thus \(f&#39;(c)=0\) gives \(c=\pi\), an interior point. Rolle’s theorem is verified.</p>
+<aside><strong>Editorial note:</strong> The notebook says the theorem is not applicable because endpoint values differ. Both values are actually zero; the derivative and interior point have been supplied.</aside>
+<details><summary>View original handwritten page 4</summary><img alt="Original notebook page 4" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-04.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 4, 5 / 36</div>
+<h3>Example 4 — Two applications</h3>
+<h4>(a) Powers of linear factors</h4>
+<div class="formula">\[f(x)=(x-a)^m(x-b)^n,\quad a&lt;b.\]</div>
+<p>For positive integers \(m,n\), the function is polynomial and satisfies the continuity and differentiability conditions. Both endpoint values are zero.</p>
+<div class="formula">\[\begin{aligned}f&#39;(x)&amp;=(x-a)^{m-1}(x-b)^{n-1}\\&amp;\quad\times[m(x-b)+n(x-a)].\end{aligned}\]</div>
+<div class="formula">\[m(c-b)+n(c-a)=0\]</div>
+<div class="formula">\[c=\frac{mb+na}{m+n}\in(a,b).\]</div>
+<p>Rolle’s theorem is verified.</p>
+<h4>(b) \(f(x)=\sin x/e^x\) on \([0,\pi]\)</h4>
+<p>The function is continuous and differentiable, and \(f(0)=f(\pi)=0\).</p>
+<div class="formula">\[f&#39;(x)=e^{-x}(\cos x-\sin x).\]</div>
+<div class="formula">\[f&#39;(c)=0\Rightarrow\tan c=1\]</div>
+<div class="formula">\[c=\frac\pi4\in(0,\pi).\]</div>
+<p>Rolle’s theorem is verified.</p>
+<aside><strong>Editorial note:</strong> The polynomial argument in (a) assumes positive integer exponents; the handwritten condition only states m,n > 0. Arbitrary real exponents of x−b may not define a real function.</aside>
+<details><summary>View original handwritten page 4</summary><img alt="Original notebook page 4" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-04.jpg"></details>
+<details><summary>View original handwritten page 5</summary><img alt="Original notebook page 5" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-05.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic2">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 02 / 08</div><h2>Lagrange’s Mean Value Theorem</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 5, 6 / 36</div>
+<h3>Statement and geometrical interpretation</h3>
+<p>If \(f\) is continuous in \([a,b]\) and differentiable in \((a,b)\), there exists at least one \(c\in(a,b)\) satisfying</p>
+<div class="formula">\[f&#39;(c)=\frac{f(b)-f(a)}{b-a}.\]</div>
+<p>The tangent at \((c,f(c))\) is parallel to the chord joining \(A(a,f(a))\) and \(B(b,f(b))\); their slopes are equal.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-02.png" alt="Chord and parallel tangent (redrawn)."><figcaption>Chord and parallel tangent (redrawn).</figcaption></figure>
+<details><summary>View original handwritten page 5</summary><img alt="Original notebook page 5" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-05.jpg"></details>
+<details><summary>View original handwritten page 6</summary><img alt="Original notebook page 6" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-06.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 6 / 36</div>
+<h3>Example 1 — Verify LMVT for ln x</h3>
+<p>On \([1,e]\), \(f(x)=\ln x\) is continuous, and \(f&#39;(x)=1/x\) exists in \((1,e)\).</p>
+<div class="formula">\[\frac1c=\frac{\ln e-\ln1}{e-1}=\frac1{e-1}\]</div>
+<div class="formula">\[c=e-1\in(1,e).\]</div>
+<p>LMVT is verified.</p>
+<details><summary>View original handwritten page 6</summary><img alt="Original notebook page 6" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-06.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 6, 7, 8 / 36</div>
+<h3>Example 2 — Bounds on inverse tangent</h3>
+<p>Prove, for \(0&lt;a&lt;b\),</p>
+<div class="formula">\[\frac{b-a}{1+b^2}&lt;\tan^{-1}b-\tan^{-1}a&lt;\frac{b-a}{1+a^2}.\]</div>
+<p>Take \(f(x)=\tan^{-1}x\), continuous and differentiable on the required intervals. LMVT gives</p>
+<div class="formula">\[\frac{\tan^{-1}b-\tan^{-1}a}{b-a}=\frac1{1+c^2},\quad a&lt;c&lt;b.\]</div>
+<div class="formula">\[1+a^2&lt;1+c^2&lt;1+b^2\]</div>
+<div class="formula">\[\frac1{1+b^2}&lt;\frac1{1+c^2}&lt;\frac1{1+a^2}.\]</div>
+<p>Multiplying by \(b-a&gt;0\) proves the result.</p>
+<h4>(i) Put a=1, b=4/3</h4>
+<div class="formula">\[\frac3{25}&lt;\tan^{-1}\frac43-\frac\pi4&lt;\frac16\]</div>
+<div class="formula">\[\boxed{\frac\pi4+\frac3{25}&lt;\tan^{-1}\frac43&lt;\frac\pi4+\frac16}\]</div>
+<h4>(ii) Put a=1, b=2</h4>
+<div class="formula">\[\frac15&lt;\tan^{-1}2-\frac\pi4&lt;\frac12\]</div>
+<div class="formula">\[\boxed{\frac{5\pi+4}{20}&lt;\tan^{-1}2&lt;\frac{\pi+2}{4}}\]</div>
+<aside><strong>Editorial note:</strong> The bounds in the intermediate reciprocal step must reverse when denominators are inverted. The final inequalities are retained in their correct order.</aside>
+<details><summary>View original handwritten page 6</summary><img alt="Original notebook page 6" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-06.jpg"></details>
+<details><summary>View original handwritten page 7</summary><img alt="Original notebook page 7" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-07.jpg"></details>
+<details><summary>View original handwritten page 8</summary><img alt="Original notebook page 8" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-08.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 8 / 36</div>
+<h3>Example 3 — Exponential inequality</h3>
+<p>Using LMVT show that \(1+x&lt;e^x&lt;1+xe^x\) for \(x&gt;0\).</p>
+<p>Let \(f(t)=e^t\) on \([0,x]\). It satisfies both conditions.</p>
+<div class="formula">\[e^c=\frac{e^x-1}{x},\quad 0&lt;c&lt;x.\]</div>
+<div class="formula">\[1&lt;e^c&lt;e^x\]</div>
+<div class="formula">\[x&lt;e^x-1&lt;xe^x\]</div>
+<div class="formula">\[\boxed{1+x&lt;e^x&lt;1+xe^x}.\]</div>
+<details><summary>View original handwritten page 8</summary><img alt="Original notebook page 8" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-08.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 8, 9 / 36</div>
+<h3>Example 4 — Logarithmic inequality</h3>
+<p>For distinct positive \(a,b\), prove</p>
+<div class="formula">\[1-\frac ab&lt;\ln\frac ba&lt;\frac ba-1.\]</div>
+<p>For \(a&lt;b\), apply LMVT to \(f(x)=\ln x\):</p>
+<div class="formula">\[\frac{\ln b-\ln a}{b-a}=\frac1c,\quad a&lt;c&lt;b.\]</div>
+<div class="formula">\[\frac1b&lt;\frac1c&lt;\frac1a\]</div>
+<div class="formula">\[\frac{b-a}{b}&lt;\ln b-\ln a&lt;\frac{b-a}{a}.\]</div>
+<p>Hence the stated inequality. For \(b&lt;a\), interchange the endpoints and negate the resulting inequality; the same conclusion follows.</p>
+<aside><strong>Editorial note:</strong> The strict form requires a≠b. At a=b both bounds and the logarithm are zero.</aside>
+<details><summary>View original handwritten page 8</summary><img alt="Original notebook page 8" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-08.jpg"></details>
+<details><summary>View original handwritten page 9</summary><img alt="Original notebook page 9" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-09.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 9, 10, 11 / 36</div>
+<h3>Example 5 — Inverse cosine and sine bounds</h3>
+<h4>(i) Prove bounds for \(\cos^{-1}(3/5)\)</h4>
+<p>Let \(f(x)=\cos^{-1}x\) on \([1/2,3/5]\). It is continuous and differentiable in the required intervals.</p>
+<div class="formula">\[f&#39;(c)=-\frac1{\sqrt{1-c^2}}.\]</div>
+<div class="formula">\[\cos^{-1}\frac35-\frac\pi3=-\frac1{10\sqrt{1-c^2}}.\]</div>
+<div class="formula">\[\frac12&lt;c&lt;\frac35\Rightarrow\frac{16}{25}&lt;1-c^2&lt;\frac34\]</div>
+<div class="formula">\[\frac45&lt;\sqrt{1-c^2}&lt;\frac{\sqrt3}{2}\]</div>
+<div class="formula">\[\frac1{5\sqrt3}&lt;\frac1{10\sqrt{1-c^2}}&lt;\frac18\]</div>
+<div class="formula">\[\boxed{\frac\pi3-\frac18&lt;\cos^{-1}\frac35&lt;\frac\pi3-\frac1{5\sqrt3}}\]</div>
+<h4>(ii) Prove \(|\sin v-\sin u|\leq|v-u|\)</h4>
+<p>For unequal u,v, apply LMVT to sine on the interval between them.</p>
+<div class="formula">\[\sin v-\sin u=\cos c(v-u).\]</div>
+<div class="formula">\[|\sin v-\sin u|=|\cos c|\,|v-u|\]</div>
+<div class="formula">\[\boxed{|\sin v-\sin u|\leq|v-u|}.\]</div>
+<p>For u=v equality holds directly.</p>
+<aside><strong>Editorial note:</strong> Reordered the inverse-cosine bounds and used ≤ in the sine inequality, as equality is possible when u=v.</aside>
+<details><summary>View original handwritten page 9</summary><img alt="Original notebook page 9" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-09.jpg"></details>
+<details><summary>View original handwritten page 10</summary><img alt="Original notebook page 10" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-10.jpg"></details>
+<details><summary>View original handwritten page 11</summary><img alt="Original notebook page 11" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-11.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 11 / 36</div>
+<h3>Example 6 — A case where LMVT is not applicable</h3>
+<p>For \(f(x)=|x|\) on \([-1,1]\), the function is continuous, but not differentiable at \(x=0\) inside the interval. LMVT is not applicable.</p>
+<details><summary>View original handwritten page 11</summary><img alt="Original notebook page 11" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-11.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic3">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 03 / 08</div><h2>Cauchy’s Mean Value Theorem</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 11, 12 / 36</div>
+<h3>Statement</h3>
+<p>Let \(f,g\) be continuous on \([a,b]\), differentiable on \((a,b)\), and \(g&#39;(x)\ne0\) in \((a,b)\). Then there exists \(c\in(a,b)\) such that</p>
+<div class="formula">\[\frac{f&#39;(c)}{g&#39;(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}.\]</div>
+<details><summary>View original handwritten page 11</summary><img alt="Original notebook page 11" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-11.jpg"></details>
+<details><summary>View original handwritten page 12</summary><img alt="Original notebook page 12" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-12.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 12 / 36</div>
+<h3>Example 1 — Square root and reciprocal square root</h3>
+<div class="formula">\[f(x)=\sqrt{x},\quad g(x)=\frac1{\sqrt{x}},\quad 0&lt;a&lt;b.\]</div>
+<p>Both are continuous and differentiable on the required intervals, and</p>
+<div class="formula">\[f&#39;(x)=\frac1{2\sqrt{x}},\quad g&#39;(x)=-\frac1{2x\sqrt{x}}\ne0.\]</div>
+<div class="formula">\[\frac{f&#39;(c)}{g&#39;(c)}=-c=\frac{\sqrt b-\sqrt a}{1/\sqrt b-1/\sqrt a}.\]</div>
+<div class="formula">\[-c=-\sqrt{ab}\Rightarrow c=\sqrt{ab}\in(a,b).\]</div>
+<p>CMVT verified.</p>
+<details><summary>View original handwritten page 12</summary><img alt="Original notebook page 12" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-12.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 12, 13 / 36</div>
+<h3>Example 2 — ln x and its derivative</h3>
+<p>Verify CMVT for \(f(x)=\ln x\) and \(g(x)=f&#39;(x)=1/x\) on \([1,e]\). Both functions meet the hypotheses, with \(g&#39;(x)=-1/x^2\ne0\).</p>
+<div class="formula">\[\frac{1/c}{-1/c^2}=\frac{\ln e-\ln1}{1/e-1}\]</div>
+<div class="formula">\[-c=-\frac e{e-1}\Rightarrow c=\frac e{e-1}\in(1,e).\]</div>
+<p>CMVT verified.</p>
+<details><summary>View original handwritten page 12</summary><img alt="Original notebook page 12" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-12.jpg"></details>
+<details><summary>View original handwritten page 13</summary><img alt="Original notebook page 13" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-13.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 13 / 36</div>
+<h3>Example 3 — Logarithm and square</h3>
+<p>Let \(f(x)=\ln x\), \(g(x)=x^2\), with \(0&lt;a&lt;b\). They satisfy the hypotheses and \(g&#39;(x)=2x\ne0\).</p>
+<div class="formula">\[\frac{1/c}{2c}=\frac{\ln b-\ln a}{b^2-a^2}\]</div>
+<div class="formula">\[\frac1{2c^2}=\frac{\ln b-\ln a}{(b-a)(b+a)}\]</div>
+<div class="formula">\[\boxed{\frac{\ln b-\ln a}{b-a}=\frac{a+b}{2c^2}},\quad a&lt;c&lt;b.\]</div>
+<details><summary>View original handwritten page 13</summary><img alt="Original notebook page 13" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-13.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 13, 14 / 36</div>
+<h3>Example 4 — Reciprocal powers</h3>
+<div class="formula">\[f(x)=\frac1{x^2},\quad g(x)=\frac1x,\quad 0&lt;a&lt;b.\]</div>
+<p>Both satisfy the continuity and differentiability conditions, with \(g&#39;(x)=-1/x^2\ne0\).</p>
+<div class="formula">\[\frac{-2/c^3}{-1/c^2}=\frac{1/b^2-1/a^2}{1/b-1/a}\]</div>
+<div class="formula">\[\frac2c=\frac1b+\frac1a\]</div>
+<div class="formula">\[\boxed{c=\frac{2ab}{a+b}}\]</div>
+<p>This harmonic mean lies strictly between a and b.</p>
+<details><summary>View original handwritten page 13</summary><img alt="Original notebook page 13" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-13.jpg"></details>
+<details><summary>View original handwritten page 14</summary><img alt="Original notebook page 14" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-14.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic4">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 04 / 08</div><h2>Taylor’s and Maclaurin’s Series</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 14 / 36</div>
+<h3>Taylor and Maclaurin formulae</h3>
+<p>The Taylor expansion of a function of a single variable about \(x=a\), when the series represents the function, is</p>
+<div class="formula">\[\begin{aligned}f(x)&amp;=f(a)+(x-a)f&#39;(a)\\&amp;+\frac{(x-a)^2}{2!}f&#39;&#39;(a)\\&amp;+\frac{(x-a)^3}{3!}f^{(3)}(a)+\cdots.\end{aligned}\]</div>
+<p>At a=0 this is the Maclaurin series:</p>
+<div class="formula">\[f(x)=f(0)+xf&#39;(0)+\frac{x^2}{2!}f&#39;&#39;(0)+\cdots.\]</div>
+<p>Replacing the expansion point by x and the argument by x+h:</p>
+<div class="formula">\[f(x+h)=f(x)+hf&#39;(x)+\frac{h^2}{2!}f&#39;&#39;(x)+\cdots.\]</div>
+<aside><strong>Editorial note:</strong> The equality requires convergence to the function; differentiability alone does not guarantee this.</aside>
+<details><summary>View original handwritten page 14</summary><img alt="Original notebook page 14" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-14.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 15 / 36</div>
+<h3>Example 1 — Standard Maclaurin series</h3>
+<h4>(i) Exponential</h4>
+<p>All derivatives of \(e^x\) equal \(e^x\), hence all have value 1 at zero.</p>
+<div class="formula">\[e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.\]</div>
+<h4>(ii) Sine</h4>
+<p>Successive derivatives are \(\sin x,\cos x,-\sin x,-\cos x,\ldots\), with values 0,1,0,−1,… at zero.</p>
+<div class="formula">\[\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots.\]</div>
+<h4>(iii) Cosine</h4>
+<p>Successive derivatives are \(\cos x,-\sin x,-\cos x,\sin x,\ldots\), with values 1,0,−1,0,….</p>
+<div class="formula">\[\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots.\]</div>
+<details><summary>View original handwritten page 15</summary><img alt="Original notebook page 15" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-15.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 16 / 36</div>
+<h3>Example 2 — sin x about π/4</h3>
+<p>Let \(h=x-\pi/4\). At \(x=\pi/4\), the values of \(f,f&#39;,f&#39;&#39;,f^{(3)}\) are \(1/\sqrt2,1/\sqrt2,-1/\sqrt2,-1/\sqrt2\).</p>
+<div class="formula">\[\boxed{\sin x=\frac1{\sqrt2}\left(1+h-\frac{h^2}{2!}-\frac{h^3}{3!}+\cdots\right)}.\]</div>
+<details><summary>View original handwritten page 16</summary><img alt="Original notebook page 16" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-16.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 16, 17 / 36</div>
+<h3>Example 3 — Expand exp(x sin x)</h3>
+<p>Let \(u=x\sin x\), \(f=e^u\). Then</p>
+<div class="formula">\[u&#39;=\sin x+x\cos x,\quad u&#39;&#39;=2\cos x-x\sin x.\]</div>
+<div class="formula">\[f&#39;=e^uu&#39;,\quad f&#39;&#39;=e^u[(u&#39;)^2+u&#39;&#39;].\]</div>
+<div class="formula">\[f^{(3)}=e^u[(u&#39;)^3+3u&#39;u&#39;&#39;+u^{(3)}].\]</div>
+<p>At zero: \(f(0)=1,f&#39;(0)=0,\) \(f&#39;&#39;(0)=2,f^{(3)}(0)=0\). Therefore the notebook expansion starts \(1+x^2+\cdots\).</p>
+<p>To obtain the next nonzero terms, substitute the sine expansion:</p>
+<div class="formula">\[u=x^2-\frac{x^4}{6}+\frac{x^6}{120}+O(x^8).\]</div>
+<div class="formula">\[e^u=1+u+\frac{u^2}{2}+\frac{u^3}{6}+\cdots\]</div>
+<div class="formula">\[\boxed{e^{x\sin x}=1+x^2+\frac{x^4}{3}+\frac{x^6}{120}+O(x^8)}.\]</div>
+<aside><strong>Editorial note:</strong> The overwritten third derivative is reconstructed using the chain rule; the extra even-order terms complete the expansion beyond the notebook’s displayed terms.</aside>
+<details><summary>View original handwritten page 16</summary><img alt="Original notebook page 16" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-16.jpg"></details>
+<details><summary>View original handwritten page 17</summary><img alt="Original notebook page 17" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-17.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 17 / 36</div>
+<h3>Example 4 — eˣ about x = −1</h3>
+<p>All derivatives have value \(e^{-1}\) at \(x=-1\).</p>
+<div class="formula">\[\boxed{e^x=\frac1e\left[\begin{aligned}&amp;1+(x+1)+\frac{(x+1)^2}{2!}\\&amp;+\frac{(x+1)^3}{3!}+\cdots\end{aligned}\right]}.\]</div>
+<details><summary>View original handwritten page 17</summary><img alt="Original notebook page 17" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-17.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 17, 18 / 36</div>
+<h3>Example 5 — ln(1+eˣ) and deduction</h3>
+<p>Let \(f(x)=\ln(1+e^x)\). Then</p>
+<div class="formula">\[f(0)=\ln2,\quad f&#39;(x)=\frac{e^x}{1+e^x},\quad f&#39;(0)=\frac12.\]</div>
+<div class="formula">\[f&#39;&#39;(x)=\frac{e^x}{(1+e^x)^2},\quad f&#39;&#39;(0)=\frac14.\]</div>
+<div class="formula">\[f^{(3)}(x)=\frac{e^x(1-e^x)}{(1+e^x)^3},\quad f^{(3)}(0)=0.\]</div>
+<div class="formula">\[f^{(4)}(x)=\frac{e^x(1-4e^x+e^{2x})}{(1+e^x)^4}.\]</div>
+<div class="formula">\[f^{(4)}(0)=-\frac18.\]</div>
+<div class="formula">\[\boxed{\ln(1+e^x)=\ln2+\frac x2+\frac{x^2}{8}-\frac{x^4}{192}+\cdots}.\]</div>
+<p>Differentiating the series term by term gives</p>
+<div class="formula">\[\boxed{\frac{e^x}{1+e^x}=\frac12+\frac x4-\frac{x^3}{48}+\cdots}.\]</div>
+<p>These series are valid near zero (radius of convergence π).</p>
+<aside><strong>Editorial note:</strong> Reconstructed the overwritten higher derivatives; the fourth derivative at zero is −1/8, not zero.</aside>
+<details><summary>View original handwritten page 17</summary><img alt="Original notebook page 17" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-17.jpg"></details>
+<details><summary>View original handwritten page 18</summary><img alt="Original notebook page 18" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-18.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic5">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 05 / 08</div><h2>Cartesian Curve Tracing — General Procedure</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 19, 20 / 36</div>
+<h3>Basic concepts</h3>
+<p>For the parabola \(y^2=4ax\), \(y=\pm2\sqrt{ax}\) (a&gt;0).</p>
+<p>A double point is a point where two branches of a curve meet. If the two tangents are real and distinct, it is a node. If the tangents coincide at a cusp, the branches meet with a common tangent.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-03.png" alt="Parabola — source sketch redrawn."><figcaption>Parabola — source sketch redrawn.</figcaption></figure>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-04.png" alt="Illustrative node, with two crossing branches."><figcaption>Illustrative node, with two crossing branches.</figcaption></figure>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-05.png" alt="Illustrative cusp, with a common tangent."><figcaption>Illustrative cusp, with a common tangent.</figcaption></figure>
+<p>A point of inflection is a point at which the curve changes concavity.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-06.png" alt="Point of inflection (redrawn)."><figcaption>Point of inflection (redrawn).</figcaption></figure>
+<aside><strong>Editorial note:</strong> A mere change of direction is not the definition of inflection. Coincident tangents alone also do not prove that a double point is a cusp.</aside>
+<details><summary>View original handwritten page 19</summary><img alt="Original notebook page 19" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-19.jpg"></details>
+<details><summary>View original handwritten page 20</summary><img alt="Original notebook page 20" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-20.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 20, 21 / 36</div>
+<h3>1. Symmetry; 2. Origin and tangents</h3><ul>
+<li>About x-axis: equation unchanged under \(y\mapsto-y\).</li>
+<li>About y-axis: unchanged under \(x\mapsto-x\).</li>
+<li>About \(y=x\): unchanged when x and y are interchanged.</li>
+<li>About \(y=-x\): unchanged under \((x,y)\mapsto(-y,-x)\).</li>
+<li>About origin: unchanged under \((x,y)\mapsto(-x,-y)\).</li></ul>
+<p>A polynomial curve passes through the origin when its constant term is zero. Tangents at the origin are obtained by equating the lowest-degree homogeneous part to zero.</p>
+<p>For example, \(x^2y^2=a^2(x^2-y^2)\) has lowest-degree part \(a^2(x^2-y^2)=0\), so its tangents at the origin are \(y=\pm x\).</p>
+<aside><strong>Editorial note:</strong> Central symmetry does not by itself imply symmetry about both coordinate axes.</aside>
+<details><summary>View original handwritten page 20</summary><img alt="Original notebook page 20" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-20.jpg"></details>
+<details><summary>View original handwritten page 21</summary><img alt="Original notebook page 21" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-21.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 21, 22 / 36</div>
+<h3>3. Asymptotes; 4. Intersections; 5. Region</h3>
+<p>An asymptote is a line that the curve approaches at infinity.</p><ul>
+<li>For horizontal asymptotes, equate the coefficient of the highest power of x to zero, when it depends on y.</li>
+<li>For vertical asymptotes, equate the coefficient of the highest power of y to zero, when it depends on x.</li>
+<li>For oblique asymptotes substitute \(y=mx+c\); compare the highest and next highest powers of x to find m and c, then check the candidate.</li></ul>
+<p>Intersections with x-axis: set y=0. Intersections with y-axis: set x=0. To find the region, solve for x or y and determine where the expression is real.</p>
+<aside><strong>Editorial note:</strong> Leading-coefficient equations yield candidate asymptotes; verify the actual limiting branch.</aside>
+<details><summary>View original handwritten page 21</summary><img alt="Original notebook page 21" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-21.jpg"></details>
+<details><summary>View original handwritten page 22</summary><img alt="Original notebook page 22" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-22.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 22, 23 / 36</div>
+<h3>6. Tangents; 7. Increasing/decreasing; 8. Loops; 9. Concavity</h3>
+<p>Horizontal tangent: \(dy/dx=0\). Vertical tangent: \(dy/dx\) becomes infinite (or use a regular parametrisation with dx/dt=0 and dy/dt≠0).</p>
+<p>If \(dy/dx&gt;0\) on an interval the curve increases; if \(dy/dx&lt;0\) it decreases. A regular point with \(dy/dx=0\) is stationary.</p>
+<p>A symmetric curve intersecting the x-axis at two points may form a loop between them; confirm that the branches actually join.</p>
+<p>If \(d^2y/dx^2&gt;0\), the curve is locally concave upwards; if \(d^2y/dx^2&lt;0\), locally concave downwards.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-07.png" alt="Concavity diagrams (redrawn)."><figcaption>Concavity diagrams (redrawn).</figcaption></figure>
+<aside><strong>Editorial note:</strong> The loop rule is a tracing heuristic, not a sufficient condition without checking the branches.</aside>
+<details><summary>View original handwritten page 22</summary><img alt="Original notebook page 22" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-22.jpg"></details>
+<details><summary>View original handwritten page 23</summary><img alt="Original notebook page 23" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-23.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic6">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 06 / 08</div><h2>Cartesian Curve Tracing — Worked Examples</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 24, 25 / 36</div>
+<h3>Example 1 — Parabola</h3>
+<div class="formula">\[y^2=4ax,\quad a&gt;0.\]</div><ol>
+<li>Symmetry: even powers of y, symmetric about x-axis.</li>
+<li>Origin: no constant term; passes through (0,0).</li>
+<li>Tangent at origin: lowest-degree term −4ax=0, so x=0.</li>
+<li>Asymptotes: no horizontal, vertical or oblique straight-line asymptotes.</li>
+<li>Intersections: both axes only at origin.</li>
+<li>Region: \(y=\pm2\sqrt{ax}\), so x≥0, in quadrants I and IV.</li>
+<li>Differentiate: \(2y\,dy/dx=4a\), hence \(dy/dx=2a/y\). Upper branch increases; lower branch decreases.</li></ol>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-03.png" alt="Accurate parabola, shown for a=1."><figcaption>Accurate parabola, shown for a=1.</figcaption></figure>
+<details><summary>View original handwritten page 24</summary><img alt="Original notebook page 24" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-24.jpg"></details>
+<details><summary>View original handwritten page 25</summary><img alt="Original notebook page 25" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-25.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 25, 26, 27 / 36</div>
+<h3>Example 2 — Nodal curve with loop</h3>
+<div class="formula">\[y^2(a+x)=x^2(3a-x),\quad a&gt;0.\]</div><ol>
+<li>Symmetric about x-axis.</li>
+<li>Passes through origin. Lowest-degree terms: \(ay^2-3ax^2=0\), giving \(y=\pm\sqrt3x\). The origin is a node.</li>
+<li>Intersects x-axis at (0,0), (3a,0); y-axis at (0,0).</li>
+<li>Coefficient of highest power of y vanishes at x=−a, a vertical asymptote. No horizontal asymptote.</li>
+<li>Region: \(y=\pm |x|\sqrt{\frac{(3a-x)}{(a+x)}}\). Real branches exist for −a&lt;x≤3a.</li></ol>
+<h4>Tangents and variation</h4>
+<div class="formula">\[2y(a+x)y&#39;+y^2=6ax-3x^2\]</div>
+<div class="formula">\[y&#39;=\frac{6ax-3x^2-y^2}{2y(a+x)}\]</div>
+<div class="formula">\[\boxed{y&#39;=\frac{x(3a^2-x^2)}{y(a+x)^2}}\]</div>
+<p>At (3a,0) the tangent is vertical. On the upper branch for 0&lt;x&lt;3a, the derivative is positive until x=√3a and negative afterwards. The lower branch has the opposite signs. On −a&lt;x&lt;0, the upper branch decreases and the lower branch increases. The curve approaches x=−a on the left, and forms a closed loop between 0 and 3a.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-08.png" alt="Nodal curve and vertical asymptote x=−a, shown for a=1."><figcaption>Nodal curve and vertical asymptote x=−a, shown for a=1.</figcaption></figure>
+<aside><strong>Editorial note:</strong> Corrected the region statement on page 26 and independently simplified the derivative. Added the negative-x branch behaviour.</aside>
+<details><summary>View original handwritten page 25</summary><img alt="Original notebook page 25" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-25.jpg"></details>
+<details><summary>View original handwritten page 26</summary><img alt="Original notebook page 26" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-26.jpg"></details>
+<details><summary>View original handwritten page 27</summary><img alt="Original notebook page 27" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-27.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 28, 29 / 36</div>
+<h3>Example 3 — Folium of Descartes</h3>
+<div class="formula">\[x^3+y^3=3axy,\quad a&gt;0.\]</div><ol>
+<li>Interchanging x and y leaves the equation unchanged: symmetry about y=x.</li>
+<li>Passes through origin. Lowest-degree term −3axy=0 gives x=0 and y=0 as tangents. Origin is a node.</li>
+<li>Both axes intersect only at origin. Along y=x, \(2x^3=3ax^2\), yielding (0,0) and (3a/2,3a/2).</li></ol>
+<div class="formula">\[3x^2+3y^2y&#39;=3ay+3axy&#39;\]</div>
+<div class="formula">\[y&#39;=\frac{ay-x^2}{y^2-ax}.\]</div>
+<p>At (3a/2,3a/2), y′=−1, so the tangent is x+y=3a.</p>
+<h4>Oblique asymptote</h4>
+<p>Substitute \(y=mx+c\):</p>
+<div class="formula">\[x^3+(mx+c)^3=3ax(mx+c).\]</div>
+<div class="formula">\[1+m^3=0\Rightarrow m=-1.\]</div>
+<div class="formula">\[3m^2c=3am\Rightarrow c=-a.\]</div>
+<div class="formula">\[\boxed{x+y+a=0}.\]</div>
+<p>For the sketch set y=tx; then \(x=3at/(1+t^3)\), \(y=3at^2/(1+t^3)\). The positive t branch makes a loop in quadrant I; negative t yields the other two branches approaching the asymptote.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-09.png" alt="Folium with oblique asymptote x+y+a=0, shown for a=1."><figcaption>Folium with oblique asymptote x+y+a=0, shown for a=1.</figcaption></figure>
+<aside><strong>Editorial note:</strong> The parametrisation is added to verify the rough sketch and the real branches.</aside>
+<details><summary>View original handwritten page 28</summary><img alt="Original notebook page 28" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-28.jpg"></details>
+<details><summary>View original handwritten page 29</summary><img alt="Original notebook page 29" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-29.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 29, 30 / 36</div>
+<h3>Example 4 — Catenary</h3>
+<div class="formula">\[y=a\cosh(x/a),\quad a&gt;0.\]</div><ol>
+<li>Symmetric about y-axis, since cosh is even.</li>
+<li>Does not pass through origin: at x=0, y=a.</li>
+<li>Region y≥a, x any real number.</li>
+<li>Intersects y-axis at (0,a), never x-axis.</li>
+<li>No straight-line asymptotes.</li></ol>
+<div class="formula">\[\frac{dy}{dx}=\sinh(x/a).\]</div>
+<p>At x=0, slope is zero: tangent y=a. The curve decreases for x&lt;0 and increases for x&gt;0.</p>
+<div class="formula">\[\frac{d^2y}{dx^2}=\frac1a\cosh(x/a)&gt;0.\]</div>
+<p>It is concave upwards everywhere.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-10.png" alt="Catenary, shown for a=1."><figcaption>Catenary, shown for a=1.</figcaption></figure>
+<aside><strong>Editorial note:</strong> Added the explicit second derivative to verify the sketch.</aside>
+<details><summary>View original handwritten page 29</summary><img alt="Original notebook page 29" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-29.jpg"></details>
+<details><summary>View original handwritten page 30</summary><img alt="Original notebook page 30" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-30.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic7">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 07 / 08</div><h2>Polar Curve Tracing — General Procedure</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 30, 31, 32 / 36</div>
+<h3>Tracing in polar coordinates</h3>
+<p>A point is represented by (r,θ), with x=r cosθ and y=r sinθ. The pole is the origin and θ=0 is the initial line.</p>
+<h4>1. Symmetry</h4><ul>
+<li>Replace θ by −θ: symmetry about initial line.</li>
+<li>Replace r by −r: symmetry about the pole.</li>
+<li>Replace θ by π−θ: symmetry about θ=π/2.</li>
+<li>Replace θ by π/2−θ: symmetry about θ=π/4.</li>
+<li>Replace θ by 3π/2−θ: symmetry about θ=3π/4.</li></ul>
+<h4>2. Pole</h4>
+<p>Set r=0 to find angles at which the curve passes through the pole; these give candidate tangents at the pole.</p>
+<h4>3. Intersections</h4>
+<p>Substitute θ=0, π/2 (and opposite directions where needed) to find intersections with coordinate axes.</p>
+<h4>4. Region</h4>
+<p>Determine where r is real. If a≤r≤b for nonnegative r, the curve is bounded by circles of radii a and b.</p>
+<h4>5. Tangents</h4>
+<p>If φ is the angle between the radius vector and the tangent,</p>
+<div class="formula">\[\tan\phi=r\frac{d\theta}{dr}=\frac r{dr/d\theta}.\]</div>
+<h4>6. Asymptotes</h4>
+<p>If r tends to infinity for a finite angle, investigate whether an asymptote exists. Tabulate values of θ and r to trace the curve.</p>
+<h4>7. Loop</h4>
+<p>Intersections with the initial line and symmetry can indicate a loop; check that branches join.</p>
+<aside><strong>Editorial note:</strong> An infinite radius at a finite angle is a candidate, not a proof of a straight-line asymptote.</aside>
+<details><summary>View original handwritten page 30</summary><img alt="Original notebook page 30" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-30.jpg"></details>
+<details><summary>View original handwritten page 31</summary><img alt="Original notebook page 31" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-31.jpg"></details>
+<details><summary>View original handwritten page 32</summary><img alt="Original notebook page 32" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-32.jpg"></details></article></div></section>
+<section class="class-notes-entry" id="topic8">
+<header class="class-notes-entry-header"><div class="eyebrow">TOPIC 08 / 08</div><h2>Polar Curve Tracing — Worked Examples</h2></header><div class="class-notes-pages">
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 32, 33, 34 / 36</div>
+<h3>Example 1 — Cardioid</h3>
+<div class="formula">\[r=a(1+\cos\theta),\quad a&gt;0.\]</div><ol>
+<li>θ→−θ leaves equation unchanged: symmetry about initial line.</li>
+<li>r=0 when θ=(2k+1)π; the pole is a cusp, tangent along initial line.</li>
+<li>At θ=0, r=2a; at θ=π/2, r=a; at θ=π, r=0.</li>
+<li>Since −1≤cosθ≤1, 0≤r≤2a; entire curve lies inside circle of radius 2a.</li>
+<li>No asymptotes because r is bounded.</li></ol>
+<div class="formula">\[\frac{dr}{d\theta}=-a\sin\theta\]</div>
+<div class="formula">\[\tan\phi=-\frac{1+\cos\theta}{\sin\theta}.\]</div>
+<p>At θ=π, the limiting value is zero (tangent at cusp). At θ=0, φ=π/2 modulo π; tangent is perpendicular to radius, at x=2a. At θ=π/2, tanφ=−1; the tangent makes angle π/4 with the initial line, modulo π.</p><table class="iters"><thead><tr><th>θ</th><th>0</th><th>π/4</th><th>π/2</th><th>3π/4</th><th>π</th></tr></thead><tbody><tr><th>r/a</th><td>2</td><td>1+1/√2</td><td>1</td><td>1−1/√2</td><td>0</td></tr></tbody></table>
+<p>The symmetric upper and lower arcs join at the pole and at (2a,0) to form the cardioid.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-11.png" alt="Cardioid — mathematically plotted from the supplied equation, a=1."><figcaption>Cardioid — mathematically plotted from the supplied equation, a=1.</figcaption></figure>
+<aside><strong>Editorial note:</strong> At the cusp the expression for tanφ is 0/0; its limit is zero. Corrected the tangent direction at θ=π/2.</aside>
+<details><summary>View original handwritten page 32</summary><img alt="Original notebook page 32" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-32.jpg"></details>
+<details><summary>View original handwritten page 33</summary><img alt="Original notebook page 33" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-33.jpg"></details>
+<details><summary>View original handwritten page 34</summary><img alt="Original notebook page 34" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-34.jpg"></details></article>
+<article class="class-notes-page-block class-notes-copy"><div class="eyebrow">SOURCE • PDF PAGE(S) 34, 35, 36 / 36</div>
+<h3>Example 2 — Lemniscate</h3>
+<div class="formula">\[r^2=a^2\cos2\theta,\quad a&gt;0.\]</div><ol>
+<li>Symmetric about θ=0, θ=π/2, and the pole.</li>
+<li>r=0 when θ=π/4+kπ/2. The distinct tangents at the pole are θ=π/4 and θ=−π/4; hence a node.</li>
+<li>At θ=0, r=±a; at θ=π/2 no real r. Intersects x-axis at (±a,0) and origin; y-axis only at origin.</li>
+<li>Region: cos2θ≥0. For r≥0, angles lie in [−π/4,π/4] or [3π/4,5π/4] modulo 2π. Also |r|≤a.</li></ol>
+<div class="formula">\[2r\frac{dr}{d\theta}=-2a^2\sin2\theta\]</div>
+<div class="formula">\[\tan\phi=-\frac{r^2}{a^2\sin2\theta}=-\cot2\theta\]</div>
+<div class="formula">\[\phi=\frac\pi2+2\theta\pmod\pi.\]</div>
+<p>At θ=0 the tangent is perpendicular to radial line (x=±a). At θ=±π/4 the tangent is along the radial line in the limit. No asymptotes because r is bounded. Two loops join at the pole.</p>
+<figure><img src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-12.png" alt="Lemniscate with tangents at pole, shown for a=1."><figcaption>Lemniscate with tangents at pole, shown for a=1.</figcaption></figure>
+<aside><strong>Editorial note:</strong> Corrected the real angular region: the bound |r|≤a alone is insufficient; cos2θ must be nonnegative.</aside>
+<details><summary>View original handwritten page 34</summary><img alt="Original notebook page 34" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-34.jpg"></details>
+<details><summary>View original handwritten page 35</summary><img alt="Original notebook page 35" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-35.jpg"></details>
+<details><summary>View original handwritten page 36</summary><img alt="Original notebook page 36" loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/page-36.jpg"></details></article></div></section>
