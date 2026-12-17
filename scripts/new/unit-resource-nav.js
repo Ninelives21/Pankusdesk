@@ -120,6 +120,11 @@ function render({ subject, subjectUrl, unitNumber, active = 'text' }) {
 	`;
 }
 
+function classNotesHome(subjectUrl, shortName) {
+ const home = new URL('index.html', subjectUrl);
+ return `<a class="document-back-top" href="${escapeHtml(home.href)}">↑ Back to ${escapeHtml(shortName)} homepage</a>`;
+}
+
 function renderUnitSelector({ subject, unitNumber, availableUnits }) {
 	const destination = new URL(location.pathname, location.origin);
 	return `<details class="study-unit-selector" open><summary>Units</summary><nav aria-label="Note units">${availableUnits.map(number => {
@@ -129,5 +134,5 @@ function renderUnitSelector({ subject, unitNumber, availableUnits }) {
 	}).join('')}</nav></details>`;
 }
 
-window.PankuUnitResourceNav = { render, renderUnitSelector };
+window.PankuUnitResourceNav = { render, renderUnitSelector, classNotesHome };
 })();

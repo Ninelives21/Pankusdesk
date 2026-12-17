@@ -27,27 +27,17 @@ async function initUnitClassNotes() {
 			return;
 		}
 
-		const cfg = subject.classNotes || {};
-		const manifestPath = cfg.sourceManifest || 'kb/data/source-manifest.json';
-		const manifest = await fetchJson(new URL(manifestPath, subjectUrl).href);
-		const collectionName = cfg.collection || 'class_sources';
-		const sources = (manifest?.[collectionName] || [])
-			.filter(item => Number(item.unit) === unitNumber && item.entry)
-			.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-		// Undated packets are separate source records: never manufacture calendar dates.
-		const undatedSources = (cfg.undatedCollection ? manifest?.[cfg.undatedCollection] || [] : [])
-			.filter(item => Number(item.unit) === unitNumber && item.entry);
-		sources.push(...undatedSources);
-		if (!sources.length) throw new Error(`No class-note entries are available for Unit ${unitNumber}.`);
+		if (page.hasAttribute('data-dynamic-document')) {
+			await renderClassDocument(page, subject, subjectUrl, unitMeta);
+			window.PankuStudyUI.initAccordions(page);
+			page.dispatchEvent(new Event('document-loaded'));
+			return;
+		}
 
-		const entries = await Promise.all(sources.map(async source => ({
-			source,
-			entry: await fetchJson(new URL(source.entry, subjectUrl).href),
-		})));
-
+		const entries = await loadEntries(subject, subjectUrl, unitNumber);
 		renderPage(page, subject, subjectUrl, unitMeta, entries);
-		window.PankuStudyUI?.initAccordions?.(page);
 		setupDateNavigation(page);
+		window.PankuStudyUI?.initAccordions?.(page);
 		try {
 			await typesetMath(page);
 		} catch (mathError) {
@@ -57,6 +47,83 @@ async function initUnitClassNotes() {
 	} catch (error) {
 		console.error('Unit class notes failed to load:', error);
 		page.innerHTML = `<div class="class-notes-error">Class notes could not be loaded.${error?.message ? ` ${escapeHtml(error.message)}` : ''}</div>`;
+	}
+}
+
+async function loadEntries(subject, subjectUrl, unitNumber) {
+	const cfg = subject.classNotes || {};
+	const manifestPath = cfg.sourceManifest || 'kb/data/source-manifest.json';
+	const manifest = await fetchJson(new URL(manifestPath, subjectUrl).href);
+	const collectionName = cfg.collection || 'class_sources';
+	const sources = (manifest?.[collectionName] || [])
+		.filter(item => Number(item.unit) === unitNumber && item.entry)
+		.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+	// Undated packets are separate source records: never manufacture calendar dates.
+	const undatedSources = (cfg.undatedCollection ? manifest?.[cfg.undatedCollection] || [] : [])
+		.filter(item => Number(item.unit) === unitNumber && item.entry);
+	sources.push(...undatedSources);
+	if (!sources.length) throw new Error(`No class-note entries are available for Unit ${unitNumber}.`);
+
+	return Promise.all(sources.map(async source => ({
+		source,
+		entry: await fetchJson(new URL(source.entry, subjectUrl).href),
+	})));
+}
+
+async function renderClassDocument(page, subject, subjectUrl, unit) {
+	const title = `Unit ${unit.number} · ${unit.title}`;
+	const home = new URL('index.html', subjectUrl);
+	const questions = new URL(`class-notes-questions.html#unit-${unit.number}`, subjectUrl);
+	document.title = `${title} · ${subject.shortName} Class Notes`;
+	page.innerHTML = `
+		<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Panku’s Desk</a> › <a href="${home.href}#class-notes">${escapeHtml(subject.shortName)} Class Notes</a> › Unit ${unit.number}</nav>
+		<header><h1>${escapeHtml(title)}</h1>
+			<p class="document-source"><a href="${questions.href}">Unit ${unit.number} Class Notes Questions</a></p>
+		</header>
+		<div class="document-layout">
+			<aside class="document-sidebar" aria-label="Notes navigation">
+				${window.PankuUnitResourceNav.classNotesHome(subjectUrl, subject.shortName)}
+				<details class="document-contents" open><summary>Contents</summary><nav aria-label="Unit ${unit.number} contents" data-prefer-visible-hash data-topic-nav></nav></details>
+			</aside>
+			<article class="document-body"></article>
+		</div>`;
+	const body = page.querySelector('.document-body');
+	if (unit.classNotesFragment) {
+		const response = await fetch(new URL(unit.classNotesFragment, subjectUrl));
+		if (!response.ok) throw new Error('Could not load topic notes.');
+		page.classList.add('topic-notes');
+		body.innerHTML = await response.text();
+		page.querySelector('header').append(body.querySelector('.class-notes-policy'));
+	} else if (subject.classNotes.availableUnits.includes(unit.number)) {
+		const entries = await loadEntries(subject, subjectUrl, unit.number);
+		body.innerHTML = entries.map(({entry}) => renderEntry(entry)).join('');
+	} else {
+		body.innerHTML = '<section class="document-page" id="availability"><h2>Availability</h2><p>Class notes for this unit have not been supplied.</p></section>';
+	}
+
+	if (page.dataset.supplements) {
+		const resources = await fetchJson(new URL(page.dataset.supplements, subjectUrl).href);
+		for (const item of resources.notes.filter(note => note.unit === unit.number)) {
+			const href = new URL(item.href, subjectUrl);
+			body.insertAdjacentHTML('afterbegin', `<section class="document-page" id="${escapeHtml(item.id)}">
+				<h2>${escapeHtml(item.label)}</h2><p>${escapeHtml(item.description)}</p>
+				<a href="${escapeHtml(href.href)}">${escapeHtml(item.action)}</a></section>`);
+		}
+	}
+
+	const nav = page.querySelector('[data-topic-nav]');
+	for (const section of body.children) {
+		const heading = section.querySelector('h2');
+		const header = section.querySelector('.class-notes-entry-header');
+		if (header) {
+			header.before(heading);
+			header.replaceWith(...header.children);
+		}
+		section.className = 'document-page';
+		const link = document.createElement('a');
+		link.href = location.pathname + location.search + '#' + section.id;
+		link.textContent = heading.textContent;
+		nav.append(link);
 	}
 }
 
