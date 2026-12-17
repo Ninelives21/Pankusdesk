@@ -28,7 +28,7 @@ source filename in provenance is not itself a download dependency.
 
 An existing local dependency outside `college/`, `scripts/new/`, `styles/new/` or the
 two root entry files fails the build for review, rather than silently pulling legacy
-content into Vercel. The generated output has a 350 MiB size ceiling. This is a
+content into Vercel. The generated output has a 352 MiB size ceiling. This is a
 regression budget, not a guarantee about accumulated Hobby deployment storage.
 No drawings or assets are recompressed, regenerated or redrawn.
 
