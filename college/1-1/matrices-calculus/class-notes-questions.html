@@ -20,11 +20,20 @@
   #unit-2 .study-example-question mjx-container { font-size: 95% !important; }
   #unit-2 .matrix-step { margin-inline: -10px; font-size: .8rem; }
 }
+#unit-3 mjx-container:not([display]) { display: inline-block; }
+#unit-3 details { scroll-margin-top: 6rem; }
+#unit-3 figure { margin: 1rem auto; text-align: center; }
+#unit-3 figure img { width: min(100%, 34rem); height: auto; }
+#unit-3 .study-example-question, #unit-3 .document-source { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #unit-3 mjx-container:not([display]) { font-size: 95% !important; }
+  #unit-3 .matrix-step { margin-inline: -10px; font-size: .8rem; }
+}
 </style>
 <script>
 function revealMatrixQuestion() {
   const question = document.getElementById(location.hash.slice(1));
-  if (!question?.matches(':is(#unit-1, #unit-2) details.collection-question')) return;
+  if (!question?.matches(':is(#unit-1, #unit-2, #unit-3) details.collection-question')) return;
   question.open = true;
   question.scrollIntoView({ block: 'start' });
 }
@@ -3020,23 +3029,871 @@ addEventListener('hashchange', revealMatrixQuestion);
 <p class="document-source"><a href="college/1-1/matrices-calculus/unit-3-class-notes.html">Unit 3 class notes</a></p>
 <section class="bank-source-group teacher-note-subsection" id="u3-qbank">
   <h3>QBank</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 1 · Worksheet · Short 1</span>
+<span class="study-example-question"><strong>Define (a) limit of a function (b) continuity of a function.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Short 1</p>
+<p>(a) \(\lim_{x\to a}f(x)=L\) means that for every \(\varepsilon&gt;0\) there is a \(\delta&gt;0\) such that \(0&lt;\vert x-a\vert &lt;\delta\) implies \(\vert f(x)-L\vert &lt;\varepsilon\) for domain points. The value at \(a\) is irrelevant to this limit.</p>
+<p>(b) Continuity at \(a\) requires \(f(a)\) to exist and the limit there to equal \(f(a)\). Use the appropriate one-sided limit at an endpoint.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 2 · Worksheet · Short 2</span>
+<span class="study-example-question"><strong>State (a) Rolle’s theorem (b) Lagrange’s mean value theorem (c) Cauchy’s mean value theorem.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Short 2</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Cauchy’s mean value theorem. If \(f,g\) are continuous on \([a,b]\) and differentiable inside, then for some \(a&lt;c&lt;b\), writing \(\Delta f=f(b)-f(a)\) and similarly for \(g\),</p>
+<div class="matrix-step">\[\Delta f\,g&#39;(c)=\Delta g\,f&#39;(c).\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 3 · Worksheet · Short 3</span>
+<span class="study-example-question"><strong>Explain the geometrical interpretation of (a) Rolle’s theorem (b) Lagrange’s mean value theorem.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Short 3</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The chord joining the endpoints is horizontal, so the tangent at \(c\) is parallel to the axis of abscissas.</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>The tangent at \(c\) has the slope of the chord joining \((a,f(a))\) to \((b,f(b))\). Rolle’s case is the special case of zero chord slope.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 4 · Worksheet · Short 4</span>
+<span class="study-example-question"><strong>Is Lagrange’s mean value theorem applicable to \(f(x)=|x|\) on \([-3,3]\)? Justify.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Short 4</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Absolute value is continuous throughout \([-3,3]\). Both endpoint values are 3, giving chord slope zero. At 0 the left derivative is \(-1\) and the right derivative is \(1\). Thus differentiability fails inside the interval and LMVT does not apply.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 5 · Worksheet · Short 5</span>
+<span class="study-example-question"><strong>Is Rolle’s theorem applicable to \(f(x)=|x\cos x|\) on \([0,3\pi/2]\)? Justify.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Short 5</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The absolute value of the continuous product is continuous on the closed interval and both ends give zero. Write \(u=x\cos x\). At \(\pi/2\), \(u\) changes from positive to negative and \(u&#39;=\cos x-x\sin x\) equals \(-\pi/2\). The one-sided derivatives of \(\vert u\vert \) are therefore \(-\pi/2\) and \(\pi/2\). The interior corner rules out Rolle’s theorem.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 6 · Worksheet · Short 6</span>
+<span class="study-example-question"><strong>Is Rolle’s theorem applicable to \(f(x)=x^3+2x-3\) on \([0,2]\)? Justify.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Short 6</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>A polynomial is continuous and differentiable everywhere, but \(f(0)=-3\) and \(f(2)=9\). The endpoint condition fails. Indeed \(f&#39;(x)=3x^2+2&gt;0\) everywhere.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-07">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 7 · Worksheet · Short 7</span>
+<span class="study-example-question"><strong>Write the Maclaurin series of \(\tan^{-1}x\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7 · Worksheet · Short 7</p>
+<p>For \(\vert t\vert &lt;1\) the geometric series gives \(1/(1+t^2)=\sum_{n\ge0}(-1)^nt^{2n}\). Integrate term by term from 0 to \(x\) using \(\arctan 0=0\).</p>
+<div class="matrix-step">\[\arctan x=\sum_{n=0}^\infty\dfrac{(-1)^n x^{2n+1}}{2n+1}\]</div>
+<div class="matrix-step">\[x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\dfrac{x^7}{7}+\cdots\]</div>
+<p>At \(x=\pm1\) the integrated geometric remainder is bounded in magnitude by \(1/(2N+3)\) after index \(N\), so the series also gives \(\pm\pi/4\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-08">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 8 · Worksheet · Short 8</span>
+<span class="study-example-question"><strong>Obtain the Taylor series of \(\sin x\) in powers of \(x-\pi/4\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7 · Worksheet · Short 8</p>
+<p>Taylor’s formula about \(a\) with \(h=x-a\) is</p>
+<div class="matrix-step">\[f(a+h)=\sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}h^k+R_n.\]</div>
+<p>Maclaurin’s formula takes \(a=0\). The series represents the function wherever the remainder tends to zero.</p>
+<p>Take \(h=x-\pi/4\). The derivatives cycle through sine, cosine, negative sine and negative cosine. At \(\pi/4\) their values cycle through \(1,1,-1,-1\) times \(1/\sqrt2\). Thus for every real \(h\),</p>
+<div class="matrix-step">\[\sin x=\dfrac{\cos h+\sin h}{\sqrt2}\]</div>
+<div class="matrix-step">\[=\dfrac1{\sqrt2}\left(1+h-\dfrac{h^2}{2!}-\dfrac{h^3}{3!}+\dfrac{h^4}{4!}+\cdots\right)\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-09">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 9 · Worksheet · Short 9</span>
+<span class="study-example-question"><strong>Obtain the Maclaurin series of \(\log(1-x)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7 · Worksheet · Short 9</p>
+<p>Integrate the geometric expansion \(1/(1-t)=\sum_{n\ge0}t^n\) from 0 to \(x\) and change sign, since \(\log 1=0\).</p>
+<div class="matrix-step">\[\log(1-x)=-\sum_{n=1}^\infty\dfrac{x^n}{n}\]</div>
+<div class="matrix-step">\[=-x-\dfrac{x^2}2-\dfrac{x^3}3-\cdots\]</div>
+<p>Valid for \(\vert x\vert &lt;1\) and at \(x=-1\) by the alternating logarithm series. At \(x=1\) the harmonic series diverges.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-10">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 10 · Worksheet · Short 10</span>
+<span class="study-example-question"><strong>Using the mean value theorem prove \(\tan x&gt;x\) for \(0&lt;x&lt;\pi/2\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7 · Worksheet · Short 10</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>For \(0&lt;x&lt;\pi/2\), cosine stays positive on \([0,x]\), so tangent is continuous there and differentiable inside. Since \(\tan 0=0\), \(\tan x=x\sec^2 c\) for \(0&lt;c&lt;x\). Here \(0&lt;\cos c&lt;1\), so \(\sec^2 c&gt;1\) and \(\tan x&gt;x\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-11">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 11 · Worksheet · Rolle 1</span>
+<span class="study-example-question"><strong>Verify Rolle’s theorem for \(f(x)=x^2(1-x^2)\) on \([0,1]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 1</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>This polynomial is smooth on \([0,1]\) and \(f(0)=f(1)=0\). Set \(f&#39;(c)=2c(1-2c^2)=0\). Discard 0 and the negative root. The required point is \(c=1/\sqrt2\in(0,1)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-12">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 12 · Worksheet · Rolle 2</span>
+<span class="study-example-question"><strong>Verify Rolle’s theorem for \(f(x)=\log\dfrac{x^2+ab}{x(a+b)}\) on \([a,b]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 2</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p><strong>Editorial note.</strong> The real logarithm requires an interval avoiding zero. Take \(0&lt;a&lt;b\) or \(a&lt;b&lt;0\).</p>
+<p>Then \(x^2+ab\) and \(x(a+b)\) are positive throughout. The logarithm is continuous on the closed interval and differentiable inside. Both endpoint ratios are 1, giving equal values zero.</p>
+<div class="matrix-step">\[f&#39;(x)=\dfrac{2x}{x^2+ab}-\dfrac1x\]</div>
+<div class="matrix-step">\[=\dfrac{x^2-ab}{x(x^2+ab)}\]</div>
+<p>Hence \(c^2=ab\). Take \(+\sqrt{ab}\) for positive endpoints and \(-\sqrt{ab}\) for negative ones. The geometric mean of the two distinct magnitudes lies strictly between them, so \(a&lt;c&lt;b\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-13">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 13 · Worksheet · Rolle 3</span>
+<span class="study-example-question"><strong>Check applicability of Rolle’s theorem for \(f(x)=e^x(\sin x-\cos x)\) on \([\pi/4,3\pi/4]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 3</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The exponential and trigonometric factors are smooth everywhere. At \(\pi/4\) the value is 0, whereas at \(3\pi/4\) it is \(\sqrt2e^{3\pi/4}\).</p>
+<p><strong>Editorial note.</strong> The endpoints differ. Rolle’s theorem does not apply. In fact \(f&#39;(x)=2e^x\sin x&gt;0\) inside.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-14">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 14 · Worksheet · Rolle 4</span>
+<span class="study-example-question"><strong>Verify Rolle’s theorem for \(f(x)=\sin x\sqrt{\cos 2x}\) on \([0,\pi/4]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 4</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The radicand is nonnegative throughout and positive in the interior. Thus the function is continuous on \([0,\pi/4]\) and differentiable inside. Both endpoints give zero.</p>
+<div class="matrix-step">\[f&#39;(x)=\dfrac{\cos x\cos2x-\sin x\sin2x}{\sqrt{\cos2x}}\]</div>
+<div class="matrix-step">\[=\dfrac{\cos3x}{\sqrt{\cos2x}}\]</div>
+<p>Thus \(3c=\pi/2\) is the only solution in \((0,3\pi/4)\) for \(3c\), giving \(c=\pi/6\in(0,\pi/4)\).</p>
+<p><strong>Editorial note.</strong> A finite derivative at the right endpoint is unnecessary.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-15">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 15 · Worksheet · Rolle 5</span>
+<span class="study-example-question"><strong>Find c in Rolle’s theorem for \(f(x)=(x-a)^m(x-b)^n\) on \([a,b]\), m,n positive integers.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 5</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>For positive integers \(m,n\) this is a polynomial, hence continuous and differentiable, and both endpoints give zero. The product rule gives</p>
+<div class="matrix-step">\[f&#39;(x)=(x-a)^{m-1}(x-b)^{n-1}H(x)\]</div>
+<div class="matrix-step">\[H(x)=m(x-b)+n(x-a).\]</div>
+<p>Inside the interval only \(H\) can vanish. Thus \(c=(mb+na)/(m+n)\). Since \(c-a=m(b-a)/(m+n)\) lies strictly between 0 and \(b-a\), this is admissible.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-16">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 16 · Worksheet · Rolle 6</span>
+<span class="study-example-question"><strong>By considering \((x-2)\log x\), show that \(x\log x=2-x\) has a solution between 1 and 2.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 6</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>Let \(F(x)=(x-2)\log x\). Positivity of \(x\) gives continuity on \([1,2]\) and differentiability inside. Both endpoints give 0. Hence for some \(1&lt;c&lt;2\),</p>
+<div class="matrix-step">\[0=F&#39;(c)=\log c+\dfrac{c-2}{c}.\]</div>
+<p>Multiplication by \(c\) gives \(c\log c=2-c\) as required.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-17">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 17 · Worksheet · Rolle 7</span>
+<span class="study-example-question"><strong>Rolle’s theorem holds for \(f(x)=x^3+bx^2+cx\) on \([1,2]\) at \(x=4/3\). Find b and c.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 7</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The polynomial is smooth. Equating \(1+b+c\) and \(8+4b+2c\) gives \(3b+c=-7\). At the specified interior point \(1&lt;4/3&lt;2\), the derivative \(3x^2+2bx+c\) vanishes, so \(8b/3+c=-16/3\). Subtraction gives \(b/3=-5/3\), hence \(b=-5\), \(c=8\). Both endpoints now give 4.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-18">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 18 · Worksheet · Rolle 8</span>
+<span class="study-example-question"><strong>Using Rolle’s theorem show that \(8x^3-6x^2-2x+1\) has a zero between 0 and 1.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 8</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>Integrate the proposed polynomial to get \(F(x)=2x^4-2x^3-x^2+x\). This polynomial is continuous on \([0,1]\) and differentiable inside, with \(F(0)=F(1)=0\). Thus some \(c\in(0,1)\) satisfies \(F&#39;(c)=8c^3-6c^2-2c+1=0\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-19">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 19 · Worksheet · Rolle 9</span>
+<span class="study-example-question"><strong>Prove \(2x^3-3x^2-x+1=0\) has at least one root between 1 and 2.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 9</p>
+<p>Let \(p(x)=2x^3-3x^2-x+1\). It is continuous on \([1,2]\). Now \(p(1)=2-3-1+1=-1\) and \(p(2)=16-12-2+1=3\). Since zero lies strictly between these values, the intermediate value theorem gives a root in \((1,2)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-20">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 20 · Worksheet · Rolle 10</span>
+<span class="study-example-question"><strong>Use Rolle’s theorem to prove the equation \(ax^2\,bx=a/3+b/2\) has a root between 0 and 1.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Rolle 10</p>
+<p><strong>Editorial note.</strong> The printed operator is missing. Read the left side as \(ax^2+bx\), whose integral over \([0,1]\) equals the stated right side.</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>Take the smooth polynomial</p>
+<div class="matrix-step">\[F(x)=\dfrac{ax^3}3+\dfrac{bx^2}2-\left(\dfrac a3+\dfrac b2\right)x.\]</div>
+<p>Since \(F(0)=F(1)=0\), some \(0&lt;c&lt;1\) has \(F&#39;(c)=0\), i.e. \(ac^2+bc=a/3+b/2\). This proves existence for all real \(a,b\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-21">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 21 · Worksheet · Lagrange 1</span>
+<span class="study-example-question"><strong>Verify LMVT for \(2x^2-7x+10\) on \([2,5]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 1</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>This polynomial is continuous and differentiable everywhere. Since \(f(2)=4\) and \(f(5)=25\), the chord slope is \(21/3=7\). Solve \(4c-7=7\) to obtain \(c=7/2\in(2,5)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-22">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 22 · Worksheet · Lagrange 2</span>
+<span class="study-example-question"><strong>Verify LMVT for \(\cos x\) on \([0,\pi/2]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 2</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Cosine is smooth throughout. The endpoint values 1 and 0 give slope \(-2/\pi\). Hence \(-\sin c=-2/\pi\). As \(0&lt;2/\pi&lt;1\), the unique solution is \(c=\arcsin(2/\pi)\in(0,\pi/2)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-23">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 23 · Worksheet · Lagrange 3</span>
+<span class="study-example-question"><strong>Verify LMVT on \([-1,1]\) for \(f(x)=x\sin(1/x)\) if x≠0 and 0 if x=0.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 3</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Off zero the formula is smooth. Since \(\vert x\sin(1/x)\vert \le \vert x\vert \), continuity also holds at zero. Both endpoints give \(\sin 1\), so the chord slope is zero. However, the difference quotient at zero is \(\sin(1/h)\), which oscillates between \(-1\) and \(1\) as \(h\to0\).</p>
+<p><strong>Editorial note.</strong> There is no derivative at the interior point zero. LMVT cannot be invoked.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-24">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 24 · Worksheet · Lagrange 4</span>
+<span class="study-example-question"><strong>Find the point on \(y=x(x-1)(x-2)\) where the tangent is parallel to the chord joining \((0,0)\) and \((1/2,3/8)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 4</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>The cubic is smooth on \([0,1/2]\). The chord slope is \((3/8)/(1/2)=3/4\). Thus \(3c^2-6c+2=3/4\), or \((c-1)^2=7/12\). Only \(c=1-\sqrt{21}/6\) lies in \((0,1/2)\). Since \(y=(x-1)^3-(x-1)\), the point is</p>
+<div class="matrix-step">\[\left(1-\dfrac{\sqrt{21}}6,\dfrac{5\sqrt{21}}{72}\right).\]</div>
+<p>If the whole cubic is considered, the other parallel tangent occurs at \((1+\sqrt{21}/6,-5\sqrt{21}/72)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-25">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 25 · Worksheet · Lagrange 5</span>
+<span class="study-example-question"><strong>Prove using LMVT \(|\cos b-\cos a|\le |b-a|\) for all a,b.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 5</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Equality holds for \(a=b\). Otherwise order the endpoints. Cosine is continuous and differentiable everywhere, so for some \(c\) strictly between them, \(\cos b-\cos a=-(b-a)\sin c\). Taking absolute values and using \(\vert \sin c\vert \le1\) proves the bound.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-26">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 26 · Worksheet · Lagrange 6</span>
+<span class="study-example-question"><strong>Show for x&gt;0 that \(1+x&lt;e^x&lt;1+xe^x\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 6</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>The exponential is smooth on \([0,x]\) and its derivative is itself. Thus \(e^x-1=xe^c\) for \(0&lt;c&lt;x\). Since \(1&lt;e^c&lt;e^x\), multiplication by \(x&gt;0\) and addition of 1 give \(1+x&lt;e^x&lt;1+xe^x\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-27">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 27 · Worksheet · Lagrange 7</span>
+<span class="study-example-question"><strong>Using LMVT prove \(0&lt;1/\log(1+x)-1/x&lt;1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 7</p>
+<p><strong>Editorial note.</strong> The real domain is \(x&gt;-1\), \(x\ne0\).</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>The logarithm is smooth between 1 and \(1+x\), both positive. Thus \(\log(1+x)=x/(1+c)\) for some \(c\) strictly between 0 and \(x\). Consequently</p>
+<div class="matrix-step">\[\dfrac1{\log(1+x)}-\dfrac1x=\dfrac cx.\]</div>
+<p>For either sign of \(x\), \(c\) has that sign and \(0&lt;\vert c\vert &lt;\vert x\vert \). The ratio therefore lies in \((0,1)\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-28">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 28 · Worksheet · Lagrange 8</span>
+<span class="study-example-question"><strong>Using LMVT show \(1/b&lt;\log b/(b-1)&lt;1\) for b&gt;1.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p7; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 8</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>The logarithm is continuous on \([1,b]\) and differentiable inside with derivative \(1/x\). Since \(\log1=0\), \(\log b/(b-1)=1/c\) for \(1&lt;c&lt;b\). Taking reciprocals gives \(1/b&lt;1/c&lt;1\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-29">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 29 · Worksheet · Lagrange 9</span>
+<span class="study-example-question"><strong>Using LMVT for 0&lt;a&lt;b prove \(1-a/b&lt;\log(a/b)&lt;b/a-1\), hence \(1/6&lt;\log(6/5)&lt;1/5\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8; MAC  WORK SHEET PROBLEMS.pdf p7 · Worksheet · Lagrange 9</p>
+<p><strong>Editorial note.</strong> For \(0&lt;a&lt;b\), \(\log(a/b)\) is negative and the printed lower bound positive. The required logarithm is \(\log(b/a)\).</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>The logarithm is smooth on the positive interval. Thus \(\log b-\log a=(b-a)/c\) for \(a&lt;c&lt;b\). Multiply \(1/b&lt;1/c&lt;1/a\) by \(b-a&gt;0\) to get</p>
+<div class="matrix-step">\[1-a/b&lt;\log(b/a)&lt;b/a-1.\]</div>
+<p>Taking \(a=5\), \(b=6\) yields \(1/6&lt;\log(6/5)&lt;1/5\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-30">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 30 · Worksheet · Lagrange 10</span>
+<span class="study-example-question"><strong>If a&lt;b prove \((a-b)/\sqrt{1-b^2}\) \(&lt;\cos^{-1}b-\cos^{-1}a\) \(&lt;(a-b)/\sqrt{1-a^2}\). Hence deduce \(\pi/3-1/(5\sqrt3)\) \(&gt;\cos^{-1}(3/5)\) \(&gt;\pi/3-1/8\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8; MAC  WORK SHEET PROBLEMS.pdf p8 · Worksheet · Lagrange 10</p>
+<p><strong>Editorial note.</strong> Use \(0\le a&lt;b&lt;1\) so the derivative is decreasing and both bounds are finite.</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Inverse cosine is continuous on this closed interval and differentiable inside. For \(a&lt;c&lt;b\), its increment is \((a-b)/\sqrt{1-c^2}\). The reciprocal square root increases, and \(a-b&lt;0\) reverses the bounds. Writing \(\Delta=\arccos b-\arccos a\),</p>
+<div class="matrix-step">\[\dfrac{a-b}{\sqrt{1-b^2}}&lt;\Delta&lt;\dfrac{a-b}{\sqrt{1-a^2}}.\]</div>
+<p>At \(a=1/2\), \(b=3/5\), the denominators are \(\sqrt3/2\) and \(4/5\). Add \(\arccos(1/2)=\pi/3\) to obtain</p>
+<div class="matrix-step">\[\dfrac\pi3-\dfrac18&lt;\arccos\dfrac35&lt;\dfrac\pi3-\dfrac1{5\sqrt3}.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-31">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 31 · Worksheet · Lagrange 11</span>
+<span class="study-example-question"><strong>If a&lt;b prove \((b-a)/\sqrt{1-a^2}\) \(&lt;\sin^{-1}b-\sin^{-1}a\) \(&lt;(b-a)/\sqrt{1-b^2}\). Hence deduce \(\pi/6-1/(5\sqrt3)\) \(&lt;\sin^{-1}(3/5)\) \(&lt;\pi/6+1/8\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8; MAC  WORK SHEET PROBLEMS.pdf p8 · Worksheet · Lagrange 11</p>
+<p><strong>Editorial note.</strong> Assume \(0\le a&lt;b&lt;1\). The printed numerical lower bound is weaker than the direct result.</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Inverse sine is continuous on this closed interval and differentiable inside. Its derivative \(1/\sqrt{1-x^2}\) increases there. Hence \(\Delta=\arcsin b-\arcsin a\) equals \((b-a)/\sqrt{1-c^2}\) for \(a&lt;c&lt;b\), giving</p>
+<div class="matrix-step">\[\dfrac{b-a}{\sqrt{1-a^2}}&lt;\Delta&lt;\dfrac{b-a}{\sqrt{1-b^2}}.\]</div>
+<p>For \(a=1/2\), \(b=3/5\), use \(b-a=1/10\), \(\arcsin a=\pi/6\) and denominators \(\sqrt3/2,4/5\).</p>
+<div class="matrix-step">\[\dfrac\pi6+\dfrac1{5\sqrt3}&lt;\arcsin\dfrac35&lt;\dfrac\pi6+\dfrac18.\]</div>
+<p>Replacing the plus by a minus on the left lowers the bound, proving the printed deduction too.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-32">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 32 · Worksheet · Lagrange 12</span>
+<span class="study-example-question"><strong>If a&lt;b prove \((b-a)/(1+b^2)\) \(&lt;\tan^{-1}b-\tan^{-1}a\) \(&lt;(b-a)/(1+b^2)\). Hence deduce (i) \(\pi/4+3/25\) \(&lt;\tan^{-1}(4/3)\) \(&lt;\pi/4+1/6\), (ii) \(\pi/4+1/5\) \(&lt;\tan^{-1}2\) \(&lt;\pi/4+1/2\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8; MAC  WORK SHEET PROBLEMS.pdf p8 · Worksheet · Lagrange 12</p>
+<p><strong>Editorial note.</strong> Identical strict bounds are impossible. Use \(1+a^2\) in the upper denominator and \(0&lt;a&lt;b\).</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Inverse tangent is smooth throughout \([a,b]\). Its derivative \(1/(1+x^2)\) decreases for \(x&gt;0\). Thus the increment \(\Delta=\arctan b-\arctan a\) equals \((b-a)/(1+c^2)\) for some \(a&lt;c&lt;b\). Bound the derivative by its endpoint values and multiply by \(b-a&gt;0\).</p>
+<div class="matrix-step">\[\dfrac{b-a}{1+b^2}&lt;\Delta&lt;\dfrac{b-a}{1+a^2}.\]</div>
+<p>(i) For \(a=1\), \(b=4/3\) the increment bounds are \((1/3)(9/25)=3/25\) and \((1/3)/2=1/6\). Hence</p>
+<div class="matrix-step">\[\dfrac\pi4+\dfrac3{25}&lt;\arctan\dfrac43&lt;\dfrac\pi4+\dfrac16.\]</div>
+<p>(ii) For \(a=1\), \(b=2\), use \(1/5\) and \(1/2\) and add \(\arctan1=\pi/4\).</p>
+<div class="matrix-step">\[\dfrac\pi4+\dfrac15&lt;\arctan2&lt;\dfrac\pi4+\dfrac12.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-33">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 33 · Worksheet · Cauchy 1</span>
+<span class="study-example-question"><strong>Prove using CMVT \(|\cos b-\cos a|\le |b-a|\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Cauchy 1</p>
+<p>Cauchy’s mean value theorem. If \(f,g\) are continuous on \([a,b]\) and differentiable inside, then for some \(a&lt;c&lt;b\), writing \(\Delta f=f(b)-f(a)\) and similarly for \(g\),</p>
+<div class="matrix-step">\[\Delta f\,g&#39;(c)=\Delta g\,f&#39;(c).\]</div>
+<p>For equal endpoints the result is immediate. Otherwise take \(f(t)=\cos t\) and \(g(t)=t\), both smooth on the interval between them. Since \(g&#39;=1\), CMVT gives \(\cos b-\cos a=-(b-a)\sin c\) for an interior \(c\). Thus \(\vert \cos b-\cos a\vert \) \(=\vert b-a\vert \vert \sin c\vert \) \(\le\vert b-a\vert \).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic3">Class Notes · Cauchy’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-34">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 34 · Worksheet · Cauchy 2</span>
+<span class="study-example-question"><strong>Prove using CMVT \(|\sin b-\sin a|\le |b-a|\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Cauchy 2</p>
+<p>Cauchy’s mean value theorem. If \(f,g\) are continuous on \([a,b]\) and differentiable inside, then for some \(a&lt;c&lt;b\), writing \(\Delta f=f(b)-f(a)\) and similarly for \(g\),</p>
+<div class="matrix-step">\[\Delta f\,g&#39;(c)=\Delta g\,f&#39;(c).\]</div>
+<p>If \(a=b\) both sides vanish. Otherwise take the smooth functions \(f(t)=\sin t\), \(g(t)=t\). With \(g&#39;=1\), CMVT gives \(\sin b-\sin a=(b-a)\cos c\) for some \(c\) strictly between the endpoints. Since \(\vert \cos c\vert \le1\), taking absolute values proves the result.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic3">Class Notes · Cauchy’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-35">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 35 · Worksheet · Cauchy 3</span>
+<span class="study-example-question"><strong>Find c in CMVT for \(f(x)=\sqrt{x},g(x)=1/\sqrt{x}\) on \([1,4]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Cauchy 3</p>
+<p>Cauchy’s mean value theorem. If \(f,g\) are continuous on \([a,b]\) and differentiable inside, then for some \(a&lt;c&lt;b\), writing \(\Delta f=f(b)-f(a)\) and similarly for \(g\),</p>
+<div class="matrix-step">\[\Delta f\,g&#39;(c)=\Delta g\,f&#39;(c).\]</div>
+<p>Both functions are smooth on the positive interval. Here \(f&#39;=1/(2\sqrt x)\) and \(g&#39;=-1/(2x^{3/2})\ne0\). Equating the increment ratio to the derivative ratio gives</p>
+<div class="matrix-step">\[\dfrac{2-1}{1/2-1}=-2=-c.\]</div>
+<p>Hence \(c=2\in(1,4)\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic3">Class Notes · Cauchy’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-36">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 36 · Worksheet · Cauchy 4</span>
+<span class="study-example-question"><strong>Find c in CMVT for \(f(x)=e^x,g(x)=e^{-x}\) on \([a,b]\), 0&lt;a&lt;b.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Cauchy 4</p>
+<p>Cauchy’s mean value theorem. If \(f,g\) are continuous on \([a,b]\) and differentiable inside, then for some \(a&lt;c&lt;b\), writing \(\Delta f=f(b)-f(a)\) and similarly for \(g\),</p>
+<div class="matrix-step">\[\Delta f\,g&#39;(c)=\Delta g\,f&#39;(c).\]</div>
+<p>Exponentials are smooth on \([a,b]\). The derivatives are \(e^x\) and \(-e^{-x}\ne0\). Since \(e^{-b}-e^{-a}=-(e^b-e^a)e^{-a-b}\),</p>
+<div class="matrix-step">\[\dfrac{e^b-e^a}{e^{-b}-e^{-a}}=-e^{a+b}=-e^{2c}.\]</div>
+<p>Injectivity gives \(c=(a+b)/2\), strictly between \(a\) and \(b\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic3">Class Notes · Cauchy’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-37">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 37 · Worksheet · Cauchy 5</span>
+<span class="study-example-question"><strong>Verify CMVT for f and f′ on \([1,e]\), given \(f(x)=\log x\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Cauchy 5</p>
+<p>Cauchy’s mean value theorem. If \(f,g\) are continuous on \([a,b]\) and differentiable inside, then for some \(a&lt;c&lt;b\), writing \(\Delta f=f(b)-f(a)\) and similarly for \(g\),</p>
+<div class="matrix-step">\[\Delta f\,g&#39;(c)=\Delta g\,f&#39;(c).\]</div>
+<p>Put \(g=f&#39;=1/x\). Both functions are smooth for \(1\le x\le e\), and \(g&#39;=-1/x^2\ne0\). Thus</p>
+<div class="matrix-step">\[\dfrac{1-0}{1/e-1}=\dfrac{1/c}{-1/c^2}=-c.\]</div>
+<p>So \(c=e/(e-1)\). It exceeds 1, and \(e&gt;2\) implies \(e-1&gt;1\), giving \(c&lt;e\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic3">Class Notes · Cauchy’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-38">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 38 · Worksheet · Cauchy 6</span>
+<span class="study-example-question"><strong>If \(0\le x\le1\), prove \(\sqrt{(1-x)/(1+x)}\) \(&lt;\log(1+x)/\sin^{-1}x\) \(&lt;1\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Cauchy 6</p>
+<p><strong>Editorial note.</strong> At zero the ratio is undefined. Its limiting value is 1 since both functions vanish with derivative 1.</p>
+<p>Cauchy’s mean value theorem. If \(f,g\) are continuous on \([a,b]\) and differentiable inside, then for some \(a&lt;c&lt;b\), writing \(\Delta f=f(b)-f(a)\) and similarly for \(g\),</p>
+<div class="matrix-step">\[\Delta f\,g&#39;(c)=\Delta g\,f&#39;(c).\]</div>
+<p>For \(0&lt;x\le1\), take \(f(t)=\log(1+t)\) and \(g(t)=\arcsin t\). Both are continuous on \([0,x]\) and differentiable inside, even when \(x=1\). They vanish at 0. For \(0&lt;c&lt;x\),</p>
+<div class="matrix-step">\[\dfrac{\log(1+x)}{\arcsin x}=\dfrac{\sqrt{1-c^2}}{1+c}=\sqrt{\dfrac{1-c}{1+c}}.\]</div>
+<p>The radicand has derivative \(-2/(1+c)^2&lt;0\). Its square root therefore lies strictly between \(\sqrt{(1-x)/(1+x)}\) and 1.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic3">Class Notes · Cauchy’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-39">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 39 · Worksheet · Taylor 1</span>
+<span class="study-example-question"><strong>Expand \((1-x)^{5/2}\) up to three terms in powers of x.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Taylor 1</p>
+<p>Use \((1+u)^p=1+pu\) \(+p(p-1)u^2/2!+\cdots\) for \(\vert u\vert &lt;1\), obtained by successive differentiation at zero. With \(u=-x\), \(p=5/2\), the quadratic coefficient is \((5/2)(3/2)/2=15/8\).</p>
+<div class="matrix-step">\[(1-x)^{5/2}=1-\dfrac52x+\dfrac{15}8x^2+O(x^3).\]</div>
+<p>The full binomial series also converges absolutely at both endpoints \(x=\pm1\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-40">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 40 · Worksheet · Taylor 2</span>
+<span class="study-example-question"><strong>Expand \(e^x\sin x\) in powers of x.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Taylor 2</p>
+<p>Taylor’s formula about \(a\) with \(h=x-a\) is</p>
+<div class="matrix-step">\[f(a+h)=\sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}h^k+R_n.\]</div>
+<p>Maclaurin’s formula takes \(a=0\). The series represents the function wherever the remainder tends to zero.</p>
+<p>Use \(e^x\sin x=\operatorname{Im}e^{(1+i)x}\). The derivative of order \(n\) at zero is the imaginary part of \((1+i)^n\), namely \(2^{n/2}\sin(n\pi/4)\). Hence for all real \(x\),</p>
+<div class="matrix-step">\[e^x\sin x=\sum_{n=0}^\infty\dfrac{2^{n/2}\sin(n\pi/4)}{n!}x^n\]</div>
+<div class="matrix-step">\[=x+x^2+\dfrac{x^3}3-\dfrac{x^5}{30}-\dfrac{x^6}{90}+O(x^7).\]</div>
+<p>The fourth coefficient vanishes because \(\sin\pi=0\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-41">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 41 · Worksheet · Taylor 3</span>
+<span class="study-example-question"><strong>Expand \(\tan x\) up to the term containing x⁵ using Maclaurin series.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Taylor 3</p>
+<p>Taylor’s formula about \(a\) with \(h=x-a\) is</p>
+<div class="matrix-step">\[f(a+h)=\sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}h^k+R_n.\]</div>
+<p>Maclaurin’s formula takes \(a=0\). The series represents the function wherever the remainder tends to zero.</p>
+<p>Tangent is odd. Write \(\tan x=Ax+Bx^3+Cx^5+O(x^7)\) and multiply by \(\cos x=1-x^2/2+x^4/24+\cdots\). Comparing with \(\sin x=x-x^3/6+x^5/120+\cdots\) gives</p>
+<div class="matrix-step">\[A=1,\quad B-A/2=-1/6,\]</div>
+<div class="matrix-step">\[C-B/2+A/24=1/120.\]</div>
+<p>Thus \(B=1/3\), \(C=2/15\), and for \(\vert x\vert &lt;\pi/2\) up to the nearest poles,</p>
+<div class="matrix-step">\[\tan x=x+\dfrac{x^3}3+\dfrac{2x^5}{15}+O(x^7).\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-42">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 42 · Worksheet · Taylor 4</span>
+<span class="study-example-question"><strong>Expand \(\sin^{-1}x/\sqrt{1-x^2}\) in powers of x.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Taylor 4</p>
+<p>Let \(y=\arcsin x/\sqrt{1-x^2}\). The product rule gives \((1-x^2)y&#39;=1+xy\), with \(y(0)=0\). The odd Maclaurin series \(y=\sum_{n\ge0}a_n x^{2n+1}\) converges for \(\vert x\vert &lt;1\) by the binomial series for \((1-x^2)^{-1/2}\) and its integral. Equating coefficients gives \(a_0=1\) and</p>
+<div class="matrix-step">\[(2n+1)a_n=2n a_{n-1}\quad(n\ge1).\]</div>
+<p>Successive factors \(2/3,4/5,6/7\) give</p>
+<div class="matrix-step">\[y=x+\dfrac{2x^3}3+\dfrac{8x^5}{15}+\dfrac{16x^7}{35}+\cdots.\]</div>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-43">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 43 · Worksheet · Taylor 5</span>
+<span class="study-example-question"><strong>Show \(\log(1+e^x)=\) \(\log2+x/2\) \(+x^2/8-x^4/192+\cdots\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Taylor 5</p>
+<p>Factor \(1+e^x=2e^{x/2}\cosh(x/2)\). Put \(u=\cosh(x/2)-1\). The even exponential terms give \(u=x^2/8+x^4/384\) \(+O(x^6)\). Near zero, integrate the geometric series for \(1/(1+u)\) to get \(\log(1+u)=u-u^2/2\) \(+O(u^3)\). The fourth coefficient is \(1/384-1/128=-1/192\).</p>
+<div class="matrix-step">\[\log(1+e^x)=\log2+\dfrac x2+\dfrac{x^2}8\]</div>
+<div class="matrix-step">\[\qquad-\dfrac{x^4}{192}+O(x^6).\]</div>
+<p>The resulting Taylor series converges for \(\vert x\vert &lt;\pi\), since the nearest complex zeros of \(1+e^x\) are \(\pm i\pi\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-44">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 44 · Worksheet · Taylor 6</span>
+<span class="study-example-question"><strong>Using Taylor series obtain \(\cos32^\circ\) correct to four decimal places.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Taylor 6</p>
+<p>Taylor’s formula about \(a\) with \(h=x-a\) is</p>
+<div class="matrix-step">\[f(a+h)=\sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}h^k+R_n.\]</div>
+<p>Maclaurin’s formula takes \(a=0\). The series represents the function wherever the remainder tends to zero.</p>
+<p>Use \(a=\pi/6\) and \(h=2^\circ=\pi/90\) radians. Cosine and its first four derivatives at \(a\) give \(\sqrt3/2,-1/2,-\sqrt3/2,1/2,\sqrt3/2\). Group the terms as</p>
+<div class="matrix-step">\[C=\dfrac{\sqrt3}{2}\left(1-\dfrac{h^2}2+\dfrac{h^4}{24}\right)\]</div>
+<div class="matrix-step">\[\qquad-\dfrac12\left(h-\dfrac{h^3}6\right).\]</div>
+<p>This gives \(C\approx0.8480480964\). The fifth derivative has magnitude at most 1, so the error is at most \(h^5/120&lt;4.4\times10^{-10}\). Hence \(\cos32^\circ=0.8480\) to four decimal places.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic4">Class Notes · Taylor and Maclaurin series</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-45">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 45 · Worksheet · Curve tracing 1</span>
+<span class="study-example-question"><strong>Trace \(y=a\cosh(x/a)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Curve tracing 1</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Evenness of \(\cosh\) gives symmetry about the vertical axis. Since \(\cosh u\ge1\), the curve exists for every real \(x\) with \(y\ge a\). Its only axis intercept is \((0,a)\), so there is no tangent at the origin.</p>
+<p>Differentiation gives \(y&#39;=\sinh(x/a)\) and \(y&#39;&#39;=\cosh(x/a)/a&gt;0\). Thus it decreases for \(x&lt;0\), has horizontal tangent \(y=a\) at its minimum, then increases for \(x&gt;0\). Both ends grow as \((a/2)e^{\vert x\vert /a}\), excluding straight asymptotes. There are no loops or singularities.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-10.png" alt="Catenary with minimum at (0, 1)"><figcaption>Catenary with minimum at (0, 1), \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic6">Class Notes · Cartesian examples</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-46">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 46 · Worksheet · Curve tracing 2</span>
+<span class="study-example-question"><strong>Trace \(y^2(a+x)=x^2(3a-x)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Curve tracing 2</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Only \(y^2\) occurs, giving symmetry about the horizontal axis. Write \(Y=y^2=x^2(3a-x)/(a+x)\). Real points require \(-a&lt;x\le3a\). The intercepts are the origin and \((3a,0)\). The lowest terms give \(y^2=3x^2\), so the origin is a node with tangents \(y=\pm\sqrt3x\).</p>
+<p>As \(x\to-a^+\), \(Y\to\infty\), giving the sole asymptote \(x=-a\). Differentiate the quotient to obtain</p>
+<div class="matrix-step">\[2yy&#39;=Y&#39;=\dfrac{2x(3a^2-x^2)}{(a+x)^2}.\]</div>
+<p>The upper branch falls on \((-a,0)\), rises on \((0,\sqrt3a)\) and falls on \((\sqrt3a,3a)\). The lower branch reverses these directions. Horizontal tangents occur at \(x=\sqrt3a\) with \(y=\pm a\sqrt{6\sqrt3-9}\). At \(3a\), \(Y\) has a simple zero, giving a vertical tangent. The two arcs between 0 and \(3a\) close a loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-08.png" alt="Nodal loop with asymptote x = −1"><figcaption>Nodal loop with asymptote x = −1, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic6">Class Notes · Cartesian examples</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-47">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 47 · Worksheet · Curve tracing 3</span>
+<span class="study-example-question"><strong>Trace \(x^2y^2=a^2(y^2-x^2)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Curve tracing 3</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Both axes are symmetry lines. Rearrangement gives \(y^2=a^2x^2/(a^2-x^2)\), so \(\vert x\vert &lt;a\) and the origin is the only intercept. The lowest terms \(y^2=x^2\) give the two node tangents \(y=\pm x\).</p>
+<p>As \(x\) approaches either boundary from inside, \(\vert y\vert \to\infty\). Hence \(x=\pm a\) are the only asymptotes. Follow the crossing branches separately:</p>
+<div class="matrix-step">\[y=\pm\dfrac{ax}{\sqrt{a^2-x^2}},\quad y&#39;=\pm\dfrac{a^3}{(a^2-x^2)^{3/2}}.\]</div>
+<p>The positive-sign branch increases throughout and the other decreases. Neither has a stationary point, finite vertical tangent or loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-questions/curve-47.png" alt="Crossing branches between x = −1 and x = 1"><figcaption>Crossing branches between x = −1 and x = 1, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic5">Class Notes · Cartesian tracing</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-48">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 48 · Worksheet · Curve tracing 4</span>
+<span class="study-example-question"><strong>Trace \(y^2(x-a)=x^2(a+x)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Curve tracing 4</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Symmetry is about the horizontal axis. Write \(Y=y^2=x^2(x+a)/(x-a)\). Its sign allows \(x\le-a\) or \(x&gt;a\), plus the isolated origin. The intercepts are \((-a,0)\) and \((0,0)\). At zero the lowest equation \(x^2+y^2=0\) gives no real tangent.</p>
+<p>There is a vertical tangent at \(-a\) since \(Y\) has a simple zero there, and a vertical asymptote at \(x=a\) from the right. Division gives</p>
+<div class="matrix-step">\[Y=(x+a)^2+a^2+\dfrac{2a^3}{x-a}.\]</div>
+<p>Thus \(\vert y\vert -\vert x+a\vert \to0\) by rationalising, giving asymptotes \(y=\pm(x+a)\). Differentiation yields</p>
+<div class="matrix-step">\[2yy&#39;=\dfrac{2x(x^2-ax-a^2)}{(x-a)^2}.\]</div>
+<p>Put \(\phi=(1+\sqrt5)/2\). Only \(x=a\phi\) of the quadratic roots is admissible. The upper branch decreases on \((-\infty,-a)\) and \((a,a\phi)\), then increases for \(x&gt;a\phi\). Reflect for the lower branch. Horizontal tangents occur at \((a\phi,\pm a\phi^{5/2})\). No loop occurs.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-questions/curve-48.png" alt="Isolated origin and two turning points M and M′ on the right branch"><figcaption>Isolated origin and two turning points M and M′ on the right branch, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic5">Class Notes · Cartesian tracing</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-49">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 49 · Worksheet · Curve tracing 5</span>
+<span class="study-example-question"><strong>Trace \(xy^2=4a^2(2a-x)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Curve tracing 5</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>The equation is even in \(y\). Solve for \(x=8a^3/(y^2+4a^2)\), giving \(0&lt;x\le2a\). The only intercept is \((2a,0)\), so there is no origin tangent. As \(\vert y\vert \to\infty\), \(x\to0^+\), giving the sole asymptote \(x=0\).</p>
+<p>From \(y^2=8a^3/x-4a^2\) obtain \(y&#39;=-4a^3/(x^2y)\). The upper branch falls and the lower rises throughout \((0,2a)\). At \(y=0\), \(dx/dy=0\) and the branches meet with vertical tangent \(x=2a\). No horizontal tangents, loops or singular points occur.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-questions/curve-49.png" alt="Branches approaching the vertical axis and meeting at (2, 0)"><figcaption>Branches approaching the vertical axis and meeting at (2, 0), \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic5">Class Notes · Cartesian tracing</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-50">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 50 · Worksheet · Curve tracing 6, 7 (duplicate)</span>
+<span class="study-example-question"><strong>Trace \(r=a(1+\cos\theta)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Curve tracing 6, 7 (duplicate)</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Use \(0\le\theta\le2\pi\). Cosine is even, so the initial line is a symmetry axis. Since \(r&#39;=-a\sin\theta\), the radius falls from \(2a\) at 0 to zero at \(\pi\), then rises to \(2a\). The intercepts are \((2a,0)\), the pole and \((0,\pm a)\).</p>
+<p>For \(h=\theta-\pi\), \(r\sim ah^2/2\). Hence \(x\sim-ah^2/2\), \(y\sim-ah^3/2\), giving a cusp tangent to \(y=0\). Differentiate \(x=r\cos\theta\), \(y=r\sin\theta\):</p>
+<div class="matrix-step">\[x&#39;=-a\sin\theta(1+2\cos\theta),\]</div>
+<div class="matrix-step">\[y&#39;=a(1+\cos\theta)(2\cos\theta-1).\]</div>
+<p>Away from the cusp, vertical tangents occur at \(0,2\pi/3,4\pi/3\) and horizontal ones at \(\pi/3,5\pi/3\). This is a single right-facing cardioid with no inner loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-11.png" alt="Right-facing cardioid with a cusp at the pole"><figcaption>Right-facing cardioid with a cusp at the pole, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic8">Class Notes · Polar examples</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-qbank-51">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">QBank 51 · Worksheet · Curve tracing 8</span>
+<span class="study-example-question"><strong>Trace \(r^2=a^2\cos2\theta\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">MAC WORK SHEET.pdf p8 · Worksheet · Curve tracing 8</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Take nonnegative radius, since negative radius repeats the opposite lobe. Reality requires \(\cos2\theta\ge0\), i.e. \(-\pi/4\le\theta\le\pi/4\) and \(3\pi/4\le\theta\le5\pi/4\) modulo \(2\pi\). Reflections in either axis preserve the equation.</p>
+<p>The radius rises from zero at each starting angle to \(a\) at 0 or \(\pi\), then falls to zero. Thus the intercepts are \((\pm a,0)\) and the pole alone on the vertical axis. At the pole the limiting directions give tangents \(y=\pm x\), a node joining two loops.</p>
+<p>From \(rr&#39;=-a^2\sin2\theta\) and the polar coordinate derivatives,</p>
+<div class="matrix-step">\[rx&#39;=-a^2\sin3\theta,\quad ry&#39;=a^2\cos3\theta.\]</div>
+<p>Away from the pole the tips have vertical tangents. Horizontal tangents occur at \(\theta=\pm\pi/6\) and \(\pi\pm\pi/6\), where \(r=a/\sqrt2\).</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-12.png" alt="Lemniscate and its two tangents at the pole"><figcaption>Lemniscate and its two tangents at the pole, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic8">Class Notes · Polar examples</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u3-mid1">
   <h3>Mid 1</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-1-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · R25 · Mid 1 · 2025-10-30 · A(e) · 2 marks</span>
+<span class="study-example-question"><strong>Give an example of a function for which Rolle’s theorem is not applicable and justify it.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · A(e) · 2 marks</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>Take \(f(x)=\vert x\vert \) on \([-1,1]\). It is continuous and \(f(-1)=f(1)=1\). But the one-sided derivatives at 0 are \(-1\) and \(1\), so differentiability fails in the open interval. No interior derivative equals zero.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-1-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · R25 · Mid 1 · 2025-10-30 · B5 · 4 marks</span>
+<span class="study-example-question"><strong>Verify Rolle’s theorem for \(f(x)=e^x(\sin x-\cos x)\) on \([0,\pi]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B5 · 4 marks</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The function is smooth on \([0,\pi]\). Direct substitution gives \(f(0)=-1\) and \(f(\pi)=e^\pi\).</p>
+<p><strong>Editorial note.</strong> The requested verification fails because the endpoint values differ. The product rule gives \(f&#39;(x)=2e^x\sin x\), positive throughout \((0,\pi)\), so no interior \(c\) works.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-1-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · R25 · Mid 1 · 2025-10-30 · B6 · 4 marks</span>
+<span class="study-example-question"><strong>Using LMVT show for any x&gt;0 that \(1+x&lt;e^x&lt;1+xe^x\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B6 · 4 marks</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>The exponential is smooth on \([0,x]\) and its derivative is itself. Thus \(e^x-1=xe^c\) for \(0&lt;c&lt;x\). Since \(1&lt;e^c&lt;e^x\), multiplication by \(x&gt;0\) and addition of 1 give \(1+x&lt;e^x&lt;1+xe^x\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u3-mid2">
   <h3>Mid 2</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-2-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · R25 · Mid 2 · 2025-12-31 FN · A(a) · 2 marks</span>
+<span class="study-example-question"><strong>Find the asymptotes of \(x^2y^2-x^2y-xy^2+x+y+1=0\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 FN · A(a) · 2 marks</p>
+<p>Collect powers of \(y\) to get</p>
+<div class="matrix-step">\[(x^2-x)y^2+(1-x^2)y+x+1=0.\]</div>
+<p>Divide by \(y^2\) and let \(\vert y\vert \to\infty\) with \(x\) finite. Then \(x(x-1)=0\), giving \(x=0,1\). Both are simple roots, so real branches approach each line for sufficiently small \(1/y\). By symmetry under interchange of \(x,y\), the horizontal asymptotes are \(y=0,1\). No oblique line is possible since substitution of \(y=mx+b\) gives leading term \(m^2x^4\) for \(m\ne0\).</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic5">Class Notes · Cartesian tracing</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-2-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · R25 · Mid 2 · 2025-12-31 FN · B1 · 4 marks</span>
+<span class="study-example-question"><strong>Trace \(y^2(a+x)=x^2(3a-x)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 FN · B1 · 4 marks</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Only \(y^2\) occurs, giving symmetry about the horizontal axis. Write \(Y=y^2=x^2(3a-x)/(a+x)\). Real points require \(-a&lt;x\le3a\). The intercepts are the origin and \((3a,0)\). The lowest terms give \(y^2=3x^2\), so the origin is a node with tangents \(y=\pm\sqrt3x\).</p>
+<p>As \(x\to-a^+\), \(Y\to\infty\), giving the sole asymptote \(x=-a\). Differentiate the quotient to obtain</p>
+<div class="matrix-step">\[2yy&#39;=Y&#39;=\dfrac{2x(3a^2-x^2)}{(a+x)^2}.\]</div>
+<p>The upper branch falls on \((-a,0)\), rises on \((0,\sqrt3a)\) and falls on \((\sqrt3a,3a)\). The lower branch reverses these directions. Horizontal tangents occur at \(x=\sqrt3a\) with \(y=\pm a\sqrt{6\sqrt3-9}\). At \(3a\), \(Y\) has a simple zero, giving a vertical tangent. The two arcs between 0 and \(3a\) close a loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-08.png" alt="Nodal loop with asymptote x = −1"><figcaption>Nodal loop with asymptote x = −1, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic6">Class Notes · Cartesian examples</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-2-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · R25 · Mid 2 · 2025-12-31 FN · B2 · 4 marks</span>
+<span class="study-example-question"><strong>Trace \(r=a(1-\cos\theta)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 FN · B2 · 4 marks</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>On \([0,2\pi]\), evenness in \(\theta\) gives symmetry about the initial line. Since \(r&#39;=a\sin\theta\), the radius rises from zero at 0 to \(2a\) at \(\pi\) and falls to zero at \(2\pi\). The intercepts are the pole, \((-2a,0)\) and \((0,\pm a)\).</p>
+<p>Near zero \(r\sim a\theta^2/2\), so \(x\sim a\theta^2/2\), \(y\sim a\theta^3/2\). This gives a cusp with tangent \(y=0\). Differentiating the Cartesian coordinates gives</p>
+<div class="matrix-step">\[x&#39;=a\sin\theta(2\cos\theta-1),\]</div>
+<div class="matrix-step">\[y&#39;=a(1-\cos\theta)(1+2\cos\theta).\]</div>
+<p>Away from the cusp the vertical tangents occur at \(\pi/3,\pi,5\pi/3\) and horizontal tangents at \(2\pi/3,4\pi/3\). There is one left-facing cardioid with no inner loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-questions/curve-57.png" alt="Left-facing cardioid with a cusp at the pole"><figcaption>Left-facing cardioid with a cusp at the pole, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic7">Class Notes · Polar tracing</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-2-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · R25 · Mid 2 · 2025-12-31 (session not printed) · A(a) · 2 marks</span>
+<span class="study-example-question"><strong>Find the asymptotes of \(x^2y^2=a^2(y^2-x^2)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 (session not printed) · A(a) · 2 marks</p>
+<p>Assume \(a&gt;0\). Group the terms to get \((a^2-x^2)y^2=a^2x^2\). Thus \(\vert x\vert &lt;a\) and \(x^2=a^2y^2/(a^2+y^2)\to a^2\) as \(\vert y\vert \to\infty\). Both signs occur by symmetry. The only asymptotes are \(x=-a\) and \(x=a\), since \(x\) stays bounded.</p>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic5">Class Notes · Cartesian tracing</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-2-05">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q5 · R25 · Mid 2 · 2025-12-31 (session not printed) · B1 · 4 marks</span>
+<span class="study-example-question"><strong>Trace \(y=a\cosh(x/a)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 (session not printed) · B1 · 4 marks</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Evenness of \(\cosh\) gives symmetry about the vertical axis. Since \(\cosh u\ge1\), the curve exists for every real \(x\) with \(y\ge a\). Its only axis intercept is \((0,a)\), so there is no tangent at the origin.</p>
+<p>Differentiation gives \(y&#39;=\sinh(x/a)\) and \(y&#39;&#39;=\cosh(x/a)/a&gt;0\). Thus it decreases for \(x&lt;0\), has horizontal tangent \(y=a\) at its minimum, then increases for \(x&gt;0\). Both ends grow as \((a/2)e^{\vert x\vert /a}\), excluding straight asymptotes. There are no loops or singularities.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-10.png" alt="Catenary with minimum at (0, 1)"><figcaption>Catenary with minimum at (0, 1), \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic6">Class Notes · Cartesian examples</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-mid-2-06">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q6 · R25 · Mid 2 · 2025-12-31 (session not printed) · B2 · 4 marks</span>
+<span class="study-example-question"><strong>Trace \(r=a(1+\cos\theta)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 (session not printed) · B2 · 4 marks</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Use \(0\le\theta\le2\pi\). Cosine is even, so the initial line is a symmetry axis. Since \(r&#39;=-a\sin\theta\), the radius falls from \(2a\) at 0 to zero at \(\pi\), then rises to \(2a\). The intercepts are \((2a,0)\), the pole and \((0,\pm a)\).</p>
+<p>For \(h=\theta-\pi\), \(r\sim ah^2/2\). Hence \(x\sim-ah^2/2\), \(y\sim-ah^3/2\), giving a cusp tangent to \(y=0\). Differentiate \(x=r\cos\theta\), \(y=r\sin\theta\):</p>
+<div class="matrix-step">\[x&#39;=-a\sin\theta(1+2\cos\theta),\]</div>
+<div class="matrix-step">\[y&#39;=a(1+\cos\theta)(2\cos\theta-1).\]</div>
+<p>Away from the cusp, vertical tangents occur at \(0,2\pi/3,4\pi/3\) and horizontal ones at \(\pi/3,5\pi/3\). This is a single right-facing cardioid with no inner loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-11.png" alt="Right-facing cardioid with a cusp at the pole"><figcaption>Right-facing cardioid with a cusp at the pole, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic8">Class Notes · Polar examples</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u3-endsem">
   <h3>End Sem</h3>
-  <p class="collection-status">No questions supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-end-sem-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · R25 · End Sem · 2026-01 · A(c) · 2 marks</span>
+<span class="study-example-question"><strong>State Rolle’s theorem.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf pp1–2; duplicate 03_Semester end, Jan 2026.pdf · R25 · End Sem · 2026-01 · A(c) · 2 marks</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-end-sem-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · R25 · End Sem · 2026-01 · B5(a) · 5 marks</span>
+<span class="study-example-question"><strong>Verify Rolle’s theorem for \(x^2-x-6\) on \([-2,3]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf pp1–2; duplicate 03_Semester end, Jan 2026.pdf · R25 · End Sem · 2026-01 · B5(a) · 5 marks</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The polynomial is smooth on \([-2,3]\). Both endpoint values vanish since \(f(x)=(x+2)(x-3)\). Now \(f&#39;(c)=2c-1=0\) gives \(c=1/2\), which lies strictly between \(-2\) and 3.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-end-sem-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · R25 · End Sem · 2026-01 · B5(b) · 5 marks</span>
+<span class="study-example-question"><strong>Using LMVT prove \((b-a)/(1+b^2)\) \(&lt;\tan^{-1}b-\tan^{-1}a\) \(&lt;(b-a)/(1+a^2)\) for 0&lt;a&lt;b.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf pp1–2; duplicate 03_Semester end, Jan 2026.pdf · R25 · End Sem · 2026-01 · B5(b) · 5 marks</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Inverse tangent is smooth throughout \([a,b]\). Its derivative \(1/(1+x^2)\) decreases for \(x&gt;0\). Thus the increment \(\Delta=\arctan b-\arctan a\) equals \((b-a)/(1+c^2)\) for some \(a&lt;c&lt;b\). Bound the derivative by its endpoint values and multiply by \(b-a&gt;0\).</p>
+<div class="matrix-step">\[\dfrac{b-a}{1+b^2}&lt;\Delta&lt;\dfrac{b-a}{1+a^2}.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-end-sem-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · R25 · End Sem · 2026-01 · B6 · 10 marks</span>
+<span class="study-example-question"><strong>Trace \(y^2(2a-x)=x^3\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf pp1–2; duplicate 03_Semester end, Jan 2026.pdf · R25 · End Sem · 2026-01 · B6 · 10 marks</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Symmetry is about the horizontal axis. Put \(Y=y^2=x^3/(2a-x)\). The real region is \(0\le x&lt;2a\) and the origin is the only intercept. The lowest term \(2ay^2=0\) gives a double tangent \(y=0\). Indeed \(y\sim\pm x^{3/2}/\sqrt{2a}\) as \(x\to0^+\), so the origin is a cusp.</p>
+<p>As \(x\to2a^-\), \(Y\to\infty\), giving the only asymptote \(x=2a\). Differentiate to obtain</p>
+<div class="matrix-step">\[2yy&#39;=\dfrac{2x^2(3a-x)}{(2a-x)^2}.\]</div>
+<p>For \(0&lt;x&lt;2a\) the upper branch rises strictly and the lower falls strictly. There are no further horizontal or vertical tangents and no loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-questions/curve-64.png" alt="Cissoid with cusp at the origin and asymptote x = 2"><figcaption>Cissoid with cusp at the origin and asymptote x = 2, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Supplementary solution · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic5">Class Notes · Cartesian tracing</a></p>
+</div>
+</details>
 </section>
 <section class="bank-source-group teacher-note-subsection" id="u3-faqs">
   <h3>FAQs</h3>
-  <p class="collection-status">No FAQs supplied yet.</p>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-faq-01">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q1 · 2 out of 4 papers</span>
+<span class="study-example-question"><strong>Verify Rolle’s theorem for \(f(x)=e^x(\sin x-\cos x)\) on \([0,\pi]\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">01_Mid 1, Oct 2025.jpeg · R25 · Mid 1 · 2025-10-30 · B5 · 4 marks</p>
+<p>Rolle’s theorem. If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(f&#39;(c)=0\) for some \(a&lt;c&lt;b\).</p>
+<p>The function is smooth on \([0,\pi]\). Direct substitution gives \(f(0)=-1\) and \(f(\pi)=e^\pi\).</p>
+<p><strong>Editorial note.</strong> The requested verification fails because the endpoint values differ. The product rule gives \(f&#39;(x)=2e^x\sin x\), positive throughout \((0,\pi)\), so no interior \(c\) works.</p>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic1">Class Notes · Rolle’s theorem</a></p>
+<p>The count measures recurrence of the topic (Rolle’s theorem) across four R25 papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-1-01">R25 · Mid 1 · 2025-10-30 · A(e) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-1-02">R25 · Mid 1 · 2025-10-30 · B5 · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-end-sem-01">R25 · End Sem · 2026-01 · A(c) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-end-sem-02">R25 · End Sem · 2026-01 · B5(a) · 5 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-faq-02">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q2 · 2 out of 4 papers</span>
+<span class="study-example-question"><strong>Using LMVT prove \((b-a)/(1+b^2)\) \(&lt;\tan^{-1}b-\tan^{-1}a\) \(&lt;(b-a)/(1+a^2)\) for 0&lt;a&lt;b.</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">2026_MATRICES AND CALCULUS.pdf pp1–2; duplicate 03_Semester end, Jan 2026.pdf · R25 · End Sem · 2026-01 · B5(b) · 5 marks</p>
+<p>Lagrange’s mean value theorem. For \(f\) continuous on \([a,b]\) and differentiable on \((a,b)\), some \(a&lt;c&lt;b\) satisfies \(f(b)-f(a)=(b-a)f&#39;(c)\).</p>
+<p>Inverse tangent is smooth throughout \([a,b]\). Its derivative \(1/(1+x^2)\) decreases for \(x&gt;0\). Thus the increment \(\Delta=\arctan b-\arctan a\) equals \((b-a)/(1+c^2)\) for some \(a&lt;c&lt;b\). Bound the derivative by its endpoint values and multiply by \(b-a&gt;0\).</p>
+<div class="matrix-step">\[\dfrac{b-a}{1+b^2}&lt;\Delta&lt;\dfrac{b-a}{1+a^2}.\]</div>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic2">Class Notes · Lagrange’s theorem</a></p>
+<p>The count measures recurrence of the topic (Lagrange’s mean value theorem) across four R25 papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-1-03">R25 · Mid 1 · 2025-10-30 · B6 · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-end-sem-03">R25 · End Sem · 2026-01 · B5(b) · 5 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-faq-03">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q3 · 3 out of 4 papers</span>
+<span class="study-example-question"><strong>Trace \(y^2(a+x)=x^2(3a-x)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_01_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 FN · B1 · 4 marks</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Only \(y^2\) occurs, giving symmetry about the horizontal axis. Write \(Y=y^2=x^2(3a-x)/(a+x)\). Real points require \(-a&lt;x\le3a\). The intercepts are the origin and \((3a,0)\). The lowest terms give \(y^2=3x^2\), so the origin is a node with tangents \(y=\pm\sqrt3x\).</p>
+<p>As \(x\to-a^+\), \(Y\to\infty\), giving the sole asymptote \(x=-a\). Differentiate the quotient to obtain</p>
+<div class="matrix-step">\[2yy&#39;=Y&#39;=\dfrac{2x(3a^2-x^2)}{(a+x)^2}.\]</div>
+<p>The upper branch falls on \((-a,0)\), rises on \((0,\sqrt3a)\) and falls on \((\sqrt3a,3a)\). The lower branch reverses these directions. Horizontal tangents occur at \(x=\sqrt3a\) with \(y=\pm a\sqrt{6\sqrt3-9}\). At \(3a\), \(Y\) has a simple zero, giving a vertical tangent. The two arcs between 0 and \(3a\) close a loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-08.png" alt="Nodal loop with asymptote x = −1"><figcaption>Nodal loop with asymptote x = −1, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic6">Class Notes · Cartesian examples</a></p>
+<p>The count measures recurrence of the topic (Cartesian curve tracing) across four R25 papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-2-01">R25 · Mid 2 · 2025-12-31 FN · A(a) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-2-02">R25 · Mid 2 · 2025-12-31 FN · B1 · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-2-04">R25 · Mid 2 · 2025-12-31 (session not printed) · A(a) · 2 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-2-05">R25 · Mid 2 · 2025-12-31 (session not printed) · B1 · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-end-sem-04">R25 · End Sem · 2026-01 · B6 · 10 marks</a></li>
+</ul>
+</div>
+</details>
+<details class="study-accordion-item study-accordion-item--example collection-question" id="u3-faq-04">
+<summary><span class="study-example-summary-copy"><span class="study-example-title">Q4 · 2 out of 4 papers</span>
+<span class="study-example-question"><strong>Trace \(r=a(1+\cos\theta)\).</strong></span></span><span class="study-accordion-toggle" aria-hidden="true">+</span></summary>
+<div class="study-accordion-content study-example-solution">
+<p class="document-source">02_02_Mid 2, Dec 2025.jpeg · R25 · Mid 2 · 2025-12-31 (session not printed) · B2 · 4 marks</p>
+<p>Take \(a&gt;0\). The graph shows \(a=1\) and scales uniformly by \(a\).</p>
+<p>Use \(0\le\theta\le2\pi\). Cosine is even, so the initial line is a symmetry axis. Since \(r&#39;=-a\sin\theta\), the radius falls from \(2a\) at 0 to zero at \(\pi\), then rises to \(2a\). The intercepts are \((2a,0)\), the pole and \((0,\pm a)\).</p>
+<p>For \(h=\theta-\pi\), \(r\sim ah^2/2\). Hence \(x\sim-ah^2/2\), \(y\sim-ah^3/2\), giving a cusp tangent to \(y=0\). Differentiate \(x=r\cos\theta\), \(y=r\sin\theta\):</p>
+<div class="matrix-step">\[x&#39;=-a\sin\theta(1+2\cos\theta),\]</div>
+<div class="matrix-step">\[y&#39;=a(1+\cos\theta)(2\cos\theta-1).\]</div>
+<p>Away from the cusp, vertical tangents occur at \(0,2\pi/3,4\pi/3\) and horizontal ones at \(\pi/3,5\pi/3\). This is a single right-facing cardioid with no inner loop.</p>
+<figure><img loading="lazy" src="college/1-1/matrices-calculus/assets/unit-3-notebook/graph-11.png" alt="Right-facing cardioid with a cusp at the pole"><figcaption>Right-facing cardioid with a cusp at the pole, \(a=1\).</figcaption></figure>
+<p class="document-source">PankusDesk · Worked answer · <a href="college/1-1/matrices-calculus/unit-3-class-notes.html#topic8">Class Notes · Polar examples</a></p>
+<p>The count measures recurrence of the topic (Polar curve tracing) across four R25 papers, counting the two December Mid 2 papers separately. The numerical problems may differ.</p>
+<ul>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-2-03">R25 · Mid 2 · 2025-12-31 FN · B2 · 4 marks</a></li>
+<li><a href="college/1-1/matrices-calculus/class-notes-questions.html#u3-mid-2-06">R25 · Mid 2 · 2025-12-31 (session not printed) · B2 · 4 marks</a></li>
+</ul>
+</div>
+</details>
 </section>
 </section>
 <section class="document-page teacher-notes-unit" id="unit-4">
